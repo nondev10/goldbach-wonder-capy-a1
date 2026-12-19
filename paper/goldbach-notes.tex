@@ -721,8 +721,26 @@ $c_1y/\log y\le\pi(y)\le c_2y/\log y$ for $y\ge2$; inserting these into the two
 bounds yields the asserted order of magnitude.
 \end{proof}
 
+\begin{corollary}[explicit window for the total mass]\label{cor:window}
+By the prime number theorem,
+\[
+\frac18\ \le\ \liminf_{X\to\infty}\frac{A(X)\log^2X}{X^2}
+\ \le\ \limsup_{X\to\infty}\frac{A(X)\log^2X}{X^2}\ \le\ 1 .
+\]
+The heuristic constant of \eqref{eq:HL} is $\tfrac14$, i.e.\ it sits strictly
+inside the rigorous window, and the measurements of Remark~\ref{rem:ave}
+approach it from above.
+\end{corollary}
+
+\begin{proof}
+The two bounds are those of Theorem~\ref{thm:avg} with $\pi(y)\sim y/\log y$:
+$A(X)\ge\tfrac12\pi_{\mathrm o}(X/2)\bigl(\pi_{\mathrm o}(X/2)-1\bigr)
+\sim\tfrac12\bigl(\tfrac{X}{2\log X}\bigr)^2=\tfrac{X^2}{8\log^2X}$ and
+$A(X)\le\pi(X)^2\sim X^2/\log^2X$.
+\end{proof}
+
 \begin{remark}
-Numerically the \emph{unordered} quantity $A(X)\log^2X/X^2$ equals
+\label{rem:ave}Numerically the \emph{unordered} quantity $A(X)\log^2X/X^2$ equals
 $0.3612,\,0.3362,\,0.3191,\,0.3073$ for $X=10^4,\dots,10^7$ (convolution of the
 prime indicator), decreasing toward the model constant $1/4$ predicted by
 \eqref{eq:HL} together with Corollary~\ref{cor:mean2}; the corresponding

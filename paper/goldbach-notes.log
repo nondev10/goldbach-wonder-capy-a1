@@ -653,8 +653,22 @@ $\T1/cmr/m/it/10.95 (-20) ,
  []
 
 
-Overfull \hbox (24.6864pt too wide) in paragraph at lines 725--732
-[][]\T1/cmr/bx/n/10.95 (-20) Remark 3.5. []\T1/cmr/m/n/10.95 (-20) Nu-mer-i-cal
+
+[9]
+Overfull \hbox (3.13812pt too wide) in paragraph at lines 736--740
+[]\T1/cmr/m/n/10.95 (-20) The two bounds are those of The-o-rem [][]3.4[][] wit
+h $\OML/cmm/m/it/10.95 ^^Y\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 y\OT1/c
+mr/m/n/10.95 (-20) ) \OMS/cmsy/m/n/10.95 ^^X \OML/cmm/m/it/10.95 y= [] y$\T1/cm
+r/m/n/10.95 (-20) : $\OML/cmm/m/it/10.95 A\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/
+it/10.95 X\OT1/cmr/m/n/10.95 (-20) ) \OMS/cmsy/m/n/10.95 ^^U []\OML/cmm/m/it/10
+.95 ^^Y[]\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 X=\OT1/cmr/m/n/10.95 (-2
+0) 2)[]\OML/cmm/m/it/10.95 ^^Y[]\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 X
+=\OT1/cmr/m/n/10.95 (-20) 2) \OMS/cmsy/m/n/10.95 ^^@
+ []
+
+
+Overfull \hbox (24.6864pt too wide) in paragraph at lines 743--750
+[][]\T1/cmr/bx/n/10.95 (-20) Remark 3.6. []\T1/cmr/m/n/10.95 (-20) Nu-mer-i-cal
 ly the \T1/cmr/m/it/10.95 (-20) un-ordered \T1/cmr/m/n/10.95 (-20) quan-tity $\
 OML/cmm/m/it/10.95 A\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 X\OT1/cmr/m/n
 /10.95 (-20) ) [][] \OML/cmm/m/it/10.95 X=X[]$ \T1/cmr/m/n/10.95 (-20) equals $
@@ -666,8 +680,6 @@ L/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n
  []
 
 
-
-[9]
 
 [10]
 
@@ -690,13 +702,13 @@ Package rerunfilecheck Info: File `goldbach-notes.out' has not changed.
 (rerunfilecheck)             Checksum: 4CD27916F64AD24495F18AD767FEC4FB;4062.
  ) 
 Here is how much of TeX's memory you used:
- 13765 strings out of 473253
- 212368 string characters out of 5722051
- 663996 words of memory out of 5000000
- 36369 multiletter control sequences out of 15000+600000
+ 13768 strings out of 473253
+ 212401 string characters out of 5722051
+ 664088 words of memory out of 5000000
+ 36371 multiletter control sequences out of 15000+600000
  592648 words of font info for 259 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1011b,704s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1011b,753s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><d:/tex
 live/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb><d:/texlive/
 2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/texlive/2024/texm
@@ -725,10 +737,10 @@ exlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb><d:/texlive/202
 st/fonts/type1/public/cm-super/sfti1095.pfb><d:/texlive/2024/texmf-dist/fonts/t
 ype1/public/cm-super/sftt1000.pfb><d:/texlive/2024/texmf-dist/fonts/type1/publi
 c/cm-super/sftt1095.pfb>
-Output written on goldbach-notes.pdf (16 pages, 578350 bytes).
+Output written on goldbach-notes.pdf (16 pages, 580477 bytes).
 PDF statistics:
- 445 PDF objects out of 1000 (max. 8388607)
- 361 compressed objects within 4 object streams
- 95 named destinations out of 1000 (max. 500000)
+ 449 PDF objects out of 1000 (max. 8388607)
+ 365 compressed objects within 4 object streams
+ 96 named destinations out of 1000 (max. 500000)
  50281 words of extra memory for PDF output out of 51595 (max. 10000000)
 
