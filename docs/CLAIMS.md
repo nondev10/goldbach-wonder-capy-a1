@@ -59,6 +59,11 @@ m odd}_k(n)\le\prod_{p>2}(1+\frac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.66016
 | Remark 3.3 | $C_f \approx 1.514780$，$D_f \approx 2.639\,846$，sd = 0.775837（实测 0.77580） | **NUMERICAL** |
 | Thm 3.4 | $A(X)=\sum_{4\le n\le X,2\mid n} r(n) \asymp X^2/\log^2 X$（仅序，常数不给） | **PROVED**（只用 Chebyshev） |
 | Remark 3.5 | 无序 $A(X)\log^2X/X^2$ = 0.3612, 0.3362, 0.3191, 0.3073（X=10⁴…10⁷）趋于模型常数 1/4；有序总量 0.766…0.597（X=10²…10⁸）趋于 1/2 | **NUMERICAL** + **HEURISTIC**（常数 1/4、1/2 来自 (HL)，未证） |
+| Thm 3.4′ | **平均侧严格渐近（CITED）**：$\sum_{n\le x}G(n)=\frac{x^2}{2}-2\sum_{|\Im
+ho|\le x}\frac{x^{
+ho+1}}{
+ho(
+ho+1)}+O(x^{(2+4B)/3}(\log x)^2)$（Granville 2007；Bhowmik–Halupczok–Matsumoto–Suzuki (1.5)/Thm 2），$J(n)=\mathfrak S(n)n$；Granville 等价：$\sum(G-J)\ll x^{3/2+o(1)}\iff$ RH。⇒ 平均侧相对精度 $x^{-1/2+o(1)}$，与 Prop 5.7 的逐点需求 $O(1/x)$ 相距**恰好 $x^{1/2}$** | **CITED**（+ 本工作实测 $A\log^2X/X^2	o1/2$ 吻合） |
 | Prop 3.6 | 二阶矩：$\mathbb{E}[\mathfrak{S}^2] = 4\Pi_2^2 D_f$，$\mathrm{sd}=0.7758$ | **PROVED** |
 | Remark 3.7 | 彗星图两支 = p=3 局部因子的两个值 | **PROVED**（由 3.1(iv)） |
 | Thm 3.9 | **精确 Laplace 变换**：$\lim_X\frac2X\sum_{2\mid n\le X}\mathfrak{S}(n)^t=(2\Pi_2)^t\prod_{p>2}\bigl(1+\frac{(p-1)^t-(p-2)^t}{p(p-2)^t}\bigr)$ 对任意实数 $t$ 成立；$M(1)=2$（即 Cor 3.2）、$M(2)=4.601923$、$M(3)=12.065891$ | **PROVED**（与 Prop 3.1(i) 同一套 $1*g$ 论证） |
