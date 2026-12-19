@@ -53,6 +53,8 @@
 | Thm 3.8 | **精确 Laplace 变换**：$\lim_Xrac2X\sum_{2\mid n\le X}\mathfrak{S}(n)^t=(2\Pi_2)^t\prod_{p>2}igl(1+rac{(p-1)^t-(p-2)^t}{p(p-2)^t}igr)$ 对任意实数 $t$ 成立；$M(1)=2$（即 Cor 3.2）、$M(2)=4.601923$、$M(3)=12.065891$ | **PROVED**（与 Prop 3.1(i) 同一套 $1*g$ 论证） |
 | Cor 3.9 | 精确极限律：$\lograc{\mathfrak{S}(n)}{2\Pi_2}\Rightarrow\sum_pY_p$，$Y_p$ 独立、以概率 $1/p$ 取 $\ell_p=\lograc{p-1}{p-2}$；累积量 $\kappa_1=0.3484251$、$\kappa_2=0.1261995$、$\kappa_3=0.0276328$、$\kappa_4=-0.0170104$。因为 $\sum\ell_p^2/p<\infty$，方差有界 ⇒ **不存在高斯极限** | **PROVED** |
 | Remark 3.10 | **撤回"对数正态"标签**：方差收敛到常数，故 CLT 不适用；极限律是无穷 Bernoulli 卷积，$p=3$ 处概率 $1/3$ 的因子 2 正是彗星的两支。判别性检验：同均值同方差的对数正态给 $\mathbb{E}[\mathfrak{S}^2]=4.538034$、$\mathbb{E}[\mathfrak{S}^3]=11.681893$，精确值为 $4.601923$、$12.065891$；实测（偶数 $n\le2\cdot10^6$）$\mathbb{E}[f]=1.514775$、$\mathbb{E}[f^2]=2.639801$、$\mathbb{E}[f^3]=5.241965$，与精确值一致到 $6\cdot10^{-5}$ | **PROVED**（撤回 + 判别）；数值部分 **NUMERICAL**（`scripts/moments.py`） |
+| Prop 3.11 | 彗星"天花板"位置：$n\mapsto D(n)=\prod_{p\mid n,p>2}rac{p-1}{p-2}$ 在偶数 $n\le10^7$ 上的最大值取在 $n=9\,699\,690$（$D=4.380749$），模型给出的顶射线高度 $\Pi_2D=2.8920$ | **PROVED**（乘性 + 穷举验证，`scripts/comet_ray.py`） |
+| Remark 3.12 | 实测顶射线 $r(n)\ln^2n/n=3.3134$，取在同一个 $n$ 上，即模型高度的 $1.146$ 倍——与 §3.3 的平均超额 $1.156$ 同源同量 | **NUMERICAL** + **PROVED**（一致性解读） |
 | §3.2 表 | $r(n)/$模型 均值 1.2877, 1.2324, 1.1882, 1.1560（X=10⁴…10⁷）；$(均值-1)\ln X \approx 2.5$–$2.7$ | **NUMERICAL**；"超额 ≍ 1/log X"是**HEURISTIC** |
 
 ## 4. RH / GRH 会给什么

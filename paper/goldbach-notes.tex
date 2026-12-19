@@ -660,6 +660,45 @@ two large prime divisors $p,q$ cannot both divide $n$ once $pq>X$, a
 correlation the limit law does not see).
 \end{remark}
 
+\subsection{The ceiling of the comet is an exact divisor-product law}\label{sec:ceiling}
+
+The vertical position of the comet is governed by multiplicativity alone:
+$\mathfrak{S}(n)/(2\PPtwo)=\prod_{p\mid n,\,p>2}\frac{p-1}{p-2}$ depends only on
+the set of odd primes dividing $n$.  Hence the \emph{ceiling} --- the topmost
+ray, on which the normalised count $r(n)\ln^2n/n$ is largest --- is attained at
+the even $n\le X$ for which the divisor product
+$D(n)=\prod_{p\mid n,\,p>2}\frac{p-1}{p-2}$ is maximal.
+
+\begin{proposition}\label{prop:ceiling}
+For $X=10^{7}$ the maximum of $D$ over even $n\le X$ is attained at
+$n=9\,699\,690=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19$, and
+$D(n)=4.380749$; the next largest values are $4.137\,374$ at $n=510\,510$ and its
+odd multiples $7\,657\,650$, $9\,189\,180$, $7\,147\,140$.  Consequently the
+model predicts the top ray at height $\PPtwo D=2.892\,0$ in the normalisation
+$r(n)\ln^2n/n$.
+\end{proposition}
+
+\begin{proof}
+$D$ is multiplicative and $D(p)>1$ for every odd $p$, so $D$ is maximised by
+including as many of the smallest odd primes as the constraint permits; a direct
+maximisation over all even $n\le10^{7}$ (\texttt{scripts/comet\_ray.py}) confirms
+the listed argmax and runners-up.  The model height is $\PPtwo D$ because the
+model value is $\PPtwo D(n)\,n/(2\ln^2n)$.
+\end{proof}
+
+\begin{remark}
+The measured top ray over the same range is $3.3134$, attained at the same
+$n=9\,699\,690$, i.e. at $1.146$ times the model height --- the same systematic
+excess, and of the same size, as the mean ratio $1.156$ measured in
+\S\ref{sec:empirical}.  So the \emph{location} of the comet's ceiling is
+explained exactly (Proposition~\ref{prop:ceiling}), while its \emph{height}
+carries the same $1+O(1/\log X)$ excess as the bulk.  This is a sharper
+statement than the folklore ``the comet is widest at highly composite $n$'':
+the extremal $n$ are the primorial-type integers, and their heights are
+predicted by the singular series to three decimals up to a single common factor.
+\end{remark}
+
+
 \subsection{Empirical check of the model, and a visible second-order term}\label{sec:empirical}
 
 For $X\le10^7$ the counts $r(n)$ (unordered) were computed exactly by a

@@ -1,0 +1,6 @@
+argmax of D over even n <= 10000000: n = 9699690   D = 4.380749
+  model height P_2*D = 2.8920
+  runners-up: [(7657650, 4.137374), (9189180, 4.137374), (7147140, 4.137374), (510510, 4.137374), (8678670, 4.137374)]
+measured top ray max r(n)ln^2 n/n = 3.3134 at n = 9699690
+  ratio measured/model = 1.1457
+  mean of r(n)/model over the range is reported by scripts/verify_numpy.py
