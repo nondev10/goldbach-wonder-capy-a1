@@ -401,6 +401,42 @@ bought here (Chen, Helfgott, the exceptional-set exponents) is bought with new
 analytic ideas.
 \end{remark}
 
+\subsection{Empirical check of the model, and a visible second-order term}\label{sec:empirical}
+
+For $X\le10^7$ the counts $r(n)$ (unordered) were computed exactly by a
+convolution of the prime indicator (an independent method from the
+pointwise search of Appendix~A), and compared with the model value
+$\mathfrak{S}(n)n/(2\ln^2n)$.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$X$ & mean $r(n)/\text{model}$ & s.d.\ of the ratio & $(\text{mean}-1)\ln X$\\
+\midrule
+$10^4$ & $1.2877$ & $0.0937$ & $2.65$\\
+$10^5$ & $1.2324$ & $0.0463$ & $2.68$\\
+$10^6$ & $1.1882$ & $0.0253$ & $2.60$\\
+$10^7$ & $1.1560$ & $0.0155$ & $2.51$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two observations, both purely empirical.
+
+\begin{enumerate}
+\item The ratio approaches $1$ from above, and the excess is very nearly
+proportional to $1/\ln X$ (last column roughly constant at $2.5$--$2.7$).  So
+the singular-series asymptotic carries a positive second-order term of size
+$\asymp 1/\log X$; this is the same phenomenon that makes
+$A(X)\log^2X/X^2$ in Theorem~\ref{thm:avg} drift toward its limit.
+\item The spread of $r(n)$ around the model decreases like $1/\ln X$ but is many
+standard deviations of a Poisson variable of the same mean.  So the
+representations are strongly \emph{correlated} across $p$: the ``random model''
+reproduces the mean, not the fluctuations.  Any probabilistic proof of CBG must
+therefore reproduce the correlations, which is exactly what the parity barrier
+forbids to sieves.
+\end{enumerate}
+
 \section{What a proof of RH/GRH would and would not give}\label{sec:grh}
 
 \begin{theorem}[Hardy--Littlewood 1924; see also Goldston 1992]\label{thm:grh}
