@@ -405,6 +405,59 @@ $0.0428$ (\texttt{scripts/moments.py}).
 \end{remark}
 
 
+\begin{theorem}[exact Laplace transform for every number of summands]\label{thm:kmoments}
+For every $k\ge2$, every real $t$ and every $j\ge1$,
+\[
+M_k(t):=\lim_{X\to\infty}\frac1X\sum_{n\le X}
+\bigl(\mathfrak{S}^{\mathrm{odd}}_k(n)\bigr)^{t}
+=\prod_{p>2}\Bigl[\Bigl(1-\frac1p\Bigr)a_p^{\,t}+\frac1p\,b_p^{\,t}\Bigr],
+\]
+with $a_p=1-(-1)^k(p-1)^{-k}$, $b_p=1+(-1)^k(p-1)^{1-k}$; the product converges
+absolutely.  In particular $M_k(1)=1$ for every $k$ (Theorem~\ref{thm:k-indep})
+and $M_k(j)=\mathbb{E}\bigl[(\mathfrak{S}^{\mathrm{odd}}_k)^j\bigr]$ gives
+\emph{every} moment.  The limiting law of
+$\log\bigl(\mathfrak{S}^{\mathrm{odd}}_k/\prod_p a_p\bigr)$ is the Bernoulli
+convolution with atoms $\log(b_p/a_p)$, so its cumulants are
+\[
+\kappa_1^{(k)}=\sum_{p>2}\frac1p\log\frac{b_p}{a_p},
+\qquad
+\kappa_2^{(k)}=\sum_{p>2}\frac1p\Bigl(1-\frac1p\Bigr)
+\Bigl(\log\frac{b_p}{a_p}\Bigr)^{2},
+\]
+and numerically
+$\kappa_2^{(2)},\dots,\kappa_2^{(6)}=0.126\,199,\ 0.037\,706,\ 0.007\,451,\
+0.002\,023,\ 0.000\,481$.
+\end{theorem}
+
+\begin{proof}
+$n\mapsto\prod_{p>2}\alpha_p(n)^{t}$ is multiplicative and equals $a_p^t$ when
+$p\nmid n$, $b_p^t$ when $p\mid n$, the value on $p^a$ being $b_p^t$ for every
+$a\ge1$; the mean-value identity of the previous proof therefore applies
+with $c_p$ replaced by $b_p^t/a_p^t$, and
+$\prod_p a_p^{\,t}\bigl(1+(c_p^t-1)/p\bigr)=\prod_p\bigl((1-\frac1p)a_p^{\,t}
++\frac1p b_p^{\,t}\bigr)$.  Convergence follows from
+$a_p^t-1=O_t(p^{-k})$ and $b_p^t-1=O_t(p^{1-k})$.  The cumulants are those of
+$\sum_p Y_p$ with $Y_p=\log(b_p/a_p)$ occurring with probability $1/p$, as in
+Corollary~\ref{cor:lawofs}.
+\end{proof}
+
+\begin{corollary}[the fluctuation collapses with $k$]\label{cor:collapse}
+Since
+$\log\frac{b_p}{a_p}=\log\Bigl(1+\frac{(-1)^k}{(p-1)^{k-1}}\Bigr)
+-\log\Bigl(1-\frac{(-1)^k}{(p-1)^{k}}\Bigr)\approx\frac{(-1)^k\,p}{(p-1)^{k}}
+=O(p^{1-k})$
+is of order $p^{-1}$ for $k=2$ but only $p^{-(k-1)}$ for $k\ge3$, the spread of the singular series
+collapses geometrically in $k$: the standard deviation of
+$\log\mathfrak{S}^{\mathrm{odd}}_k$ is $0.355$ for $k=2$, $0.194$ for $k=3$,
+$0.086$ for $k=4$, $0.045$ for $k=5$ and $0.022$ for $k=6$.  Thus the binary
+problem is the only member of the family whose singular series has a wide
+distribution; already for $k=3$ the local model is a narrow band around $1$ (one standard
+deviation of $\log\mathfrak{S}_3$ is $0.19$, i.e.\ a factor $1.21$), and for
+$k\ge4$ a single standard deviation is below a factor $1.10$.  This is the distribution-level
+form of the statement that averaged information does not distinguish $k$.
+\end{corollary}
+
+
 \subsection{Improving $O(\log n)$ to $O(\log\log n)$ with prime gaps}\label{sec:loglog}
 
 Theorem~\ref{thm:log} uses only Bertrand's postulate, i.e.\ a gap bound of the

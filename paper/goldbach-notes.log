@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 16:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 16:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -586,36 +586,38 @@ cmsy/m/n/10.95 6^^Q
 [5]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 408.
+(hyperref)                removing `math shift' on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 408.
+(hyperref)                removing `\log' on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 408.
+(hyperref)                removing `math shift' on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 408.
+(hyperref)                removing `math shift' on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 408.
+(hyperref)                removing `\log' on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 408.
+(hyperref)                removing `\log' on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 408.
+(hyperref)                removing `math shift' on input line 461.
 
 
 
 [6]
-Overfull \hbox (51.89636pt too wide) detected at line 532
+
+[7]
+Overfull \hbox (51.89636pt too wide) detected at line 585
 [] \U/euf/m/n/10.95 S\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 n\OT1/cmr/m/n/10.9
 5 ) = 2\U/euf/m/n/10.95 P[] []  [] \OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 (\OM
 L/cmm/m/it/10.95 m\OT1/cmr/m/n/10.95 ) = 2\U/euf/m/n/10.95 P[] \OMS/cmsy/m/n/10
@@ -626,9 +628,7 @@ X \OT1/cmr/m/n/10.95 + \OML/cmm/m/it/10.95 O\OT1/cmr/m/n/10.95 ([][] \OML/cmm/m
  []
 
 
-
-[7]
-Overfull \hbox (13.89336pt too wide) in paragraph at lines 560--566
+Overfull \hbox (13.89336pt too wide) in paragraph at lines 613--619
 [][]\T1/cmr/bx/n/10.95 (-20) Remark 3.3. []\T1/cmr/m/n/10.95 (-20) Nu-mer-i-cal
 ly $\OML/cmm/m/it/10.95 C[] \OT1/cmr/m/n/10.95 (-20) = [][][]1 + [][] \OMS/cmsy
 /m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 (-20) 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.9
@@ -640,7 +640,7 @@ t/10.95 n\OT1/cmr/m/n/10.95 (-20) )\OML/cmm/m/it/10.95 n=\OT1/cmr/m/n/10.95 (-2
  []
 
 
-Overfull \hbox (16.28629pt too wide) in paragraph at lines 576--578
+Overfull \hbox (16.28629pt too wide) in paragraph at lines 629--631
 [][]\T1/cmr/bx/n/10.95 (-20) Theorem 3.4 \T1/cmr/m/n/10.95 (-20) (un-con-di-tio
 nal, el-e-men-tary given Cheby-shev)\T1/cmr/bx/n/10.95 (-20) . []\T1/cmr/m/it/1
 0.95 (-20) For $\OML/cmm/m/it/10.95 X \OMS/cmsy/m/n/10.95 ^^U \OT1/cmr/m/n/10.9
@@ -651,7 +651,9 @@ $\T1/cmr/m/it/10.95 (-20) ,
  []
 
 
-Overfull \hbox (24.6864pt too wide) in paragraph at lines 613--620
+
+[8]
+Overfull \hbox (24.6864pt too wide) in paragraph at lines 666--673
 [][]\T1/cmr/bx/n/10.95 (-20) Remark 3.5. []\T1/cmr/m/n/10.95 (-20) Nu-mer-i-cal
 ly the \T1/cmr/m/it/10.95 (-20) un-ordered \T1/cmr/m/n/10.95 (-20) quan-tity $\
 OML/cmm/m/it/10.95 A\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 X\OT1/cmr/m/n
@@ -665,8 +667,6 @@ L/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n
 
 
 
-[8]
-
 [9]
 
 [10]
@@ -677,7 +677,9 @@ L/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n
 
 [13]
 
-[14] (./goldbach-notes.aux)
+[14]
+
+[15] (./goldbach-notes.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-09>
@@ -686,13 +688,13 @@ Package rerunfilecheck Info: File `goldbach-notes.out' has not changed.
 (rerunfilecheck)             Checksum: 52C3F6246F151170DCE8CFCB36D50D63;3860.
  ) 
 Here is how much of TeX's memory you used:
- 13725 strings out of 473253
- 211963 string characters out of 5722051
- 660657 words of memory out of 5000000
- 36363 multiletter control sequences out of 15000+600000
- 591773 words of font info for 247 fonts, out of 8000000 for 9000
+ 13732 strings out of 473253
+ 212042 string characters out of 5722051
+ 663803 words of memory out of 5000000
+ 36365 multiletter control sequences out of 15000+600000
+ 591894 words of font info for 248 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1011b,707s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1011b,704s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><d:/tex
 live/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb><d:/texlive/
 2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/texlive/2024/texm
@@ -720,10 +722,10 @@ exlive/2024/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb><d:/texlive/202
 4/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb><d:/texlive/2024/texmf-di
 st/fonts/type1/public/cm-super/sftt1000.pfb><d:/texlive/2024/texmf-dist/fonts/t
 ype1/public/cm-super/sftt1095.pfb>
-Output written on goldbach-notes.pdf (14 pages, 553195 bytes).
+Output written on goldbach-notes.pdf (15 pages, 559588 bytes).
 PDF statistics:
- 410 PDF objects out of 1000 (max. 8388607)
- 330 compressed objects within 4 object streams
- 85 named destinations out of 1000 (max. 500000)
+ 418 PDF objects out of 1000 (max. 8388607)
+ 337 compressed objects within 4 object streams
+ 88 named destinations out of 1000 (max. 500000)
  50273 words of extra memory for PDF output out of 51595 (max. 10000000)
 
