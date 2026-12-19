@@ -159,6 +159,29 @@ $$
 
 ---
 
+## 5.5 圆法需要多强的输入？算成一个具体的充分条件（新增）
+
+把 $r(n)\log n=\int_0^1S(\alpha)^2e(-\alpha n)\,d\alpha$（$S(\alpha)=\sum_{p\le n}\log p\,e(\alpha p)$）拆成主弧 + 次弧。
+主弧给 $M(n)=\mathfrak{S}(n)\frac{n}{2\ln^2 n}\asymp\frac{n}{\ln^2n}$。次弧用 Cauchy–Schwarz：
+$$
+\Bigl|\int_{\mathfrak m}S^2e(-\alpha n)d\alpha\Bigr|
+\le\ \sup_{\alpha\in\mathfrak m}|S(\alpha)|\cdot\Bigl(\int_0^1|S|^2\Bigr)^{1/2}\cdot|\mathfrak m|^{1/2}
+\ \le\ \sup_{\mathfrak m}|S|\cdot\Bigl(\frac{n}{\ln n}\Bigr)^{1/2}.
+$$
+**充分条件**：只要
+$$
+\boxed{\ \sup_{\alpha\in\mathfrak m}|S(\alpha)|\ \ll\ \frac{n^{1/2}}{(\ln n)^{3/2}}\ }
+$$
+就有 $r(n)>0$（对所有充分大的偶数 $n$）。也就是说：**需要的只是在 $n^{1/2}$ 之下再省一个 $(\ln n)^{3/2}$——一个纯对数级的节省。**
+
+**而现有最好的是什么**：无条件下 $|S(\alpha)|$ 在 $(a/q)$ 附近的标准界只有
+$\asymp(nq^{-1/2}+n^{1/2}q^{1/2}+n^{1/2})$-型的量级（GRH 下再加 $\log^2$ 修正），在最坏的尺度上约是 $n^{1/2}\log^2n$ 级别。
+两者相比，**缺口是一个 $\approx(\ln n)^{3.5}$ 的对数因子**。
+
+这就是"离 CBG 有多远"的定量版本，比"奇偶障碍"这种定性说法更能指路：
+需要的不是新的主项，而是**次弧上一次纯对数级的一致性改进**。这也解释了为什么 RH/GRH
+（它给的是平均型、且带 $\log$ 损失）帮不上忙——方向正好相反。
+
 ## 6. 四面墙（其中一面是定量定理）
 
 1. **奇偶**：线性筛不能区分 $\Omega(m)=1$ 与 $\Omega(m)=2$。Chen 的 $1+2$ 是纯筛法的边界。
