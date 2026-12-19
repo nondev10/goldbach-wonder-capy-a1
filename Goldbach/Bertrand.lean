@@ -48,7 +48,9 @@ theorem bertrandFuel_spec : ∀ (f lo k : Nat), k < f → bertrandFuel lo f = tr
     simp only [bertrandFuel, Bool.and_eq_true] at h
     obtain ⟨h0, hrest⟩ := h
     cases k with
-    | zero => exact hasPrimeIn_spec (by omega) h0
+    | zero =>
+      obtain ⟨p, h1, h2, h3⟩ := hasPrimeIn_spec (lo := lo) (hi := 2 * lo) (by omega) h0
+      exact ⟨p, h3, by omega, by omega⟩
     | succ j =>
       have hj : j < n := by omega
       obtain ⟨p, hp, h1, h2⟩ := ih (lo + 1) j hj hrest

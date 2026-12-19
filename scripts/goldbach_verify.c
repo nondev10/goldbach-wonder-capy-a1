@@ -103,6 +103,24 @@ int main(int argc, char **argv) {
         }
         printf("bertrand_checked_up_to=%llu max_gap_to_next_prime=%llu at_n=%llu\n",
                (unsigned long long)(N / 2), (unsigned long long)bmax, (unsigned long long)barg);
+    } else if (strcmp(argv[1], "records") == 0) {
+        /* record table of the minimal Goldbach summand, cf. Oliveira e Silva et al. */
+        printf("n,p_min\n");
+        uint64_t maxmin = 0;
+        for (uint64_t n = 4; n <= N; n += 2) {
+            uint64_t p;
+            if (n == 4) p = 2;
+            else {
+                p = 3;
+                while (p <= n / 2 && !(isprime(p) && isprime(n - p))) p += 2;
+                if (p > n / 2) { printf("COUNTEREXAMPLE %llu\n", (unsigned long long)n); return 3; }
+            }
+            if (p > maxmin) {
+                maxmin = p;
+                printf("%llu,%llu\n", (unsigned long long)n, (unsigned long long)p);
+                fflush(stdout);
+            }
+        }
     } else if (strcmp(argv[1], "comet") == 0) {
         printf("n,r,hl\n");
         for (uint64_t n = 4; n <= N; n += 2) {

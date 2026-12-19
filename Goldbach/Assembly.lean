@@ -62,16 +62,27 @@ theorem goldbach_of_chen_and_noP2 (hC : ChenTheorem) (hP : NoP2Only) :
   · exfalso
     exact hP n hn_even ⟨a, b, p, ha, hb, hp, hab, by omega⟩
 
-/-- Combining the two assemblies: Chen + no `P₂` + finite verification below
-Chen's threshold gives the full conjecture. -/
-theorem conjecture_of_chen_noP2_finite (hC : ChenTheorem) (hP : NoP2Only)
-    (hsmall : ∀ N₀ : Nat, (∀ n : Nat, N₀ ≤ n → IsEven n → IsGoldbach n) →
-      ∀ n : Nat, n < N₀ → IsEven n → 4 ≤ n → IsGoldbach n) : Conjecture := by
-  obtain ⟨N₀, hN⟩ := goldbach_of_chen_and_noP2 hC hP
-  exact conjecture_of_large_and_finite N₀ hN (hsmall N₀ hN)
+/-- Combining the two assemblies: a Chen-type statement above a threshold `N₀`,
+the failure of the `P₂` alternative, and a verified finite range below `N₀`
+give the full conjecture.  This is the exact logical shape of a proof of
+Goldbach's conjecture that the present state of the art can supply; the two
+ingredients that are missing in reality are `NoP2Only` and the finite range
+beyond the kernel-verified bound. -/
+theorem conjecture_of_chen_noP2_finite {N₀ : Nat}
+    (hC : ∀ n : Nat, N₀ ≤ n → IsEven n →
+      ∃ p m : Nat, IsPrime p ∧ IsP2 m ∧ p + m = n)
+    (hP : NoP2Only)
+    (hsmall : ∀ n : Nat, n < N₀ → IsEven n → 4 ≤ n → IsGoldbach n) : Conjecture := by
+  intro n hn h4
+  rcases Nat.lt_or_ge n N₀ with hlt | hge
+  · exact hsmall n hlt hn h4
+  · obtain ⟨p, m, hp, hm, hsum⟩ := hC n hge hn
+    rcases hm with hprime | ⟨a, b, ha, hb, hab, habm⟩
+    · exact ⟨p, m, hp, hprime, hsum⟩
+    · exact absurd ⟨a, b, p, ha, hb, hp, hab, by omega⟩ (hP n hn)
 
-/-- The verified range supplies the finite half of Assembly 1 whenever the
-threshold is above the verified bound. -/
+/-- The verified ranges of `Goldbach/Verify.lean` supply the finite half of
+`conjecture_of_large_and_finite` whenever the threshold sits above them. -/
 theorem finite_part_of_check {N B M : Nat} (h : checkRange N B = true) (hNM : N ≤ M) :
     ∀ n : Nat, n < M → IsEven n → 4 ≤ n → IsGoldbach n := by
   intro n hnM he h4

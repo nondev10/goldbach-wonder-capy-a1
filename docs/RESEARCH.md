@@ -80,13 +80,25 @@ $$\sum_{m\le n}|R_3(m)|^2 \le \int_{\mathfrak m}|S(\alpha)|^4 d\alpha ,$$
 
 ---
 
-## 4. 例外集与短区间
+## 4. 例外集与短区间（这一路的精确前沿）
 
-- $E(X) \ll X^{1-\delta}$：Montgomery–Vaughan (1975)，$\delta$ 极小；后经 Pintz、Kaczorowski–Perelli 等改进。
-- 短区间：Linnik 定理（"几乎所有的 $x$ 附近短区间内有 Goldbach 表示"），Kaczorowski–Perelli、Languasco–Perelli、Matomäki–Shao、Teräväinen 等人的工作把区间长度压到 $x^{0.72}$ 量级左右（条件于 GRH 可更好）。
-- 共同特征：**都是"排除例外"型结论**，无法排除最后一个例外。历史上，"除有限个例外"型定理再想收紧到"无例外"，无一例外都需要质变的新输入。
+设 $E(X)$ 为 $\le X$ 的非 Goldbach 偶数个数（"例外集"）。历史链条（均为**无条件**、但常数多为 ineffective）：
 
----
+| 年份 | 作者 | 结果 |
+| --- | --- | --- |
+| 1937/38 | van der Corput；Čudakov；Estermann | $E(X) \ll_A X(\log X)^{-A}$（"几乎所有偶数"） |
+| 1972 | Vaughan | $E(X) \ll X\exp(-c\sqrt{\log X})$ |
+| 1975 | Montgomery–Vaughan | $E(X) \ll X^{1-\delta}$，某个（可计算但极小）$\delta>0$ |
+| 1980 | Chen–Pan | $\delta > 0.01$ |
+| 1989 | Chen–Liu | $\delta = 0.05$ |
+| 1999/2000 | H. Li | $\delta = 0.079$；$E(X) < X^{0.914}$ |
+| 2010 | W. C. Lu | $E(X) < X^{0.879}$ |
+| 2010s– | Pintz | $\delta = 0.28$，即 $E(X) < X^{0.72}$ |
+| 2026 | arXiv:2610.15559 | $E(X) \ll X^{7/12}$（$≈ X^{0.583}$），并有条件性改进 |
+
+要点：
+- **指数在降、但永远差着 $X$ 的一个正幂**，而且常数多是 ineffective（"存在 $X_0$"）。把"除例外"收紧到"无例外"，历史上从未做到过。
+- 短区间：Linnik 型定理（"几乎所有 $x$ 附近的短区间内有 Goldbach 表示"）经 Kaczorowski–Perelli、Languasco–Perelli、Matomäki–Shao、Teräväinen 等推进，可到 $X^{	heta}$、$	heta$ 接近 $\sim 0.7$ 量级（条件于 GRH 更好），同样**不含最后一个例外**。
 
 ## 5. 其他被尝试的跨领域路线（诚实评估）
 

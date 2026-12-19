@@ -15,7 +15,7 @@ namespace Goldbach
 def hasProperDivisor (n : Nat) : Bool := existsFrom 2 (n - 2) (fun d => n % d == 0)
 
 /-- Boolean trial-division primality test. -/
-def isPrimeBool (n : Nat) : Bool := decide (2 ≤ n) && !hasProperDivisor n
+def isPrimeBool (n : Nat) : Bool := if 2 ≤ n then !hasProperDivisor n else false
 
 /-- Exact characterisation of the divisor search. -/
 theorem hasProperDivisor_spec (n : Nat) :
@@ -33,9 +33,8 @@ theorem hasProperDivisor_false (n : Nat) :
     hasProperDivisor n = false ↔ ¬ ∃ d, 2 ≤ d ∧ d < n ∧ n % d = 0 := by
   constructor
   · intro h hex
-    have htrue : hasProperDivisor n = true := (hasProperDivisor_spec n).mpr hex
-    rw [htrue] at h
-    exact Bool.noConfusion h
+    rw [(hasProperDivisor_spec n).mpr hex] at h
+    exact (by decide : ¬ ((true : Bool) = false)) h
   · intro h
     cases hb : hasProperDivisor n with
     | false => rfl
@@ -44,18 +43,33 @@ theorem hasProperDivisor_false (n : Nat) :
 /-- **Correctness of the primality test.** -/
 theorem isPrimeBool_spec (n : Nat) : isPrimeBool n = true ↔ IsPrime n := by
   unfold isPrimeBool
-  rw [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true, hasProperDivisor_false]
-  constructor
-  · rintro ⟨h2, hnd⟩
-    refine isPrime_iff.mpr ⟨h2, ?_⟩
-    intro m hm2 hmdvd
-    by_contra hmp
-    exact hnd ⟨m, hm2, by omega, Nat.mod_eq_zero_of_dvd hmdvd⟩
-  · intro hp
-    refine ⟨hp.1, ?_⟩
-    rintro ⟨d, hd2, hdn, hmod⟩
-    have hle := (isPrime_iff.mp hp).2 d hd2 (Nat.dvd_of_mod_eq_zero hmod)
-    omega
+  by_cases h2 : 2 ≤ n
+  · rw [if_pos h2]
+    cases hd : hasProperDivisor n with
+    | true =>
+      -- the test returns `false`, and indeed `n` is not prime
+      rw [hd]
+      constructor
+      · intro h; exact (by decide : ¬ ((!true : Bool) = true)) h
+      · intro hp
+        obtain ⟨d, hd2, hdn, hmod⟩ := (hasProperDivisor_spec n).mp hd
+        have hle := (isPrime_iff.mp hp).2 d hd2 (Nat.dvd_of_mod_eq_zero hmod)
+        omega
+    | false =>
+      -- the test returns `true`; `n` is prime because it has no proper divisor
+      rw [hd]
+      constructor
+      · intro _
+        refine isPrime_iff.mpr ⟨h2, ?_⟩
+        intro m hm2 hmdvd
+        by_contra hmp
+        exact (hasProperDivisor_false n).mp hd ⟨m, hm2, by omega, Nat.mod_eq_zero_of_dvd hmdvd⟩
+      · intro _
+        rfl
+  · rw [if_neg h2]
+    constructor
+    · intro h; exact (by decide : ¬ ((false : Bool) = true)) h
+    · intro hp; exact absurd hp.1 h2
 
 theorem isPrimeBool_eq_true {n : Nat} : isPrimeBool n = true → IsPrime n :=
   (isPrimeBool_spec n).mp

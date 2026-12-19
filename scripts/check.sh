@@ -25,9 +25,12 @@ import Goldbach
 -- assemblies
 #print axioms Goldbach.conjecture_of_large_and_finite
 #print axioms Goldbach.goldbach_of_chen_and_noP2
+#print axioms Goldbach.conjecture_of_chen_noP2_finite
 -- verified ranges
-#print axioms Goldbach.goldbach_below_10_4
-#print axioms Goldbach.bertrand_below_2000
+#print axioms Goldbach.goldbach_below_2000
+#print axioms Goldbach.goldbach_below_1e5
+#print axioms Goldbach.bertrand_below_200
+#print axioms Goldbach.bertrand_below_1e4
 LEAN
 
 lake env lean /tmp/audit.lean
