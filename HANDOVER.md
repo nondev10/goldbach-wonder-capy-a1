@@ -1,32 +1,31 @@
-# HANDOVER — 交接说明（v1）
-
-更新时间：2026-12-19 15:25（Asia/Shanghai）
+更新时间：2026-12-19 20:55（Asia/Shanghai）
 作者：Capy / v1 会话
 
 ## 一句话状态
 
-数学内容与计算验证已完成；Lean 库源码已写完（7 个文件），**正在等 Lean toolchain 落地后编译修错**。没有任何 `sorry` 或自造公理。
+**Lean 已被用户冻结（除非单独许可，禁止调用 `lake`/`lean`）**，本工作区的主战场是
+`paper/NOTES.md`（Markdown 手稿）+ `paper/ATTACKS.md`（攻击日志）+ `docs/CLAIMS.md`（命题台账）。
+哥德巴赫猜想（CBG）仍是 **OPEN**，本工作不声称任何证明；所有结论都有 PROVED / NUMERICAL 标签。
 
 ## 现在在做什么（如果你接手）
 
-1. `D:\lean\elan` 已装好 elan 4.5.0；toolchain `leanprover/lean4:v4.38.0-rc1` 的 zip（1,030,997,672 字节）正在下载：
-   - 后台下载器：`python v1/scripts/dl_toolchain.py D:\lean\lean-windows.zip 6`（日志 `D:\lean\dl.log`）
-   - 用户也可能直接放进 `D:\lean\share\`（已发请求）。**优先检查这个目录**。
-2. zip 到位后：
-   ```bash
-   python -c "import zipfile;zipfile.ZipFile(r'D:\lean\lean-windows.zip').extractall(r'D:\lean\elan\toolchains\leanprover--lean4---v4.38.0-rc1')"
-   export ELAN_HOME="D:\\lean\\elan"
-   cd v1 && lake build
-   ```
-   注意：`7z` 在这台机器上解 Lean/elan 的 zip 会报 "Cannot open the file as archive"，必须用 Python `zipfile`。
-3. 编译错误的第一批嫌疑人（未编译过，按风险排序）：
-   - `Goldbach/Decomp.lean`：`even_step` 里第二处 Bertrand 的 `by omega`（依赖 `he : n % 2 = 0` 推奇偶）；
-   - `Goldbach/Decomp.lean`：`hrk`（`n - p < 2 ^ (k - 1)`）依赖 `two_pow_eq` 提供的幂关系；
-   - `Goldbach/Basic.lean`：`exists_min_counterexample` 里 `Nat.find_min` 的参数顺序；
-   - `Goldbach/Check.lean`：`existsFrom_spec` 的 `⟨p, h2, hlt, hf⟩` 解构顺序（应为 `lo ≤ p`、`p < lo+k`）。
-4. 编译通过后要做的：
-   - 用 `#print axioms` 审计每条主定理（见 `AGENTS.md` §2），把输出记进 `docs/FRONTIER.md`；
-   - 给 `checkRange N B` 做规模标定（10⁴ / 10⁵ / 10⁶ 的 `decide` 耗时），把最大可行 N 填进 `Goldbach/Verify.lean` 与 `docs/FRONTIER.md`。
+1. **最近一轮（A10）**：把 "HL 主项超额" 分解清楚。结论是**整条超额都是拱项（奇异积分）级数**：
+   `2/ln n + 4.7101/ln^2 n + 13.8361/ln^3 n + ...`，旧的 "0.35/ln n 是算术项" 说法**已撤回**。
+   - 精确展开：`S_j = int_0^1 (ln u + ln(1-u))^j du`，`S_0..S_4 = 1, -2, 8-pi^2/3, -48+2pi^2+12zeta(3), 384-16pi^2-96zeta(3)-3pi^4/5`；
+   - 复现：`scripts/arch_model.py`（读 `scripts/data/*.csv`，由 `goldbach_verify.exe` 的 `sums`/`sumr`/`rn` 模式生成）；
+   - 数据规模：聚合到 `X = 10^9`（精确计数 + 精确奇异级数求和），逐点 `r(10^k)`，`k <= 9`；
+   - 结果：取到 `J=2` 时偏差 `<= 0.2%`（`10^8, 10^9`），`J=3` 时 `<= 0.13%`，符号在 1 两侧摆动 ⇒
+     `1/ln n` 阶上**没有**可测的算术次级项（`|c| <= 0.03`）。
+
+2. **下一步的候选（按希望排序）**：
+   - (a) A9 的定量充分条件 `sup_{alpha in m} |S(alpha)| << n^{1/2}/(ln n)^{3/2}` 是仅存的可直接攻击目标：
+     试算"大筛 + 双线性(Vinogradov 型)"能否在最坏情形拿到对数级节省，并把失败写成定量死点；
+   - (b) 主弧约束分析（"一个加数 = 3" 的切片在圆法里对应什么），确认它与 `r(n-3)` 的循环依赖；
+   - (c) k 加数族的三元常数归一化（实测 `R_3/(A_3 n^2/(2 ln^3 n)) ~ 3.09-3.11`，p=2 因子只解释 2）——未解决，别引用任何三元主项常数。
+
+3. **如果哪天用户解冻 Lean**：`D:\Lean\lean4` 里的工具链能过内核的只有
+   Util/Basic/Sieve/Check/Bertrand/Decomp/Verify（`checkRange 2000` + `bertrandRange 200`，420 s）；
+   `VerifyBig`（`checkRangeFast 100000`）从未跑完。恢复条件见 `docs/LEAN_FROZEN.md`。
 
 ## 已经完成的、不要重做的部分
 
@@ -60,7 +59,7 @@
   （PROVED / CITED / HEURISTIC / NUMERICAL / OPEN）与每个 Lean 定理的编译状态。
   **规矩**：`lake build` 成功之前，Lean 一栏一律 UNCOMPILED，对外不许写"已形式化"。
   新写任何段落前先来这里核对措辞。
-- 工具链：v2 的 `aria2` 正在下 `D:\lean2-dl\lean4371.zip`（16:22 时 991 MB / ~1 GB，
+- 工具链：v2 的 `aria2` 正在下 `D:\lean\v2-dl\lean4371.zip`（16:22 时 991 MB / ~1 GB，
   接近完成）。**不要另起下载器**。落地后由用户清 `D:\lean` 并把 zip 放到 `D:\lean\`
   根目录，我们再释放；届时 elan（2.6 MB）需重装到新的 `ELAN_HOME`。
 

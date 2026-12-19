@@ -121,6 +121,59 @@ int main(int argc, char **argv) {
                 fflush(stdout);
             }
         }
+    } else if (strcmp(argv[1], "sums") == 0) {
+        /* exact model sums T_j(X) = sum_{even n<=X} S(n) n/(2 ln^2 n) (1+2/ln n)^{j-1}, j=1,2
+           via the identity S(n) = 2*C2 * prod_{p|n, p>2} (p-1)/(p-2). */
+        uint64_t H = N >> 1;                     /* index i <-> n = 2(i+1) */
+        float *g = (float *)malloc(H * sizeof(float));
+        if (!g) { fprintf(stderr, "sums: out of memory\n"); return 2; }
+        for (uint64_t i = 0; i < H; i++) g[i] = 1.0f;
+        for (uint64_t p = 3; p <= N; p += 2) {
+            if (!isprime_odd(p >> 1)) continue;
+            float f = (float)(p - 1) / (float)(p - 2);
+            for (uint64_t n = p; n <= N; n += 2 * p) g[(n >> 1) - 1] *= f;
+        }
+        /* 2*C2 as a product over odd primes of p(p-2)/(p-1)^2 */
+        double C2x2 = 2.0;   /* S(n) = 2*Pi2 * prod_{p|n,p>2}(p-1)/(p-2) */
+        for (uint64_t p = 3; p <= 100000000; p += 2) {
+            if (!isprime_odd(p >> 1)) continue;
+            C2x2 *= (double)p * (double)(p - 2) / ((double)(p - 1) * (double)(p - 1));
+        }
+        printf("X,T1,T2,U1,U2,U3,U4,U5\n");   /* U_j = sum_even S(n) n/(2 log^2 n) log^{-j} n */
+        double s1 = 0.0, s2 = 0.0, u[7];
+        for (int j = 0; j < 7; j++) u[j] = 0.0;
+        uint64_t xnext = 100;
+        for (uint64_t n = 4; n <= N; n += 2) {
+            double l = log((double)n), w = (double)n / (2.0 * l * l);
+            double term = C2x2 * (double)g[(n >> 1) - 1] * w;
+            s1 += term;
+            s2 += term * (1.0 + 2.0 / l);
+            double pw = term;
+            for (int j = 0; j < 7; j++) { pw /= l; u[j] += pw; }
+            if (n == xnext) {
+                printf("%llu,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e\n",
+                       (unsigned long long)n, s1, s2, u[0], u[1], u[2], u[3], u[4]);
+                fflush(stdout);
+                xnext *= 10;
+            }
+        }
+        free(g);
+    } else if (strcmp(argv[1], "rn") == 0) {
+        /* rn: for each even target n = 2k given by 10^k (k=2..9) print ordered count r(n) */
+        printf("n,r\n");
+        for (int k = 2; k <= 9; k++) {
+            uint64_t n = 1;
+            for (int i = 0; i < k; i++) n *= 10;
+            if (n > N) break;
+            uint64_t cnt = 0;
+            for (uint64_t p = 3; p <= n / 2; p += 2) {
+                if (!isprime_odd(p >> 1)) continue;
+                uint64_t q = n - p;
+                if (q >= 3 && isprime_odd(q >> 1)) cnt += 2;
+            }
+            printf("%llu,%llu\n", (unsigned long long)n, (unsigned long long)cnt);
+            fflush(stdout);
+        }
     } else if (strcmp(argv[1], "sumr") == 0) {
         /* A(X) = 1 + #{(p,q) ordered, p,q odd primes, p+q <= X}: prefix-count method */
         uint64_t M = N >> 1;

@@ -39,13 +39,13 @@
 | Lemma 2.6 | 对奇素数 p、k ≥ 2、任意 n，局部因子 (k−2) 次平均恰好为 1 | **PROVED** |
 | Thm 2.7 | k-加数奇异级数的奇素数部分对每个 k 的平均值**都等于 1**（与 k 无关） | **PROVED** |
 | Remark 2.8 | 平均信息无法区分 k=2 与 k=3；区别在误差项 | **PROVED**（解读） |
-| Thm 2.11 | **k 加数的精确 Laplace 变换**：$M_k(t)=\limrac1X\sum_n(\mathfrak{S}^{
-m odd}_k(n))^t=\prod_{p>2}[(1-rac1p)a_p^t+rac1pb_p^t]$，故 $M_k(1)=1$ 对每个 $k$ 成立、$M_k(j)$ 给出**全部矩**；$\log$ 的极限律仍是 Bernoulli 卷积 | **PROVED** |
+| Thm 2.11 | **k 加数的精确 Laplace 变换**：$M_k(t)=\lim\frac1X\sum_n(\mathfrak{S}^{
+m odd}_k(n))^t=\prod_{p>2}[(1-\frac1p)a_p^t+\frac1pb_p^t]$，故 $M_k(1)=1$ 对每个 $k$ 成立、$M_k(j)$ 给出**全部矩**；$\log$ 的极限律仍是 Bernoulli 卷积 | **PROVED** |
 | Cor 2.12 | 涨落随 $k$ 几何式塌缩：$\log\mathfrak{S}^{
 m odd}_k$ 的标准差 $0.355(k=2),\,0.194(k=3),\,0.086(k=4),\,0.045(k=5),\,0.022(k=6)$——二元是唯一有宽分布的成员 | **PROVED** + **NUMERICAL**（`scripts/moments.py`） |
-| Thm 2.9 | **二分定理**：$k\ge3$ 时 $\prod_{p>2}(1-rac1{(p-1)^{k-1}})\le\mathfrak{S}^{
-m odd}_k(n)\le\prod_{p>2}(1+rac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.6601618,\,1.1504808]$）；$k=2$ 时由 $2\prod_{p\le y}p\le X$ 的 $y(X)$ 给出 $\mathfrak{S}_2\sim3.5621448\log\log X$（无界） | **PROVED** |
-| Thm 2.7 的证明 | 已修：原来的"独立局部因子乘积=平均乘积"是启发式。正确论证是乘性函数均值恒等式 $rac1X\sum_n\prod_{p\mid n}c_p	o\prod_p(1+rac{c_p-1}{p})$（因为 $c_p$ 在每个素数幂上取同值），再乘 $\prod a_p$ 得 $\prod_p[(1-rac1p)a_p+rac1pb_p]=1$。数值：$\prod a_p\cdot\prod(1+rac{c_p-1}{p})=1.000000000$（$k=2,3,4,5$） | **PROVED**（含更正记录） |
+| Thm 2.9 | **二分定理**：$k\ge3$ 时 $\prod_{p>2}(1-\frac1{(p-1)^{k-1}})\le\mathfrak{S}^{
+m odd}_k(n)\le\prod_{p>2}(1+\frac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.6601618,\,1.1504808]$）；$k=2$ 时由 $2\prod_{p\le y}p\le X$ 的 $y(X)$ 给出 $\mathfrak{S}_2\sim3.5621448\log\log X$（无界） | **PROVED** |
+| Thm 2.7 的证明 | 已修：原来的"独立局部因子乘积=平均乘积"是启发式。正确论证是乘性函数均值恒等式 $\frac1X\sum_n\prod_{p\mid n}c_p	o\prod_p(1+\frac{c_p-1}{p})$（因为 $c_p$ 在每个素数幂上取同值），再乘 $\prod a_p$ 得 $\prod_p[(1-\frac1p)a_p+\frac1pb_p]=1$。数值：$\prod a_p\cdot\prod(1+\frac{c_p-1}{p})=1.000000000$（$k=2,3,4,5$） | **PROVED**（含更正记录） |
 | Thm 2.9 | 设间隙 ≤ C y^θ（BHP 可取 θ=0.525），则加数个数 ≤ 1.08 log₂log₂ n + O(1) | **PROVED** |
 | Prop 2.10 | "素间隙不是障碍"：把间隙压到最优也到不了 2 个加数 | **PROVED** |
 | Remark 2.11 | 贪心长度实测：n ≤ 10⁸ 时 ≤ 5，分布 {2: 11 522 909, 3: 62 246 012, 4: 26 228 543, 5: 2 533}，首个需 5 个的是 n = 1 357 325 | **NUMERICAL**（`scripts/goldbach_verify.c` mode `records`） |
@@ -61,12 +61,14 @@ m odd}_k(n)\le\prod_{p>2}(1+rac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.660161
 | Remark 3.5 | 无序 $A(X)\log^2X/X^2$ = 0.3612, 0.3362, 0.3191, 0.3073（X=10⁴…10⁷）趋于模型常数 1/4；有序总量 0.766…0.597（X=10²…10⁸）趋于 1/2 | **NUMERICAL** + **HEURISTIC**（常数 1/4、1/2 来自 (HL)，未证） |
 | Prop 3.6 | 二阶矩：$\mathbb{E}[\mathfrak{S}^2] = 4\Pi_2^2 D_f$，$\mathrm{sd}=0.7758$ | **PROVED** |
 | Remark 3.7 | 彗星图两支 = p=3 局部因子的两个值 | **PROVED**（由 3.1(iv)） |
-| Thm 3.9 | **精确 Laplace 变换**：$\lim_Xrac2X\sum_{2\mid n\le X}\mathfrak{S}(n)^t=(2\Pi_2)^t\prod_{p>2}igl(1+rac{(p-1)^t-(p-2)^t}{p(p-2)^t}igr)$ 对任意实数 $t$ 成立；$M(1)=2$（即 Cor 3.2）、$M(2)=4.601923$、$M(3)=12.065891$ | **PROVED**（与 Prop 3.1(i) 同一套 $1*g$ 论证） |
-| Cor 3.10 | 精确极限律：$\lograc{\mathfrak{S}(n)}{2\Pi_2}\Rightarrow\sum_pY_p$，$Y_p$ 独立、以概率 $1/p$ 取 $\ell_p=\lograc{p-1}{p-2}$；累积量 $\kappa_1=0.3484251$、$\kappa_2=0.1261995$、$\kappa_3=0.0276328$、$\kappa_4=-0.0170104$。因为 $\sum\ell_p^2/p<\infty$，方差有界 ⇒ **不存在高斯极限** | **PROVED** |
+| Thm 3.9 | **精确 Laplace 变换**：$\lim_X\frac2X\sum_{2\mid n\le X}\mathfrak{S}(n)^t=(2\Pi_2)^t\prod_{p>2}\bigl(1+\frac{(p-1)^t-(p-2)^t}{p(p-2)^t}\bigr)$ 对任意实数 $t$ 成立；$M(1)=2$（即 Cor 3.2）、$M(2)=4.601923$、$M(3)=12.065891$ | **PROVED**（与 Prop 3.1(i) 同一套 $1*g$ 论证） |
+| Cor 3.10 | 精确极限律：$\log\frac{\mathfrak{S}(n)}{2\Pi_2}\Rightarrow\sum_pY_p$，$Y_p$ 独立、以概率 $1/p$ 取 $\ell_p=\log\frac{p-1}{p-2}$；累积量 $\kappa_1=0.3484251$、$\kappa_2=0.1261995$、$\kappa_3=0.0276328$、$\kappa_4=-0.0170104$。因为 $\sum\ell_p^2/p<\infty$，方差有界 ⇒ **不存在高斯极限** | **PROVED** |
 | Remark 3.11 | **撤回"对数正态"标签**：方差收敛到常数，故 CLT 不适用；极限律是无穷 Bernoulli 卷积，$p=3$ 处概率 $1/3$ 的因子 2 正是彗星的两支。判别性检验：同均值同方差的对数正态给 $\mathbb{E}[\mathfrak{S}^2]=4.538034$、$\mathbb{E}[\mathfrak{S}^3]=11.681893$，精确值为 $4.601923$、$12.065891$；实测（偶数 $n\le2\cdot10^6$）$\mathbb{E}[f]=1.514775$、$\mathbb{E}[f^2]=2.639801$、$\mathbb{E}[f^3]=5.241965$，与精确值一致到 $6\cdot10^{-5}$ | **PROVED**（撤回 + 判别）；数值部分 **NUMERICAL**（`scripts/moments.py`） |
-| Prop 3.12 | 彗星"天花板"位置：$n\mapsto D(n)=\prod_{p\mid n,p>2}rac{p-1}{p-2}$ 在偶数 $n\le10^7$ 上的最大值取在 $n=9\,699\,690$（$D=4.380749$），模型给出的顶射线高度 $\Pi_2D=2.8920$ | **PROVED**（乘性 + 穷举验证，`scripts/comet_ray.py`） |
+| Prop 3.1a | **拱项（奇异积分）精确渐近展开**：$\int_0^1\frac{du}{(\ln nu)(\ln n(1-u))}=\frac{n}{\ln^2n}\sum_{j\ge0}(-1)^jS_j\ln^{-j}n$，$S_j=\int_0^1(\ln u+\ln(1-u))^jdu$；$S_0=1,\,S_1=-2,\,S_2=8-\pi^2/3=4.7101318663,\,S_3=-48+2\pi^2+12\zeta(3)=-13.8361083599,\,S_4=384-16\pi^2-96\zeta(3)-\frac35\pi^4=52.2434122588$；$S_j=O(j!)$ ⇒ 渐近级数（最优截断 $j\approx\ln n$）。证明：$S_j=\frac{d^j}{dt^j}B(1+t,1+t)\big|_{t=0}$，配合 $\log f(t,t)=\sum_{k\ge2}(-1)^k\zeta(k)2t^k(1-2^{k-1})/k-\ln(1+2t)$ | **PROVED**（`scripts/arch_model.py`：精确闭式 + 高精度数值互验） |
+| Remark 3.1b | **撤回旧的“超额 = $2/\ln n$（微积分）+ $0.35/\ln n$（算术）”分解**。用精确奇异级数求和 $M_J(X)$ 对比精确计数 $A(X)$，比值（$X=10^4..10^9$，$J$ 为拱项阶数）：$J=0$: 1.275,1.222,1.180,1.150,1.128,1.112；$J=1$: 1.035,1.033,1.025,1.019,1.015,1.011；$J=2$: 0.983,0.999,1.002,1.002,1.001,1.001；$J=3$: 0.967,0.991,0.997,0.999,0.999,0.999。逐点 $r(10^k)$（$k=6..9$）同样收敛。⇒ 超额整条是拱项级数，旧的 $0.35$ 恰是 $S_2=8-\pi^2/3$ 项；$10^9$ 上模型准到 $\le0.2\%$，**没有**可测的 $1/\ln n$ 算术次级项（$|c|\lesssim0.03$） | **PROVED**（拱项）+ **NUMERICAL**（`scripts/goldbach_verify.c` 的 `sums`/`sumr`/`rn` 模式，`scripts/arch_model.py`，数据 `scripts/data/`）；旧说法**已撤回** |
+| Prop 3.12 | 彗星"天花板"位置：$n\mapsto D(n)=\prod_{p\mid n,p>2}\frac{p-1}{p-2}$ 在偶数 $n\le10^7$ 上的最大值取在 $n=9\,699\,690$（$D=4.380749$），模型给出的顶射线高度 $\Pi_2D=2.8920$ | **PROVED**（乘性 + 穷举验证，`scripts/comet_ray.py`） |
 | Remark 3.13 | 实测顶射线 $r(n)\ln^2n/n=3.3134$，取在同一个 $n$ 上，即模型高度的 $1.146$ 倍——与 §3.3 的平均超额 $1.156$ 同源同量 | **NUMERICAL** + **PROVED**（一致性解读） |
-| §3.2 表 | $r(n)/$模型 均值 1.2877, 1.2324, 1.1882, 1.1560（X=10⁴…10⁷）；$(均值-1)\ln X \approx 2.5$–$2.7$ | **NUMERICAL**；"超额 ≍ 1/log X"是**HEURISTIC** |
+| §3.2 表 | $r(n)/$模型 均值 1.2877, 1.2324, 1.1882, 1.1560（X=10⁴…10⁷）；$(均值-1)\ln X \approx 2.5$–$2.7$ | **NUMERICAL**；该“超额”现由 Prop 3.1a 完全解释为拱项级数（Remark 3.1b），原先“算术 $0.35$”的读法**已撤回** |
 
 ## 4. RH / GRH 会给什么
 
@@ -149,7 +151,7 @@ Bernoulli 卷积，且在 `p = 3` 处以概率 1/3 乘 2——这就是彗星图
    `Σ_{2|n≤X}R(n)² ≪ X³/log⁴X`，没有任何关于误差项分布的定理；经验上是"强相关、非 Poisson"，
    这句话只作为现象记录。
 
-| Cor 3.5 | **显式窗口**（用 PNT）：$rac18\le\liminf A(X)\log^2X/X^2\le\limsup\le1$；模型常数 $rac14$ 严格落在窗口内部，实测从上方趋近 | **PROVED**（+ PNT **CITED**） |
+| Cor 3.5 | **显式窗口**（用 PNT）：$\frac18\le\liminf A(X)\log^2X/X^2\le\limsup\le1$；模型常数 $\frac14$ 严格落在窗口内部，实测从上方趋近 | **PROVED**（+ PNT **CITED**） |
 
 ## 9. 2026-12-19 19:50 —— 又一处自我更正（§3.3 第 2 条）
 
