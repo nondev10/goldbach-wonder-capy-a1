@@ -1,0 +1,28 @@
+primes used: p <= 10000000  (664578)
+P_2                  = 0.660161819715
+C_f  (mean f)        = 1.514780119260
+D_f  (mean f^2)      = 2.639845791610
+T_f  (mean f^3)      = 5.242255849070
+Q_f  (mean f^4)      = 11.558294286338
+P_2 * C_f            = 1.000000000000   (= 1 exactly)
+
+Laplace transform M(t) = (2P_2)^t * prod (1 + (c_p^t - 1)/p)
+  M(1) = 2.000000000
+  M(2) = 4.601923089
+  M(3) = 12.065891346
+  M(4) = 35.124920033
+
+cumulants of log(S/(2P_2)): the limit law, exact
+  kappa_1 = 0.3484251   kappa_2 = 0.1261995   kappa_3 = 0.0276328   kappa_4 = -0.0170104
+  mean log S = log(2P_2) + kappa_1 = 0.626301968
+
+log-normal with the same mean and variance would give
+  E[S^2] = 4.538034   (exact 4.601923)
+  E[S^3] = 11.681893   (exact 12.065891)
+
+empirical moments of f over the 999999 even n <= 2000000
+  E[f]   = 1.514775   (exact 1.514780)
+  E[f^2] = 2.639801   (exact 2.639846)
+  E[f^3] = 5.241965   (exact 5.242256)
+  mean log f = 0.348424  (exact 0.348425)
+  var  log f = 0.126197  (exact 0.126199)

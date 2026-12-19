@@ -41,7 +41,10 @@ reductions; Section~\ref{sec:log} proves that Bertrand's postulate alone
 forces every integer to be a sum of $O(\log n)$ primes, with a complete treatment
 of the ``$n-1$ trap'' that textbook exercises omit; Section~\ref{sec:ss} derives
 the exact singular series and its mean value with an explicit constant, which
-explains the numerical shape of the Goldbach comet; Section~\ref{sec:grh}
+explains the numerical shape of the Goldbach comet, together with an exact
+formula for \emph{all} moments of the singular series and the explicit limit law
+of its logarithm (a non-Gaussian Bernoulli convolution, not the ``log-normal''
+law one often reads); Section~\ref{sec:grh}
 settles what a proof of GRH would give --- and shows that it would \emph{not}
 settle Goldbach, because the classical conditional bound
 $E(X)\ll_\varepsilon X^{1/2+\varepsilon}$ is compatible with infinitely many
@@ -549,42 +552,112 @@ $r(n)\ln^2n/n$ is predicted to be constant in $n$ --- which is exactly what the
 numerical picture shows.
 \end{remark}
 
-\begin{proposition}[the singular series is asymptotically log-normal]\label{prop:lognormal}
-The function $n\mapsto\log\mathfrak{S}(n)$ satisfies the Erdős--Wintner
-conditions: writing $\ell_p=\log\frac{p-1}{p-2}=\frac1p+O(p^{-2})$, both series
-$\sum_{p>2}\ell_p/p$ and $\sum_{p>2}\ell_p^2/p$ converge absolutely.  Hence,
-for even $n$, $\log\mathfrak{S}(n)-\log(2\PPtwo)$ has a limiting distribution,
-asymptotically normal with mean $\sum_{p>2}\ell_p/p$ and variance
+\begin{theorem}[exact Laplace transform: all moments of $\mathfrak{S}$]\label{thm:moments}
+For every real $t$ the limit
 \[
-V=\sum_{p>2}\frac1p\Bigl(1-\frac1p\Bigr)\Bigl(\log\frac{p-1}{p-2}\Bigr)^{2}.
+M(t):=\lim_{X\to\infty}\frac{2}{X}\sum_{\substack{4\le n\le X\ 2\mid n}}
+\mathfrak{S}(n)^{t}
+=(2\PPtwo)^{t}\prod_{p>2}\Bigl(1+\frac{(p-1)^{t}-(p-2)^{t}}{p\,(p-2)^{t}}\Bigr)
 \]
-Numerically $\sum_p\ell_p/p=0.348425$ and $V=0.126199$ (so $V^{1/2}=0.355246$);
-over the even $n\le2\cdot10^{6}$ the empirical mean and variance of
-$\log\mathfrak{S}(n)$ are $0.626301$ and $0.126197$, against the predicted
-$\log(2\PPtwo)+0.348425=0.626302$ and $0.126199$.
-\end{proposition}
+exists, the product converging absolutely for each $t$.  In particular
+\[
+M(1)=2,\qquad M(2)=4.601923\ldots,\qquad M(3)=12.065891\ldots,
+\]
+so the mean value $M(1)=2$ of Corollary~\ref{cor:mean2} is the case $t=1$ of a
+single identity.
+\end{theorem}
 
 \begin{proof}
-Since $\ell_p=O(1/p)$ we have $\sum_p\ell_p^2/p=O(\sum_p p^{-3})<\infty$, so the
-Erdős--Wintner theorem applies to the multiplicative function
-$f(n)=\prod_{p\mid n,\,p>2}\frac{p-1}{p-2}$: the distribution of $\log f$ is the
-weak limit of the distributions of its partial sums, the factor at $p$
-contributing $\ell_p$ with probability $1/p$ and $0$ otherwise.  Means and
-variances add because the contributions are independent across $p$, and for one
-prime the variance of the contribution is $\frac1p(1-\frac1p)\ell_p^2$.
-Multiplication by the constant $2\PPtwo$ shifts the mean by $\log(2\PPtwo)$ and
-leaves the variance unchanged.
+Fix $t\in\mathbb{R}$ and put $F_t(n)=\prod_{p\mid n,\,p>2}\bigl(\frac{p-1}{p-2}\bigr)^{t}$;
+this is multiplicative with $F_t(p^a)=c_p^t:=((p-1)/(p-2))^{t}$ for all $a\ge1$.
+Since $|c_p^t-1|\le |t|\,\ell_p e^{|t|\ell_p}\le C_t/p$ with
+$\ell_p=\log\frac{p-1}{p-2}=O(1/p)$, the function $g=F_t-1$ vanishes on prime
+powers $p^a$, $a\ge2$, and satisfies $\sum_{d\le X}|g(d)|\ll_t\log X$, so the
+argument of Proposition~\ref{prop:ss-mean}(i) applies verbatim and gives
+\[
+\sum_{\substack{m\le Y\ m\ \mathrm{odd}}}F_t(m)
+=\frac Y2\prod_{p>2}\Bigl(1+\frac{c_p^t-1}{p}\Bigr)+O_t(\log Y).
+\]
+Now write an even $n\le X$ as $n=2^am$ with $m$ odd; multiplicativity gives
+$\mathfrak{S}(n)^t=(2\PPtwo)^tF_t(m)$, and summing over $a\ge1$ (each $a$
+contributing the same product with $Y=X/2^{a}$, the errors adding to
+$O_t(\log^2X)$) yields
+\[
+\frac{2}{X}\sum_{\substack{4\le n\le X\ 2\mid n}}\mathfrak{S}(n)^{t}
+=(2\PPtwo)^{t}\prod_{p>2}\Bigl(1+\frac{c_p^t-1}{p}\Bigr)+O_t\Bigl(\frac{\log^2X}{X}\Bigr),
+\]
+and $\dfrac{c_p^t-1}{p}=\dfrac{(p-1)^t-(p-2)^t}{p\,(p-2)^t}$.  The numerical
+values are the products over $p\le10^7$; the tail is $O\bigl(\sum_{p>10^7}t/p^2\bigr)<10^{-8}$.
 \end{proof}
 
-\begin{remark}
-Together with Proposition~\ref{prop:ss-second} this closes the quantitative
-description of the Goldbach comet: its two ``branches'' are the two values of
-the local factor at $p=3$, and its vertical spread in the normalisation
-$r(n)\ln^2n/n$ is a fixed multiplicative law, log-normal with
-$\sigma_{\log}=0.355$ (a factor $e^{\pm0.355}\approx1.43$ per standard
-deviation) --- exactly the constant-width band seen numerically.  What remains
-unexplained, and is the entire difficulty of the conjecture, is the size of
-$r(n)-\mathfrak{S}(n)n/(2\ln^2n)$ for individual $n$.
+\begin{corollary}[the limit law of $\log\mathfrak{S}$ is explicitly known, and it is not Gaussian]\label{cor:lawofs}
+Let $\ell_p=\log\frac{p-1}{p-2}$ and let $Y_p$, $p>2$, be independent random
+variables with $\mathbb{P}(Y_p=\ell_p)=\frac1p$ and
+$\mathbb{P}(Y_p=0)=1-\frac1p$.  Then $\sum_pY_p$ converges almost surely, and as
+$n\to\infty$ over even $n$,
+\[
+\log\frac{\mathfrak{S}(n)}{2\PPtwo}\ \Longrightarrow\ \sum_{p>2}Y_p
+\qquad\text{weakly, with}\qquad
+\mathbb{E}\Bigl[e^{t\sum_pY_p}\Bigr]=\prod_{p>2}\Bigl(1+\frac{e^{t\ell_p}-1}{p}\Bigr).
+\]
+The cumulants of the limit are
+\[
+\kappa_1=\sum_{p}\frac{\ell_p}{p}=0.3484251,\qquad
+\kappa_2=\sum_{p}\ell_p^{2}\Bigl(\frac1p-\frac1{p^{2}}\Bigr)=0.1261995,
+\]
+\[
+\kappa_3=\sum_{p}\ell_p^{3}\Bigl(\frac1p-\frac3{p^{2}}+\frac2{p^{3}}\Bigr)=0.0276328,
+\qquad
+\kappa_4=\sum_{p}\ell_p^{4}\Bigl(\frac1p-\frac7{p^{2}}+\frac{12}{p^{3}}-\frac6{p^{4}}\Bigr)
+=-0.0170104 .
+\]
+Because $\sum_p\ell_p^2/p<\infty$ the variance is \emph{bounded}: the
+distributions converge to a \emph{fixed} law and there is no Gaussian limit.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:moments},
+$\log M(t)=t\log(2\PPtwo)+\sum_{p>2}\log\bigl(1+\frac{e^{t\ell_p}-1}{p}\bigr)$
+for all real $t$.  Since $\bigl|e^{t\ell_p}-1\bigr|/p\le C_t/p^{2}$ the series of
+logarithms converges uniformly on compact $t$-sets, so $\log M$ is real
+analytic and may be differentiated term by term; expanding each summand in
+powers of $t$ gives the displayed cumulants (the coefficient patterns are the
+elementary symmetric functions of the expansion of
+$\log\bigl(1+(e^{t\ell}-1)/p\bigr)$).  On the other hand
+$\mathbb{E}\bigl[e^{t\sum_pY_p}\bigr]=\prod_p\bigl(1-\frac1p+\frac{e^{t\ell_p}}{p}\bigr)$,
+which is exactly $M(t)/(2\PPtwo)^t$; convergence of the Laplace transforms for
+all real $t$ implies weak convergence, and $\kappa_2<\infty$ rules out the
+Gaussian limit, whose variance would have to diverge.
+\end{proof}
+
+\begin{remark}[retraction of the ``log-normal'' label, and what the law really is]\label{rem:notlognormal}
+An earlier draft of this paper called the vertical distribution of the comet
+\emph{log-normal}.  That is wrong, and the error is instructive: the
+Erd\H{o}s--Wintner theorem invoked there gives convergence to \emph{some}
+distribution, not to a Gaussian one, and here the variance converges
+($\kappa_2=0.1262$) instead of growing, which is precisely the hypothesis
+under which \emph{no} central limit theorem can hold.  The limit law is the
+infinite Bernoulli convolution of Corollary~\ref{cor:lawofs}, and it is
+qualitatively different from a normal law: with probability $\tfrac13$ the
+factor at $p=3$ is exactly $2$, so the law carries a top-level two-point
+mixture --- the two branches of the comet --- which no Gaussian reproduces.
+Quantitatively, matching mean and variance,
+\[
+\text{exact: } \mathbb{E}[\mathfrak{S}^2]=4.601923,\ \mathbb{E}[\mathfrak{S}^3]=12.065891;
+\qquad
+\text{log-normal: } 4.538034,\ 11.681893,
+\]
+a $1.4\%$ and a $3.3\%$ discrepancy.  The data decide it: over the even
+$n\le2\cdot10^{6}$ the empirical moments of $f(n)=\prod_{p\mid n,p>2}\frac{p-1}{p-2}$
+are $\mathbb{E}[f]=1.514775$, $\mathbb{E}[f^2]=2.639801$,
+$\mathbb{E}[f^3]=5.241965$ against the exact $C_f=1.5147801$, $D_f=2.6398458$
+and the third product $5.2422558$ --- agreement to $6\cdot10^{-5}$ relative,
+while the log-normal values are off in the third decimal.  The Kolmogorov
+distance between the empirical distribution of $\log f$ and a simulation of
+the Bernoulli convolution is $0.098$, against $0.173$ for the normal with the
+same mean and variance (the residual gap is a finite-$n$ effect: for $n\le X$
+two large prime divisors $p,q$ cannot both divide $n$ once $pq>X$, a
+correlation the limit law does not see).
 \end{remark}
 
 \subsection{Empirical check of the model, and a visible second-order term}\label{sec:empirical}

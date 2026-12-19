@@ -5,7 +5,7 @@
 \contentsline {subsection}{\numberline {2.2}Improving $O(\log n)$ to $O(\log \log n)$ with prime gaps}{4}{subsection.2.2}%
 \contentsline {section}{\numberline {3}The singular series and its mean value}{5}{section.3}%
 \contentsline {subsection}{\numberline {3.1}What \emph {is} provable: the average is of the right size}{6}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Empirical check of the model, and a visible second-order term}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.2}Empirical check of the model, and a visible second-order term}{9}{subsection.3.2}%
 \contentsline {section}{\numberline {4}What a proof of RH/GRH would and would not give}{9}{section.4}%
-\contentsline {subsection}{\numberline {4.1}How a finite verification becomes a theorem: the Ramar\'e--Saouter step}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.1}How a finite verification becomes a theorem: the Ramar\'e--Saouter step}{10}{subsection.4.1}%
 \contentsline {section}{\numberline {5}Why the problem resists: four separate walls}{10}{section.5}%
