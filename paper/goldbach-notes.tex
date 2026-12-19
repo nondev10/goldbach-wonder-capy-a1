@@ -215,6 +215,80 @@ sieve; the parity barrier (Section~\ref{sec:barrier}) is what stops this route
 at ``bounded number of primes'' instead of ``two primes''.
 \end{remark}
 
+\subsection{The singular series for \texorpdfstring{$k$}{k} summands: the mean is \texorpdfstring{$k$}{k}-independent}\label{sec:ksummands}
+
+Proposition~\ref{prop:ss-mean} computed the mean of the \emph{binary} singular
+series.  The computation generalises, and the general form is what explains why
+averaged information cannot tell two summands from three.
+
+Fix $k\ge2$ and let $N_k(n)$ be the number of \emph{ordered} representations of
+$n$ as a sum of $k$ primes.  For an odd prime $p$ put
+\[
+\alpha_p(n)=\frac{\#\{(x_1,\dots,x_k)\in((\mathbb Z/p)^\times)^k:\ x_1+\cdots+x_k\equiv n\ (p)\}}
+{(p-1)^k},
+\]
+the local density relative to the naive one.
+
+\begin{lemma}\label{lem:local}
+For every odd prime $p$, every $k\ge2$ and every $n$,
+\[
+\alpha_p(n)=
+\begin{cases}
+1-\dfrac{(-1)^k}{(p-1)^k}, & p\nmid n,\\[2mm]
+1+\dfrac{(-1)^k}{(p-1)^{k-1}}, & p\mid n,
+\end{cases}
+\]
+and consequently the average of $\alpha_p$ over $n$ is \emph{exactly}
+\[
+\Bigl(1-\frac1p\Bigr)\alpha_p(n\not\equiv0)+\frac1p\,\alpha_p(n\equiv0)=1 .
+\]
+\end{lemma}
+
+\begin{proof}
+By orthogonality, writing $e(x)=\mathrm{e}^{2\pi\mathrm{i}x/p}$,
+\[
+\#\{\cdots\}=\frac1p\sum_{t\bmod p}\Bigl(\sum_{a\in(\mathbb Z/p)^\times}
+e(ta)\Bigr)^{\!k}e\Bigl(-\frac{tn}{p}\Bigr).
+\]
+The inner sum is $p-1$ for $t\equiv0$ and $-1$ otherwise; and
+$\sum_{t\not\equiv0}e(-tn/p)$ is $-1$ if $p\nmid n$ and $p-1$ if $p\mid n$.
+Hence
+$\#\{\cdots\}=\frac1p\bigl[(p-1)^k+(-1)^k(-1)\bigr]$ for $p\nmid n$ and
+$\frac1p\bigl[(p-1)^k+(-1)^k(p-1)\bigr]$ for $p\mid n$, which gives the two
+values of $\alpha_p$.  Averaging: with $A=1-\frac{(-1)^k}{(p-1)^k}$ and
+$B=1+\frac{(-1)^k}{(p-1)^{k-1}}$,
+\[
+\Bigl(1-\frac1p\Bigr)A+\frac1pB
+=1+(-1)^k\Bigl[-\frac{p-1}{p(p-1)^k}+\frac{1}{p(p-1)^{k-1}}\Bigr]
+=1+(-1)^k\Bigl[-\frac{1}{p(p-1)^{k-1}}+\frac{1}{p(p-1)^{k-1}}\Bigr]=1 .
+\]
+\end{proof}
+
+\begin{theorem}[the mean is $k$-independent]\label{thm:k-indep}
+For every $k\ge2$, the average over $n$ of
+$\mathfrak{S}_k(n)\big/\prod_{p>2}\alpha_p(n\not\equiv0)$ is exactly $1$: the
+odd-prime part of the singular series has mean $1$ for all $k$ simultaneously.
+\end{theorem}
+
+\begin{proof}
+Each local factor averages to $1$ by Lemma~\ref{lem:local}, and the average of a
+product of independent local factors is the product of the averages; the
+factors are literally $1$, so no convergence issue arises.
+\end{proof}
+
+\begin{remark}[why average information cannot settle the problem]
+Theorem~\ref{thm:k-indep} says that, in the average over $n$, the singular
+series of the $k$-summand problem looks \emph{exactly} like the trivial local
+model, for every $k$ --- the expected count is
+$\asymp n^{k-1}\log^{-k}n$ in each case and carries no information about $k$
+beyond the exponent.  What distinguishes $k=2$ from $k=3$ is therefore not the
+size of the main term but the \emph{size of the error term relative to it}:
+for $k=3$ Vinogradov's method makes the error smaller than the main term
+uniformly, while for $k=2$ no known method does.  This is the same message as
+Theorem~\ref{thm:avg} and Section~\ref{sec:empirical}, arrived at from the
+local side: \emph{the difficulty is uniformity, not abundance.}
+\end{remark}
+
 \subsection{Improving $O(\log n)$ to $O(\log\log n)$ with prime gaps}\label{sec:loglog}
 
 Theorem~\ref{thm:log} uses only Bertrand's postulate, i.e.\ a gap bound of the

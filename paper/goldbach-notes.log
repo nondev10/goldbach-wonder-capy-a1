@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 16:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 16:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -519,11 +519,19 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (d:/texlive/2024/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
+
+LaTeX Warning: Reference `sec:ss' on page 1 undefined on input line 42.
+
+
+LaTeX Warning: Reference `sec:grh' on page 1 undefined on input line 44.
+
+
+LaTeX Warning: Reference `sec:barrier' on page 1 undefined on input line 48.
+
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
 (./goldbach-notes.toc)
 \tf@toc=\write4
 \openout4 = `goldbach-notes.toc'.
@@ -534,9 +542,6 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 {d:/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{d:/texlive/2024/
 texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-
-LaTeX Warning: Reference `prop:forcing' on page 2 undefined on input line 131.
-
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 139.
@@ -553,37 +558,24 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 [2]
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 218.
+LaTeX Warning: Reference `sec:barrier' on page 3 undefined on input line 214.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 218.
+LaTeX Warning: Reference `prop:ss-mean' on page 3 undefined on input line 220.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 218.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 218.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 218.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 218.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 218.
+Overfull \hbox (14.19641pt too wide) detected at line 264
+[]\OT1/cmr/m/n/10.95 1 \OMS/cmsy/m/n/10.95 ^^@ [][]\OML/cmm/m/it/10.95 A \OT1/c
+mr/m/n/10.95 + []\OML/cmm/m/it/10.95 B \OT1/cmr/m/n/10.95 = 1 + (\OMS/cmsy/m/n/
+10.95 ^^@\OT1/cmr/m/n/10.95 1)[][]\OMS/cmsy/m/n/10.95 ^^@[] \OT1/cmr/m/n/10.95 
++ [][] = 1 + (\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 1)[][]\OMS/cmsy/m/n/10.
+95 ^^@[] \OT1/cmr/m/n/10.95 + [][] = 1\OML/cmm/m/it/10.95 :
+ []
 
 
 
 [3]
-LaTeX Font Info:    Trying to load font information for U+euf on input line 290
+LaTeX Font Info:    Trying to load font information for U+euf on input line 269
 .
  (d:/texlive/2024/texmf-dist/tex/latex/amsfonts/ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
@@ -592,9 +584,75 @@ File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 File: mt-euf.cfg 2006/07/03 v1.1 microtype config. file: AMS Euler Fraktur (RS)
 
 )
+Overfull \hbox (18.72757pt too wide) in paragraph at lines 268--271
+[][]\T1/cmr/bx/n/10.95 (-20) Theorem 2.7 \T1/cmr/m/n/10.95 (-20) (the mean is $
+\OML/cmm/m/it/10.95 k$\T1/cmr/m/n/10.95 (-20) -independent)\T1/cmr/bx/n/10.95 (
+-20) . []\T1/cmr/m/it/10.95 (-20) For ev-ery $\OML/cmm/m/it/10.95 k \OMS/cmsy/m
+/n/10.95 ^^U \OT1/cmr/m/n/10.95 (-20) 2$\T1/cmr/m/it/10.95 (-20) , the av-er-ag
+e over $\OML/cmm/m/it/10.95 n$ \T1/cmr/m/it/10.95 (-20) of $\U/euf/m/n/10.95 S[
+]\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 n\OT1/cmr/m/n/10.95 (-20) )[] []
+[] \OML/cmm/m/it/10.95 []\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 n \OMS/
+cmsy/m/n/10.95 6^^Q
+ []
+
+
+LaTeX Warning: Reference `lem:local' on page 4 undefined on input line 274.
+
+
+LaTeX Warning: Reference `thm:k-indep' on page 4 undefined on input line 280.
+
+
+LaTeX Warning: Reference `thm:avg' on page 4 undefined on input line 288.
+
+
+LaTeX Warning: Reference `sec:empirical' on page 4 undefined on input line 288.
+
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 292.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\log' on input line 292.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 292.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 292.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\log' on input line 292.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\log' on input line 292.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 292.
+
+
+LaTeX Warning: Reference `thm:log' on page 4 undefined on input line 294.
+
+
+LaTeX Warning: Reference `sec:barrier' on page 4 undefined on input line 344.
+
+
 
 [4]
-Overfull \hbox (51.89636pt too wide) detected at line 342
+
+LaTeX Warning: Reference `thm:loglog' on page 5 undefined on input line 350.
+
+
+LaTeX Warning: Reference `eq:HL' on page 5 undefined on input line 384.
+
+
+Overfull \hbox (51.89636pt too wide) detected at line 416
 [] \U/euf/m/n/10.95 S\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 n\OT1/cmr/m/n/10.9
 5 ) = 2\U/euf/m/n/10.95 P[] []  [] \OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 (\OM
 L/cmm/m/it/10.95 m\OT1/cmr/m/n/10.95 ) = 2\U/euf/m/n/10.95 P[] \OMS/cmsy/m/n/10
@@ -605,7 +663,16 @@ X \OT1/cmr/m/n/10.95 + \OML/cmm/m/it/10.95 O\OT1/cmr/m/n/10.95 ([][] \OML/cmm/m
  []
 
 
-Overfull \hbox (13.89336pt too wide) in paragraph at lines 370--376
+LaTeX Warning: Reference `eq:HL' on page 5 undefined on input line 418.
+
+
+
+[5]
+
+LaTeX Warning: Reference `prop:ss-mean' on page 6 undefined on input line 439.
+
+
+Overfull \hbox (13.89336pt too wide) in paragraph at lines 444--450
 [][]\T1/cmr/bx/n/10.95 (-20) Remark 3.3. []\T1/cmr/m/n/10.95 (-20) Nu-mer-i-cal
 ly $\OML/cmm/m/it/10.95 C[] \OT1/cmr/m/n/10.95 (-20) = [][][]1 + [][] \OMS/cmsy
 /m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 (-20) 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.9
@@ -617,7 +684,10 @@ t/10.95 n\OT1/cmr/m/n/10.95 (-20) )\OML/cmm/m/it/10.95 n=\OT1/cmr/m/n/10.95 (-2
  []
 
 
-Overfull \hbox (16.28629pt too wide) in paragraph at lines 386--388
+LaTeX Warning: Reference `eq:HL' on page 6 undefined on input line 454.
+
+
+Overfull \hbox (16.28629pt too wide) in paragraph at lines 460--462
 [][]\T1/cmr/bx/n/10.95 (-20) Theorem 3.4 \T1/cmr/m/n/10.95 (-20) (un-con-di-tio
 nal, el-e-men-tary given Cheby-shev)\T1/cmr/bx/n/10.95 (-20) . []\T1/cmr/m/it/1
 0.95 (-20) For $\OML/cmm/m/it/10.95 X \OMS/cmsy/m/n/10.95 ^^U \OT1/cmr/m/n/10.9
@@ -628,23 +698,55 @@ $\T1/cmr/m/it/10.95 (-20) ,
  []
 
 
+LaTeX Warning: Reference `cor:mean2' on page 6 undefined on input line 477.
 
-[5]
+
+LaTeX Warning: Reference `eq:HL' on page 6 undefined on input line 499.
+
+
+LaTeX Warning: Reference `cor:mean2' on page 6 undefined on input line 500.
+
+
 
 [6]
 
+LaTeX Warning: Reference `thm:avg' on page 7 undefined on input line 502.
+
+
+LaTeX Warning: Reference `prop:ss-mean' on page 7 undefined on input line 511.
+
+
+LaTeX Warning: Reference `prop:ss-mean' on page 7 undefined on input line 529.
+
+
+LaTeX Warning: Reference `prop:ss-second' on page 7 undefined on input line 538
+.
+
+
+LaTeX Warning: Reference `thm:avg' on page 7 undefined on input line 575.
+
+
+
 [7]
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+LaTeX Warning: Reference `thm:grh' on page 8 undefined on input line 604.
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+LaTeX Warning: Reference `thm:grh' on page 8 undefined on input line 620.
+
+
+LaTeX Warning: Reference `thm:linnik' on page 8 undefined on input line 620.
+
+
+LaTeX Warning: Reference `thm:grh' on page 8 undefined on input line 627.
 
 
 
 [8]
 
-[9] (./goldbach-notes.aux)
+[9]
+
+[10] (./goldbach-notes.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-09>
@@ -662,17 +764,17 @@ Package rerunfilecheck Warning: File `goldbach-notes.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 Package rerunfilecheck Info: Checksums for `goldbach-notes.out':
-(rerunfilecheck)             Before: 7C8C457054FA3D49CA76311E23745D91;2765
-(rerunfilecheck)             After:  EA82828AD1D509C793BAAF8C3329C879;3105.
+(rerunfilecheck)             Before: D83FBF538B5F4EA488CF38B49CC57B1E;837
+(rerunfilecheck)             After:  C786D50B4F5FEAE9B017999EC95023FF;3495.
  ) 
 Here is how much of TeX's memory you used:
- 13624 strings out of 473253
- 210867 string characters out of 5722051
- 658734 words of memory out of 5000000
- 36345 multiletter control sequences out of 15000+600000
- 589227 words of font info for 214 fonts, out of 8000000 for 9000
+ 13644 strings out of 473253
+ 211102 string characters out of 5722051
+ 656624 words of memory out of 5000000
+ 36346 multiletter control sequences out of 15000+600000
+ 589989 words of font info for 222 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1011b,670s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1011b,589s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><d:/tex
 live/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/texlive/2024
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><d:/texlive/2024/texmf-di
@@ -699,10 +801,10 @@ m1200.pfb><d:/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb>
 e/2024/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb><d:/texlive/2024/tex
 mf-dist/fonts/type1/public/cm-super/sftt1000.pfb><d:/texlive/2024/texmf-dist/fo
 nts/type1/public/cm-super/sftt1095.pfb>
-Output written on goldbach-notes.pdf (9 pages, 500239 bytes).
+Output written on goldbach-notes.pdf (10 pages, 504514 bytes).
 PDF statistics:
- 331 PDF objects out of 1000 (max. 8388607)
- 259 compressed objects within 3 object streams
- 66 named destinations out of 1000 (max. 500000)
- 50249 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 291 PDF objects out of 1000 (max. 8388607)
+ 218 compressed objects within 3 object streams
+ 71 named destinations out of 1000 (max. 500000)
+ 50201 words of extra memory for PDF output out of 51595 (max. 10000000)
 
