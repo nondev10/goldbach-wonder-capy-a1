@@ -192,28 +192,56 @@ $\;2/\ln n+4.7101/\ln^2n+13.8361/\ln^3n+\cdots$，没有留下 $0.35/\ln n$ 的�
 
 ---
 
-## 5.5 圆法需要多强的输入？算成一个具体的充分条件（新增）
+## 5.5 圆法需要多强的输入？（旧充分条件**不可满足**——本工作自查后的更正）
 
-把 $r(n)\log n=\int_0^1S(\alpha)^2e(-\alpha n)\,d\alpha$（$S(\alpha)=\sum_{p\le n}\log p\,e(\alpha p)$）拆成主弧 + 次弧。
-主弧给 $M(n)=\mathfrak{S}(n)\frac{n}{2\ln^2 n}\asymp\frac{n}{\ln^2n}$。次弧用 Cauchy–Schwarz：
+先记下旧版本（保留以便追溯）。把 $r(n)\log n=\int_0^1S(\alpha)^2e(-\alpha n)\,d\alpha$
+（$S(\alpha)=\sum_{p\le n}\log p\,e(\alpha p)$）拆成主弧 + 次弧，主弧给
+$M(n)=\mathfrak{S}(n)\frac{n}{2\ln^2n}\asymp\frac{n}{\ln^2n}$，次弧用 Cauchy–Schwarz：
 $$
-\Bigl|\int_{\mathfrak m}S^2e(-\alpha n)d\alpha\Bigr|
+\Bigl|\int_{\mathfrak m}S^2e(-\alpha n)\,d\alpha\Bigr|
 \le\ \sup_{\alpha\in\mathfrak m}|S(\alpha)|\cdot\Bigl(\int_0^1|S|^2\Bigr)^{1/2}\cdot|\mathfrak m|^{1/2}
-\ \le\ \sup_{\mathfrak m}|S|\cdot\Bigl(\frac{n}{\ln n}\Bigr)^{1/2}.
+\ \le\ \sup_{\mathfrak m}|S|\cdot\Bigl(\frac{n}{\ln n}\Bigr)^{1/2},
 $$
-**充分条件**：只要
-$$
-\boxed{\ \sup_{\alpha\in\mathfrak m}|S(\alpha)|\ \ll\ \frac{n^{1/2}}{(\ln n)^{3/2}}\ }
-$$
-就有 $r(n)>0$（对所有充分大的偶数 $n$）。也就是说：**需要的只是在 $n^{1/2}$ 之下再省一个 $(\ln n)^{3/2}$——一个纯对数级的节省。**
+于是曾写下"充分条件"$\sup_{\mathfrak m}|S|\ll n^{1/2}(\ln n)^{-3/2}$，并称缺口是 $(\ln n)^{3.5}$。
 
-**而现有最好的是什么**：无条件下 $|S(\alpha)|$ 在 $(a/q)$ 附近的标准界只有
-$\asymp(nq^{-1/2}+n^{1/2}q^{1/2}+n^{1/2})$-型的量级（GRH 下再加 $\log^2$ 修正），在最坏的尺度上约是 $n^{1/2}\log^2n$ 级别。
-两者相比，**缺口是一个 $\approx(\ln n)^{3.5}$ 的对数因子**。
+**更正（2026-12-19，自查）：这个条件永远不可能成立，因此那个"充分条件"是空真（vacuous）的。**
 
-这就是"离 CBG 有多远"的定量版本，比"奇偶障碍"这种定性说法更能指路：
-需要的不是新的主项，而是**次弧上一次纯对数级的一致性改进**。这也解释了为什么 RH/GRH
-（它给的是平均型、且带 $\log$ 损失）帮不上忙——方向正好相反。
+理由：次弧 $\mathfrak m$ 按定义包含所有分母 $q\in(Q,\,n^{1/2}]$ 的有理点邻域，而在 $\alpha=a/q$
+（$(a,q)=1$）处
+$$
+S(a/q)=\frac{\mu(q)}{\varphi(q)}\,n\,(1+o(1))\quad\text{即}\quad |S(a/q)|\approx\frac{n}{\varphi(q)}\asymp\frac nq\ \ge\ n^{1/2}.
+$$
+实测（$n=10^8$，$\ln n=18.42$，故 $n^{1/2}\ln^{-3/2}n=126.5$）：
+
+| $q$ | $|S(a/q)|$ 实测 | 与 $126.5$ 之比 |
+|---|---|---|
+| 126 | $8.32\cdot10^{6}$ | $6.6\cdot10^{4}$ |
+| $3162$ | $2.26\cdot10^{5}$ | $1.8\cdot10^{3}$ |
+| $10^4$ | $5.97\cdot10^{3}$ | $47$ |
+| $10^3$ | $6.77\cdot10^{3}$ | $54$ |
+
+也就是说，次弧上的 $\sup|S|$ 至少是 $n^{1/2}$ 量级（在 $q\sim n^{1/2}$ 附近更是如此），比所需上界大出
+$(\ln n)^{3/2}$ 甚至更多；连已知最优的无条件次弧界也只是 $|S|\ll n(\ln n)^{-A}$（Vinogradov，CITED），
+离 $n^{1/2}(\ln n)^{-3/2}$ 还差 $n^{1/2}(\ln n)^{A-3/2}$。**旧的 $(\ln n)^{3.5}$ 说法据此撤回。**
+
+**正确的形状**：不能对 $|S|$ 取上确界，必须先在 $a \bmod q$ 上求和。绕 $\alpha=a/q$ 的那一段对
+$\int S^2e(-n\alpha)$ 的贡献是 $c_q(n)$ 权的奇异积分（$c_q$ 为 Ramanujan 和），于是真正需要的是**等分布**：
+$$
+\sum_{q\le n^{1/2}}\ \max_{(a,q)=1}\Bigl|\psi(n;q,a)-\frac{n}{\varphi(q)}\Bigr|\ \ll\ \frac{n}{(\ln n)^{A}} .
+$$
+已知的范围：
+
+- Siegel–Walfisz：逐类（$\max_a$）成立，但**只到 $q\le(\ln n)^A$**；
+- Bombieri–Vinogradov：平均（$\sum_q$）成立到 $q\le n^{1/2}(\ln n)^{-B}$，但损失一个 $\ln$ 幂；
+- GRH：逐类对所有 $q\le n$ 成立，误差 $\ll n^{1/2}\ln^2n$；可是把它对 $\varphi(q)$ 个类、
+  $q\le n^{1/2}$ 求和得 $\gg n^{3/2}\ln^2n$，**远大于**主项 $n/\ln^2n$——所以 GRH 确实不够。
+
+**结论（修正后的定量图像）**：缺口不是"对数因子 $(\ln n)^{3.5}$"，而是一个**范围缺口**：
+已知的逐类等分布只到 $(\ln n)^A$，需要到 $n^{1/2}$；并且需要的是**平均**（跨模）而非逐类的控制，
+外加一个 Möbius 扭转项（§5.6 的 Huang–Li 条件定理把这一条写成了 $EH+EH_\mu$、$\theta+\theta'>1$）。
+把障碍定位的话：对远离所有低分母有理数的 $\alpha$，Vinogradov 界给 $|S(\alpha)|\ll n(\ln n)^{-A}$，
+这一段**无害**；全部困难都落在 $q\in\bigl((\ln n)^A,\,n^{1/2}\bigr]$ 的**近有理点**上——
+那里正是"素数在等差数列中的分布"，也正是奇偶障碍的真正位置。
 
 ### 5.6 条件性前沿：parity-breaking 输入的另一种形状，以及它的可测大小
 
