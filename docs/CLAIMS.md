@@ -85,6 +85,7 @@ m odd}_k(n)\le\prod_{p>2}(1+\frac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.66016
 | Remark 5.5 | **撤回旧充分条件**：$\sup_{\mathfrak m}|S|\ll n^{1/2}(\ln n)^{-3/2}$ 永不成立（次弧含 $q\in(Q,n^{1/2}]$ 的有理点，$|S(a/q)|\asymp n/q\ge n^{1/2}$；实测 $n=10^8$ 时 $|S(a/126)|=8.3\cdot10^{6}$ 而所需 $126.5$）⇒ 该蕴含空真；正确形状是等分布 $\sum_{q\le n^{1/2}}\max_a|\psi(n;q,a)-n/\varphi(q)|\ll n(\ln n)^{-A}$；缺口是**范围缺口** $((\ln n)^A$ vs $n^{1/2})$ 而非对数因子 | **PROVED**（否证）+ **NUMERICAL**（A12，`scripts/` 内联计算） |
 | Prop 5.7 | **聚合盲性元定理**：只用 (i) $r\ge0$、(ii) 聚合精度 $\varepsilon$、(iii) 逐点上界 $1+\eta$ 的论证，只能推出 $m(n_0)>\frac{\eta+\varepsilon}{1+\eta}M(X)$ 那些点的正性；本问题需 $\varepsilon\lesssim1/H$（整窗口 $2/X$），而 $\eta=\Theta(1)$ ⇒ 原理性差 $X$ 倍 | **PROVED**（初等） |
 | Prop 5.8 | **中段预算**：在 $Q=n^{1/2}$ 处，需求 $S_1\ll n(\ln n)^{-A}$；平凡 $n^{3/2}$、大筛 $n^{3/2}(\ln n)^{1/2}$（**无幂节省**）、BDH（CITED）$n^{5/4}\log^{C/2}n$（差 $n^{1/4}$）、BV 只在 $n^{1/2}(\ln n)^{-B}$ 内成立；因 Goldbach 未解 ⇒ 未扭转单和不是正确对象，真对象是 $d_1d_2\mid n$ 上的扭转量（$EH_\mu$） | **PROVED**（预算表 + 大筛推论）+ **CITED**（BDH, BV） |
+| Thm 5.9 | **Tao 2016 (CITED)**：两点**对数平均** Chowla/Elliott 猜想成立（位移 $h$ 取对数平均后 $\Lambda(n)\mu(n+h)$ 型相关为 $o$）。⇒ 反 parity 输入在"对位移平均"意义下已知，逐点未知；缺的正是"对数平均 ⇒ 逐点"，与"几乎所有偶数 ⇒ 所有偶数"是同一差距 | **CITED**（Forum Math. Pi 4 (2016)） |
 | Prop 4.5 | Ramaré–Saouter 型归约：有限二元验证 + 区间 [n−N, n−4] 内有素数 ⇒ 三元 | **PROVED**（并已形式化，见 `Goldbach/Assembly.lean`） |
 
 ## 5. Lean 形式化状态

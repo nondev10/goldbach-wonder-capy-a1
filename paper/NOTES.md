@@ -289,6 +289,22 @@ $\Lambda(n)\mu(N-n)$ 的平方根抵消**（Chowla 型）。A9 与本节是同�
 A9 要 $\sup_{\mathfrak m}|S(\alpha)|\ll n^{1/2}(\ln n)^{-3/2}$（指数和、逐点），
 本节要 $F(N)=o(N)$（相关和、Möbius）。两者都等价于 break parity，两者都被认为为真，两者都不可证。
 
+
+**补记（2026-12-20）：这个缺失输入在"平均"意义下其实已经知道。**
+
+Tao（2016，*The logarithmically averaged Chowla and Elliott conjectures for two-point correlations*，
+Forum of Mathematics Pi；**CITED**）证明了两点**对数平均** Chowla 猜想：对乘性函数（Möbius/Liouville）
+的二点相关，把位移 $h$ 作对数平均后相关趋于零；其 Elliott 型版本覆盖 $\Lambda$ 与乘性函数的配对。
+也就是说：
+
+- **对位移取对数平均**：$\Lambda(n)\mu(n+h)$ 型相关为 $o$——**已证**（无条件）；
+- **逐点**（$h=N-n$ 固定、要每一个 $N$）：**未知**，且这正是 §5.6 中 Huang–Li 的 $EH_\mu$ 要求。
+
+于是"离 CBG 多远"可以精确到一句话：**缺的是"对数平均 ⇒ 逐点"这一步**，而这一步与
+"几乎所有偶数 ⇒ 所有偶数"是同一个差距。这解释了为什么反 parity 工具（Tao 的熵递减、Matomäki–Radziwiłł
+的乘性函数平均）在"几乎全部"型结论上极其有力，却在逐点上停住：它们的平均是对**位移**取的，
+而 CBG 要求的是每一个位移。
+
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 
 文献与 §3.4 里常见一类论证："$A(X)$ 很大"、"平均意义下 $r(n)\sim$ 模型"。上一节与本节的数值都表明这些
