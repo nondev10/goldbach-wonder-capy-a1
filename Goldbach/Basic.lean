@@ -172,7 +172,8 @@ theorem exists_min_counterexample (h : ¬ Conjecture) :
     ∃ n : Nat, IsEven n ∧ 4 ≤ n ∧ ¬ IsGoldbach n ∧
       ∀ m : Nat, m < n → IsEven m → 4 ≤ m → IsGoldbach m := by
   classical
-  simp only [Conjecture, not_forall, not_imp] at h
+  unfold Conjecture at h
+  push_neg at h
   obtain ⟨n₀, h0e, h04, h0bad⟩ := h
   obtain ⟨n₁, ⟨hn₁e, hn₁4, hn₁bad⟩⟩ :
       ∃ n₁, (IsEven n₁ ∧ 4 ≤ n₁) ∧ ¬ IsGoldbach n₁ := ⟨n₀, ⟨h0e, h04⟩, h0bad⟩

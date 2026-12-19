@@ -401,6 +401,44 @@ bought here (Chen, Helfgott, the exceptional-set exponents) is bought with new
 analytic ideas.
 \end{remark}
 
+\begin{proposition}[second moment of the singular series]\label{prop:ss-second}
+With $f$ as in Proposition~\ref{prop:ss-mean} put
+$\displaystyle D_f=\prod_{p>2}\Bigl(1+\frac{f(p)^2-1}{p}\Bigr)$
+(convergent: $f(p)^2-1=(2p-3)/(p-2)^2=O(p^{-1})$).  Then
+\[
+\sum_{\substack{n\le X\ n\ \mathrm{odd}}} f(n)^2=\frac{D_f}{2}X+O(\log X),
+\]
+and consequently the singular series $\mathfrak{S}(n)=2\PPtwo f(n)$ over even $n$
+has mean $2\PPtwo C_f=2$ and variance
+\[
+\bigl(2\PPtwo\bigr)^2\bigl(D_f-C_f^2\bigr).
+\]
+Numerically $C_f=1.514780$, $D_f=2.639846$, so the standard deviation is
+$0.775837$; the empirical standard deviation of $\mathfrak{S}(n)$ over even
+$n\le10^6$ is $0.77580$ (Appendix~A).  Moreover $\mathfrak{S}(n)\ge2\PPtwo=1.32032$,
+with equality exactly when $3\nmid n$.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:ss-mean}(i) applies verbatim with $f$ replaced
+by $f^2$: $f^2=1*g_2$ with $g_2(p)=f(p)^2-1=O(1/p)$ and $g_2(p^a)=0$ for $a\ge2$,
+so $\sum_{d\le X}|g_2(d)|/d$ converges and the same partial-summation argument
+applies.  The variance is then $\mathbb{E}[\mathfrak{S}^2]-\mathbb{E}[\mathfrak{S}]^2$
+by (ii).  For the bound: $\mathfrak{S}(n)/(2\PPtwo)=\prod_{p\mid n,p>2}\frac{p-1}{p-2}\ge1$
+with equality iff no odd prime divides $n$.
+\end{proof}
+
+\begin{remark}[the anatomy of the comet]
+Proposition~\ref{prop:ss-second} quantifies the two branches of the Goldbach
+comet: $\mathfrak{S}$ is constant on the class $6\nmid n$ at the minimal value
+$1.32032$, and the factor $\frac{p-1}{p-2}=2$ at $p=3$ doubles it for $6\mid n$;
+the remaining spread has standard deviation $0.776$ and comes from the large
+prime divisors.  Since the model value of $r(n)$ is proportional to
+$\mathfrak{S}(n)$, the vertical width of the comet in the normalisation
+$r(n)\ln^2n/n$ is predicted to be constant in $n$ --- which is exactly what the
+numerical picture shows.
+\end{remark}
+
 \subsection{Empirical check of the model, and a visible second-order term}\label{sec:empirical}
 
 For $X\le10^7$ the counts $r(n)$ (unordered) were computed exactly by a

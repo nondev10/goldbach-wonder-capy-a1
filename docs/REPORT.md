@@ -42,6 +42,8 @@ BertrandPostulate → ∀ n ≥ 2, ∀ k, n < 2^k →
 | Thm 2.2 | Bertrand ⇒ 每个 `n < 2^k` 是 ≤ `2k+4` 个素数之和 | 已在 Lean（`decomp_of_bertrand`）|
 | Lemma 2.1 | `p = n−1` 陷阱：第二次应用 Bertrand 的处理 | 已在 Lean（`even_step`）|
 | Cor 3.2 | `𝔓₂·C_f = 1` ⇒ 偶数上奇异级数均值**恰好 2**（`Σ𝔖(n) = X + O(log²X)`）| 仅纸面 + 数值 |
+| Prop 2.5 | 用 Baker–Harman–Pintz 间隙界把 `O(log n)` 改进到 **`O(log log n)`**；Cramér 型间隙给 `O(log* n)` | 仅纸面 + 数值 |
+| Prop 3.3 | 奇异级数二阶矩：`sd(𝔖) = 0.775837`（实测 0.77580），`min 𝔖 = 2𝔓₂ = 1.32032` | 仅纸面 + 数值 |
 | Thm 3.3 | 无条件 `A(X) ≍ X²/log²X`（只借 Chebyshev）| 仅纸面 + 数值 |
 | Prop 5.1 | Ramaré–Saouter 归约（有限验证 ⇒ 三元）| 已在 Lean（`ternary_of_binary_finite_and_intervals`）|
 | Prop 4.2 | `E(X) ≪ X^θ` 不排除无穷多例外 ⇒ GRH ⇏ CBG | 仅纸面（一行反例）|
