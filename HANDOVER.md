@@ -3,6 +3,8 @@
 
 ## 一句话状态
 
+**阶段论文已写：`paper/STAGE1.md`（581 行，2026-12-20）。** 它是当前唯一"完整可读"的产物：含摘要、§1–§10、试错全程（A1–A16，含撤回记录）、附录脚本清单。新接手者请先读它，再读 `paper/NOTES.md`（工作手稿）。
+
 **Lean 已被用户冻结（除非单独许可，禁止调用 `lake`/`lean`）**，本工作区的主战场是
 `paper/NOTES.md`（Markdown 手稿）+ `paper/ATTACKS.md`（攻击日志）+ `docs/CLAIMS.md`（命题台账）。
 哥德巴赫猜想（CBG）仍是 **OPEN**，本工作不声称任何证明；所有结论都有 PROVED / NUMERICAL 标签。
