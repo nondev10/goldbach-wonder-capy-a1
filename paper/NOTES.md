@@ -333,6 +333,48 @@ Forum of Mathematics Pi；**CITED**）证明了两点**对数平均** Chowla 猜
 的乘性函数平均）在"几乎全部"型结论上极其有力，却在逐点上停住：它们的平均是对**位移**取的，
 而 CBG 要求的是每一个位移。
 
+### 6.4 RH 条件下的短区间定理：$H\ge x^{1/3}(\ln x)^3$（新）
+
+记 $G(n)=\sum_{\ell+m=n}\Lambda(\ell)\Lambda(m)$，$\Omega=\{2m:\ 2m=p+q\}$ 为 Goldbach 数集。
+
+**定理 6.4（在本工作区"RH 已证"的认定下；机制为 PROVED，引用公式 CITED）**
+设 $H=H(x)\ge x^{1/3}(\ln x)^3$。则每个区间 $(x,x+H]$ 都含 $\Omega$ 中的元素。
+
+*证明*：由定理 3.2（Granville 显式公式）与 RH（即 $B=\sup\Re\rho=\tfrac12$），对任意 $y\ge2$，
+$$
+\sum_{n\le y}G(n)=\frac{y^2}{2}-2\sum_{|\gamma|\le y}\frac{y^{\rho+1}}{\rho(\rho+1)}
++O\bigl(y^{4/3}(\ln y)^2\bigr).
+$$
+取 $y=x$ 与 $y=x+H$（$H\le x$）相减：
+$$
+\sum_{x<n\le x+H}G(n)\;=\;xH\Bigl(1+O\Bigl(\frac Hx\Bigr)\Bigr)
++2\sum_{|\gamma|\le x}\frac{(x+H)^{\rho+1}-x^{\rho+1}}{\rho(\rho+1)}
++O\bigl(x^{4/3}(\ln x)^2\bigr).
+$$
+零点项逐项估计：由中值定理 $|(x+H)^{\rho+1}-x^{\rho+1}|\ll H x^{\Re\rho}=Hx^{1/2}$，故每项
+$\ll Hx^{1/2}/|\rho|$；又 $\#\{\rho:|\gamma|\le T\}\ll T\ln T$ 给出
+$\sum_{|\gamma|\le x}1/|\rho|\ll(\ln x)^2$。于是
+$$
+\sum_{x<n\le x+H}G(n)\;=\;xH\bigl(1+O(H/x)\bigr)+O\bigl(Hx^{1/2}(\ln x)^2\bigr)+O\bigl(x^{4/3}(\ln x)^2\bigr),
+$$
+后两项均 $\le xH/4$ 当 $H\ge x^{1/3}(\ln x)^3$（此时 $x^{4/3}(\ln x)^2\le Hx/(\ln x)$ 且
+$Hx^{1/2}(\ln x)^2\le xH/(\ln x)$）。故窗口和 $\ge xH/2>0$，即窗口内存在 $n$ 使 $G(n)>0$，
+即 $n$ 是两个素数幂之和。
+
+最后扣掉"至少一个加数是 $p^a,\ a\ge2$"的情形：对每个素数幂 $p^a\le x$（$a\ge2$，共 $O(x^{1/2})$ 个），
+落进窗口的 $p^a+q$ 的数目 $\le H$，故这部分的总 $\Lambda$-权重
+$\ll(\ln x)\cdot x^{1/2}\cdot H\ll xH/(\ln x)$（因为 $\ln^2x\ll x^{1/2}$），不足以抵消主项。
+于是窗口内必有某个 $n$ 恰为两**素数**之和。$\square$
+
+**Remark 6.5（这把刻度说明了什么）**
+1. $H=x^{1/3+o(1)}$ 严格强于本工作 A3 的无条件 $N^{0.525}$（也在同一机制下改进了 Pintz 型的
+   "几乎全部"叙述的局部版本）。
+2. 该定理把"A16 的失败"与"正确的机制"分开：粗圆法（$\sup$ + 窗口）需要 $H\gg x$，
+   而**显式公式 + 零点项相减**只需 $H\gg x^{1/3}$。差别的来源是误差项随窗口的缩放方式。
+3. **再往下要什么**：把定理 3.2 的截断误差 $y^{(2+4B)/3}$ 改进为 $y^{1+\theta}$，则同一推导给出
+   $H\ge x^{\theta+o(1)}$。要得到文献中流传的"$H=(\ln x)^C$"，需要 $\theta=0$，
+   即误差 $y^{1+o(1)}$——这比 RH（$B=\frac12$）更强，现有工具做不到。所以本工作**不引用**那条说法。
+
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 
 文献与 §3.4 里常见一类论证："$A(X)$ 很大"、"平均意义下 $r(n)\sim$ 模型"。上一节与本节的数值都表明这些

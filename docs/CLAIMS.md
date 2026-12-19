@@ -91,6 +91,7 @@ ho+1)}+O(x^{(2+4B)/3}(\log x)^2)$（Granville 2007；Bhowmik–Halupczok–Matsu
 | Prop 5.7 | **聚合盲性元定理**：只用 (i) $r\ge0$、(ii) 聚合精度 $\varepsilon$、(iii) 逐点上界 $1+\eta$ 的论证，只能推出 $m(n_0)>\frac{\eta+\varepsilon}{1+\eta}M(X)$ 那些点的正性；本问题需 $\varepsilon\lesssim1/H$（整窗口 $2/X$），而 $\eta=\Theta(1)$ ⇒ 原理性差 $X$ 倍 | **PROVED**（初等） |
 | Prop 5.8 | **中段预算**：在 $Q=n^{1/2}$ 处，需求 $S_1\ll n(\ln n)^{-A}$；平凡 $n^{3/2}$、大筛 $n^{3/2}(\ln n)^{1/2}$（**无幂节省**）、BDH（CITED）$n^{5/4}\log^{C/2}n$（差 $n^{1/4}$）、BV 只在 $n^{1/2}(\ln n)^{-B}$ 内成立；因 Goldbach 未解 ⇒ 未扭转单和不是正确对象，真对象是 $d_1d_2\mid n$ 上的扭转量（$EH_\mu$） | **PROVED**（预算表 + 大筛推论）+ **CITED**（BDH, BV） |
 | Thm 5.9 | **Tao 2016 (CITED)**：两点**对数平均** Chowla/Elliott 猜想成立（位移 $h$ 取对数平均后 $\Lambda(n)\mu(n+h)$ 型相关为 $o$）。⇒ 反 parity 输入在"对位移平均"意义下已知，逐点未知；缺的正是"对数平均 ⇒ 逐点"，与"几乎所有偶数 ⇒ 所有偶数"是同一差距 | **CITED**（Forum Math. Pi 4 (2016)） |
+| Thm 6.4 | **RH 条件下的短区间定理**（机制 PROVED，引用公式 CITED）：设 $H\ge x^{1/3}(\ln x)^3$，则每个区间 $(x,x+H]$ 含 Goldbach 数。证明：对 Granville 显式公式（Thm 3.2）作窗口相减，零点项 $\ll Hx^{1/2}(\ln x)^2$，截断误差 $\ll x^{4/3}(\ln x)^2$，两者都 $\ll xH$；再扣掉加数为素数平方幂的部分（总权重 $\ll x^{1/2}H\ln x$）。**一般刻度**：截断误差 $y^{1+	heta}\Rightarrow H\ge x^{	heta+o(1)}$；故 $H=(\ln x)^C$ 需 $	heta=0$（强于 RH） | **PROVED**（给定本工作区 RH 认定 + Thm 3.2 的 CITED 公式）；并入 A17 |
 | Prop 4.5 | Ramaré–Saouter 型归约：有限二元验证 + 区间 [n−N, n−4] 内有素数 ⇒ 三元 | **PROVED**（并已形式化，见 `Goldbach/Assembly.lean`） |
 
 ## 5. Lean 形式化状态
