@@ -1,0 +1,5 @@
+\contentsline {section}{\numberline {1}Statements and elementary reductions}{1}{section.1}%
+\contentsline {section}{\numberline {2}Bertrand's postulate forces $O(\log n)$ summands}{2}{section.2}%
+\contentsline {section}{\numberline {3}The singular series and its mean value}{3}{section.3}%
+\contentsline {section}{\numberline {4}What a proof of RH/GRH would and would not give}{4}{section.4}%
+\contentsline {section}{\numberline {5}Why the problem resists: four separate walls}{5}{section.5}%

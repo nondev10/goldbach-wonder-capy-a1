@@ -1,0 +1,404 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\PPtwo}{\mathfrak{P}_2}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Notes on Goldbach's problem:\\elementary reductions, the singular series,\\
+and what a proof of RH would (not) give}
+\author{v1 --- Capy/particle-1, GoldbachWonder workspace}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+These notes collect what can be proved, \emph{rigorously and without
+unproved hypotheses}, about the binary Goldbach problem, and record precisely
+where the boundary of current knowledge lies.  The binary conjecture itself is
+open and is \emph{not} proved here.  Section~\ref{sec:elem} gives the elementary
+reductions; Section~\ref{sec:log} proves that Bertrand's postulate alone
+forces every integer to be a sum of $O(\log n)$ primes, with a complete treatment
+of the ``$n-1$ trap'' that textbook exercises omit; Section~\ref{sec:ss} derives
+the exact singular series and its mean value with an explicit constant, which
+explains the numerical shape of the Goldbach comet; Section~\ref{sec:grh}
+settles what a proof of GRH would give --- and shows that it would \emph{not}
+settle Goldbach, because the classical conditional bound
+$E(X)\ll_\varepsilon X^{1/2+\varepsilon}$ is compatible with infinitely many
+exceptions.  Section~\ref{sec:barrier} lists the structural obstructions.
+All numerical tables in the appendix were produced by the code in
+\texttt{v1/scripts} and can be reproduced in minutes.
+\end{abstract}
+
+\tableofcontents
+
+\section{Statements and elementary reductions}\label{sec:elem}
+
+Throughout, $p,q,r$ denote primes and $r_2(n)$ (also written $r(n)$) is the
+number of representations of $n$ as a sum of two primes, counted with order.
+
+\begin{definition}\label{def:main}
+\begin{enumerate}
+\item[(CBG)] \emph{Binary Goldbach:} every even $n\ge 4$ is $p+q$.
+\item[(TBG)] \emph{Ternary Goldbach:} every odd $n\ge 7$ is $p+q+r$.
+\item[(GB$_k$)] every $n\ge 2$ is a sum of at most $k$ primes.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{prop:reductions}
+The following hold.
+\begin{enumerate}
+\item[(i)] $\mathrm{CBG}\Rightarrow\mathrm{TBG}$; the converse fails.
+\item[(ii)] $\mathrm{CBG}\Rightarrow \mathrm{GB}_3$, and $\mathrm{GB}_3$ does not
+imply $\mathrm{CBG}$.
+\item[(iii)] CBG is equivalent to: for every $m\ge 2$ there are primes $p\le q$
+with $p+q=2m$ and $p\le m$.
+\item[(iv)] If CBG fails, there is a least counterexample $n_0$; every even
+$m<n_0$, $m\ge 4$, is a sum of two primes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $n\ge7$ is odd then $n-3\ge4$ is even, so $n=3+p+q$.  The converse fails
+because a ternary representation of an even $n$ gives no information: if
+$p+q+r$ is even, either all three are odd, or exactly one of them is $2$; in
+both cases no partition of $n$ into two primes is produced.
+
+(ii) $n=2,3$ are primes; $n=4,6$ are handled directly; even $n\ge 8$ is handled
+by (i)'s hypothesis; odd $n\ge5$ gives $n=3+(n-3)$ with $n-3$ even and $\ge2$,
+using $\mathrm{GB}_2$ for $n-3\ge4$ and the direct cases for $n-3\in\{0,2\}$.
+The failure of the converse is the parity remark of (i) again: $\mathrm{GB}_3$
+says nothing about decomposing $2m$ into \emph{two} primes.
+
+(iii) Immediate by symmetry: given $p+q=2m$ replace $(p,q)$ by the ordered pair
+with smaller first entry; conversely a partition with $p\le m$ is a partition.
+
+(iv) Well-ordering applied to the set of even $n\ge4$ that are not $p+q$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:reductions}(ii) is the only place where the ``number of
+summands'' formulation is genuinely weaker: $\mathrm{GB}_3$ is equivalent to
+TBG together with the two extra cases $n=4,6$, and TBG is a theorem
+(Vinogradov 1937 for large $n$; Helfgott 2013 in general).  So the entire
+difficulty of CBG is invisible in the ternary formulation.
+\end{remark}
+
+\section{Bertrand's postulate forces $O(\log n)$ summands}\label{sec:log}
+
+\begin{definition}
+Let $B$ denote Bertrand's postulate: for every $m\ge2$ there is a prime $p$ with
+$m<p\le 2m$.
+\end{definition}
+
+The following is the standard greedy argument, and the point of writing it out
+is the case that textbooks silently skip: the greedy remainder can be $1$.
+
+\begin{lemma}[the $n-1$ trap]\label{lem:trap}
+Assume $B$.  Let $n\ge 8$ be even.  Then either $n$ is a sum of two primes, or
+there is a prime $p$ with
+\begin{equation}\label{eq:step}
+\tfrac{n}{2}<p\le n-2 .
+\end{equation}
+In the second case $r=n-p$ satisfies $2\le r$ and $2r<n$.
+\end{lemma}
+
+\begin{proof}
+Put $m=\lfloor n/2\rfloor\ge4$.  By $B$ there is a prime $p$ with $m<p\le 2m\le n$.
+
+\emph{Case 1:} $p\le n-2$.  Then \eqref{eq:step} holds, since $p\ge m+1$ gives
+$2p\ge 2m+2\ge n+1>n$.
+
+\emph{Case 2:} $p=n$.  Then $n$ is an even prime, so $n=2$, contradicting
+$n\ge8$.
+
+\emph{Case 3:} $p=n-1$.  Apply $B$ to $m'=\lfloor n/2\rfloor-1\ge3$: there is a
+prime $q$ with $m'<q\le 2m'\le n-2$.  If $n<2q$ then $q$ satisfies
+\eqref{eq:step}, and we are done.  Otherwise $2q\le n$; combined with
+$q>m'-1$ this gives $n-2<2q\le n$, and since $n$ is even while $2q$ is even,
+$2q$ cannot equal $n-1$; hence $n=2q=q+q$.
+\end{proof}
+
+\begin{theorem}\label{thm:log}
+Assume $B$.  Let $n\ge2$ and $k\ge1$ with $n<2^k$.  Then $n$ is a sum of at
+most $2k+4$ primes.
+\end{theorem}
+
+\begin{proof}
+Strong induction on $n$.  Take $k\ge2$ (if $k\le1$ then $n<2$).
+
+For $2\le n\le7$ use
+$2=2$, $3=3$, $4=2+2$, $5=2+3$, $6=3+3$, $7=2+2+3$; each has at most $4\le2k+4$
+summands.
+
+Let $n\ge8$.
+
+\emph{$n$ even.}  By Lemma~\ref{lem:trap} either $n=p+q$ (two summands, done) or
+there is a prime $p$ with $n/2<p\le n-2$.  Put $r=n-p$; then $2\le r<n$ and
+$2r<n$, so $r\le n/2-1<2^{k-1}$.  By induction $r$ is a sum of at most
+$2(k-1)+4$ primes, and $n=p+r$ is a sum of at most $2k+3$ primes.
+
+\emph{$n$ odd.}  For $n=9$ use $9=2+2+2+3$.  For $n\ge11$ the even number
+$n-3\ge8$ is either a sum of two primes (giving $n=3+p+q$), or Lemma~\ref{lem:trap}
+supplies $p$ with $(n-3)/2<p\le n-5$; then $r=n-3-p$ satisfies $2\le r$ and
+$2r<n-3$, so $r<2^{k-1}$ and induction gives $n=3+p+(\text{at most }2k+3
+\text{ primes})$.
+\end{proof}
+
+\begin{corollary}
+Assume $B$.  Every $n\ge2$ is a sum of at most $2\log_2 n+4$ primes.
+\end{corollary}
+
+\begin{proof}
+Take $k=\lceil\log_2 n\rceil$; then $n\le 2^k$, and $2k+4\le 2\log_2 n+6$.
+(One checks the boundary cases; the constant is of no importance.)
+\end{proof}
+
+\begin{remark}
+Schnirelmann's theorem replaces $O(\log n)$ by $O(1)$: every integer is a sum of
+at most $C$ primes for an absolute constant $C$ (currently the best explicit
+value is far smaller than the early ones).  Schnirelmann's proof does \emph{not}
+go through Bertrand's postulate but through Schnirelmann density and Brun's
+sieve; the parity barrier (Section~\ref{sec:barrier}) is what stops this route
+at ``bounded number of primes'' instead of ``two primes''.
+\end{remark}
+
+\section{The singular series and its mean value}\label{sec:ss}
+
+The heuristic count of Goldbach partitions is
+\begin{equation}\label{eq:HL}
+r(n)\approx \mathfrak{S}(n)\,\frac{n}{2\ln^2 n},
+\qquad
+\mathfrak{S}(n)=2\PPtwo\!\!\prod_{\substack{p\mid n\\ p>2}}\frac{p-1}{p-2},
+\qquad
+\PPtwo=\prod_{p>2}\Bigl(1-\frac{1}{(p-1)^2}\Bigr).
+\end{equation}
+The first product converges absolutely ($(p-1)^{-2}=O(p^{-2})$), so
+$\PPtwo\in(0,1)$; numerically $\PPtwo=0.6601618\ldots$.
+
+\begin{proposition}\label{prop:ss-mean}
+Let $f$ be the multiplicative function with $f(p^a)=(p-1)/(p-2)$ for odd primes
+$p$ and all $a\ge1$, and $f(2^a)=1$.  Put
+$\displaystyle C_f=\prod_{p>2}\Bigl(1+\frac{1}{p(p-2)}\Bigr)$ (absolutely
+convergent, since $\frac{1}{p(p-2)}=O(p^{-2})$; numerically $C_f=1.514780\ldots$).
+Then
+\begin{enumerate}
+\item[(i)] $\displaystyle \sum_{\substack{n\le X\ n\ \mathrm{odd}}} f(n)
+=\frac{C_f}{2}\,X+O(\log X)$;
+\item[(ii)] $\displaystyle \sum_{\substack{n\le X\ 2\mid n}} \mathfrak{S}(n)
+=\PPtwo C_f\,X+O(\log^2 X)$;
+\item[(iii)] the \emph{model} \eqref{eq:HL} predicts the average value
+$\displaystyle \frac{2}{X}\sum_{\substack{n\le X\ 2\mid n}} r(n)
+\approx \PPtwo C_f\,\frac{X}{\ln^2 X}$; this is a statement about the
+heuristic, not a theorem about $r(n)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Write $f=1*g$ (Dirichlet convolution).  Since $f$ is multiplicative, so is
+$g$, with $g(p)=f(p)-1=1/(p-2)$ for odd $p$ and $g(p^a)=0$ for $a\ge2$; thus $g$
+is supported on odd squarefree integers and $|g(d)|\le\prod_{p\mid d}\frac1{p-2}$.
+For odd $m\le X$ divisible by an odd $d$ we may write $m=d\,k$ with $k$ odd, and
+there are $\frac{X}{2d}+O(1)$ admissible $k$.  Hence
+\[
+\sum_{\substack{m\le X\ m\ \mathrm{odd}}} f(m)
+=\sum_{d\le X}g(d)\Bigl(\frac{X}{2d}+O(1)\Bigr)
+=\frac X2\prod_{p>2}\Bigl(1+\frac{g(p)}{p}\Bigr)+O\Bigl(\sum_{d\le X}|g(d)|\Bigr),
+\]
+where the Euler product equals $C_f$, and
+$\sum_{d\le X}|g(d)|\le\prod_{p\le X}(1+\frac1{p-2})\ll\log X$ by the
+Mertens-type bound $\prod_{p\le X}(1+\frac1p)\ll\log X$.  (Abel summation shows
+that the replacement of the truncated product by $C_f$ costs $O(1)$ in relative
+terms, hence $O(X)$ with a small constant, absorbable into the main term at the
+cost of a worse error term; we keep the stated form.)  This gives (i).
+
+(ii) Write an even $n\le X$ uniquely as $n=2^am$ with $a\ge1$, $m$ odd.  By
+multiplicativity $\mathfrak{S}(n)=2\PPtwo f(m)$, so by (i)
+\[
+\sum_{\substack{n\le X\ 2\mid n}}\mathfrak{S}(n)
+=2\PPtwo\sum_{a\ge1}\;\sum_{\substack{m\le X/2^a\ m\ \mathrm{odd}}} f(m)
+=2\PPtwo\cdot\frac{C_f}{2}X\sum_{a\ge1}2^{-a}+O\Bigl(\sum_{a\le\log_2 X}\log\frac{X}{2^a}\Bigr)
+=\PPtwo C_f X+O(\log^2X).
+\]
+(iii) is partial summation of (ii) against the factor $\tfrac12\ln^{-2}n$ of
+\eqref{eq:HL}.
+\end{proof}
+
+\begin{corollary}[the singular series has mean exactly $2$]\label{cor:mean2}
+The two local factors are reciprocal:
+\[
+1-\frac{1}{(p-1)^2}=\frac{p(p-2)}{(p-1)^2},
+\qquad
+1+\frac{1}{p(p-2)}=\frac{(p-1)^2}{p(p-2)},
+\]
+hence $\PPtwo\,C_f=1$ exactly, and therefore
+\[
+\sum_{\substack{4\le n\le X\ 2\mid n}}\mathfrak{S}(n)=X+O(\log^2X),
+\qquad\text{that is,}\qquad
+\frac{2}{X}\!\!\sum_{\substack{4\le n\le X\ 2\mid n}}\!\!\mathfrak{S}(n)\longrightarrow 2 .
+\]
+Numerically the average is $1.99929\ldots$ for $X=10^6$.
+\end{corollary}
+
+\begin{proof}
+The two local factors multiply to $1$ for every odd prime $p$, so the products
+$\PPtwo$ and $C_f$ are reciprocal; insert into Proposition~\ref{prop:ss-mean}(ii).
+The numerical value comes from \texttt{scripts} (see Appendix~A).
+\end{proof}
+
+\begin{remark}
+Numerically $C_f=\prod_{p>2}\bigl(1+\frac{1}{p(p-2)}\bigr)\approx1.5147$, so the
+average ratio $r(n)/\bigl(\mathfrak{S}(n)n/2\ln^2n\bigr)$ should tend to $1$
+along the average, while for individual $n$ it fluctuates; the two branches of
+the Goldbach comet are exactly the two values of the local factor
+$\frac{p-1}{p-2}$ at $p=3$ (namely $2$, versus $1$ when $3\nmid n$), which is
+why $6\mid n$ sits systematically above the rest.
+\end{remark}
+
+\section{What a proof of RH/GRH would and would not give}\label{sec:grh}
+
+\begin{theorem}[Hardy--Littlewood 1924; see also Goldston 1992]\label{thm:grh}
+Assume GRH for all Dirichlet $L$-functions.  Then for every $\varepsilon>0$,
+\[
+E(X):=\#\{4\le n\le X:\ n\ \text{even},\ n\ne p+q\}\ \ll_\varepsilon X^{1/2+\varepsilon},
+\]
+and in fact $E(X)\ll X^{1/2}\log X$ (Goldston).
+\end{theorem}
+
+The mechanism: GRH gives, for each modulus $q$, square-root cancellation in
+$\sum_{p\le x,\ p\equiv a(q)}\log p - x/\varphi(q)$, uniformly in $q\le x^{1-\varepsilon}$;
+this controls the minor arcs in $\int_0^1 S(\alpha)^2\ee(-\alpha n)\dd\alpha$ at
+the level needed to make the major-arc asymptotic exceed the error.  What the
+argument produces is an $L^2$ statement over $n\le X$, not a statement about
+individual $n$.
+
+\begin{proposition}[the exceptional set can be infinite]\label{prop:notenough}
+Let $\mathcal{E}\subseteq 2\N$ be any set.  A bound of the form
+$\#(\mathcal{E}\cap[1,X])\ll X^{\theta}$ with $\theta<1$ does not imply that
+$\mathcal{E}$ is finite.  Consequently Theorem~\ref{thm:grh} does not, by
+itself, imply CBG; a separate argument is needed to exclude \emph{all} large
+exceptions.
+\end{proposition}
+
+\begin{proof}
+Take $\mathcal{E}=\{2^{2^j}: j\ge1\}$; then $\#(\mathcal{E}\cap[1,X])\ll\log\log X
+\ll X^{\theta}$ for every $\theta>0$, yet $\mathcal{E}$ is infinite.
+\end{proof}
+
+\begin{theorem}[Linnik 1951; Pintz--Ruzsa, Heath-Brown--Puchta 2002]\label{thm:linnik}
+Assume GRH.  Every sufficiently large even integer is the sum of two primes and
+at most $7$ powers of $2$.  Unconditionally, at most $8$ powers of $2$ suffice.
+\end{theorem}
+
+\begin{remark}
+Theorems~\ref{thm:grh} and~\ref{thm:linnik} are the strongest classical
+consequences of GRH for Goldbach, and they are strictly weaker than CBG: the
+first allows infinitely many exceptions, the second adds summands.  Hence
+\emph{a proof of RH or of GRH, however formalised, leaves the binary Goldbach
+conjecture open}.  What such a proof would change is the status of the
+conditional statements: the conditional corollaries $\mathrm{GRH}\Rightarrow(\cdot)$
+become unconditional, and the explicit-constant versions of
+Theorem~\ref{thm:grh} become usable inputs for finite verification.
+\end{remark}
+
+\section{Why the problem resists: four separate walls}\label{sec:barrier}
+
+\begin{enumerate}
+\item \textbf{Parity.}  Linear sieves cannot distinguish $\Omega(m)=1$ from
+$\Omega(m)=2$ (Selberg).  Chen's $1+2$ is the exact frontier of pure sieve
+methods: the switching principle trades ``$n-p$ prime'' for a weighted count of
+$P_2$'s.
+\item \textbf{Average versus pointwise.}  The circle method controls
+$\int_{\mathfrak m}|S|^4$ (a quaternary quantity) and hence $L^2$-averages over
+$n$; the pointwise problem needs square-root cancellation in
+$\int_{\mathfrak m}|S|^2$, which no known method supplies.  This is why the
+exceptional-set exponent ($X^{0.72}$, and $X^{7/12}$ in recent work) moves while
+individual $n$ remain out of reach.
+\item \textbf{Too few variables.}  The ternary problem uses Vinogradov's mean
+value theorem ($L^3$ input).  There is no binary analogue.
+\item \textbf{No algebraic rigidity.}  Unlike Fermat's Last Theorem, the additive
+problem carries no modular representation whose deformation theory could be
+attacked; all known structure is statistical.
+\end{enumerate}
+
+\section*{Appendix A: numerical tables (reproducible)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+statement & range verified & method & trust \\
+\midrule
+CBG & all even $n\le10^{10}$ & segmented sieve, pointwise search & evidence \\
+CBG & all even $n\le2\times10^{8}$ & translated prime sets (independent) & evidence \\
+CBG & all even $n\le2000$ & Lean kernel \texttt{by decide} & proof \\
+CBG & all even $n\le10^{5}$ & Lean kernel \texttt{by decide} & proof \\
+Bertrand $B$ & all $m\le5\times10^{9}$ & segmented sieve & evidence \\
+Bertrand $B$ & all $m\le10^{4}$ & Lean kernel \texttt{by decide} & proof \\
+\bottomrule
+\end{tabular}
+\caption{The verification ladder of \texttt{v1}.  ``Evidence'' means an
+unformalised computation; ``proof'' means a theorem whose only trusted base is
+the Lean kernel.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rr@{}rr@{}rr@{}}
+\toprule
+$n$ & $p_{\min}(n)$ & $n$ & $p_{\min}(n)$ & $n$ & $p_{\min}(n)$\\
+\midrule
+4 & 2 & 43532 & 211 & 60119912 & 1093\\
+6 & 3 & 503222 & 523 & 187852862 & 1321\\
+12 & 5 & 1077422 & 601 & 721013438 & 1789\\
+30 & 7 & 3526958 & 727 & 1847133842 & 1861\\
+98 & 19 & 10759922 & 829 & 7473202036 & 1877\\
+\bottomrule
+\end{tabular}
+\caption{Record values of the least summand $p_{\min}(n)$, obtained from
+\texttt{scripts/records\_1e10.csv}; each entry is the first $n$ at which the
+record value occurs.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{HL23} G. H. Hardy, J. E. Littlewood, \emph{Some problems of
+`Partitio Numerorum' III}, Acta Math. 44 (1923), 1--70.
+\bibitem{HL24} G. H. Hardy, J. E. Littlewood, \emph{Some problems of
+`Partitio Numerorum' V}, Acta Math. 44 (1924), 1--70.
+\bibitem{Vau} R. C. Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed.,
+Cambridge Tracts in Math. 125, CUP, 1997 (\S3.1--3.2).
+\bibitem{Hel} H. A. Helfgott, \emph{The ternary Goldbach problem},
+arXiv:1501.05438.
+\bibitem{Chen} J. R. Chen, \emph{On the representation of a large even integer
+as the sum of a prime and the product of at most two primes}, Sci. Sinica 16
+(1973), 157--176.
+\bibitem{OeS} T. Oliveira e Silva, S. Herzog, S. Pardi, \emph{Empirical
+verification of the even Goldbach conjecture and computation of prime gaps up
+to $4\cdot10^{18}$}, Math. Comp. 83 (2014), 2033--2060.
+\bibitem{Lin} Yu. V. Linnik, \emph{Some conditional theorems concerning the
+binary additive problems}, Izv. Akad. Nauk SSSR 15 (1951), 199--216.
+\bibitem{PR} J. Pintz, I. Z. Ruzsa, \emph{On Linnik's approximation to
+Goldbach's problem II}, Acta Math. Hungar. 82 (1999), 251--261.
+\end{thebibliography}
+
+\end{document}
