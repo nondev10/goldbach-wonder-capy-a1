@@ -275,6 +275,59 @@ $\frac{p-1}{p-2}$ at $p=3$ (namely $2$, versus $1$ when $3\nmid n$), which is
 why $6\mid n$ sits systematically above the rest.
 \end{remark}
 
+\subsection{What \emph{is} provable: the average is of the right size}
+
+The heuristic \eqref{eq:HL} is not a theorem, but its \emph{order of magnitude}
+is, in the averaged sense.  This is worth recording, because it locates the
+difficulty precisely: it is not the size of $r(n)$ on average, it is the
+uniformity over $n$.
+
+\begin{theorem}[unconditional, elementary given Chebyshev]\label{thm:avg}
+For $X\ge4$ put $A(X)=\sum_{4\le n\le X,\ 2\mid n}r(n)$, and let
+$\pi_{\mathrm o}(y)$ denote the number of odd primes $\le y$.  Then
+\[
+A(X)=1+\#\{(p,q):\ p,q\ \text{odd primes},\ p+q\le X\},
+\]
+and
+\[
+\tfrac12\,\pi_{\mathrm o}(X/2)\bigl(\pi_{\mathrm o}(X/2)-1\bigr)
+\ \le\ A(X)\ \le\ \pi(X)^2 .
+\]
+Consequently, by Chebyshev's bounds $\pi(y)\asymp y/\log y$,
+\[
+A(X)\ \asymp\ \frac{X^2}{\log^2X},
+\qquad\text{hence the average over the } \tfrac{X}{2} \text{ even } n\le X \text{ is}
+\qquad \frac{2A(X)}{X}\ \asymp\ \frac{X}{\log^2X},
+\]
+which matches the order of the model value $\PPtwo C_f X/2\ln^2X$ of
+Corollary~\ref{cor:mean2}.
+\end{theorem}
+
+\begin{proof}
+If $n$ is even and $p$ is a prime with $q=n-p$ prime, then $p=2$ forces
+$q=n-2$ even, hence $q=2$ and $n=4$; all other solutions have both entries odd.
+This gives the displayed identity for $A(X)$.
+
+For the lower bound, every pair of odd primes $p,q\le X/2$ satisfies
+$p+q\le X$; there are $\pi_{\mathrm o}(X/2)$ odd primes up to $X/2$, hence at
+least $\binom{\pi_{\mathrm o}(X/2)}{2}$ unordered pairs, and $A(X)$ counts
+ordered pairs with $p=q$ allowed, so
+$A(X)\ge\binom{\pi_{\mathrm o}(X/2)}{2}\ge\frac12\pi_{\mathrm o}(X/2)(\pi_{\mathrm o}(X/2)-1)$.
+For the upper bound, $p+q\le X$ forces $p,q\le X$.
+Chebyshev's theorem gives constants $0<c_1<c_2$ with
+$c_1y/\log y\le\pi(y)\le c_2y/\log y$ for $y\ge2$; inserting these into the two
+bounds yields the asserted order of magnitude.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:avg} is essentially the reason the problem is hard: the total
+mass is known to be $\asymp X^2/\log^2X$, so ``on average'' there are plenty of
+representations, and yet no known method converts an $\asymp$ statement about the
+sum into a $\ge1$ statement for each summand.  Every extra power of uniformity
+bought here (Chen, Helfgott, the exceptional-set exponents) is bought with new
+analytic ideas.
+\end{remark}
+
 \section{What a proof of RH/GRH would and would not give}\label{sec:grh}
 
 \begin{theorem}[Hardy--Littlewood 1924; see also Goldston 1992]\label{thm:grh}
