@@ -183,6 +183,74 @@ sieve; the parity barrier (Section~\ref{sec:barrier}) is what stops this route
 at ``bounded number of primes'' instead of ``two primes''.
 \end{remark}
 
+\subsection{Improving $O(\log n)$ to $O(\log\log n)$ with prime gaps}\label{sec:loglog}
+
+Theorem~\ref{thm:log} uses only Bertrand's postulate, i.e.\ a gap bound of the
+crude shape ``a prime in $(x/2,x]$''.  Feeding in the \emph{known} sharp gap
+bounds instead improves the number of summands dramatically.  The argument is
+familiar, but the outcome is worth recording because it settles a natural
+question: \emph{is the failure to reach two summands caused by prime gaps?}
+
+\begin{theorem}\label{thm:loglog}
+Let $\theta\in(0,1)$ and $C\ge1$ be such that for all $y\ge y_0$ the gap
+between consecutive primes below $y$ is at most $C y^{\theta}$; by
+Baker--Harman--Pintz one may take $\theta=0.525$.  Then every integer $n\ge2$ is
+a sum of at most
+\[
+1+\frac{\log\log n-\log\log(2B)}{\log(1/\theta)}+O(1)
+\;=\;1.08\,\log_2\log_2 n+O(1),
+\qquad B:=(2+C)^{\frac{1}{1-\theta}},
+\]
+primes; in particular $O(\log\log n)$ primes suffice.
+\end{theorem}
+
+\begin{proof}
+Let $q(x)$ denote the largest prime $\le x$, and for $x\ge4$ put
+$T(x)=x-q(x-2)\ge2$.  Let $p'$ be the prime following $q(x-2)$; then $p'>x-2$, so applying the gap
+hypothesis at $y=x$ gives $p'-q(x-2)\le Cx^{\theta}$, whence
+$q(x-2)\ge p'-Cx^{\theta}>x-2-Cx^{\theta}$ and therefore
+$T(x)\le Cx^{\theta}+2\le (2+C)x^{\theta}$ for $x\ge\max(y_0,4)$.
+
+Iterating, $x_{k}:=T^{k}(n)$ satisfies $x_k\le (2+C)^{1+\theta+\cdots+\theta^{k-1}}
+n^{\theta^{k}}\le B\,n^{\theta^{k}}$ with $B=(2+C)^{1/(1-\theta)}$.  Hence
+$x_k<4$ as soon as $\theta^{k}\log n<\log(4/B)$, i.e.\ for
+$k>(\log\log n-\log\log(4/B))/\log(1/\theta)$; at that point the recursion has
+stopped, and the decomposition
+\[
+n=q(n-2)+q(x_1-2)+\cdots+q(x_{k-1}-2)+x_k
+\]
+exhibits $n$ as a sum of primes (the last term $x_k\in\{2,3\}$ is prime).
+\end{proof}
+
+\begin{proposition}[the gaps are not the obstruction]\label{prop:notgaps}
+Under the Cram\'er-type gap bound $G(y)\ll\log^2y$ the same iteration gives
+$O(\log^{*}n)$ summands, where $\log^{*}$ is the number of times $\log$ must be
+applied to bring $n$ below a fixed constant.  In no case does this method
+produce \emph{two} summands: the two-summand statement is not a statement about
+how far apart primes are, but about their additive structure.
+\end{proposition}
+
+\begin{proof}
+With $x_{k+1}\le c\log^2x_k$ the sequence decreases to the interval
+$[2,K]$ for some absolute $K$ in $O(\log^{*}n)$ steps; stop the recursion when
+$x_k\le K$ and note that every integer in $[2,K]$ is a sum of at most three
+primes (two for the even ones by the verified range, plus one more for the odd
+ones), see Appendix~A.  The second claim is the parity of Section~\ref{sec:barrier}:
+a statement about gaps constrains $n-p$ only from above, while
+$\Omega(n-p)=1$ is a parity condition that gap information cannot see.
+\end{proof}
+
+\begin{remark}
+Numerically the greedy of Theorem~\ref{thm:loglog} terminates after at most
+\emph{five} steps for every $n\le10^{8}$: the length distribution is
+$\{2: 11\,522\,909,\ 3: 62\,246\,012,\ 4: 26\,228\,543,\ 5: 2\,533\}$ for
+$4\le n\le10^8$, the first value needing five summands being
+$n=1\,357\,325$ (Appendix~A).  So the ``prime gap'' route is essentially
+saturated in practice, and yet it cannot see the last three summands --- a
+concrete illustration of why the barrier is structural rather than
+quantitative.
+\end{remark}
+
 \section{The singular series and its mean value}\label{sec:ss}
 
 The heuristic count of Goldbach partitions is
