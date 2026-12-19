@@ -275,9 +275,34 @@ odd-prime part of the singular series has mean $1$ for all $k$ simultaneously.
 \end{theorem}
 
 \begin{proof}
-Each local factor averages to $1$ by Lemma~\ref{lem:local}, and the average of a
-product of independent local factors is the product of the averages; the
-factors are literally $1$, so no convergence issue arises.
+Write $\alpha_p(n)=a_p+(b_p-a_p)[\,p\mid n\,]$ with
+$a_p=1-(-1)^k(p-1)^{-k}$ and $b_p=1+(-1)^k(p-1)^{1-k}$, so that
+\[
+\prod_{p>2}\alpha_p(n)=\Bigl(\prod_{p>2}a_p\Bigr)\prod_{p\mid n}c_p,
+\qquad c_p:=\frac{b_p}{a_p}=1+O(p^{1-k}).
+\]
+The function $n\mapsto\prod_{p\mid n}c_p$ is multiplicative and takes the same
+value $c_p$ on every prime power $p^a$, $a\ge1$; for such a function the
+mean-value argument of Proposition~\ref{prop:ss-mean}(i) (write it as
+$1*g$ and sum) gives
+\[
+\frac1X\sum_{n\le X}\ \prod_{p\mid n}c_p=\prod_{p>2}\Bigl(1+\frac{c_p-1}{p}\Bigr)+O\Bigl(\frac{\log X}{X}\Bigr),
+\]
+because the local Dirichlet factor is
+$\bigl(1-\frac1p\bigr)\bigl(1+\frac{c_p}{p-1}\bigr)=1+\frac{c_p-1}{p}$, the value
+$c_p$ being constant in $a$.  Multiplying the two products and using
+Lemma~\ref{lem:local},
+\[
+\Bigl(\prod_{p>2}a_p\Bigr)\prod_{p>2}\Bigl(1+\frac{c_p-1}{p}\Bigr)
+=\prod_{p>2}\Bigl(a_p+\frac{b_p-a_p}{p}\Bigr)
+=\prod_{p>2}\Bigl[\Bigl(1-\frac1p\Bigr)a_p+\frac1p\,b_p\Bigr]
+=\prod_{p>2}1=1,
+\]
+which is exactly the assertion.  Note where the independence \emph{heuristic}
+would have been wrong and where it is harmless: the arithmetic mean of a
+multiplicative function is the product of its local means, and here the local
+means are *exactly* $1$ --- but that identity is a theorem about the Dirichlet
+series, not a probabilistic independence assumption.
 \end{proof}
 
 \begin{remark}[why average information cannot settle the problem]
@@ -292,6 +317,93 @@ uniformly, while for $k=2$ no known method does.  This is the same message as
 Theorem~\ref{thm:avg} and Section~\ref{sec:empirical}, arrived at from the
 local side: \emph{the difficulty is uniformity, not abundance.}
 \end{remark}
+
+\begin{theorem}[dichotomy: bounded for $k\ge3$, unbounded for $k=2$]\label{thm:dichotomy}
+Let $\mathfrak{S}^{\mathrm{odd}}_k(n)=\prod_{p>2}\alpha_p(n)$ be the odd-prime
+part of the $k$-summand singular series, with $\alpha_p$ as in
+Lemma~\ref{lem:local}.  Then:
+\begin{enumerate}
+\item[(i)] for every $k\ge3$ and every $n$,
+\[
+\prod_{p>2}\Bigl(1-\frac{1}{(p-1)^{k-1}}\Bigr)\ \le\
+\mathfrak{S}^{\mathrm{odd}}_k(n)\ \le\
+\prod_{p>2}\Bigl(1+\frac{1}{(p-1)^{k-1}}\Bigr),
+\]
+two absolute constants, uniform in $n$; numerically for $k=3$ the interval is
+$[\PPtwo,\,1.1504808]=[0.660\,1618,\,1.150\,4808]$, for $k=4$ it is contained in
+$[0.932\,9473,\,1.150\,4808]$;
+\item[(ii)] for $k=2$ the upper end is infinite: with $y(X)$ the largest prime
+such that $2\prod_{p\le y(X)}p\le X$, the smooth value $n(X)=2\prod_{p\le y(X)}p$
+satisfies
+\[
+\mathfrak{S}_2\bigl(n(X)\bigr)=2\PPtwo\prod_{p\le y(X)}\Bigl(1+\frac1{p-2}\Bigr)
+\sim 2\PPtwo\,e^{\gamma}C_f\log y(X)\ \sim\ 3.562\,1448\,\log\log X,
+\]
+so $\mathfrak{S}_2$ is unbounded on even $n$, while $\mathfrak{S}_k$ is bounded
+for every $k\ge3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:local} each factor $\alpha_p(n)$ equals
+$1\mp(p-1)^{1-k}$, so it lies between $1-(p-1)^{1-k}$ and
+$1+(p-1)^{1-k}$; since $\sum_p(p-1)^{1-k}<\infty$ for $k\ge3$, both products
+converge and bound the partial products uniformly.  The numerical values are the
+products over $p\le10^{7}$.
+
+(ii) For $k=2$, Lemma~\ref{lem:local} gives $\alpha_p(n)=1+\frac1{p-1}$ when
+$p\mid n$ and $1-\frac1{(p-1)^2}$ otherwise, i.e.
+$\mathfrak{S}_2(n)=2\PPtwo\prod_{p\mid n,\,p>2}\frac{p-1}{p-2}$ (the classical
+form, with the factor $2$ at $p=2$).  For $n(X)$ divisible by every odd prime
+$\le y(X)$,
+\[
+\prod_{p\le y}\Bigl(1+\frac1{p-2}\Bigr)
+=\prod_{p\le y}\Bigl(1-\frac1p\Bigr)^{-1}\prod_{p\le y}\Bigl(1+\frac1{p(p-2)}\Bigr),
+\]
+because $\bigl(1+\frac1{p-2}\bigr)\bigl(1-\frac1p\bigr)=\frac{(p-1)^2}{p(p-2)}=1+\frac1{p(p-2)}$;
+Mertens' theorem gives $\prod_{p\le y}(1-\frac1p)^{-1}\sim e^{\gamma}\log y$ and
+the second product tends to $C_f$.  Since $2\prod_{p\le y}p\le X$ gives
+$y(X)\asymp\log X$, we get $\log y\asymp\log\log X$, whence the displayed
+asymptotic with $2\PPtwo e^{\gamma}C_f=1.320\,3236\cdot1.781\,0724\cdot1.514\,7801
+=3.562\,1448$.
+\end{proof}
+
+\begin{remark}[what this dichotomy says, and what it does not]
+Theorem~\ref{thm:dichotomy} is the sharpest form of the statement that
+\emph{two summands are special}: for $k\ge3$ every local deviation from the
+trivial model is summable, the singular series is trapped between two absolute
+constants, and the ``comet'' of the $k$-summand problem is a narrow horizontal
+band.  For $k=2$ the local deviation at $p\mid n$ is $\frac1{p-2}$, whose sum
+over $p$ \emph{diverges}, and the singular series becomes unbounded --- the
+ceiling of the binary comet climbs like $3.56\log\log X$, which is exactly the
+slow upward drift visible in the pictures.  The mean, by contrast, is blind to
+all of it (Theorem~\ref{thm:k-indep}).  Note what the theorem does \emph{not}
+say: it says nothing about $r(n)$ itself, only about the local model; the gap
+between the two is the subject of everything that follows.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $\prod_{p>2}a_p$ & exact mean of $\prod_{p\mid n}c_p$
+& empirical & product \\
+\midrule
+$2$ & $0.660\,1618$ & $1.514\,7801$ & $1.514\,775$ & $1.000\,000\,000$\\
+$3$ & $1.150\,4808$ & $0.869\,2018$ & $0.869\,202$ & $1.000\,000\,000$\\
+$4$ & $0.932\,9473$ & $1.071\,8719$ & $1.071\,872$ & $1.000\,000\,000$\\
+$5$ & $1.032\,4062$ & $0.968\,6110$ & $0.968\,611$ & $1.000\,000\,000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column is Theorem~\ref{thm:k-indep}: the arithmetic mean of
+$\mathfrak{S}_k$ is \emph{exactly} $1$ for every $k$, and this is visible in the
+data --- the empirical means over the even (resp.\ odd) $n\le2\cdot10^{6}$
+agree with the exact products to five decimals.  What is \emph{not} $k$-independent is the size of the
+fluctuations: for $k=2$ the standard deviation of $\prod_{p\mid n}c_p$ over the
+range is $0.5876$, for $k=3$ it is $0.1565$, for $k=4$ $0.0951$, for $k=5$
+$0.0428$ (\texttt{scripts/moments.py}).
+\end{remark}
+
 
 \subsection{Improving $O(\log n)$ to $O(\log\log n)$ with prime gaps}\label{sec:loglog}
 

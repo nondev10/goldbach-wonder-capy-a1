@@ -35,6 +35,8 @@
 | Lemma 2.6 | 对奇素数 p、k ≥ 2、任意 n，局部因子 (k−2) 次平均恰好为 1 | **PROVED** |
 | Thm 2.7 | k-加数奇异级数的奇素数部分对每个 k 的平均值**都等于 1**（与 k 无关） | **PROVED** |
 | Remark 2.8 | 平均信息无法区分 k=2 与 k=3；区别在误差项 | **PROVED**（解读） |
+| Thm 2.9 | **二分定理**：$k\ge3$ 时 $\prod_{p>2}(1-rac1{(p-1)^{k-1}})\le\mathfrak{S}^{m odd}_k(n)\le\prod_{p>2}(1+rac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.6601618,\,1.1504808]$）；$k=2$ 时由 $2\prod_{p\le y}p\le X$ 的 $y(X)$ 给出 $\mathfrak{S}_2\sim3.5621448\log\log X$（无界） | **PROVED** |
+| Thm 2.7 的证明 | 已修：原来的"独立局部因子乘积=平均乘积"是启发式。正确论证是乘性函数均值恒等式 $rac1X\sum_n\prod_{p\mid n}c_p	o\prod_p(1+rac{c_p-1}{p})$（因为 $c_p$ 在每个素数幂上取同值），再乘 $\prod a_p$ 得 $\prod_p[(1-rac1p)a_p+rac1pb_p]=1$。数值：$\prod a_p\cdot\prod(1+rac{c_p-1}{p})=1.000000000$（$k=2,3,4,5$） | **PROVED**（含更正记录） |
 | Thm 2.9 | 设间隙 ≤ C y^θ（BHP 可取 θ=0.525），则加数个数 ≤ 1.08 log₂log₂ n + O(1) | **PROVED** |
 | Prop 2.10 | "素间隙不是障碍"：把间隙压到最优也到不了 2 个加数 | **PROVED** |
 | Remark 2.11 | 贪心长度实测：n ≤ 10⁸ 时 ≤ 5，分布 {2: 11 522 909, 3: 62 246 012, 4: 26 228 543, 5: 2 533}，首个需 5 个的是 n = 1 357 325 | **NUMERICAL**（`scripts/goldbach_verify.c` mode `records`） |

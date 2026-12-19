@@ -79,3 +79,26 @@ print(f"  E[f^2] = {(f**2).mean():.6f}   (exact {Df:.6f})")
 print(f"  E[f^3] = {(f**3).mean():.6f}   (exact {Tf:.6f})")
 print(f"  mean log f = {np.log(f).mean():.6f}  (exact {k1:.6f})")
 print(f"  var  log f = {np.log(f).var():.6f}  (exact {k2:.6f})")
+
+# ---------------------------------------------------------------- k-family
+# Theorem 2.7 / 2.9 of the paper: local factors, their exact means, and the
+# dichotomy between k = 2 (unbounded singular series) and k >= 3 (bounded).
+print()
+print("k-family: a_p = 1 - (-1)^k/(p-1)^k, b_p = 1 + (-1)^k/(p-1)^(k-1), c_p = b_p/a_p")
+print("column 'mean c' is the arithmetic mean of prod_{p|n} c_p, exact and empirical")
+for k in (2, 3, 4, 5):
+    eps = (-1.0) ** k
+    a = 1 - eps / (P - 1) ** k
+    b = 1 + eps / (P - 1) ** (k - 1)
+    cc = b / a
+    prod_a = float(np.prod(a))
+    mean_c = float(np.prod(1 + (cc - 1) / P))
+    C = np.ones(NMAX + 1)
+    for p in Pint[Pint <= NMAX]:
+        pp = float(p)
+        C[p::p] *= (1 + (-1.0) ** k / (pp - 1) ** (k - 1)) / (1 - (-1.0) ** k / (pp - 1) ** k)
+    ns = np.arange(3 if k % 2 else 4, NMAX + 1, 2)   # odd n for odd k, even n for even k
+    v = C[ns]
+    print(f"  k={k}: prod a_p = {prod_a:.7f}  mean c exact = {mean_c:.7f}"
+          f"  empirical = {v.mean():.6f}  sd = {v.std():.4f}"
+          f"  product = {prod_a * mean_c:.9f}")
