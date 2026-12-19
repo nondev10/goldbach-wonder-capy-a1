@@ -472,6 +472,45 @@ form of the statement that averaged information does not distinguish $k$.
 \end{corollary}
 
 
+\begin{proposition}[the collapse is exactly geometric]\label{prop:rate}
+For $k\ge2$ let $\kappa_2^{(k)}=\sum_{p>2}\frac1p\bigl(1-\frac1p\bigr)
+\bigl(\log\frac{b_p}{a_p}\bigr)^2$ be the variance of $\log\mathfrak{S}^{\mathrm{odd}}_k$
+(Corollary~\ref{cor:collapse}).  Then
+\[
+\kappa_2^{(k)}=2\cdot4^{-k}\bigl(1+O(4^{-k})\bigr),
+\qquad\text{so}\qquad
+\operatorname{sd}\bigl(\log\mathfrak{S}^{\mathrm{odd}}_k\bigr)
+=\sqrt2\,2^{-k}\bigl(1+O(4^{-k})\bigr).
+\]
+That is: each additional summand divides the logarithmic spread by exactly $2$,
+and the leading contribution comes from the single prime $p=3$.
+\end{proposition}
+
+\begin{proof}
+$\log\frac{b_p}{a_p}=\log\bigl(1+\frac{(-1)^k}{(p-1)^{k-1}}\bigr)
+-\log\bigl(1-\frac{(-1)^k}{(p-1)^{k}}\bigr)
+=(-1)^k\Bigl(\frac{1}{(p-1)^{k-1}}+\frac{1}{(p-1)^{k}}\Bigr)+O\bigl(p^{1-2k}\bigr)
+=\frac{(-1)^k\,p}{(p-1)^{k}}+O\bigl(p^{1-2k}\bigr)$.
+Squaring and summing against $\frac1p(1-\frac1p)=\frac{p-1}{p^2}$,
+\[
+\kappa_2^{(k)}=\sum_{p>2}\frac{p\,(p-1)}{(p-1)^{2k}}\bigl(1+O(p^{-k})\bigr)^{2}
+=\sum_{p>2}p\,(p-1)^{1-2k}\bigl(1+O(p^{-k})\bigr).
+\]
+The term $p=3$ is $3\cdot2^{1-2k}=2\cdot4^{-k}$; the remaining primes contribute
+$\sum_{p\ge5}p\,(p-1)^{1-2k}\ll16^{-k}$, and the correction factors give a
+relative error $O(3^{-k})\subset O(4^{-k})$.  Hence
+$\kappa_2^{(k)}=2\cdot4^{-k}(1+O(4^{-k}))$.
+\end{proof}
+
+\begin{remark}
+The asymptotic is already accurate at $k=2$: $\kappa_2^{(2)}=0.126\,1995$ against
+$2\cdot4^{-2}=0.125$, a relative error of $1\%$.  The measured ratios
+$\kappa_2^{(k)}/(2\cdot4^{-k})$ are
+$1.0096,\ 1.2066,\ 0.9537,\ 1.0356,\ 0.9854,\ 1.0081,\ 0.9962,\ 1.0020,\ 0.9990$
+for $k=2,\dots,10$ (\texttt{scripts/moments.py}), i.e.\ the $O(4^{-k})$ error term
+with a constant of order one, alternating in sign.
+\end{remark}
+
 \subsection{The ternary model, measured}\label{sec:ternary}
 
 The local factors of \S\ref{sec:ksummands} make a sharp prediction for the

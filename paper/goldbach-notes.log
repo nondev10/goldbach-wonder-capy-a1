@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 17:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 19:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -586,38 +586,59 @@ cmsy/m/n/10.95 6^^Q
 [5]
 
 [6]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 520.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 520.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 520.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 520.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 520.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\log' on input line 520.
+Overfull \hbox (170.47583pt too wide) in paragraph at lines 506--512
+\OT1/cmr/m/n/10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 (-20) 125$\T1
+/cmr/m/n/10.95 (-20) , a rel-a-tive er-ror of $\OT1/cmr/m/n/10.95 (-20) 1%$\T1/
+cmr/m/n/10.95 (-20) . The mea-sured ra-tios $\OML/cmm/m/it/10.95 ^^T[]=\OT1/cmr
+/m/n/10.95 (-20) (2 \OMS/cmsy/m/n/10.95 ^^A \OT1/cmr/m/n/10.95 (-20) 4[])$ \T1/
+cmr/m/n/10.95 (-20) are $\OT1/cmr/m/n/10.95 (-20) 1\OML/cmm/m/it/10.95 :\OT1/cm
+r/m/n/10.95 (-20) 0096\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 1\OML/cmm
+/m/it/10.95 :\OT1/cmr/m/n/10.95 (-20) 2066\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/1
+0.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 (-20) 9537\OML/cmm/m/it/10.
+95 ;  \OT1/cmr/m/n/10.95 (-20) 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 (-20) 0
+356\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/c
+mr/m/n/10.95 (-20) 9854\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 1\OML/cm
+m/m/it/10.95 :\OT1/cmr/m/n/10.95 (-20) 0081\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/
+10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 (-20) 9962\OML/cmm/m/it/10
+.95 ;  \OT1/cmr/m/n/10.95 (-20) 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 (-20) 
+0020\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/
+cmr/m/n/10.95 (-20) 9990$
+ []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 520.
+(hyperref)                removing `math shift' on input line 559.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\log' on input line 559.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 559.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 559.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\log' on input line 559.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\log' on input line 559.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 559.
 
 
 
 [7]
-Overfull \hbox (51.89636pt too wide) detected at line 644
+
+[8]
+Overfull \hbox (51.89636pt too wide) detected at line 683
 [] \U/euf/m/n/10.95 S\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 n\OT1/cmr/m/n/10.9
 5 ) = 2\U/euf/m/n/10.95 P[] []  [] \OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 (\OM
 L/cmm/m/it/10.95 m\OT1/cmr/m/n/10.95 ) = 2\U/euf/m/n/10.95 P[] \OMS/cmsy/m/n/10
@@ -628,9 +649,7 @@ X \OT1/cmr/m/n/10.95 + \OML/cmm/m/it/10.95 O\OT1/cmr/m/n/10.95 ([][] \OML/cmm/m
  []
 
 
-
-[8]
-Overfull \hbox (13.89336pt too wide) in paragraph at lines 672--678
+Overfull \hbox (13.89336pt too wide) in paragraph at lines 711--717
 [][]\T1/cmr/bx/n/10.95 (-20) Remark 3.3. []\T1/cmr/m/n/10.95 (-20) Nu-mer-i-cal
 ly $\OML/cmm/m/it/10.95 C[] \OT1/cmr/m/n/10.95 (-20) = [][][]1 + [][] \OMS/cmsy
 /m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 (-20) 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.9
@@ -642,7 +661,7 @@ t/10.95 n\OT1/cmr/m/n/10.95 (-20) )\OML/cmm/m/it/10.95 n=\OT1/cmr/m/n/10.95 (-2
  []
 
 
-Overfull \hbox (16.28629pt too wide) in paragraph at lines 688--690
+Overfull \hbox (16.28629pt too wide) in paragraph at lines 727--729
 [][]\T1/cmr/bx/n/10.95 (-20) Theorem 3.4 \T1/cmr/m/n/10.95 (-20) (un-con-di-tio
 nal, el-e-men-tary given Cheby-shev)\T1/cmr/bx/n/10.95 (-20) . []\T1/cmr/m/it/1
 0.95 (-20) For $\OML/cmm/m/it/10.95 X \OMS/cmsy/m/n/10.95 ^^U \OT1/cmr/m/n/10.9
@@ -655,7 +674,7 @@ $\T1/cmr/m/it/10.95 (-20) ,
 
 
 [9]
-Overfull \hbox (3.13812pt too wide) in paragraph at lines 736--740
+Overfull \hbox (3.13812pt too wide) in paragraph at lines 775--779
 []\T1/cmr/m/n/10.95 (-20) The two bounds are those of The-o-rem [][]3.4[][] wit
 h $\OML/cmm/m/it/10.95 ^^Y\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 y\OT1/c
 mr/m/n/10.95 (-20) ) \OMS/cmsy/m/n/10.95 ^^X \OML/cmm/m/it/10.95 y= [] y$\T1/cm
@@ -667,7 +686,7 @@ it/10.95 X\OT1/cmr/m/n/10.95 (-20) ) \OMS/cmsy/m/n/10.95 ^^U []\OML/cmm/m/it/10
  []
 
 
-Overfull \hbox (24.6864pt too wide) in paragraph at lines 743--750
+Overfull \hbox (24.6864pt too wide) in paragraph at lines 782--789
 [][]\T1/cmr/bx/n/10.95 (-20) Remark 3.6. []\T1/cmr/m/n/10.95 (-20) Nu-mer-i-cal
 ly the \T1/cmr/m/it/10.95 (-20) un-ordered \T1/cmr/m/n/10.95 (-20) quan-tity $\
 OML/cmm/m/it/10.95 A\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 X\OT1/cmr/m/n
@@ -691,6 +710,13 @@ L/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 (-20) 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n
 
 [14]
 
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+
 [15]
 
 [16] (./goldbach-notes.aux)
@@ -702,13 +728,13 @@ Package rerunfilecheck Info: File `goldbach-notes.out' has not changed.
 (rerunfilecheck)             Checksum: 4CD27916F64AD24495F18AD767FEC4FB;4062.
  ) 
 Here is how much of TeX's memory you used:
- 13768 strings out of 473253
- 212401 string characters out of 5722051
- 664088 words of memory out of 5000000
- 36371 multiletter control sequences out of 15000+600000
- 592648 words of font info for 259 fonts, out of 8000000 for 9000
+ 13773 strings out of 473253
+ 212456 string characters out of 5722051
+ 667151 words of memory out of 5000000
+ 36372 multiletter control sequences out of 15000+600000
+ 592725 words of font info for 260 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1011b,753s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1011b,707s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><d:/tex
 live/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb><d:/texlive/
 2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/texlive/2024/texm
@@ -737,10 +763,10 @@ exlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb><d:/texlive/202
 st/fonts/type1/public/cm-super/sfti1095.pfb><d:/texlive/2024/texmf-dist/fonts/t
 ype1/public/cm-super/sftt1000.pfb><d:/texlive/2024/texmf-dist/fonts/type1/publi
 c/cm-super/sftt1095.pfb>
-Output written on goldbach-notes.pdf (16 pages, 580477 bytes).
+Output written on goldbach-notes.pdf (16 pages, 583884 bytes).
 PDF statistics:
- 449 PDF objects out of 1000 (max. 8388607)
- 365 compressed objects within 4 object streams
- 96 named destinations out of 1000 (max. 500000)
+ 453 PDF objects out of 1000 (max. 8388607)
+ 369 compressed objects within 4 object streams
+ 98 named destinations out of 1000 (max. 500000)
  50281 words of extra memory for PDF output out of 51595 (max. 10000000)
 
