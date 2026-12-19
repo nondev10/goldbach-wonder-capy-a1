@@ -83,6 +83,7 @@ m odd}_k(n)\le\prod_{p>2}(1+\frac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.66016
 | Remark 5.7 | **容错度**（本文算）：$\mathcal{A}(N)\le P=\prod_{p>2}(1-\frac1{p(p-1)})=0.7479116$ ⇒ 该路线保 $\ge25.21\%$ 主项；高度合数 $N=9\,699\,690$ 时 $\mathcal{A}=0.989473$（只剩 $1.05\%$），正性仍在 | **PROVED**（乘积单调性）+ **NUMERICAL** |
 | Remark 5.8 | **缺失输入的直接测量**：$F(N)$ 精确到 $N=10^9$（$F=-145939.689$），$|F|/N=1.46\cdot10^{-4}$，$|F|/\sqrt N\in[0.07,4.62]$，与随机符号模型 $\sqrt{\ln N}=4.55$ 吻合 ⇒ **"真理性"不是障碍**，缺的是无条件的平方根抵消（与 A9 同一堵墙的两个面） | **NUMERICAL**（`scripts/parity_corr.c`，数据 `scripts/data/parity_corr_1e9.csv`） |
 | Remark 5.5 | **撤回旧充分条件**：$\sup_{\mathfrak m}|S|\ll n^{1/2}(\ln n)^{-3/2}$ 永不成立（次弧含 $q\in(Q,n^{1/2}]$ 的有理点，$|S(a/q)|\asymp n/q\ge n^{1/2}$；实测 $n=10^8$ 时 $|S(a/126)|=8.3\cdot10^{6}$ 而所需 $126.5$）⇒ 该蕴含空真；正确形状是等分布 $\sum_{q\le n^{1/2}}\max_a|\psi(n;q,a)-n/\varphi(q)|\ll n(\ln n)^{-A}$；缺口是**范围缺口** $((\ln n)^A$ vs $n^{1/2})$ 而非对数因子 | **PROVED**（否证）+ **NUMERICAL**（A12，`scripts/` 内联计算） |
+| Prop 5.7 | **聚合盲性元定理**：只用 (i) $r\ge0$、(ii) 聚合精度 $\varepsilon$、(iii) 逐点上界 $1+\eta$ 的论证，只能推出 $m(n_0)>\frac{\eta+\varepsilon}{1+\eta}M(X)$ 那些点的正性；本问题需 $\varepsilon\lesssim1/H$（整窗口 $2/X$），而 $\eta=\Theta(1)$ ⇒ 原理性差 $X$ 倍 | **PROVED**（初等） |
 | Prop 4.5 | Ramaré–Saouter 型归约：有限二元验证 + 区间 [n−N, n−4] 内有素数 ⇒ 三元 | **PROVED**（并已形式化，见 `Goldbach/Assembly.lean`） |
 
 ## 5. Lean 形式化状态
