@@ -1,0 +1,7 @@
+.lake/
+*.exe
+*.olean
+*.ilean
+*.trace
+*.partial.zip
+scripts/*.csv

@@ -1,0 +1,80 @@
+import Goldbach.Sieve
+
+/-!
+# A verified checker for finite Goldbach verification
+
+`checkRange N B = true` means: every even `n` with `4 ≤ n ≤ N` has a Goldbach
+partition `n = p + q` with `p < B`.
+
+`goldbach_of_check` turns that Boolean fact into a theorem about `IsGoldbach`,
+so that the only thing left for a concrete range is a single kernel evaluation
+of `checkRange N B`.  No external certificate, no `native_decide`, no axioms.
+-/
+
+namespace Goldbach
+
+/-- `hasWitness n B` : some `p` with `2 ≤ p < B` has `p` and `n - p` prime. -/
+def hasWitness (n B : Nat) : Bool :=
+  existsFrom 2 (B - 2) (fun p => isPrimeBool p && isPrimeBool (n - p) && decide (p ≤ n))
+
+/-- **Soundness of the witness search.** -/
+theorem hasWitness_spec {n B : Nat} (h : hasWitness n B = true) :
+    ∃ p, p < B ∧ IsPrime p ∧ IsPrime (n - p) ∧ p + (n - p) = n := by
+  obtain ⟨p, h2, hlt, hf⟩ := existsFrom_spec 2 (B - 2) _ h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hf
+  obtain ⟨⟨hpp, hpq⟩, hle⟩ := hf
+  exact ⟨p, by omega, isPrimeBool_eq_true hpp, isPrimeBool_eq_true hpq, by omega⟩
+
+/-- Fuel-driven scan: check `n = 2 * lo, 2 * lo + 2, …` for `fuel` steps. -/
+def checkFuel (B : Nat) (lo : Nat) : Nat → Bool
+  | 0 => true
+  | fuel + 1 => hasWitness (2 * lo) B && checkFuel B (lo + 1) fuel
+
+/-- **Soundness of the scan.** -/
+theorem checkFuel_spec (B : Nat) : ∀ (fuel lo k : Nat), k < fuel →
+    checkFuel B lo fuel = true → hasWitness (2 * (lo + k)) B = true := by
+  intro fuel
+  induction fuel with
+  | zero => intro lo k hk _; omega
+  | succ n ih =>
+    intro lo k hk h
+    simp only [checkFuel, Bool.and_eq_true] at h
+    obtain ⟨h0, hrest⟩ := h
+    cases k with
+    | zero => simpa using h0
+    | succ j =>
+      have hj : j < n := by omega
+      have := ih (lo + 1) j hj hrest
+      simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using this
+
+/-- Check Goldbach with small prime bound `B` for all even `n` in `[4, N]`. -/
+def checkRange (N B : Nat) : Bool := checkFuel B 2 (N / 2)
+
+/-- **Verified finite Goldbach theorem.**  If the checker succeeds, then every even
+`n ≤ N` is a sum of two primes. -/
+theorem goldbach_of_check {N B : Nat} (h : checkRange N B = true) :
+    ∀ n : Nat, n ≤ N → IsEven n → 4 ≤ n → IsGoldbach n := by
+  intro n hn he h4
+  have hfuel : n / 2 - 2 < N / 2 := by omega
+  have hw : hasWitness (2 * ((2 : Nat) + (n / 2 - 2))) B = true :=
+    checkFuel_spec B (N / 2) 2 (n / 2 - 2) hfuel h
+  have hsplit : 2 * ((2 : Nat) + (n / 2 - 2)) = n := by omega
+  rw [hsplit] at hw
+  obtain ⟨p, _, hpp, hpq, hsum⟩ := hasWitness_spec hw
+  exact ⟨p, n - p, hpp, hpq, hsum⟩
+
+/-- The same statement, with the additional information that the smaller prime
+can be taken below the search bound `B`. -/
+theorem goldbach_of_check_with_bound {N B : Nat} (h : checkRange N B = true) :
+    ∀ n : Nat, n ≤ N → IsEven n → 4 ≤ n →
+      ∃ p q : Nat, IsPrime p ∧ IsPrime q ∧ p + q = n ∧ p < B := by
+  intro n hn he h4
+  have hfuel : n / 2 - 2 < N / 2 := by omega
+  have hw : hasWitness (2 * ((2 : Nat) + (n / 2 - 2))) B = true :=
+    checkFuel_spec B (N / 2) 2 (n / 2 - 2) hfuel h
+  have hsplit : 2 * ((2 : Nat) + (n / 2 - 2)) = n := by omega
+  rw [hsplit] at hw
+  obtain ⟨p, hpB, hpp, hpq, hsum⟩ := hasWitness_spec hw
+  exact ⟨p, n - p, hpp, hpq, hsum, hpB⟩
+
+end Goldbach
