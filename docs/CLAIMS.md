@@ -62,6 +62,8 @@
 | Thm 4.1 | GRH ⇒ 例外集 $E(X)\ll_\varepsilon X^{1/2+\varepsilon}$（Goldston: $X^{1/2}\log X$） | **CITED** |
 | Prop 4.2 | $E(X)\ll X^\theta$（θ<1）不排除例外集无穷 ⇒ GRH 不推出 CBG | **PROVED**（初等反例构造） |
 | Thm 4.3 | GRH ⇒ 两素数 + ≤ 7 个 2 的幂；无条件 ≤ 8 | **CITED**（Linnik；Pintz–Ruzsa、Heath-Brown–Puchta） |
+| Prop 5.1 | **上界筛**：存在绝对常数 $C$ 使 $r(n)\le C\,\mathfrak{S}(n)\,n/\log^2 n\,(1+O(\log\log n/\log n))$ | **CITED**（Selberg 线性筛，Halberstam–Richert / Iwaniec；论文只给证明梗概，常数不显式） |
+| Remark 5.2 | 缺的是**下界**而不是主项：无条件 $r(n)\ge c\,\mathfrak{S}(n)n/\log^2 n$ 对正比例偶数成立已是重大定理；奇偶障碍使筛法连 $r(n)\ge1$ 都拿不到 | **PROVED**（由 5.1 与 Wall 1 推出的解读） |
 | Prop 4.5 | Ramaré–Saouter 型归约：有限二元验证 + 区间 [n−N, n−4] 内有素数 ⇒ 三元 | **PROVED**（并已形式化，见 `Goldbach/Assembly.lean`） |
 
 ## 5. Lean 形式化状态

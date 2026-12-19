@@ -791,6 +791,42 @@ value theorem ($L^3$ input).  There is no binary analogue.
 \item \textbf{No algebraic rigidity.}  Unlike Fermat's Last Theorem, the additive
 problem carries no modular representation whose deformation theory could be
 attacked; all known structure is statistical.
+
+Wall 1 can be stated quantitatively, and it is worth doing so, because among the
+four walls it is the only one that is a theorem rather than an impression.
+
+\begin{proposition}[upper bound sieve: the right order, from one side]\label{prop:sieve}
+There is an absolute constant $C$ such that for every even $n\ge4$,
+\[
+r(n)\ \le\ C\,\mathfrak{S}(n)\,\frac{n}{\log^2 n}
+\Bigl(1+O\Bigl(\frac{\log\log n}{\log n}\Bigr)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}[Sketch]
+Sieve the set $\mathcal A=\{n-p:\ p\le n\}$ by the primes up to $\sqrt n$ with a
+Selberg (linear) upper-bound weight, so that only integers with no prime factor
+$\le\sqrt n$ survive; these are primes or $P_2$'s.  The sieve has dimension $1$
+and sieving limit $s=\log n/\log\sqrt n=2$, where the linear sieve's upper bound
+is $F(s)=2e^{\gamma}s^{-1}$; multiplying the main term
+$\mathfrak{S}(n)n/(2\log^2 n)$ by $4e^{\gamma}$ and absorbing constants into $C$
+gives the claim.  See Halberstam--Richert or Iwaniec, \emph{Sieve Methods}, for
+the linear sieve and its $\Omega_2$ ceiling.
+\end{proof}
+
+\begin{remark}[what is missing is a lower bound, not a main term]\label{rem:one-sided}
+Proposition~\ref{prop:sieve} shows that the singular series is \emph{provably}
+the right order of magnitude from above.  An unconditional lower bound
+$r(n)\ge c\,\mathfrak{S}(n)n/\log^2 n$ holding for a positive proportion of even
+$n$ would already be a major theorem (stronger than anything known about twin
+primes), and no method produces even $r(n)\ge1$.  So the gap between
+Proposition~\ref{prop:sieve} and the conjecture is not a gap in the \emph{size}
+of the main term --- that is nailed down, from above --- but a gap in the
+\emph{sign} of the error term, which is exactly what the parity obstruction of
+Wall~1 denies to sieves: a weight that sees ``$n-p$ is prime'' with the correct
+local densities also sees integers with an even number of prime factors, and
+$\Omega_2$ is as invisible to such a weight as it is to the naked eye.
+\end{remark}
 \end{enumerate}
 
 \section*{Appendix A: numerical tables (reproducible)}
@@ -803,15 +839,18 @@ statement & range verified & method & trust \\
 \midrule
 CBG & all even $n\le10^{10}$ & segmented sieve, pointwise search & evidence \\
 CBG & all even $n\le2\times10^{8}$ & translated prime sets (independent) & evidence \\
-CBG & all even $n\le2000$ & Lean kernel \texttt{by decide} & proof \\
-CBG & all even $n\le10^{5}$ & Lean kernel \texttt{by decide} & proof \\
+CBG & all even $n\le2000$ & Lean kernel \texttt{by decide} & pending$^\dagger$ \\
+CBG & all even $n\le10^{5}$ & Lean kernel \texttt{by decide} & pending$^\dagger$ \\
 Bertrand $B$ & all $m\le5\times10^{9}$ & segmented sieve & evidence \\
-Bertrand $B$ & all $m\le10^{4}$ & Lean kernel \texttt{by decide} & proof \\
+Bertrand $B$ & all $m\le10^{4}$ & Lean kernel \texttt{by decide} & pending$^\dagger$ \\
 \bottomrule
 \end{tabular}
 \caption{The verification ladder of \texttt{v1}.  ``Evidence'' means an
-unformalised computation; ``proof'' means a theorem whose only trusted base is
-the Lean kernel.}
+unformalised computation which anyone can rerun; ``pending'' marks a Lean
+development that has been \emph{written but not yet run through the kernel}
+(no Lean toolchain has yet been available on this machine), so those three
+rows are not theorems yet.  Once \texttt{lake build} succeeds they become
+theorems whose only trusted base is the Lean kernel.}
 \end{table}
 
 \begin{table}[h]
