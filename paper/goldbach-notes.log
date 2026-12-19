@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 15:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.1)  19 DEC 2026 15:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -606,27 +606,17 @@ $\T1/cmr/m/it/10.95 (-20) ,
 LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-09>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `goldbach-notes.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `goldbach-notes.out':
-(rerunfilecheck)             Before: C190C2E5F4455514D952D6536EFD3107;1669
-(rerunfilecheck)             After:  CF4CD18D46C0E7460EC6D3C14ECE5D3E;2099.
+Package rerunfilecheck Info: File `goldbach-notes.out' has not changed.
+(rerunfilecheck)             Checksum: CF4CD18D46C0E7460EC6D3C14ECE5D3E;2099.
  ) 
 Here is how much of TeX's memory you used:
- 13576 strings out of 473253
- 210374 string characters out of 5722051
- 658372 words of memory out of 5000000
- 36335 multiletter control sequences out of 15000+600000
- 588381 words of font info for 202 fonts, out of 8000000 for 9000
+ 13575 strings out of 473253
+ 210360 string characters out of 5722051
+ 657416 words of memory out of 5000000
+ 36336 multiletter control sequences out of 15000+600000
+ 588292 words of font info for 201 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1011b,681s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1011b,675s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><d:/tex
 live/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/texlive/2024
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><d:/texlive/2024/texmf-di
@@ -652,10 +642,10 @@ m1728.pfb><d:/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb>
 <d:/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb><d:/texliv
 e/2024/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb><d:/texlive/2024/tex
 mf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on goldbach-notes.pdf (7 pages, 464092 bytes).
+Output written on goldbach-notes.pdf (7 pages, 465901 bytes).
 PDF statistics:
- 283 PDF objects out of 1000 (max. 8388607)
- 215 compressed objects within 3 object streams
+ 289 PDF objects out of 1000 (max. 8388607)
+ 221 compressed objects within 3 object streams
  52 named destinations out of 1000 (max. 500000)
- 50225 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 50233 words of extra memory for PDF output out of 51595 (max. 10000000)
 

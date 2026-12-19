@@ -121,6 +121,30 @@ int main(int argc, char **argv) {
                 fflush(stdout);
             }
         }
+    } else if (strcmp(argv[1], "sumr") == 0) {
+        /* A(X) = 1 + #{(p,q) ordered, p,q odd primes, p+q <= X}: prefix-count method */
+        uint64_t M = N >> 1;
+        uint32_t *pref = (uint32_t *)calloc(M + 2, sizeof(uint32_t));
+        if (!pref) { fprintf(stderr, "sumr: out of memory, use N <= 1e8\n"); return 2; }
+        uint64_t c = 0;
+        for (uint64_t i = 1; i <= M; i++) {
+            if (isprime_odd(i)) c++;
+            pref[i] = (uint32_t)c;   /* odd primes <= 2i+1 */
+        }
+        printf("X,A,A_log2_over_X2\n");
+        for (uint64_t x = 100; x <= N; x *= 10) {
+            unsigned long long total = 1;   /* n = 4 = 2+2 */
+            for (uint64_t p = 3; p + 3 <= x; p += 2) {
+                if (!isprime_odd(p >> 1)) continue;
+                uint64_t lim = x - p;              /* q <= lim */
+                if (lim < 3) continue;
+                total += pref[(lim - 1) >> 1];
+            }
+            double lx = log((double)x);
+            printf("%llu,%llu,%.6f\n", (unsigned long long)x, total,
+                   (double)total * lx * lx / ((double)x * (double)x));
+        }
+        free(pref);
     } else if (strcmp(argv[1], "comet") == 0) {
         printf("n,r,hl\n");
         for (uint64_t n = 4; n <= N; n += 2) {
