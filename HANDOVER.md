@@ -49,3 +49,17 @@
 
 - 是否值得在 toolchain 到位后再追加 `native_decide` 层（需要 C 编译器 + clang，Windows 上不一定可用）——目前设计上刻意不用。
 - Bertrand 的完整形式化（Erdős 证明）是否作为下一阶段目标（需要素数唯一分解基础设施，估计 500–1500 行）。
+
+## 2026-12-19 16:30 更新：论文定稿 + 命题台账
+
+- `paper/goldbach-notes.tex/.pdf`（11 页）已修好**有序/无序约定**：全文 `r(n)` 统一为无序
+  （`p ≤ q`），`(HL)` 与 Prop 3.1–3.9 的 `𝔖(n)n/(2ln²n)` 因此自洽；`Thm 3.4` 的
+  `A(X)=1+#{p≤q odd, p+q≤X}`，其序 `≍ X²/log²X` 不变，模型常数为**无序 1/4 / 有序 1/2**
+  （Remark 3.5 两串数分别趋向这两个常数）。`docs/goldbach-notes.pdf` 已同步。
+- 新增 **`docs/CLAIMS.md`：命题台账**。逐条登记论文里每个编号陈述的状态
+  （PROVED / CITED / HEURISTIC / NUMERICAL / OPEN）与每个 Lean 定理的编译状态。
+  **规矩**：`lake build` 成功之前，Lean 一栏一律 UNCOMPILED，对外不许写"已形式化"。
+  新写任何段落前先来这里核对措辞。
+- 工具链：v2 的 `aria2` 正在下 `D:\lean2-dl\lean4371.zip`（16:22 时 991 MB / ~1 GB，
+  接近完成）。**不要另起下载器**。落地后由用户清 `D:\lean` 并把 zip 放到 `D:\lean\`
+  根目录，我们再释放；届时 elan（2.6 MB）需重装到新的 `ELAN_HOME`。
