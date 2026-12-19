@@ -163,6 +163,20 @@ theorem conjecture_imp_atMostThree (h : Conjecture) (n : Nat) (hn : 2 ≤ n) :
         obtain ⟨p, q, hp, hq, hsum⟩ := h (n - 3) he h4
         exact ⟨[3, p, q], by simp [isPrime_three, hp, hq], by simp, by omega⟩
 
+/-- **The gap between three summands and two.**  A Goldbach partition of an even
+`n` is the same thing as a ternary representation of `n + 3` in which one
+summand is `3`.  Since the ternary conjecture is a theorem (Vinogradov 1937,
+Helfgott 2013), this isolates the whole difficulty of the binary conjecture: it
+is the *one-constraint slice* of a statement whose total count is already
+known to be large. -/
+theorem isGoldbach_iff_constrained_ternary (n : Nat) :
+    IsGoldbach n ↔ ∃ p q : Nat, IsPrime p ∧ IsPrime q ∧ p + q + 3 = n + 3 := by
+  constructor
+  · rintro ⟨p, q, hp, hq, hsum⟩
+    exact ⟨p, q, hp, hq, by omega⟩
+  · rintro ⟨p, q, hp, hq, hsum⟩
+    exact ⟨p, q, hp, hq, by omega⟩
+
 /-! ## Minimal counterexamples -/
 
 /-- If Goldbach fails, there is a least counterexample: every smaller even number

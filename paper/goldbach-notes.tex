@@ -104,6 +104,38 @@ TBG together with the two extra cases $n=4,6$, and TBG is a theorem
 difficulty of CBG is invisible in the ternary formulation.
 \end{remark}
 
+\subsection{The gap between three summands and two, in one line}\label{sec:forcing}
+
+Since the ternary conjecture is a theorem, it is natural to ask what exactly
+separates it from the binary one.  The following trivial-but-sharp
+reformulation answers that.
+
+\begin{proposition}\label{prop:forcing}
+For even $n\ge4$, the following are equivalent:
+\begin{enumerate}
+\item[(i)] $n=p+q$ for primes $p,q$;
+\item[(ii)] the equation $p+q+r=n+3$ has a solution in primes with $r=3$.
+\end{enumerate}
+Consequently CBG is equivalent to: \emph{every sufficiently large odd $m$ has a
+ternary representation in which one summand is $3$}.
+\end{proposition}
+
+\begin{proof}
+(i)$\Rightarrow$(ii): $n+3=3+p+q$.  (ii)$\Rightarrow$(i): $n=p+q$.
+\end{proof}
+
+\begin{remark}[why this is the sharp formulation]
+Helfgott's proof of the ternary conjecture yields an asymptotic formula for the
+\emph{total} number $R_3(m)=\#\{(p,q,r):p+q+r=m\}$, of size
+$\asymp m^2\log^{-3}m$.  Nothing in that argument controls how the
+representations are distributed among the summands; Proposition~\ref{prop:forcing}
+says that controlling just the slice $r=3$ is \emph{exactly} the binary
+conjecture.  Equivalently: a proof of CBG is a statement of \emph{uniformity in
+the constraint}, not of existence --- and it is precisely this uniformity that
+the parity barrier denies to sieve methods and that the minor-arc analysis of
+the circle method fails to deliver in two variables.
+\end{remark}
+
 \section{Bertrand's postulate forces $O(\log n)$ summands}\label{sec:log}
 
 \begin{definition}
