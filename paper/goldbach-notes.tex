@@ -268,6 +268,17 @@ $B=1+\frac{(-1)^k}{(p-1)^{k-1}}$,
 \]
 \end{proof}
 
+\begin{remark}[what exactly is being averaged]\label{rem:normalisation}
+Write $\mathfrak{S}^{\mathrm{odd}}_k(n):=\prod_{p>2}\alpha_p(n)$, the odd-prime
+local-density product.  For $k=2$ it is exactly half the classical singular
+series, $\mathfrak{S}_2(n)=2\,\mathfrak{S}^{\mathrm{odd}}_2(n)$ for even $n$,
+the factor $2$ being the local density at $p=2$ (both summands must be odd).
+For $k\ge3$ we use $\mathfrak{S}^{\mathrm{odd}}_k$ only as a \emph{local}
+object: the absolute normalisation of the $k$-summand main term is not needed
+for anything below, and we deliberately make no claim about it.  What the next
+statements assert is a statement about the local densities alone.
+\end{remark}
+
 \begin{theorem}[the mean is $k$-independent]\label{thm:k-indep}
 For every $k\ge2$, the average over $n$ of
 $\mathfrak{S}_k(n)\big/\prod_{p>2}\alpha_p(n\not\equiv0)$ is exactly $1$: the
@@ -1030,6 +1041,40 @@ of the main term --- that is nailed down, from above --- but a gap in the
 Wall~1 denies to sieves: a weight that sees ``$n-p$ is prime'' with the correct
 local densities also sees integers with an even number of prime factors, and
 $\Omega_2$ is as invisible to such a weight as it is to the naked eye.
+\end{remark}
+
+Wall~1 is sharp in a second, quantitative sense: \emph{$L^2$ information is
+free, $L^\infty$ information is not}.  The next proposition makes that precise,
+and it costs two lines on top of Proposition~\ref{prop:sieve}.
+
+\begin{proposition}[the second moment of the representation function]\label{prop:l2}
+Let $R(n)=\#\{(p,q):\ p+q=n\}$ be the ordered count.  Then for $X\ge4$,
+\[
+\sum_{\substack{4\le n\le X\ 2\mid n}}R(n)^2\ \ll\ \frac{X^3}{\log^4X},
+\]
+and consequently the number of even $n\le X$ with $R(n)\ge1$ is $\gg X$.
+\end{proposition}
+
+\begin{proof}
+$\sum_nR(n)^2$ counts the quadruples $(p,q,p',q')$ of primes $\le X$ with
+$p+q=p'+q'$.  With $d=p-p'$ and
+$N(d)=\#\{p'\le X:\ p',\,p'+d\ \text{prime}\}$ it equals
+$\sum_dN(d)^2\le\bigl(\max_dN(d)\bigr)\sum_dN(d)$, and
+$\sum_dN(d)=\#\{(p,p')\}=\pi(X)^2\ll X^2/\log^2X$.  Applying
+Proposition~\ref{prop:sieve} to the pair $(p',p'+d)$ --- the upper-bound sieve
+with its twin-type local densities, uniformly in $d$ --- gives
+$\max_dN(d)\ll X/\log^2X$.  Hence $\sum_nR(n)^2\ll X^3/\log^4X$, and
+Cauchy--Schwarz on $\sum_{n:\,R(n)\ge1}R(n)$ together with
+$\sum_nR(n)\asymp X^2/\log^2X$ (Theorem~\ref{thm:avg}) yields
+$\#\{n:\ R(n)\ge1\}\ge\bigl(\sum_nR(n)\bigr)^2/\sum_nR(n)^2\gg X$.
+\end{proof}
+
+\begin{remark}
+The bound has exactly the size a singular-series model with \emph{bounded}
+relative fluctuation predicts, so in $L^2$ the representation function is of the
+model size on average; this is the strongest unconditional statement of the kind
+available, and it is still an average.  Pointwise, Proposition~\ref{prop:sieve}
+and the parity obstruction leave ``$R(n)\ge1$'' open, which is the conjecture.
 \end{remark}
 \end{enumerate}
 
