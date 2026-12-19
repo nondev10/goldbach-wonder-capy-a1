@@ -44,8 +44,11 @@ theorem existsFrom_complete (lo k : Nat) (f : Nat → Bool)
     · subst hlo
       simp [existsFrom, h3]
     · have hi : lo + 1 ≤ i := by omega
-      have := ih (lo + 1) ⟨hi, by omega, h3⟩
-      simp [existsFrom, this]
+      have hk : i < (lo + 1) + n := by omega
+      have hres : existsFrom (lo + 1) n f = true := ih (lo + 1) hi hk
+      show (f lo || existsFrom (lo + 1) n f) = true
+      rw [hres]
+      simp
 
 /-- Characterisation of the search primitive. -/
 theorem existsFrom_iff (lo k : Nat) (f : Nat → Bool) :

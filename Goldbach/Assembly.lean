@@ -99,7 +99,7 @@ theorem ternary_of_binary_finite_and_intervals {N M : Nat}
   obtain ⟨q, r, hq, hr, hqr⟩ := hBinary (n - p) hmN hm4 hm_even
   exact ⟨p, q, r, hp, hq, hr, by omega⟩
 
-/-- The verified ranges of `Goldbach/Verify.lean` supply the finite half of/-- The verified ranges of `Goldbach/Verify.lean` supply the finite half of
+/-- The verified ranges of `Goldbach/Verify.lean` supply the finite half of
 `conjecture_of_large_and_finite` whenever the threshold sits above them. -/
 theorem finite_part_of_check {N B M : Nat} (h : checkRange N B = true) (hNM : N ≤ M) :
     ∀ n : Nat, n < M → IsEven n → 4 ≤ n → IsGoldbach n := by

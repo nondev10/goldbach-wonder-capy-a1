@@ -19,6 +19,9 @@ Axiom audit for every theorem in this file:
 must print only `propext`, `Classical.choice`, `Quot.sound` (or nothing).
 -/
 
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
 namespace Goldbach
 
 /-- The checker succeeds up to `2000` with prime bound `200`. -/

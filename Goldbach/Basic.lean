@@ -41,7 +41,9 @@ def TernaryConjecture : Prop := ∀ n : Nat, 7 ≤ n → n % 2 = 1 → IsThreePr
 theorem isPrime_iff {p : Nat} :
     IsPrime p ↔ 2 ≤ p ∧ ∀ m : Nat, 2 ≤ m → m ∣ p → p ≤ m := by
   constructor
-  · rintro ⟨h2, h⟩ m hm2 hdvd
+  · rintro ⟨h2, h⟩
+    refine ⟨h2, ?_⟩
+    intro m hm2 hdvd
     rcases h m hdvd with h1 | hp
     · omega
     · omega
@@ -50,37 +52,48 @@ theorem isPrime_iff {p : Nat} :
     intro m hdvd
     by_cases hm2 : 2 ≤ m
     · have hmle : m ≤ p := Nat.le_of_dvd (by omega) hdvd
-      have := h m hm2 hdvd
+      have hmp := h m hm2 hdvd
       omega
-    · omega
+    · have hm1 : m ≤ 1 := by omega
+      have hm0 : m ≠ 0 := by
+        intro h0
+        subst h0
+        have := Nat.eq_zero_of_zero_dvd hdvd
+        omega
+      exact Or.inl (by omega)
 
-theorem isPrime_two : IsPrime 2 := by
-  rw [isPrime_iff]
-  refine ⟨by decide, ?_⟩
-  intro m hm2 hdvd
-  have := Nat.le_of_dvd (by decide) hdvd
-  omega
+/-- A bounded primality certificate.  It suffices to rule out proper divisors
+`m` with `2 ≤ m < p`; since that condition is checked by `decide` over the finite
+range `[0, p]`, every *concrete* prime below is certified by `decide` alone, with
+nothing beyond Lean's core. -/
+theorem isPrime_of_noSmallDivisor {p : Nat} (h2 : 2 ≤ p)
+    (h : (List.range (p + 1)).all
+          (fun m => !decide (2 ≤ m ∧ m < p ∧ p % m = 0)) = true) : IsPrime p := by
+  refine ⟨h2, ?_⟩
+  intro m hdvd
+  have hp0 : 0 < p := by omega
+  have hle : m ≤ p := Nat.le_of_dvd hp0 hdvd
+  have hmem : m ∈ List.range (p + 1) := List.mem_range.2 (by omega)
+  have hd : m < 2 ∨ p ≤ m ∨ ¬ p % m = 0 := by
+    simpa using (List.all_eq_true.1 h) m hmem
+  rcases hd with h1 | h2' | h3
+  · have hm0 : m ≠ 0 := by
+      intro h0
+      subst h0
+      have := Nat.eq_zero_of_zero_dvd hdvd
+      omega
+    exact Or.inl (by omega)
+  · exact Or.inr (by omega)
+  · exact absurd (Nat.mod_eq_zero_of_dvd hdvd) h3
 
-theorem isPrime_three : IsPrime 3 := by
-  rw [isPrime_iff]
-  refine ⟨by decide, ?_⟩
-  intro m hm2 hdvd
-  have := Nat.le_of_dvd (by decide) hdvd
-  omega
+theorem isPrime_two : IsPrime 2 := isPrime_of_noSmallDivisor (by decide) (by decide)
 
-theorem isPrime_five : IsPrime 5 := by
-  rw [isPrime_iff]
-  refine ⟨by decide, ?_⟩
-  intro m hm2 hdvd
-  have := Nat.le_of_dvd (by decide) hdvd
-  omega
+theorem isPrime_three : IsPrime 3 := isPrime_of_noSmallDivisor (by decide) (by decide)
 
-theorem isPrime_seven : IsPrime 7 := by
-  rw [isPrime_iff]
-  refine ⟨by decide, ?_⟩
-  intro m hm2 hdvd
-  have := Nat.le_of_dvd (by decide) hdvd
-  omega
+theorem isPrime_five : IsPrime 5 := isPrime_of_noSmallDivisor (by decide) (by decide)
+
+theorem isPrime_seven : IsPrime 7 := isPrime_of_noSmallDivisor (by decide) (by decide)
+
 
 /-- A prime is at least `2`. -/
 theorem IsPrime.two_le {p : Nat} (h : IsPrime p) : 2 ≤ p := h.1
@@ -126,9 +139,9 @@ theorem conjecture_iff_two_mul :
     have he : IsEven (2 * m) := by show (2 * m) % 2 = 0; omega
     exact h (2 * m) he (by omega)
   · intro h n hn h4
-    have hn' : n = 2 * (n / 2) := by omega
-    rw [hn']
-    exact h (n / 2) (by omega)
+    have hn2 : n % 2 = 0 := hn
+    obtain ⟨k, rfl⟩ : ∃ k, n = 2 * k := ⟨n / 2, by omega⟩
+    exact h k (by omega)
 
 /-- **Binary Goldbach implies ternary Goldbach**: `n` odd, `n ≥ 7`, so `n - 3` is even
 and at least `4`, and `n = 3 + p + q`. -/
@@ -152,8 +165,20 @@ theorem conjecture_imp_atMostThree (h : Conjecture) (n : Nat) (hn : 2 ≤ n) :
       exact ⟨[3], by simp [isPrime_three], by simp, by simp⟩
   · by_cases heven : IsEven n
     · obtain ⟨p, q, hp, hq, hsum⟩ := h n heven hge
-      exact ⟨[p, q], by simp [hp, hq, hsum], by simp, by omega⟩
-    · have hodd : n % 2 = 1 := by omega
+      have hmem : ∀ r ∈ ([p, q] : List Nat), IsPrime r := by
+        intro r hr
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+        rcases hr with rfl | rfl
+        · exact hp
+        · exact hq
+      have hsum' : ([p, q] : List Nat).sum = n := by
+        show p + (q + 0) = n
+        omega
+      exact ⟨[p, q], hmem, by simp, hsum'⟩
+    · have hodd : n % 2 = 1 := by
+        have hne : n % 2 ≠ 0 := heven
+        have := Nat.mod_lt n (by decide : 0 < 2)
+        omega
       rcases Nat.lt_or_ge n 6 with h5 | h7
       · have : n = 5 := by omega
         subst this
@@ -161,7 +186,17 @@ theorem conjecture_imp_atMostThree (h : Conjecture) (n : Nat) (hn : 2 ≤ n) :
       · have he : IsEven (n - 3) := by show (n - 3) % 2 = 0; omega
         have h4 : 4 ≤ n - 3 := by omega
         obtain ⟨p, q, hp, hq, hsum⟩ := h (n - 3) he h4
-        exact ⟨[3, p, q], by simp [isPrime_three, hp, hq], by simp, by omega⟩
+        have hmem : ∀ r ∈ ([3, p, q] : List Nat), IsPrime r := by
+          intro r hr
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+          rcases hr with rfl | rfl | rfl
+          · exact isPrime_three
+          · exact hp
+          · exact hq
+        have hsum' : ([3, p, q] : List Nat).sum = n := by
+          show 3 + (p + (q + 0)) = n
+          omega
+        exact ⟨[3, p, q], hmem, by simp, hsum'⟩
 
 /-- **The gap between three summands and two.**  A Goldbach partition of an even
 `n` is the same thing as a ternary representation of `n + 3` in which one
@@ -179,22 +214,53 @@ theorem isGoldbach_iff_constrained_ternary (n : Nat) :
 
 /-! ## Minimal counterexamples -/
 
+/-- Well-ordering of `Nat`, in the form needed below: a non-empty set of
+naturals has a least element.  `Nat.find` belongs to Mathlib, which this
+development deliberately does not use, so the argument is spelled out by
+induction on a bound. -/
+theorem exists_minimal {P : Nat → Prop} (hex : ∃ n, P n) :
+    ∃ n, P n ∧ ∀ m, m < n → ¬ P m := by
+  obtain ⟨N, hN⟩ := hex
+  suffices H : ∀ N, (∃ k, k ≤ N ∧ P k) → ∃ k, P k ∧ ∀ m, m < k → ¬ P m by
+    exact H N ⟨N, Nat.le.refl, hN⟩
+  intro N
+  induction N with
+  | zero =>
+      rintro ⟨k, hk, hP⟩
+      exact ⟨k, hP, by intro m hm; omega⟩
+  | succ N ih =>
+      rintro ⟨k, hk, hP⟩
+      rcases Nat.lt_or_ge k (N + 1) with hlt | hge
+      · exact ih ⟨k, by omega, hP⟩
+      · have hkE : k = N + 1 := by omega
+        subst hkE
+        by_cases hex2 : ∃ j, j ≤ N ∧ P j
+        · obtain ⟨j, hj, hPj⟩ := hex2
+          exact ih ⟨j, hj, hPj⟩
+        · refine ⟨N + 1, hP, ?_⟩
+          intro m hm hPm
+          exact hex2 ⟨m, by omega, hPm⟩
+
 /-- If Goldbach fails, there is a least counterexample: every smaller even number
-is a sum of two primes.  This is the starting point of every inductive
-(and every computational) attack on the problem. -/
+is a sum of two primes.  This is the starting point of every inductive (and
+every computational) attack on the problem. -/
 theorem exists_min_counterexample (h : ¬ Conjecture) :
     ∃ n : Nat, IsEven n ∧ 4 ≤ n ∧ ¬ IsGoldbach n ∧
       ∀ m : Nat, m < n → IsEven m → 4 ≤ m → IsGoldbach m := by
   classical
-  unfold Conjecture at h
-  push_neg at h
-  obtain ⟨n₀, h0e, h04, h0bad⟩ := h
-  obtain ⟨n₁, ⟨hn₁e, hn₁4, hn₁bad⟩⟩ :
-      ∃ n₁, (IsEven n₁ ∧ 4 ≤ n₁) ∧ ¬ IsGoldbach n₁ := ⟨n₀, ⟨h0e, h04⟩, h0bad⟩
-  let P : Nat → Prop := fun n => IsEven n ∧ 4 ≤ n ∧ ¬ IsGoldbach n
-  have hex : ∃ n, P n := ⟨n₁, hn₁e, hn₁4, hn₁bad⟩
-  have hP := Nat.find_spec hex
-  exact ⟨Nat.find hex, hP.1, hP.2.1, hP.2.2, fun m hmn hme hm4 hmg =>
-    Nat.find_min hex hmn ⟨hme, hm4, hmg⟩⟩
+  have hex : ∃ n, IsEven n ∧ 4 ≤ n ∧ ¬ IsGoldbach n := by
+    apply Classical.byContradiction
+    intro hcon
+    apply h
+    intro n he h4
+    apply Classical.byContradiction
+    intro hbad
+    exact hcon ⟨n, he, h4, hbad⟩
+  obtain ⟨n, hn, hmin⟩ := exists_minimal hex
+  refine ⟨n, hn.1, hn.2.1, hn.2.2, ?_⟩
+  intro m hmn hme hm4
+  apply Classical.byContradiction
+  intro hmg
+  exact hmin m hmn ⟨hme, hm4, hmg⟩
 
 end Goldbach
