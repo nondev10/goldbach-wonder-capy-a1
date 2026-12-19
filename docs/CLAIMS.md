@@ -45,7 +45,7 @@ m odd}_k(n))^t=\prod_{p>2}[(1-\frac1p)a_p^t+\frac1pb_p^t]$，故 $M_k(1)=1$ 对�
 m odd}_k$ 的标准差 $0.355(k=2),\,0.194(k=3),\,0.086(k=4),\,0.045(k=5),\,0.022(k=6)$——二元是唯一有宽分布的成员 | **PROVED** + **NUMERICAL**（`scripts/moments.py`） |
 | Thm 2.9 | **二分定理**：$k\ge3$ 时 $\prod_{p>2}(1-\frac1{(p-1)^{k-1}})\le\mathfrak{S}^{
 m odd}_k(n)\le\prod_{p>2}(1+\frac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.6601618,\,1.1504808]$）；$k=2$ 时由 $2\prod_{p\le y}p\le X$ 的 $y(X)$ 给出 $\mathfrak{S}_2\sim3.5621448\log\log X$（无界） | **PROVED** |
-| Thm 2.7 的证明 | 已修：原来的"独立局部因子乘积=平均乘积"是启发式。正确论证是乘性函数均值恒等式 $\frac1X\sum_n\prod_{p\mid n}c_p	o\prod_p(1+\frac{c_p-1}{p})$（因为 $c_p$ 在每个素数幂上取同值），再乘 $\prod a_p$ 得 $\prod_p[(1-\frac1p)a_p+\frac1pb_p]=1$。数值：$\prod a_p\cdot\prod(1+\frac{c_p-1}{p})=1.000000000$（$k=2,3,4,5$） | **PROVED**（含更正记录） |
+| Thm 2.7 的证明 | 已修：原来的"独立局部因子乘积=平均乘积"是启发式。正确论证是乘性函数均值恒等式 $\frac1X\sum_n\prod_{p\mid n}c_p\to\prod_p(1+\frac{c_p-1}{p})$（因为 $c_p$ 在每个素数幂上取同值），再乘 $\prod a_p$ 得 $\prod_p[(1-\frac1p)a_p+\frac1pb_p]=1$。数值：$\prod a_p\cdot\prod(1+\frac{c_p-1}{p})=1.000000000$（$k=2,3,4,5$） | **PROVED**（含更正记录） |
 | Thm 2.9 | 设间隙 ≤ C y^θ（BHP 可取 θ=0.525），则加数个数 ≤ 1.08 log₂log₂ n + O(1) | **PROVED** |
 | Prop 2.10 | "素间隙不是障碍"：把间隙压到最优也到不了 2 个加数 | **PROVED** |
 | Remark 2.11 | 贪心长度实测：n ≤ 10⁸ 时 ≤ 5，分布 {2: 11 522 909, 3: 62 246 012, 4: 26 228 543, 5: 2 533}，首个需 5 个的是 n = 1 357 325 | **NUMERICAL**（`scripts/goldbach_verify.c` mode `records`） |
@@ -63,7 +63,7 @@ m odd}_k(n)\le\prod_{p>2}(1+\frac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.66016
 ho|\le x}\frac{x^{
 ho+1}}{
 ho(
-ho+1)}+O(x^{(2+4B)/3}(\log x)^2)$（Granville 2007；Bhowmik–Halupczok–Matsumoto–Suzuki (1.5)/Thm 2），$J(n)=\mathfrak S(n)n$；Granville 等价：$\sum(G-J)\ll x^{3/2+o(1)}\iff$ RH。⇒ 平均侧相对精度 $x^{-1/2+o(1)}$，与 Prop 5.7 的逐点需求 $O(1/x)$ 相距**恰好 $x^{1/2}$** | **CITED**（+ 本工作实测 $A\log^2X/X^2	o1/2$ 吻合） |
+ho+1)}+O(x^{(2+4B)/3}(\log x)^2)$（Granville 2007；Bhowmik–Halupczok–Matsumoto–Suzuki (1.5)/Thm 2），$J(n)=\mathfrak S(n)n$；Granville 等价：$\sum(G-J)\ll x^{3/2+o(1)}\iff$ RH。⇒ 平均侧相对精度 $x^{-1/2+o(1)}$，与 Prop 5.7 的逐点需求 $O(1/x)$ 相距**恰好 $x^{1/2}$** | **CITED**（+ 本工作实测 $A\log^2X/X^2\to1/2$ 吻合） |
 | Prop 3.6 | 二阶矩：$\mathbb{E}[\mathfrak{S}^2] = 4\Pi_2^2 D_f$，$\mathrm{sd}=0.7758$ | **PROVED** |
 | Remark 3.7 | 彗星图两支 = p=3 局部因子的两个值 | **PROVED**（由 3.1(iv)） |
 | Thm 3.9 | **精确 Laplace 变换**：$\lim_X\frac2X\sum_{2\mid n\le X}\mathfrak{S}(n)^t=(2\Pi_2)^t\prod_{p>2}\bigl(1+\frac{(p-1)^t-(p-2)^t}{p(p-2)^t}\bigr)$ 对任意实数 $t$ 成立；$M(1)=2$（即 Cor 3.2）、$M(2)=4.601923$、$M(3)=12.065891$ | **PROVED**（与 Prop 3.1(i) 同一套 $1*g$ 论证） |
@@ -85,7 +85,7 @@ ho+1)}+O(x^{(2+4B)/3}(\log x)^2)$（Granville 2007；Bhowmik–Halupczok–Matsu
 | Prop 5.1 | **上界筛**：存在绝对常数 $C$ 使 $r(n)\le C\,\mathfrak{S}(n)\,n/\log^2 n\,(1+O(\log\log n/\log n))$ | **CITED**（Selberg 线性筛，Halberstam–Richert / Iwaniec；论文只给证明梗概，常数不显式） |
 | Remark 5.2 | 缺的是**下界**而不是主项：无条件 $r(n)\ge c\,\mathfrak{S}(n)n/\log^2 n$ 对正比例偶数成立已是重大定理；奇偶障碍使筛法连 $r(n)\ge1$ 都拿不到 | **PROVED**（由 5.1 与 Wall 1 推出的解读） |
 | Thm 5.6 | **Huang–Li 条件定理**（CITED, arXiv:2005.03811 v2 Thm 1 / Cor 2）：若 $EH(N^{\theta}(\log N)^{2A+8})$ 与 $EH_\mu(N^{1-\theta})$ 同时成立，则 $\tilde r(N)\ge\mathfrak{S}(N)(1-\mathcal{A}(N))N+O(N(\log N)^{-A})$，$\mathcal{A}(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$；且 $\tilde r(N)\sim\mathfrak{S}(N)N\iff F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$。BV 给 $\theta=1/2$ ⇒ 缺的是 $EH_\mu$ 在水平 $>\frac12$ | **CITED** |
-| Remark 5.7 | **容错度**（本文算）：$\mathcal{A}(N)\le P=\prod_{p>2}(1-\frac1{p(p-1)})=0.7479116$ ⇒ 该路线保 $\ge25.21\%$ 主项；高度合数 $N=9\,699\,690$ 时 $\mathcal{A}=0.989473$（只剩 $1.05\%$），正性仍在 | **PROVED**（乘积单调性）+ **NUMERICAL** |
+| Remark 5.7 | **容错度**（本文算，方向已更正）：因 $p\mid N$ 时从乘积中去掉因子 $(1-\frac1{p(p-1)})<1$，故 $\mathcal{A}(N)\ge P=\prod_{p>2}(1-\frac1{p(p-1)})=0.7479116$，即该路线**最多**保住主项的 $1-P=25.21\%$（$N=2^a$ 取等），损失 $\ge74.79\%$；高度合数 $N=9\,699\,690$ 时 $\mathcal{A}=0.989473$（只剩 $1.05\%$）。正性仍在（$\mathcal{A}<1$），裕度随 $\mathfrak S(N)$ 增厚而变薄 | **PROVED**（乘积单调性）+ **NUMERICAL** |
 | Remark 5.8 | **缺失输入的直接测量**：$F(N)$ 精确到 $N=10^9$（$F=-145939.689$），$|F|/N=1.46\cdot10^{-4}$，$|F|/\sqrt N\in[0.07,4.62]$，与随机符号模型 $\sqrt{\ln N}=4.55$ 吻合 ⇒ **"真理性"不是障碍**，缺的是无条件的平方根抵消（与 A9 同一堵墙的两个面） | **NUMERICAL**（`scripts/parity_corr.c`，数据 `scripts/data/parity_corr_1e9.csv`） |
 | Remark 5.5 | **撤回旧充分条件**：$\sup_{\mathfrak m}|S|\ll n^{1/2}(\ln n)^{-3/2}$ 永不成立（次弧含 $q\in(Q,n^{1/2}]$ 的有理点，$|S(a/q)|\asymp n/q\ge n^{1/2}$；实测 $n=10^8$ 时 $|S(a/126)|=8.3\cdot10^{6}$ 而所需 $126.5$）⇒ 该蕴含空真；正确形状是等分布 $\sum_{q\le n^{1/2}}\max_a|\psi(n;q,a)-n/\varphi(q)|\ll n(\ln n)^{-A}$；缺口是**范围缺口** $((\ln n)^A$ vs $n^{1/2})$ 而非对数因子 | **PROVED**（否证）+ **NUMERICAL**（A12，`scripts/` 内联计算） |
 | Prop 5.7 | **聚合盲性元定理**：只用 (i) $r\ge0$、(ii) 聚合精度 $\varepsilon$、(iii) 逐点上界 $1+\eta$ 的论证，只能推出 $m(n_0)>\frac{\eta+\varepsilon}{1+\eta}M(X)$ 那些点的正性；本问题需 $\varepsilon\lesssim1/H$（整窗口 $2/X$），而 $\eta=\Theta(1)$ ⇒ 原理性差 $X$ 倍 | **PROVED**（初等） |

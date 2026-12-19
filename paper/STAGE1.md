@@ -334,8 +334,8 @@ $$\tilde r(N)\ \ge\ \mathfrak{S}(N)\bigl(1-\mathcal{A}(N)\bigr)N+O\Bigl(\frac{N}
 且 $\tilde r(N)\sim\mathfrak{S}(N)N\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$。
 BV 给 $\theta=\frac12$，故只要 $EH_\mu(N^{\theta'})$ 对某个 $\theta'>\frac12$ 成立，CBG 即成立。
 
-**Remark 6.2（容错度，PROVED + NUMERICAL）** $\mathcal{A}(N)\le P=\prod_{p>2}\bigl(1-\frac1{p(p-1)}\bigr)=0.7479116$，
-故该路线永远保住主项的 $\ge25.21\%$；对高度合数 $N$（如 $9\,699\,690$）$\mathcal{A}(N)=0.989473$，
+**Remark 6.2（容错度，PROVED + NUMERICAL）** 记 $P=\prod_{p>2}\bigl(1-\frac1{p(p-1)}\bigr)=0.7479116$。
+因 $p\mid N$ 时从乘积中删去因子 $(1-\frac1{p(p-1)})<1$，故 $\mathcal{A}(N)\ge P$，于是 $1-\mathcal{A}(N)\le1-P=25.21\%$：该路线**最多**保住主项的 $25.21\%$（$N=2^a$ 取等），损失 $\ge74.79\%$；对高度合数 $N$（如 $9\,699\,690$）$\mathcal{A}(N)=0.989473$，
 只剩 $1.05\%$——正性始终在，裕度随 $\mathfrak{S}(N)$ 增厚而变薄。
 
 ### 6.2 缺失输入是可测的
@@ -448,7 +448,7 @@ $\Lambda(n)\mu(N-n)$ 的平方根抵消**（Chowla 型）。
 **留下**：命题 3.1（拱项精确展开）与 §3.2 的两张表。
 
 ### A11 换一种形状的 parity 输入 ✅（文献定位 + 测量）
-**结果**：Huang–Li 的 $EH+EH_\mu$（$\theta+\theta'>1$）足以推出 CBG；容错度 $\ge25.21\%$；
+**结果**：Huang–Li 的 $EH+EH_\mu$（$\theta+\theta'>1$）足以推出 CBG；容错度（最多保住主项的 $25.21\%$）；
 缺失量 $F(N)$ 实测为 $\sqrt{N\ln N}$ 量级（§6.2）。
 
 ### A12 自查：A9 的假设不可满足 ❌（撤回 A9）

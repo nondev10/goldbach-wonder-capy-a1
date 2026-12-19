@@ -98,7 +98,7 @@ $$\sum_{m\le n}|R_3(m)|^2 \le \int_{\mathfrak m}|S(\alpha)|^4 d\alpha ,$$
 
 要点：
 - **指数在降、但永远差着 $X$ 的一个正幂**，而且常数多是 ineffective（"存在 $X_0$"）。把"除例外"收紧到"无例外"，历史上从未做到过。
-- 短区间：Linnik 型定理（"几乎所有 $x$ 附近的短区间内有 Goldbach 表示"）经 Kaczorowski–Perelli、Languasco–Perelli、Matomäki–Shao、Teräväinen 等推进，可到 $X^{	heta}$、$	heta$ 接近 $\sim 0.7$ 量级（条件于 GRH 更好），同样**不含最后一个例外**。
+- 短区间：Linnik 型定理（"几乎所有 $x$ 附近的短区间内有 Goldbach 表示"）经 Kaczorowski–Perelli、Languasco–Perelli、Matomäki–Shao、Teräväinen 等推进，可到 $X^{\theta}$、$\theta$ 接近 $\sim 0.7$ 量级（条件于 GRH 更好），同样**不含最后一个例外**。
 
 ## 5. 其他被尝试的跨领域路线（诚实评估）
 
