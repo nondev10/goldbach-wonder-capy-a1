@@ -163,16 +163,6 @@ theorem conjecture_imp_atMostThree (h : Conjecture) (n : Nat) (hn : 2 ≤ n) :
         obtain ⟨p, q, hp, hq, hsum⟩ := h (n - 3) he h4
         exact ⟨[3, p, q], by simp [isPrime_three, hp, hq], by simp, by omega⟩
 
-/-- Ternary Goldbach, together with the even numbers `4, 6`, gives ternary
-representability of every `n ≥ 4`. -/
-theorem ternary_of_conjecture_odd (h : TernaryConjecture) {n : Nat} (hn : 4 ≤ n)
-    (hodd : n % 2 = 1) : IsThreePrimes n := by
-  rcases Nat.lt_or_ge n 7 with hlt | hge
-  · have : n = 5 := by omega
-    subst this
-    exact ⟨2, 3, 2, isPrime_two, isPrime_three, isPrime_two, by decide⟩
-  · exact h n hge hodd
-
 /-! ## Minimal counterexamples -/
 
 /-- If Goldbach fails, there is a least counterexample: every smaller even number

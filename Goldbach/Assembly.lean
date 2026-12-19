@@ -1,0 +1,80 @@
+import Goldbach.Basic
+import Goldbach.Check
+import Goldbach.Decomp
+
+/-!
+# Assembling a proof: what exactly is missing
+
+This file formalises the *shape* of a hypothetical proof of Goldbach's
+conjecture, so that the remaining gap is a precisely stated `Prop` rather than
+prose.  Nothing here proves the conjecture; each theorem is a reduction that
+consumes a named hypothesis.
+
+The two classical assembly patterns are
+
+* **threshold + finite check**: a proof that all even `n ≥ N` are sums of two
+  primes, plus a verified finite range `n < N`, gives the conjecture;
+* **Chen + "no `P₂`-only representations"**: Chen's theorem gives
+  `n = p + m` with `m` prime or a product of two primes.  The parity barrier is
+  exactly the statement that the second alternative never occurs alone —
+  formalised below as `NoP2Only`.
+-/
+
+namespace Goldbach
+
+/-- `IsP2 m` : `m` is a prime, or a product of two primes (Chen's `P₂`). -/
+def IsP2 (m : Nat) : Prop := IsPrime m ∨ ∃ a b : Nat, IsPrime a ∧ IsPrime b ∧ a ≤ b ∧ a * b = m
+
+/-- **Chen's theorem (1+2)**, as a hypothesis: every sufficiently large even
+number is a prime plus a `P₂`.  Proved by Chen (1966/1973); not formalised here. -/
+def ChenTheorem : Prop := ∃ N₀ : Nat, ∀ n : Nat, N₀ ≤ n → IsEven n →
+  ∃ p m : Nat, IsPrime p ∧ IsP2 m ∧ p + m = n
+
+/-- **The parity barrier, isolated**: for large even `n`, a Chen representation
+with `m` a genuine product of two primes never occurs.  This is *not* known —
+it is exactly the obstruction that separates `1+2` from `1+1`. -/
+def NoP2Only : Prop := ∀ n : Nat, IsEven n → (∃ a b p : Nat,
+  IsPrime a ∧ IsPrime b ∧ IsPrime p ∧ a ≤ b ∧ p + a * b = n) → False
+
+/-- **Assembly 1 (threshold + finite check).**  A proof for all even `n ≥ N`
+together with a verified finite range `n < N` yields the conjecture.  This is
+the precise logical form of every known conditional result (e.g. under GRH with
+`N = 4 · 10^18`). -/
+theorem conjecture_of_large_and_finite (N : Nat)
+    (hlarge : ∀ n : Nat, N ≤ n → IsEven n → IsGoldbach n)
+    (hsmall : ∀ n : Nat, n < N → IsEven n → 4 ≤ n → IsGoldbach n) : Conjecture := by
+  intro n hn h4
+  rcases Nat.lt_or_ge n N with hlt | hge
+  · exact hsmall n hlt hn h4
+  · exact hlarge n hge hn
+
+/-- **Assembly 2 (Chen + no `P₂`-only representations).**  Given Chen's theorem
+and the failure of the `P₂` alternative for large even numbers, every even
+number above Chen's threshold is a sum of two primes. -/
+theorem goldbach_of_chen_and_noP2 (hC : ChenTheorem) (hP : NoP2Only) :
+    ∃ N₀ : Nat, ∀ n : Nat, N₀ ≤ n → IsEven n → IsGoldbach n := by
+  obtain ⟨N₀, hN⟩ := hC
+  refine ⟨N₀, ?_⟩
+  intro n hn hn_even
+  obtain ⟨p, m, hp, hm, hsum⟩ := hN n hn hn_even
+  rcases hm with hprime | ⟨a, b, ha, hb, hab, habm⟩
+  · exact ⟨p, m, hp, hprime, hsum⟩
+  · exfalso
+    exact hP n hn_even ⟨a, b, p, ha, hb, hp, hab, by omega⟩
+
+/-- Combining the two assemblies: Chen + no `P₂` + finite verification below
+Chen's threshold gives the full conjecture. -/
+theorem conjecture_of_chen_noP2_finite (hC : ChenTheorem) (hP : NoP2Only)
+    (hsmall : ∀ N₀ : Nat, (∀ n : Nat, N₀ ≤ n → IsEven n → IsGoldbach n) →
+      ∀ n : Nat, n < N₀ → IsEven n → 4 ≤ n → IsGoldbach n) : Conjecture := by
+  obtain ⟨N₀, hN⟩ := goldbach_of_chen_and_noP2 hC hP
+  exact conjecture_of_large_and_finite N₀ hN (hsmall N₀ hN)
+
+/-- The verified range supplies the finite half of Assembly 1 whenever the
+threshold is above the verified bound. -/
+theorem finite_part_of_check {N B M : Nat} (h : checkRange N B = true) (hNM : N ≤ M) :
+    ∀ n : Nat, n < M → IsEven n → 4 ≤ n → IsGoldbach n := by
+  intro n hnM he h4
+  exact goldbach_of_check h n (by omega) he h4
+
+end Goldbach

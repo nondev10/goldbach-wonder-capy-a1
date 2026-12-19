@@ -17,6 +17,7 @@ def hasProperDivisor (n : Nat) : Bool := existsFrom 2 (n - 2) (fun d => n % d ==
 /-- Boolean trial-division primality test. -/
 def isPrimeBool (n : Nat) : Bool := decide (2 ≤ n) && !hasProperDivisor n
 
+/-- Exact characterisation of the divisor search. -/
 theorem hasProperDivisor_spec (n : Nat) :
     hasProperDivisor n = true ↔ ∃ d, 2 ≤ d ∧ d < n ∧ n % d = 0 := by
   unfold hasProperDivisor
@@ -27,23 +28,33 @@ theorem hasProperDivisor_spec (n : Nat) :
   · rintro ⟨d, h1, h2, h3⟩
     exact ⟨d, h1, by omega, by simp [h3]⟩
 
+/-- The divisor search fails exactly when `n` has no proper divisor. -/
+theorem hasProperDivisor_false (n : Nat) :
+    hasProperDivisor n = false ↔ ¬ ∃ d, 2 ≤ d ∧ d < n ∧ n % d = 0 := by
+  constructor
+  · intro h hex
+    have htrue : hasProperDivisor n = true := (hasProperDivisor_spec n).mpr hex
+    rw [htrue] at h
+    exact Bool.noConfusion h
+  · intro h
+    cases hb : hasProperDivisor n with
+    | false => rfl
+    | true => exact absurd ((hasProperDivisor_spec n).mp hb) h
+
 /-- **Correctness of the primality test.** -/
 theorem isPrimeBool_spec (n : Nat) : isPrimeBool n = true ↔ IsPrime n := by
   unfold isPrimeBool
-  rw [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true, hasProperDivisor_spec,
-    not_exists]
+  rw [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true, hasProperDivisor_false]
   constructor
   · rintro ⟨h2, hnd⟩
     refine isPrime_iff.mpr ⟨h2, ?_⟩
     intro m hm2 hmdvd
     by_contra hmp
-    have hmle : m ≤ n := Nat.le_of_dvd (by omega) hmdvd
-    exact hnd m hm2 (by omega) (Nat.mod_eq_zero_of_dvd hmdvd)
+    exact hnd ⟨m, hm2, by omega, Nat.mod_eq_zero_of_dvd hmdvd⟩
   · intro hp
     refine ⟨hp.1, ?_⟩
-    rintro d hd2 hdn hmod
-    have hdvd : d ∣ n := Nat.dvd_of_mod_eq_zero hmod
-    have := (isPrime_iff.mp hp).2 d hd2 hdvd
+    rintro ⟨d, hd2, hdn, hmod⟩
+    have hle := (isPrime_iff.mp hp).2 d hd2 (Nat.dvd_of_mod_eq_zero hmod)
     omega
 
 theorem isPrimeBool_eq_true {n : Nat} : isPrimeBool n = true → IsPrime n :=

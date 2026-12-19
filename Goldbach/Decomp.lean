@@ -42,12 +42,14 @@ theorem even_step (hB : BertrandPostulate) {n : Nat} (h8 : 8 ≤ n) (he : IsEven
       rcases Nat.lt_or_ge n (2 * q) with h2q | h2q
       · exact Or.inr ⟨q, hqq, h2q, hqle⟩
       · -- 2 * q ≤ n and q > n/2 - 1, with n even: hence n = q + q
+        have hnear : n - 2 < 2 * q := by omega
+        have htwo : 2 * q = n := by omega
         exact Or.inl ⟨q, q, hqq, hqq, by omega⟩
 
 /-- Auxiliary power identity: `2 ^ k = 2 ^ (k - 1) * 2` for `k ≥ 1`. -/
 theorem two_pow_eq (k : Nat) (hk : 1 ≤ k) : 2 ^ k = 2 ^ (k - 1) * 2 := by
-  conv_lhs => rw [show k = (k - 1) + 1 from by omega]
-  rw [Nat.pow_succ]
+  have h : k = (k - 1) + 1 := by omega
+  rw [h, Nat.pow_succ]
 
 /-- **Every `n ≥ 2` below `2^k` is a sum of at most `2k + 4` primes**, assuming
 Bertrand's postulate. -/
@@ -55,19 +57,18 @@ theorem decomp_of_bertrand (hB : BertrandPostulate) :
     ∀ n : Nat, 2 ≤ n → ∀ k : Nat, n < 2 ^ k →
       ∃ l : List Nat, (∀ p ∈ l, IsPrime p) ∧ l.sum = n ∧ l.length ≤ 2 * k + 4 := by
   intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro hn k hk
+  refine Nat.strong_induction_on n ?_
+  · intro n ih hn k hk
     have hk2 : 2 ≤ k := by
       rcases Nat.lt_or_ge k 2 with h | h
       · have hkle : 2 ^ k ≤ 2 := by
           rcases Nat.lt_or_ge k 1 with h0 | h1
           · have : k = 0 := by omega
             subst this
-            exact le_of_eq (by decide)
+            decide
           · have : k = 1 := by omega
             subst this
-            exact le_of_eq (by decide)
+            decide
         omega
       · exact h
     have hpow : 2 ^ k = 2 ^ (k - 1) * 2 := two_pow_eq k (by omega)
@@ -75,17 +76,17 @@ theorem decomp_of_bertrand (hB : BertrandPostulate) :
     · -- small cases, checked by hand
       have hcases : n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 := by omega
       rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl
-      · exact ⟨[2], by simp [isPrime_two], by simp, by omega⟩
-      · exact ⟨[3], by simp [isPrime_three], by simp, by omega⟩
-      · exact ⟨[2, 2], by simp [isPrime_two], by simp, by omega⟩
-      · exact ⟨[2, 3], by simp [isPrime_two, isPrime_three], by simp, by omega⟩
-      · exact ⟨[3, 3], by simp [isPrime_three], by simp, by omega⟩
-      · exact ⟨[2, 2, 3], by simp [isPrime_two, isPrime_three], by simp, by omega⟩
+      · exact ⟨[2], by simp [isPrime_two], by simp, by simp; omega⟩
+      · exact ⟨[3], by simp [isPrime_three], by simp, by simp; omega⟩
+      · exact ⟨[2, 2], by simp [isPrime_two], by simp, by simp; omega⟩
+      · exact ⟨[2, 3], by simp [isPrime_two, isPrime_three], by simp, by simp; omega⟩
+      · exact ⟨[3, 3], by simp [isPrime_three], by simp, by simp; omega⟩
+      · exact ⟨[2, 2, 3], by simp [isPrime_two, isPrime_three], by simp, by simp; omega⟩
     · by_cases heven : n % 2 = 0
       · -- even case
         rcases even_step hB hbig heven with hg | ⟨p, hpp, h2p, hp2⟩
         · obtain ⟨p, q, hpp, hqq, hsum⟩ := hg
-          exact ⟨[p, q], by simp [hpp, hqq], by simp, by omega⟩
+          exact ⟨[p, q], by simp [hpp, hqq], by simp, by simp; omega⟩
         · have hr2 : 2 ≤ n - p := by omega
           have hrlt : n - p < n := by omega
           have hrk : n - p < 2 ^ (k - 1) := by omega
@@ -99,12 +100,12 @@ theorem decomp_of_bertrand (hB : BertrandPostulate) :
         rcases Nat.lt_or_ge n 11 with h9 | h11
         · have : n = 9 := by omega
           subst this
-          exact ⟨[2, 2, 2, 3], by simp [isPrime_two, isPrime_three], by simp, by omega⟩
+          exact ⟨[2, 2, 2, 3], by simp [isPrime_two, isPrime_three], by simp, by simp; omega⟩
         · have hm8 : 8 ≤ n - 3 := by omega
           have hme : IsEven (n - 3) := by show (n - 3) % 2 = 0; omega
           rcases even_step hB hm8 hme with hg | ⟨p, hpp, h2p, hp2⟩
           · obtain ⟨p, q, hpp, hqq, hsum⟩ := hg
-            exact ⟨[3, p, q], by simp [isPrime_three, hpp, hqq], by simp, by omega⟩
+            exact ⟨[3, p, q], by simp [isPrime_three, hpp, hqq], by simp, by simp; omega⟩
           · have hr2 : 2 ≤ n - 3 - p := by omega
             have hrlt : n - 3 - p < n := by omega
             have hrk : n - 3 - p < 2 ^ (k - 1) := by omega
