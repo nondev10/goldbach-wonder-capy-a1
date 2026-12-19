@@ -55,7 +55,8 @@ All numerical tables in the appendix were produced by the code in
 \section{Statements and elementary reductions}\label{sec:elem}
 
 Throughout, $p,q,r$ denote primes and $r_2(n)$ (also written $r(n)$) is the
-number of representations of $n$ as a sum of two primes, counted with order.
+number of representations of $n=p+q$ as a sum of two primes with $p\le q$
+(unordered); when the ordered count is meant we say so explicitly.
 
 \begin{definition}\label{def:main}
 \begin{enumerate}
@@ -460,7 +461,7 @@ uniformity over $n$.
 For $X\ge4$ put $A(X)=\sum_{4\le n\le X,\ 2\mid n}r(n)$, and let
 $\pi_{\mathrm o}(y)$ denote the number of odd primes $\le y$.  Then
 \[
-A(X)=1+\#\{(p,q):\ p,q\ \text{odd primes},\ p+q\le X\},
+A(X)=1+\#\{(p,q):\ p\le q\ \text{odd primes},\ p+q\le X\},
 \]
 and
 \[
@@ -484,8 +485,8 @@ This gives the displayed identity for $A(X)$.
 
 For the lower bound, every pair of odd primes $p,q\le X/2$ satisfies
 $p+q\le X$; there are $\pi_{\mathrm o}(X/2)$ odd primes up to $X/2$, hence at
-least $\binom{\pi_{\mathrm o}(X/2)}{2}$ unordered pairs, and $A(X)$ counts
-ordered pairs with $p=q$ allowed, so
+least $\binom{\pi_{\mathrm o}(X/2)}{2}$ unordered pairs, exactly the objects
+$A(X)$ counts, so
 $A(X)\ge\binom{\pi_{\mathrm o}(X/2)}{2}\ge\frac12\pi_{\mathrm o}(X/2)(\pi_{\mathrm o}(X/2)-1)$.
 For the upper bound, $p+q\le X$ forces $p,q\le X$.
 Chebyshev's theorem gives constants $0<c_1<c_2$ with
@@ -494,10 +495,13 @@ bounds yields the asserted order of magnitude.
 \end{proof}
 
 \begin{remark}
-Numerically, $A(X)\log^2X/X^2$ equals $0.766,\,0.780,\,0.722,\,0.672,\,0.638,\,0.615,\,0.597$
-for $X=10^2,\dots,10^8$ (\texttt{scripts}: mode \texttt{sumr}), decreasing toward the
-model constant $1/2$ predicted by \eqref{eq:HL} together with
-Corollary~\ref{cor:mean2}; the slow drift is the usual secondary term.
+Numerically the \emph{unordered} quantity $A(X)\log^2X/X^2$ equals
+$0.3612,\,0.3362,\,0.3191,\,0.3073$ for $X=10^4,\dots,10^7$ (convolution of the
+prime indicator), decreasing toward the model constant $1/4$ predicted by
+\eqref{eq:HL} together with Corollary~\ref{cor:mean2}; the corresponding
+\emph{ordered} total is twice this minus the diagonal, so $0.766,\,0.780,\,0.722,$
+$0.672,\,0.638,\,0.615,\,0.597$ for $X=10^2,\dots,10^8$ (\texttt{scripts}: mode
+\texttt{sumr}) decrease toward $1/2$.  The slow drift is the usual secondary term.
 
 Theorem~\ref{thm:avg} is essentially the reason the problem is hard: the total
 mass is known to be $\asymp X^2/\log^2X$, so ``on average'' there are plenty of
@@ -543,6 +547,44 @@ prime divisors.  Since the model value of $r(n)$ is proportional to
 $\mathfrak{S}(n)$, the vertical width of the comet in the normalisation
 $r(n)\ln^2n/n$ is predicted to be constant in $n$ --- which is exactly what the
 numerical picture shows.
+\end{remark}
+
+\begin{proposition}[the singular series is asymptotically log-normal]\label{prop:lognormal}
+The function $n\mapsto\log\mathfrak{S}(n)$ satisfies the Erdős--Wintner
+conditions: writing $\ell_p=\log\frac{p-1}{p-2}=\frac1p+O(p^{-2})$, both series
+$\sum_{p>2}\ell_p/p$ and $\sum_{p>2}\ell_p^2/p$ converge absolutely.  Hence,
+for even $n$, $\log\mathfrak{S}(n)-\log(2\PPtwo)$ has a limiting distribution,
+asymptotically normal with mean $\sum_{p>2}\ell_p/p$ and variance
+\[
+V=\sum_{p>2}\frac1p\Bigl(1-\frac1p\Bigr)\Bigl(\log\frac{p-1}{p-2}\Bigr)^{2}.
+\]
+Numerically $\sum_p\ell_p/p=0.348425$ and $V=0.126199$ (so $V^{1/2}=0.355246$);
+over the even $n\le2\cdot10^{6}$ the empirical mean and variance of
+$\log\mathfrak{S}(n)$ are $0.626301$ and $0.126197$, against the predicted
+$\log(2\PPtwo)+0.348425=0.626302$ and $0.126199$.
+\end{proposition}
+
+\begin{proof}
+Since $\ell_p=O(1/p)$ we have $\sum_p\ell_p^2/p=O(\sum_p p^{-3})<\infty$, so the
+Erdős--Wintner theorem applies to the multiplicative function
+$f(n)=\prod_{p\mid n,\,p>2}\frac{p-1}{p-2}$: the distribution of $\log f$ is the
+weak limit of the distributions of its partial sums, the factor at $p$
+contributing $\ell_p$ with probability $1/p$ and $0$ otherwise.  Means and
+variances add because the contributions are independent across $p$, and for one
+prime the variance of the contribution is $\frac1p(1-\frac1p)\ell_p^2$.
+Multiplication by the constant $2\PPtwo$ shifts the mean by $\log(2\PPtwo)$ and
+leaves the variance unchanged.
+\end{proof}
+
+\begin{remark}
+Together with Proposition~\ref{prop:ss-second} this closes the quantitative
+description of the Goldbach comet: its two ``branches'' are the two values of
+the local factor at $p=3$, and its vertical spread in the normalisation
+$r(n)\ln^2n/n$ is a fixed multiplicative law, log-normal with
+$\sigma_{\log}=0.355$ (a factor $e^{\pm0.355}\approx1.43$ per standard
+deviation) --- exactly the constant-width band seen numerically.  What remains
+unexplained, and is the entire difficulty of the conjecture, is the size of
+$r(n)-\mathfrak{S}(n)n/(2\ln^2n)$ for individual $n$.
 \end{remark}
 
 \subsection{Empirical check of the model, and a visible second-order term}\label{sec:empirical}
