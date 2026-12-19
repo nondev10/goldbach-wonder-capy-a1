@@ -469,6 +469,51 @@ form of the statement that averaged information does not distinguish $k$.
 \end{corollary}
 
 
+\subsection{The ternary model, measured}\label{sec:ternary}
+
+The local factors of \S\ref{sec:ksummands} make a sharp prediction for the
+three-prime problem, and it can be tested by exact counting.  With
+$\mathfrak{S}_3(n)=2\prod_{p>2}\alpha_p(n)$ (the factor $2$ being the local
+density at $p=2$, as in Remark~\ref{rem:normalisation}) and the singular integral
+$n^2/(2\ln^3n)$, the model reads $R_3(n)\approx\mathfrak{S}_3(n)n^2/(2\ln^3n)$.
+The ordered counts below are exact (a fast Fourier transform of the prime
+indicator, cross-checked by direct summation), and \texttt{scripts/ternary\_check.py}
+reproduces the small cases by hand.
+
+\begin{center}
+\begin{tabular}{@{}rrrcr@{}}
+\toprule
+$n$ & $R_3(n)$ & $\mathfrak{S}_3(n)$ & $R_3/\text{model}$ & $(\text{ratio}-1)\ln n$\\
+\midrule
+$9\,999$ & $167\,625$ & $1.516\,96$ & $1.727\,0$ & $6.70$\\
+$10\,001$ & $255\,348$ & $2.300\,38$ & $1.734\,3$ & $6.76$\\
+$99\,999$ & $7\,768\,611$ & $1.532\,98$ & $1.546\,7$ & $6.29$\\
+$100\,001$ & $11\,596\,623$ & $2.275\,68$ & $1.555\,3$ & $6.33$\\
+$999\,999$ & $396\,278\,865$ & $1.455\,98$ & $1.435\,4$ & $6.02$\\
+$1\,000\,001$ & $627\,158\,709$ & $2.300\,73$ & $1.437\,6$ & $6.05$\\
+$9\,999\,999$ & $24\,875\,994\,297$ & $1.533\,95$ & $1.358\,1$ & $5.77$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two things are worth recording.
+\begin{enumerate}
+\item \emph{The shape is confirmed with three-digit accuracy.}  The pair
+$n=999\,999$ and $n=1\,000\,001$ has the same size but opposite
+divisibility by $3$; the measured ratio of the two counts is
+$627\,158\,709/396\,278\,865=1.582\,6$, and the local factors predict
+$2.300\,73/1.455\,98=1.580\,2$.  A model that got the local densities wrong
+would not survive this test.
+\item \emph{The absolute normalisation carries the same defect as the binary
+case.}  The ratio approaches $1$ from above with
+$(\text{ratio}-1)\ln n\approx6.0$, i.e.\ $R_3(n)=\mathfrak{S}_3(n)\frac{n^2}{2\ln^3n}
+\bigl(1+\frac{c_3}{\ln n}+O(\ln^{-2}n)\bigr)$ with $c_3\approx5.8$--$6.8$ over
+$10^4\le n\le10^7$, against $c_2\approx2.6$ for the binary comet of
+\S\ref{sec:empirical}.  The drift in $c_3$ says that a further $\ln^{-2}n$ term is
+present; we do not claim a value for it, and none of the theorems above depends
+on it.
+\end{enumerate}
+
 \subsection{Improving $O(\log n)$ to $O(\log\log n)$ with prime gaps}\label{sec:loglog}
 
 Theorem~\ref{thm:log} uses only Bertrand's postulate, i.e.\ a gap bound of the
