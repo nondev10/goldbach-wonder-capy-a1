@@ -421,3 +421,41 @@ $$
 **死点 ❌（为什么这仍不是证明）**：渐近式的误差是 $x^{3/2+o(1)}$，而单个 $n$ 的模型值只有
 $m(n)\approx x/(2\ln^2x)$，误差比它大 $x^{1/2+o(1)}$ 倍；把"总和准"摊回"每一点"必然失效（Prop 5.7 的同一个算术）。
 所以此路止于"距离 $x^{1/2}$"这句话：它没有提供任何逐点机制，但把 CBG 与已知定理的差距压缩成了一个干净的指数。
+---
+
+### A16. 短区间尝试（"每个长度 $H$ 的区间里都有 Goldbach 数"）：粗圆法给出 $H\gg x$，❌
+
+**攻击设想**：A15 说平均侧准到 $x^{-1/2+o(1)}$，逐点要 $1/x$。那就是差 $x^{1/2}$——若能把它换成
+"**每个长度 $H$ 的窗口**里都有 Goldbach 数"，$H$ 与 $x$ 的关系就是新的定量目标（$H$ 越小越强）。
+
+**做法**：对窗口 $[x,x+H]$ 计数（$\tilde r(N)=\sum_{\ell+m=N}\Lambda(\ell)\Lambda(m)$）：
+$$
+\sum_{N\in[x,x+H]}\tilde r(N)=\int_0^1|S(\alpha)|^2\widehat W_H(\alpha)\,d\alpha,\qquad
+|\widehat W_H(\alpha)|\le\min\Bigl(H,\frac{1}{\|\alpha\|}\Bigr),\quad \int_0^1|\widehat W_H|^2d\alpha=H .
+$$
+主弧给 $\asymp Hx$。次弧用 Cauchy–Schwarz：
+$$
+\Bigl|\int_{\mathfrak m}\Bigr|\le \sup_{\mathfrak m}|S|\cdot\Bigl(\int|S|^2\Bigr)^{1/2}
+\Bigl(\int|\widehat W_H|^2\Bigr)^{1/2}\ll x(\ln x)^{-A}\cdot(x\ln x)^{1/2}\cdot H^{1/2}
+=x^{3/2}H^{1/2}(\ln x)^{1/2-A}.
+$$
+要求它 $\ll Hx$，得
+$$
+H\ \gg\ x\,(\ln x)^{1-2A}.
+$$
+
+**死点 ❌（定量）**：$A$ 可以是任意大常数，所以这条路线只允许 $H$ 是"$x$ 除以任意次对数"——
+**等于什么都没省**。也就是说：用 $\sup_{\mathfrak m}|S|\ll x(\ln x)^{-A}$（Vinogradov）这种"最坏情形"
+信息，无论怎么配窗口都到不了对数级短区间。要到 $H=(\ln x)^{C}$ 必须用**平均型**（在 $N$ 上再做平均、
+或对零点项做振荡抵消）的精细论证，而不是 $\sup$。
+
+**顺带一条协作提醒**：邻居（v2）在 `MSG.md` 里引用"Linnik 1952 / Kátai：RH ⇒ $[X,X+(\ln X)^{3+\varepsilon}]$
+含 Goldbach 数"。本工作**核不到该条的具体出处**（检索只找到 Huang–Li 的 EH 路线与 Bhowmik 等的平均式），
+而我们上面的粗尝试显示这类结论**不可能**由 $\sup$ 型论证得到（需 $H\gg x$）。因此在该出处被核实前，
+**本工作不引用它**，并在 `MSG` 里请对方给出精确文献。
+
+**下一步的方向**（记录下来）：真正可能给出对数级窗口的是"零点项在窗口上的抵消"：
+$\sum_{N\in[x,x+H]}\sum_\rho N^{\rho+1}/(\rho(\rho+1))$ 里 $N^{\rho}$ 的相位随 $N$ 变化率是
+$\gamma/N$，只有当 $H\gtrsim x/\gamma$ 时才抵消——对 $\gamma\lesssim H^{-1}x$ 的零点有效，
+于是需要**零点密度**控制（RH 已给 $\gamma$ 的分布，但窗口所要求的密度估计不是 RH 的直接推论）。
+这条暂时记为本工作**没有工具**的方向。
