@@ -374,6 +374,37 @@ become unconditional, and the explicit-constant versions of
 Theorem~\ref{thm:grh} become usable inputs for finite verification.
 \end{remark}
 
+\subsection{How a finite verification becomes a theorem: the Ramar\'e--Saouter step}
+
+The published verification of CBG for even $n\le4\cdot10^{18}$ is used, in
+Helfgott's proof of the ternary conjecture, through the following reduction.
+It is worth isolating because it shows exactly what a finite computation can and
+cannot buy.
+
+\begin{proposition}[reduction step]\label{prop:rs}
+Suppose that
+\begin{enumerate}
+\item[(a)] every even $m$ with $4\le m\le N$ is a sum of two primes, and
+\item[(b)] for every odd $n\in[7,M]$ there is a prime $p$ with
+$n-N\le p\le n-4$.
+\end{enumerate}
+Then every odd $n\in[7,M]$ is a sum of three primes.
+\end{proposition}
+
+\begin{proof}
+Given odd $n\in[7,M]$, take $p$ from (b).  Then $m=n-p$ is even and
+$4\le m\le N$, so by (a) $m=q+r$ with $q,r$ prime, and $n=p+q+r$.
+\end{proof}
+
+Condition (b) is a statement about primes in intervals of length $N$ and is
+verified by computation; condition (a) is the Goldbach verification itself.
+Ramar\'e and Saouter showed that (b) holds with $N=4\cdot10^{18}$ for all
+$n\le8.37\cdot10^{26}$, which is how the ternary conjecture for all odd $n$ in
+that range reduces to the binary verification.  In the opposite direction,
+nothing of this kind can reduce \emph{binary} Goldbach to a finite computation:
+the conjecture is a statement about all $n$, and no finite verification, however
+large, excludes an exception beyond its range.
+
 \section{Why the problem resists: four separate walls}\label{sec:barrier}
 
 \begin{enumerate}

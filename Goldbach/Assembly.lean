@@ -81,7 +81,25 @@ theorem conjecture_of_chen_noP2_finite {N₀ : Nat}
     · exact ⟨p, m, hp, hprime, hsum⟩
     · exact absurd ⟨a, b, p, ha, hb, hp, hab, by omega⟩ (hP n hn)
 
-/-- The verified ranges of `Goldbach/Verify.lean` supply the finite half of
+/-- **The Ramaré--Saouter reduction.**  A finite binary verification up to `N`,
+together with primes in the intervals `[n - N, n - 4]` for odd `n`, gives the
+ternary statement for all odd `n ≤ M`.  This is the exact logical step by which
+the verification of CBG up to `4 * 10^18` is used in Helfgott's proof of the
+ternary conjecture. -/
+theorem ternary_of_binary_finite_and_intervals {N M : Nat}
+    (hBinary : ∀ m : Nat, m ≤ N → 4 ≤ m → IsEven m → IsGoldbach m)
+    (hInterval : ∀ n : Nat, 7 ≤ n → n ≤ M → n % 2 = 1 →
+      ∃ p : Nat, IsPrime p ∧ n - N ≤ p ∧ p + 4 ≤ n ∧ p % 2 = 1) :
+    ∀ n : Nat, 7 ≤ n → n ≤ M → n % 2 = 1 → IsThreePrimes n := by
+  intro n hn7 hnM hodd
+  obtain ⟨p, hp, hpN, hp4, hpodd⟩ := hInterval n hn7 hnM hodd
+  have hm_even : IsEven (n - p) := by show (n - p) % 2 = 0; omega
+  have hm4 : 4 ≤ n - p := by omega
+  have hmN : n - p ≤ N := by omega
+  obtain ⟨q, r, hq, hr, hqr⟩ := hBinary (n - p) hmN hm4 hm_even
+  exact ⟨p, q, r, hp, hq, hr, by omega⟩
+
+/-- The verified ranges of `Goldbach/Verify.lean` supply the finite half of/-- The verified ranges of `Goldbach/Verify.lean` supply the finite half of
 `conjecture_of_large_and_finite` whenever the threshold sits above them. -/
 theorem finite_part_of_check {N B M : Nat} (h : checkRange N B = true) (hNM : N ≤ M) :
     ∀ n : Nat, n < M → IsEven n → 4 ≤ n → IsGoldbach n := by
