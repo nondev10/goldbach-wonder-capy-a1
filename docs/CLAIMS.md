@@ -79,6 +79,9 @@ m odd}_k(n)\le\prod_{p>2}(1+\frac1{(p-1)^{k-1}})$（有界；$k=3$ 为 $[0.66016
 | Thm 4.3 | GRH ⇒ 两素数 + ≤ 7 个 2 的幂；无条件 ≤ 8 | **CITED**（Linnik；Pintz–Ruzsa、Heath-Brown–Puchta） |
 | Prop 5.1 | **上界筛**：存在绝对常数 $C$ 使 $r(n)\le C\,\mathfrak{S}(n)\,n/\log^2 n\,(1+O(\log\log n/\log n))$ | **CITED**（Selberg 线性筛，Halberstam–Richert / Iwaniec；论文只给证明梗概，常数不显式） |
 | Remark 5.2 | 缺的是**下界**而不是主项：无条件 $r(n)\ge c\,\mathfrak{S}(n)n/\log^2 n$ 对正比例偶数成立已是重大定理；奇偶障碍使筛法连 $r(n)\ge1$ 都拿不到 | **PROVED**（由 5.1 与 Wall 1 推出的解读） |
+| Thm 5.6 | **Huang–Li 条件定理**（CITED, arXiv:2005.03811 v2 Thm 1 / Cor 2）：若 $EH(N^{\theta}(\log N)^{2A+8})$ 与 $EH_\mu(N^{1-\theta})$ 同时成立，则 $\tilde r(N)\ge\mathfrak{S}(N)(1-\mathcal{A}(N))N+O(N(\log N)^{-A})$，$\mathcal{A}(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$；且 $\tilde r(N)\sim\mathfrak{S}(N)N\iff F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$。BV 给 $\theta=1/2$ ⇒ 缺的是 $EH_\mu$ 在水平 $>\frac12$ | **CITED** |
+| Remark 5.7 | **容错度**（本文算）：$\mathcal{A}(N)\le P=\prod_{p>2}(1-\frac1{p(p-1)})=0.7479116$ ⇒ 该路线保 $\ge25.21\%$ 主项；高度合数 $N=9\,699\,690$ 时 $\mathcal{A}=0.989473$（只剩 $1.05\%$），正性仍在 | **PROVED**（乘积单调性）+ **NUMERICAL** |
+| Remark 5.8 | **缺失输入的直接测量**：$F(N)$ 精确到 $N=10^9$（$F=-145939.689$），$|F|/N=1.46\cdot10^{-4}$，$|F|/\sqrt N\in[0.07,4.62]$，与随机符号模型 $\sqrt{\ln N}=4.55$ 吻合 ⇒ **"真理性"不是障碍**，缺的是无条件的平方根抵消（与 A9 同一堵墙的两个面） | **NUMERICAL**（`scripts/parity_corr.c`，数据 `scripts/data/parity_corr_1e9.csv`） |
 | Prop 4.5 | Ramaré–Saouter 型归约：有限二元验证 + 区间 [n−N, n−4] 内有素数 ⇒ 三元 | **PROVED**（并已形式化，见 `Goldbach/Assembly.lean`） |
 
 ## 5. Lean 形式化状态
