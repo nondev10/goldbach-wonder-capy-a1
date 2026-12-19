@@ -33,6 +33,19 @@ BertrandPostulate → ∀ n ≥ 2, ∀ k, n < 2^k →
 
 证明里有一步是真坑，教科书通常跳过，形式化时必须处理：贪心取 `p ∈ (n/2, n]` 后余数 `r = n − p`；当 `p = n − 1` 时 `r = 1`，无法继续。处理办法是对 `⌊n/2⌋ − 1` **再用一次 Bertrand**：得到的 `q` 要么满足 `n/2 < q ≤ n − 2`（可以继续递归），要么 `q = n/2`，于是 `n = q + q` 本身就是两素数之和。
 
+### L1' · 论文层（`paper/goldbach-notes.pdf`，7 页，pdflatex 可编译）
+
+这些是**纸面证明**（数学上完整，但尚未进 Lean）：
+
+| 结果 | 内容 | 状态 |
+| --- | --- | --- |
+| Thm 2.2 | Bertrand ⇒ 每个 `n < 2^k` 是 ≤ `2k+4` 个素数之和 | 已在 Lean（`decomp_of_bertrand`）|
+| Lemma 2.1 | `p = n−1` 陷阱：第二次应用 Bertrand 的处理 | 已在 Lean（`even_step`）|
+| Cor 3.2 | `𝔓₂·C_f = 1` ⇒ 偶数上奇异级数均值**恰好 2**（`Σ𝔖(n) = X + O(log²X)`）| 仅纸面 + 数值 |
+| Thm 3.3 | 无条件 `A(X) ≍ X²/log²X`（只借 Chebyshev）| 仅纸面 + 数值 |
+| Prop 5.1 | Ramaré–Saouter 归约（有限验证 ⇒ 三元）| 已在 Lean（`ternary_of_binary_finite_and_intervals`）|
+| Prop 4.2 | `E(X) ≪ X^θ` 不排除无穷多例外 ⇒ GRH ⇏ CBG | 仅纸面（一行反例）|
+
 ### L2 · 计算层：内核验证阶梯
 
 `Goldbach/Check.lean` 定义检查器 `checkRange N B = true`（"每个偶数 `4 ≤ n ≤ N` 都有一个分拆，其较小素数 `< B`"），并**证明**它蕴含 `IsGoldbach`。于是具体区间只需要一次内核求值。
