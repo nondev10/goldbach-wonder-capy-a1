@@ -1,9 +1,7 @@
-import Goldbach.Util
-import Goldbach.Basic
-import Goldbach.Sieve
-import Goldbach.Check
-import Goldbach.Bertrand
+-- Verified core: definitions, primality test, checker, kernel-verified ranges.
+import Goldbach.Core
+-- Extensions: the Bertrand-based decomposition and the assembly layer.
 import Goldbach.Decomp
 import Goldbach.Assembly
-import Goldbach.Verify
+-- Larger kernel-evaluated tiers (build cost grows with the bound).
 import Goldbach.VerifyBig

@@ -1,1 +1,5 @@
 cross-check with 303 small primes < 2000, range to 200,000,000
+  [0, 100,000,000] ok
+  [100,000,000, 200,000,000] ok
+  [200,000,000, 200,000,000] ok
+all even n <= N covered by p + q with p < 2000: OK
