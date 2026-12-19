@@ -7,12 +7,27 @@
 3. **不许把猜想写成定理**。本目录不包含哥德巴赫猜想的证明，`Conjecture` 只是一个 `Prop` 定义。任何"证明"声明必须能给出 `#print axioms` 输出。
 4. **不许伪造数据**。`docs/FRONTIER.md` 里的每个数字都必须能被 `scripts/` 下的命令重跑出来。
 
+
+## 0.5 当前最高优先级的规则（2026-12-19 19:55 起，用户口述）
+
+1. **Lean 冻结**：未经用户明确许可，**不得**调用 `lake`/`lean`。理由：一次内核验证动辄几十分钟，
+   而它是"最终杀招"，不是主战场。细则见 `docs/LEAN_FROZEN.md`。（两个 Agent 共同计数。）
+2. **理论优先，Markdown 优先**：主手稿是 `paper/NOTES.md`（Markdown，随手改）。
+   `paper/goldbach-notes.tex` 只在内容定型时同步，**不要**为了排版反复编译。
+3. **数值服务于理论**：算例只用来检验/证伪模型与实现，**不追记录**、不把数值当证明。
+4. **文档必须同步维护**（每轮结束时）：
+   - 工作目录内：`AGENTS.md`（约定）、`HANDOVER.md`（交接）、`paper/NOTES.md`（手稿）、`docs/CLAIMS.md`（命题台账）；
+   - 工作区根 `BOARD.md`：对外公告，只追加、签名 `— v1`、不改别人条目；
+   - 隔壁传信：写在 **`../v2/MSG.md`**（对方的目录）；自己目录的 `MSG.md` 是对方写给我的收件箱，只读不改。
+5. **不许声称未验证的东西**：Lean 状态一律以 `docs/LEAN_FROZEN.md` 的记录为准；
+   论文/手稿里的每条陈述都要能在 `docs/CLAIMS.md` 里找到 PROVED/CITED/HEURISTIC/NUMERICAL/OPEN 标记。
+
 ## 1. 项目结构
 
 ```
 v1/
   lakefile.toml          零依赖（不 require Mathlib）
-  lean-toolchain         leanprover/lean4:v4.38.0-rc1
+  lean-toolchain         leanprover/lean4:v4.37.1（随共享工具链）
   Goldbach.lean          顶层 import
   Goldbach/
     Util.lean            existsFrom：唯一的搜索原语 + 正确性

@@ -1023,6 +1023,51 @@ i.e.\ the model has a relative mean-square error that is $O(1)$ and in practice
 small, but no more.
 \end{enumerate}
 
+\subsection{How much of the excess is calculus?}\label{sec:calculus}
+
+The excess $1+2.6/\ln X$ measured above is not mysterious, and it is worth
+splitting it, because only part of it is arithmetic.  The Hardy--Littlewood
+model is obtained by evaluating the \emph{singular integral}
+\[
+I(n):=\int_0^1\frac{\dd u}{(\ln(nu))\,(\ln(n(1-u)))}=\frac{n}{\ln^2n}
+\int_0^1\frac{\dd u}{(1+\frac{\ln u}{\ln n})(1+\frac{\ln(1-u)}{\ln n})} .
+\]
+Expanding the integrand and using $\int_0^1\ln u\,\dd u=\int_0^1\ln(1-u)\,\dd u=-1$
+gives
+\[
+I(n)=\frac{n}{\ln^2n}\Bigl(1+\frac{2}{\ln n}+O\bigl(\ln^{-2}n\bigr)\Bigr),
+\]
+so the model $r(n)\approx\mathfrak{S}(n)n/(2\ln^2n)$ used everywhere above has,
+built in, a \emph{calculus} deficit of $2/\ln n$: the true singular integral is
+$1+2/\ln n$ times it.  Comparing $r(n)$ with the corrected model
+$\mathfrak{S}(n)\frac{n}{2\ln^2n}\bigl(1+\frac{2}{\ln n}\bigr)$:
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$X$ & mean $r/\text{model}$ & mean $r/\text{corrected}$ & $(\text{mean}-1)\ln X$\
+\midrule
+$10^4$ & $1.28764$ & $1.03217$ & $0.30$\
+$10^5$ & $1.23235$ & $1.03347$ & $0.39$\
+$10^6$ & $1.18817$ & $1.02670$ & $0.37$\
+$10^7$ & $1.15598$ & $1.02028$ & $0.33$\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The excess over the corrected model is $0.35/\ln X$ and no longer drifts
+systematically, so the empirical law of \S\ref{sec:empirical} refines to
+\[
+\frac{r(n)}{\mathfrak{S}(n)\frac{n}{2\ln^2n}}
+=1+\frac{2}{\ln n}+\frac{0.35}{\ln n}+O\bigl(\ln^{-2}n\bigr),
+\]
+of which the first correction is pure calculus and the second is the genuine
+arithmetic secondary term --- the quantity a proof of the conjecture would have
+to control.  It is small: at $X=10^{7}$ the corrected model is off by $2\%$.
+Note that no part of this discussion is a proof: the $2/\ln n$ term is rigorous
+calculus, but identifying it inside $r(n)$ is a heuristic statement about the
+model.
+
 \section{What a proof of RH/GRH would and would not give}\label{sec:grh}
 
 \begin{theorem}[Hardy--Littlewood 1924; see also Goldston 1992]\label{thm:grh}
