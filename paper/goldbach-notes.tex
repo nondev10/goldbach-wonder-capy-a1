@@ -988,14 +988,14 @@ pointwise search of Appendix~A), and compared with the model value
 $\mathfrak{S}(n)n/(2\ln^2n)$.
 
 \begin{center}
-\begin{tabular}{@{}rrrr@{}}
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-$X$ & mean $r(n)/\text{model}$ & s.d.\ of the ratio & $(\text{mean}-1)\ln X$\\
+$X$ & mean $r(n)/\text{model}$ & s.d.\ of the ratio & $(\text{mean}-1)\ln X$ & s.d.\ $/$Poisson\\
 \midrule
-$10^4$ & $1.2877$ & $0.0937$ & $2.65$\\
-$10^5$ & $1.2324$ & $0.0463$ & $2.68$\\
-$10^6$ & $1.1882$ & $0.0253$ & $2.60$\\
-$10^7$ & $1.1560$ & $0.0155$ & $2.51$\\
+$10^4$ & $1.28764$ & $0.09424$ & $2.65$ & $0.62$\\
+$10^5$ & $1.23235$ & $0.04639$ & $2.68$ & $0.73$\\
+$10^6$ & $1.18817$ & $0.02530$ & $2.60$ & $1.02$\\
+$10^7$ & $1.15598$ & $0.01551$ & $2.51$ & $1.65$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1008,12 +1008,19 @@ proportional to $1/\ln X$ (last column roughly constant at $2.5$--$2.7$).  So
 the singular-series asymptotic carries a positive second-order term of size
 $\asymp 1/\log X$; this is the same phenomenon that makes
 $A(X)\log^2X/X^2$ in Theorem~\ref{thm:avg} drift toward its limit.
-\item The spread of $r(n)$ around the model decreases like $1/\ln X$ but is many
-standard deviations of a Poisson variable of the same mean.  So the
-representations are strongly \emph{correlated} across $p$: the ``random model''
-reproduces the mean, not the fluctuations.  Any probabilistic proof of CBG must
-therefore reproduce the correlations, which is exactly what the parity barrier
-forbids to sieves.
+\item The spread behaves differently from what an earlier draft of these notes
+asserted.  That draft said the fluctuation was ``many standard deviations of a
+Poisson variable''; the measurements refute it.  The last column divides the
+observed s.d.\ of $r(n)/\text{model}$ by the s.d.\ a Poisson variable with the same
+mean would have, namely $1/\sqrt{\text{model}}$: the quotient is $0.62,0.73,1.02,
+1.65$ for $X=10^4,\dots,10^7$.  So in this range the fluctuation is of \emph{Poisson}
+order, mildly super-Poisson and drifting up slowly, and the spread decays strictly
+faster than $1/\ln X$ (the quantity $(\text{s.d.})\cdot\ln X$ falls from $0.87$ to
+$0.25$).  What dominates the discrepancy is therefore the \emph{systematic} factor
+$1+2.6/\ln X$ of the first item, not the randomness.  The rigorous counterpart is
+Proposition~\ref{prop:l2}: unconditionally $\sum_{n\le X}R(n)^2\ll X^3/\log^4X$,
+i.e.\ the model has a relative mean-square error that is $O(1)$ and in practice
+small, but no more.
 \end{enumerate}
 
 \section{What a proof of RH/GRH would and would not give}\label{sec:grh}
