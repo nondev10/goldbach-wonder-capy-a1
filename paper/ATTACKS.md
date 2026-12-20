@@ -581,3 +581,21 @@ Languasco–Zaccagnini 的 $\log^3$ 再压两个 $\log$，也只会把窗口推�
 
 **顺带的定位（下一步）**：改进 $\log^3$ 等于改进"素数在短区间的方差"型估计（Goldston–Suriajaya）；
 按命题 6.7，这条线最多走到 $\log\log x$，所以它是"漂亮的副结果线"，不是"证明线"。
+
+---
+
+### A21. 用配对相关买一个 $\log$：RH + Montgomery ⟹ $H\ge C(\ln x)^2$（✅ 条件改进，CITED）
+
+**做法**：读完 Goldston–Suriajaya 的 Theorem 1/5 后，把"冻结误差"直接替换为他们证明的界。
+其 (30) 条（Montgomery 型 $F(x,T)$ 配对相关猜想，或其弱化形式）给出
+$$\mathcal E(N)\ll N\log^2N .$$
+代入本工作的窗口相减（零点项 $\ll Hx^{1/2}(\ln x)^2\le xH/\ln x$ 对一切 $H\ge1$ 成立）：
+
+**结论**：RH + Montgomery 型配对相关 ⟹ 每个 $H\ge C(\ln x)^2$ 的区间含 Goldbach 数。
+比纯 RH 下的 $C(\ln x)^3$（LZ 2012）好一个 $\log$。
+
+**意义**：这验证了命题 6.6 的分解——冻结误差 $E(N)$ 是**均方**泛函，配对相关正是给它界的输入；
+所以"加猜想能不能换窗口"这个问题有了定量答案：**配对相关这一档只值一个 $\log$**。
+同时 BSP 的 $\Omega(N\log\log N)$ 仍在下方挡着 $O(1)$，故：
+- 这条线上限 $H\asymp\log\log x$，**$\log$ 级别的改进不值得再花力气**；
+- 要 CBG 必须换机制（逐点 / parity breaking），不是"再多加一个猜想"。

@@ -441,6 +441,13 @@ $$\sum_{x<n\le x+H}G(n)=xH\bigl(1+O(H/x)\bigr)+O\bigl(Hx^{1/2}(\ln x)^2\bigr)+O\
    低于 $N\log\log N$，对应窗口 $\asymp\log\log x$——至多再省两个 $\log$，**永远到不了 $O(1)$**
    （这就是命题 5.7 的定量版本）。
 
+**加一条已知的条件改进（2026-12-20 补，A21）**：Goldston–Suriajaya 的 Theorem 5 与 (30) 表明，
+在 RH 之上再加**Montgomery 型 $F(x,T)$ 配对相关猜想**（或其弱化形式），可得
+$$E(N)\ll N(\ln N)^2\quad\Longrightarrow\quad H\ \ge\ C(\ln x)^2 .$$
+即配对相关这一档输入能买到一个 $\log$。这与命题 6.6 的分解完全一致（$E$ 是均方量，
+它的界正是配对相关给的）。但 BSP 的 $\Omega(N\log\log N)$ 仍在下方挡住 $O(1)$——所以再往下
+必须换机制，而不是继续加猜想（详见命题 6.7）。
+
 **剩下的唯一杠杆（开放问题 3 的新形式）**：把显式公式的余项从 $y(\ln y)^3$ 改进。
 按 Goldston–Suriajaya（Nagoya Math. J. 250 (2023)）的 Theorem 1，Fujii 公式的余项有**显式形式**，
 并且他们用"**素数在短区间的方差**"来估计它。这就把"改进余项"翻译成一个具体的解析对象
