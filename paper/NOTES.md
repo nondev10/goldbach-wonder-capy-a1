@@ -345,7 +345,14 @@ Forum of Mathematics Pi；**CITED**）证明了两点**对数平均** Chowla 猜
   即误差项已接近最优。
 - **Languasco–Zaccagnini 2012（RH）：误差 $O\bigl(N(\ln N)^3\bigr)$** —— 本文用这一条
   （它达成了 Egami–Matsumoto 2007 的猜想 $O(N^{1+\varepsilon})$）。
-- Goldston–Suriajaya 2021/2023：该误差的无条件形式，并把它与"素数在短区间的方差"联系。
+- Goldston–Suriajaya 2021/2023（Theorem 1，**精确形式**）：对 $N\ge2$，
+  $$\sum_{n\le N}G(n)=\frac{N^2}{2}-2\sum_\rho\frac{N^{\rho+1}}{\rho(\rho+1)}
+  -\Bigl(2\log2\pi-\frac12\Bigr)N+2\frac{\zeta'}{\zeta}(-1)-\sum_k\frac{N^{1-2k}}{k(2k-1)}+E(N),$$
+  $$E(N)=\int_0^1\bigl(\Psi(r,\alpha)-I(r,\alpha)\bigr)^2I_N(1/r,-\alpha)\,d\alpha,$$
+  其中 $\Psi(r,\alpha)=\sum_n\Lambda(n)r^ne(\alpha n)$，$I(r,\alpha)=\sum_n r^ne(\alpha n)$，$I_N$ 是截断版。
+  **也就是说：冻结余项不是"某个未知的误差"，而是一个显式的加权 $L^2$ 泛函——"素数相对全体整数"的
+  涨落的均方**（他们用素数在短区间的方差估计它）。这决定了改进它的代价：那是二阶（均方）信息，
+  正是 parity 障碍那一侧的东西。
 
 **定理 6.4（RH 条件下；机制 PROVED，输入 CITED）**
 存在绝对常数 $C$，使得当 $H\ge C(\ln x)^3$ 时，每个区间 $(x,x+H]$ 都含 $\Omega$ 中的元素。
@@ -455,6 +462,8 @@ $$\sum_{n\le y}\bigl(G(n)-J(n)\bigr)=\Omega(y\log\log y),$$
 
 两条注解：
 
+0. 这里的"冻结误差"就是 §6.4 引的 Goldston–Suriajaya $E(N)$：**"素数相对全体整数"涨落的加权 $L^2$ 范数**。于是"$E(x)\ll x$"这类假设是**均方（二阶）**陈述——正是 parity 障碍所在的那一侧，
+这也解释了为什么它不可得。
 1. 这不是"CBG 证不出来"，而是"**靠把误差压小**这条路到此为止"：任何不使用 $G(n)$ 的逐点结构
    （即不使用 parity breaking）的论证都受此限。
 2. 与命题 5.7 互补：5.7 说的是"聚合精度 + 逐点上界"的盲性（初等）；6.7 说的是"求和误差"的整体极限，

@@ -442,6 +442,13 @@ $\bigl|\sum_{n\le y}(G(n)-J(n))\bigr|\le E(y)$，并用窗口相减推出正性�
 要 $H=O(1)$（即 CBG）必须 $E(x)\ll x$。而 Bhowmik–Schlage-Puchta 2010 **无条件**证明
 $\sum_{n\le y}(G-J)=\Omega(y\log\log y)$。故这类论证的极限是 $H\gg\log\log x$，**永远到不了 $O(1)$**。
 
+**这个 $E$ 是什么（CITED）**：Goldston–Suriajaya 的 Theorem 1 给出精确形式
+$$\sum_{n\le N}G(n)=\frac{N^2}{2}-2\sum_\rho\frac{N^{\rho+1}}{\rho(\rho+1)}+O(N)+E(N),\qquad
+E(N)=\int_0^1\bigl(\Psi(r,\alpha)-I(r,\alpha)\bigr)^2I_N(1/r,-\alpha)\,d\alpha,$$
+其中 $\Psi(r,\alpha)=\sum_n\Lambda(n)r^ne(\alpha n)$、$I(r,\alpha)=\sum_nr^ne(\alpha n)$。
+即冻结余项是**"素数相对全体整数"涨落的加权 $L^2$ 范数**——二阶（均方）信息，正是 parity 障碍那一侧。
+"$E(x)\ll x$"因此是一个均方假设，而不是点态假设。
+
 **含义**：这是本报告第一条"否定机制"的定理（不是否定某条技术路线）。它说明：即使有人把
 Languasco–Zaccagnini 的 $\log^3$ 再压两个 $\log$，也只是把窗口推到 $\log\log x$；要 CBG 必须换机制
 （逐点 / parity breaking）。这与 §5 的命题 5.7（聚合盲性）互补，且 6.7 有**无条件下界**支撑。
