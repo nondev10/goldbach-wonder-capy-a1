@@ -333,47 +333,137 @@ Forum of Mathematics Pi；**CITED**）证明了两点**对数平均** Chowla 猜
 的乘性函数平均）在"几乎全部"型结论上极其有力，却在逐点上停住：它们的平均是对**位移**取的，
 而 CBG 要求的是每一个位移。
 
-### 6.4 RH 条件下的短区间定理：$H\ge x^{1/3}(\ln x)^3$（新）
+### 6.4 RH 条件下的短区间定理：$H\ge C(\ln x)^3$（2026-12-20 修正；原写 $x^{1/3}$）
 
-记 $G(n)=\sum_{\ell+m=n}\Lambda(\ell)\Lambda(m)$，$\Omega=\{2m:\ 2m=p+q\}$ 为 Goldbach 数集。
+记 $G(n)=\sum_{\ell+m=n}\Lambda(\ell)\Lambda(m)$（即 Fujii 的 $\psi_2(n)$），$\Omega=\{2m:\ 2m=p+q\}$ 为 Goldbach 数集。
 
-**定理 6.4（在本工作区"RH 已证"的认定下；机制为 PROVED，引用公式 CITED）**
-设 $H=H(x)\ge x^{1/3}(\ln x)^3$。则每个区间 $(x,x+H]$ 都含 $\Omega$ 中的元素。
+**输入（全部 CITED，按误差强度递增）**
 
-*证明*：由定理 3.2（Granville 显式公式）与 RH（即 $B=\sup\Re\rho=\tfrac12$），对任意 $y\ge2$，
+- Fujii 1991（RH）：$\sum_{n\le N}G(n)=\frac{N^2}{2}-2\sum_\rho\frac{N^{\rho+1}}{\rho(\rho+1)}+O\bigl(N^{4/3}(\ln N)^{4/3}\bigr)$
+  （本手稿定理 3.2 即此形状；Granville 2007 给出含 $B$ 的一般刻度）。
+- Bhowmik–Schlage-Puchta 2010（RH）：误差 $O(N(\ln N)^5)$；同文**无条件**给出 $\Omega(N\log\log N)$，
+  即误差项已接近最优。
+- **Languasco–Zaccagnini 2012（RH）：误差 $O\bigl(N(\ln N)^3\bigr)$** —— 本文用这一条
+  （它达成了 Egami–Matsumoto 2007 的猜想 $O(N^{1+\varepsilon})$）。
+- Goldston–Suriajaya 2021/2023：该误差的无条件形式，并把它与"素数在短区间的方差"联系。
+
+**定理 6.4（RH 条件下；机制 PROVED，输入 CITED）**
+存在绝对常数 $C$，使得当 $H\ge C(\ln x)^3$ 时，每个区间 $(x,x+H]$ 都含 $\Omega$ 中的元素。
+
+*证明*：由 Languasco–Zaccagnini（RH），对 $y\ge3$，
 $$
-\sum_{n\le y}G(n)=\frac{y^2}{2}-2\sum_{|\gamma|\le y}\frac{y^{\rho+1}}{\rho(\rho+1)}
-+O\bigl(y^{4/3}(\ln y)^2\bigr).
+\sum_{n\le y}G(n)=\frac{y^2}{2}-2\sum_{\rho}\frac{y^{\rho+1}}{\rho(\rho+1)}+O\bigl(y(\ln y)^3\bigr),
 $$
-取 $y=x$ 与 $y=x+H$（$H\le x$）相减：
+且 $\sum_\rho\frac{1}{|\rho||\rho+1|}<\infty$（由 $N(T+1)-N(T)\ll\ln T$）。取 $y=x$ 与 $y=x+H$
+（$2\le H\le x$）相减：
 $$
 \sum_{x<n\le x+H}G(n)\;=\;xH\Bigl(1+O\Bigl(\frac Hx\Bigr)\Bigr)
-+2\sum_{|\gamma|\le x}\frac{(x+H)^{\rho+1}-x^{\rho+1}}{\rho(\rho+1)}
-+O\bigl(x^{4/3}(\ln x)^2\bigr).
++2\sum_{\rho}\frac{(x+H)^{\rho+1}-x^{\rho+1}}{\rho(\rho+1)}+O\bigl(x(\ln x)^3\bigr).
 $$
-零点项逐项估计：由中值定理 $|(x+H)^{\rho+1}-x^{\rho+1}|\ll H x^{\Re\rho}=Hx^{1/2}$，故每项
-$\ll Hx^{1/2}/|\rho|$；又 $\#\{\rho:|\gamma|\le T\}\ll T\ln T$ 给出
-$\sum_{|\gamma|\le x}1/|\rho|\ll(\ln x)^2$。于是
+零点项：中值定理给 $|(x+H)^{\rho+1}-x^{\rho+1}|\ll Hx^{\Re\rho}=Hx^{1/2}$，故整项
+$\ll Hx^{1/2}\sum_\rho 1/|\rho|\ll Hx^{1/2}(\ln x)^2$。于是
 $$
-\sum_{x<n\le x+H}G(n)\;=\;xH\bigl(1+O(H/x)\bigr)+O\bigl(Hx^{1/2}(\ln x)^2\bigr)+O\bigl(x^{4/3}(\ln x)^2\bigr),
+\sum_{x<n\le x+H}G(n)\;=\;xH\bigl(1+O(H/x)\bigr)+O\bigl(Hx^{1/2}(\ln x)^2\bigr)+O\bigl(x(\ln x)^3\bigr),
 $$
-后两项均 $\le xH/4$ 当 $H\ge x^{1/3}(\ln x)^3$（此时 $x^{4/3}(\ln x)^2\le Hx/(\ln x)$ 且
-$Hx^{1/2}(\ln x)^2\le xH/(\ln x)$）。故窗口和 $\ge xH/2>0$，即窗口内存在 $n$ 使 $G(n)>0$，
-即 $n$ 是两个素数幂之和。
+第二项对**一切** $H\ge1$ 都 $\le xH/(\ln x)$，第一项是 $O(H^2)$；故取 $C\ge4$ 得窗口和 $\ge xH/2>0$，
+即窗口内存在 $n$ 使 $G(n)>0$，也就是 $n$ 是两个素数幂之和。
 
 最后扣掉"至少一个加数是 $p^a,\ a\ge2$"的情形：对每个素数幂 $p^a\le x$（$a\ge2$，共 $O(x^{1/2})$ 个），
 落进窗口的 $p^a+q$ 的数目 $\le H$，故这部分的总 $\Lambda$-权重
 $\ll(\ln x)\cdot x^{1/2}\cdot H\ll xH/(\ln x)$（因为 $\ln^2x\ll x^{1/2}$），不足以抵消主项。
 于是窗口内必有某个 $n$ 恰为两**素数**之和。$\square$
 
-**Remark 6.5（这把刻度说明了什么）**
-1. $H=x^{1/3+o(1)}$ 严格强于本工作 A3 的无条件 $N^{0.525}$（也在同一机制下改进了 Pintz 型的
-   "几乎全部"叙述的局部版本）。
-2. 该定理把"A16 的失败"与"正确的机制"分开：粗圆法（$\sup$ + 窗口）需要 $H\gg x$，
-   而**显式公式 + 零点项相减**只需 $H\gg x^{1/3}$。差别的来源是误差项随窗口的缩放方式。
-3. **再往下要什么**：把定理 3.2 的截断误差 $y^{(2+4B)/3}$ 改进为 $y^{1+\theta}$，则同一推导给出
-   $H\ge x^{\theta+o(1)}$。要得到文献中流传的"$H=(\ln x)^C$"，需要 $\theta=0$，
-   即误差 $y^{1+o(1)}$——这比 RH（$B=\frac12$）更强，现有工具做不到。所以本工作**不引用**那条说法。
+**Remark 6.5（修正记录 + 刻度）**
+1. **更正（2026-12-20）**：本手稿此前写"要拿到 $H=(\ln x)^C$ 需要 $\theta=0$，即比 RH 更强"——
+   **这是错的**。那是把 Fujii 的 $N^{4/3}$ 当成最优误差；Languasco–Zaccagnini 已把误差压到
+   $N(\ln N)^3$，即 $\theta=0$（只多一个 $\log^3$）。于是定理 6.4 的阈值从 $x^{1/3}(\ln x)^3$
+   改进为 $C(\ln x)^3$。**邻居 v2 引用的"RH $\Rightarrow$ $[X,X+(\ln X)^{3+\varepsilon}]$ 含 Goldbach 数"
+   是对的**，出处是这条链（Fujii 1991 → BSP 2010 → LZ 2012），不是 Linnik/Kátai。
+2. **一般刻度（修正版）**：误差 $N^{1+\theta}(\ln N)^A$ $\Rightarrow$ 窗口阈值 $x^{\theta}(\ln x)^A$。
+   $(\theta,A)=(\frac13,\frac43)$ 给 $x^{1/3}$（Fujii）；$(0,3)$ 给 $(\ln x)^3$（LZ）。
+3. **为什么到不了 $O(1)$**：BSP 2010 无条件证明该误差 $\gg N\log\log N$ 无穷多次，故这条机制里
+   "冻结误差"不可能低于 $N\log\log N$，对应窗口下限 $\asymp\log\log x$；而命题 6.5（§6.5）说明
+   零点项（可削部分）本就不构成约束。**所以平均/窗口机制的极限落在 $\log\log x$ 与 $\log^3x$ 之间，
+   永远到不了 $O(1)$**——这就是命题 5.7 的定量版本。要 $O(1)$ 必须逐点，即 parity breaking。
+
+### 6.5 窗口机制的极限：零点部分可削、截断部分冻结（2026-12-20 新增）
+
+上一节留下一个具体入口：能否把阈值压到 $x^{\theta}$（$\theta<\frac13$）？最自然的猜测是
+"窗口内成对抵消"——即对 $|\gamma|\ll x/H$ 的零点，$\sum_{x<n\le x+H}n^{\rho}$ 也许远小于 $Hx^{1/2}$。
+下面把它**否定**，并把误差拆成"可削"与"冻结"两部分，从而确定唯一剩下的杠杆。
+（结论先给：这个猜测无法改善阈值；真正的进步来自换一个**更小的冻结误差**，
+即 Languasco–Zaccagnini 的 $y(\ln y)^3$，于是阈值降到 $C(\ln x)^3$，见 §6.4。）
+
+**命题 6.5（窗口内不可能有抵消；PROVED + NUMERICAL）**
+设 $x\ge2$，$2\le H\le\frac x2$，$\rho=\frac12+i\gamma$，且 $\frac{|\gamma|H}{x}\le\frac1{10}$。则
+$$\sum_{x<n\le x+H}n^{\rho}=Hx^{1/2}e^{i\gamma\ln x}\Bigl(1+O\Bigl(\frac{(1+|\gamma|)H}{x}\Bigr)\Bigr).$$
+
+*证明*：写 $n=x(1+u)$，$0<u\le H/x$。则
+$n^\rho=x^{1/2}e^{i\gamma\ln x}(1+u)^{1/2}e^{i\gamma\ln(1+u)}$，而
+$\bigl|(1+u)^{1/2}e^{i\gamma\ln(1+u)}-1\bigr|\le\bigl(\tfrac12+|\gamma|\bigr)\ln(1+u)\le2(1+|\gamma|)u$。
+对窗口内的 $H$ 项求和即得。$\square$
+
+**含义**：$H\ll x/|\gamma|$ 时 $n^{i\gamma}$ 在整个窗口内**几乎不动**（相位只走 $\gamma H/x$），
+所以每个低零点贡献的模长就是满值 $Hx^{1/2}/|\rho|$，一个因子都省不了。
+
+*数值核对*（`scripts/window_zeros.py`，前五个零点 $\gamma_1..\gamma_5$，$x=10^6,10^7,10^8$，
+$H=x^{1/3}$ 与 $10x^{1/3}$）：$|S|/(Hx^{1/2})=1.000001\sim1.000250$，且相位误差
+$\asymp\gamma H/x$（实测 $0.0007\sim0.0163$，对应 $\gamma H/x=0.00014\sim0.0163$）。
+
+**推论 6.7（"窗口内成对抵消"路线关闭；PROVED）**
+定理 6.4 的零点项是 $Hx^{1/2}\sum_{\rho}\frac{1}{|\rho|}\ll Hx^{1/2}(\ln x)^2$。在阈值内
+$H\ll x$，故对 $|\gamma|\le\frac{x}{10H}$ 有 $\frac{\gamma H}{x}\le\frac1{10}$；命题 6.5 说这些零点
+**每一个**都已满额贡献，所以该项无法靠窗口相消改善。唯一可能的改善来自**不同零点之间**的相消，即控制
+$$\sum_{1\le|\gamma|\le Y}\frac{x^{i\gamma}}{\rho}\qquad(x^{i\gamma}\ \text{的等分布 / 配对相关}),$$
+这与 #Chowla 型输入同源。**因此"$\sum_{|\gamma|\le T}x^\rho/\rho$ 的成对抵消"这一表述撤回。**
+
+**命题 6.6（误差分解：可削部分 vs 冻结部分；PROVED）**
+把显式公式的误差拆成零点项 $Z(y)$（显式和，可逐项作差）与余项 $R(y)$（**只有界**）。则对 $H\le x$,
+$$\sum_{x<n\le x+H}G(n)=xH\bigl(1+O(H/x)\bigr)+O\bigl(Hx^{1/2}(\ln x)^2\bigr)+O\bigl(\max_{y\le x+H}|R(y)|\bigr),$$
+而对只知道界的 $R$ 只能写 $|R(x+H)-R(x)|\le2\max|R|$：**窗口相减对冻结部分零收益**。
+
+- Fujii 1991（$|R|\le y^{4/3}(\ln y)^{4/3}$）：阈值 $x^{1/3}(\ln x)^{4/3}$。取 $H=x^{1/3}\ln^2x$ 时
+  主项 $x^{4/3}$、零点 $x^{5/6}(\ln x)^4$、冻结 $x^{4/3}(\ln x)^{4/3}$。
+- Languasco–Zaccagnini 2012（$|R|\le y(\ln y)^3$）：阈值 $C(\ln x)^3$。取 $H=C(\ln x)^3$ 时
+  主项 $x(\ln x)^3$、零点 $x^{1/2}(\ln x)^5$、冻结 $x(\ln x)^3$。
+
+两条结论：
+1. **阈值只由冻结部分决定**；零点部分对**一切** $H\ge1$ 都 $\le xH/(\ln x)$，从来不是约束。
+   这与命题 6.5 是同一件事的两面：相消不存在，所以它也不会被"省"到需要的样子。
+2. **$\log^3$ 是这条机制的现实极限**：BSP 2010 的无条件 $\Omega(N\log\log N)$ 说明冻结误差不可能
+   低于 $N\log\log N$，对应窗口 $\asymp\log\log x$——至多再省两个 $\log$，**永远到不了 $O(1)$**
+   （这就是命题 5.7 的定量版本）。
+
+**剩下的唯一杠杆（开放问题 3 的新形式）**：把显式公式的余项从 $y(\ln y)^3$ 改进。
+按 Goldston–Suriajaya（Nagoya Math. J. 250 (2023)）的 Theorem 1，Fujii 公式的余项有**显式形式**，
+并且他们用"**素数在短区间的方差**"来估计它。这就把"改进余项"翻译成一个具体的解析对象
+（短区间素数方差 / 零点的平方和型量），而不是含糊的"更强估计"。
+**下一轮入口**：从 GS 的 Theorem 1 的显式形式出发，问它在窗口差分下能省多少——注意本手稿尚未通读该定理的完整陈述，
+所以此处不对其确切形状作断言。
+
+### 6.6 平均/窗口机制**不可能**证明 CBG（定量；2026-12-20 新增）
+
+**命题 6.7（机制不可能性；PROVED，输入 CITED）**
+设某个论证只使用"求和误差"型信息：对一切 $y$，
+$$\Bigl|\sum_{n\le y}\bigl(G(n)-J(n)\bigr)\Bigr|\le E(y),$$
+并通过窗口相减推出正性（本手稿 §6.4 的定理就是这样用的）。则该论证能给出的最强结论是
+$H\gg E(x)/x$；要得到 $H=O(1)$（即 CBG）必须 $E(x)\ll x$。
+而 Bhowmik–Schlage-Puchta 2010 **无条件**证明
+$$\sum_{n\le y}\bigl(G(n)-J(n)\bigr)=\Omega(y\log\log y),$$
+即冻结误差以 $y\log\log y$ 的量级无穷多次振荡。因此这类论证的极限是 $H\gg\log\log x$，
+**永远到不了 $O(1)$**。$\square$
+
+两条注解：
+
+1. 这不是"CBG 证不出来"，而是"**靠把误差压小**这条路到此为止"：任何不使用 $G(n)$ 的逐点结构
+   （即不使用 parity breaking）的论证都受此限。
+2. 与命题 5.7 互补：5.7 说的是"聚合精度 + 逐点上界"的盲性（初等）；6.7 说的是"求和误差"的整体极限，
+   且有一条**无条件**的下界（BSP）作硬约束。
+
+*一次自我更正（留档）*：本节的第一个版本把比较对象写成 $y^2/2$、假设
+$\bigl|\sum_{n\le y}G(n)-y^2/2\bigr|\ll y^{1-\delta}$——那是**空真**的：连 $J(n)$ 自身的求和对 $y^2/2$
+的偏差都已是 $y^{1+o(1)}$ 级（$\mathfrak S$ 的乘性涨落），该假设对 $J$ 都不成立。
+正确的比较对象是 $G-J$，即零点项本身。
 
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 

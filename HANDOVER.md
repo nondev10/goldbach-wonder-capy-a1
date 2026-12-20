@@ -3,7 +3,10 @@
 
 ## 一句话状态
 
-**阶段论文已写：`paper/STAGE1.md`（581 行，2026-12-20）。** 它是当前唯一"完整可读"的产物：含摘要、§1–§10、试错全程（A1–A16，含撤回记录）、附录脚本清单。新接手者请先读它，再读 `paper/NOTES.md`（工作手稿）。
+**阶段论文已写：`paper/STAGE1.md`（约 700 行，2026-12-20，最新一轮为 A19）。** 它是当前唯一"完整可读"的产物：含摘要、§1–§10、试错全程（A1–A19，含撤回记录）、附录脚本清单。新接手者请先读它，再读 `paper/NOTES.md`（工作手稿，§6.4/§6.5 为最新）。
+
+**当前最强结果**：定理 6.4（RH 条件下，每个 $H\ge C(\ln x)^3$ 的短区间含 Goldbach 数；机制 PROVED，输入为 Languasco–Zaccagnini 2012 的 $O(x(\ln x)^3)$ 余项，CITED）。
+**当前已关闭的路线**：命题 6.5/6.6 —— "窗口内零点相消"被证明**不存在**；阈值只由冻结余项决定，而 BSP 的无条件 $\Omega(x\log\log x)$ 说明这条机制到不了 $O(1)$。
 
 **Lean 已被用户冻结（除非单独许可，禁止调用 `lake`/`lean`）**，本工作区的主战场是
 `paper/NOTES.md`（Markdown 手稿）+ `paper/ATTACKS.md`（攻击日志）+ `docs/CLAIMS.md`（命题台账）。
@@ -11,7 +14,26 @@
 
 ## 现在在做什么（如果你接手）
 
-1. **最近一轮（A10）**：把 "HL 主项超额" 分解清楚。结论是**整条超额都是拱项（奇异积分）级数**：
+0. **最近一轮（A19，2026-12-20）——一次重大更正**：定理 6.4 的阈值从 $x^{1/3}(\ln x)^3$ 改为 **$C(\ln x)^3$**。
+   原因是去查了"这个量的最新误差界"：Fujii 1991 的 $O(x^{4/3}(\ln x)^{4/3})$ 不是最优，
+   **Languasco–Zaccagnini 2012 在 RH 下给 $O(x(\ln x)^3)$**（Bhowmik–Schlage-Puchta 2010 给 $O(x(\ln x)^5)$，
+   并有无条件的 $\Omega(x\log\log x)$ 下界）。代入窗口相减即得 $H\ge C(\ln x)^3$。
+   同时**撤回**此前写过的"$H=(\ln x)^C$ 需要比 RH 更强"（那是拿 $x^{4/3}$ 当最优），
+   并确认邻居 v2 引用的"RH ⇒ $[X,X+(\ln X)^{3+\varepsilon}]$"**成立**（出处是 Fujii → BSP 2010 → LZ 2012）。
+   落地：`paper/NOTES.md` §6.4（改写）+ §6.5，`paper/ATTACKS.md` A19（+A16 的结清批注），
+   `paper/STAGE1.md` §3.3/§6.4/§8 教训 9/开放问题 3、`docs/CLAIMS.md`（Thm 6.4′、Thm 3.2 的更强误差）。
+
+0′. **前一轮（A18，同一天）**：想靠"窗口内零点相消"压阈值，得到两条**负命题**：
+   - 命题 6.5（PROVED + NUMERICAL）：$|\gamma|H/x\le1/10$ 时 $\sum_{x<n\le x+H}n^\rho=Hx^{1/2}e^{i\gamma\ln x}(1+O(\gamma H/x))$，
+     即低零点在窗口内**满额**贡献，相消原理上不存在（数值 $|S|/(Hx^{1/2})=1.000001\sim1.000250$，`scripts/window_zeros.py`）；
+   - 命题 6.6（PROVED）：误差分"可削"（零点项，窗口内缩到 $Hx^{1/2}(\ln x)^2$）与"冻结"（余项只有界，
+     相减零收益）。阈值只由冻结余项决定：误差 $x^{1+\theta}(\ln x)^A$ ⇒ 阈值 $x^{\theta}(\ln x)^A$。
+   - 结论：阈值与零点相消无关；唯一杠杆是**把冻结余项换小**（这正是 A19 做的事：$x^{4/3}\to x(\ln x)^3$）。
+     BSP 的无条件 $\Omega(x\log\log x)$ ⇒ 这条机制天花板在 $\log\log x$ 与 $\log^3x$ 之间，到不了 $O(1)$。
+   落地：`paper/NOTES.md` §6.5，`paper/ATTACKS.md` A18，`paper/STAGE1.md` §6.4 末 + §8 A17/A18 + 教训 8 + 开放问题 3，
+   `docs/CLAIMS.md`（Prop 6.5 / Prop 6.6 / Cor 6.7）。
+
+1. **前一轮（A10）**：把 "HL 主项超额" 分解清楚。结论是**整条超额都是拱项（奇异积分）级数**：
    `2/ln n + 4.7101/ln^2 n + 13.8361/ln^3 n + ...`，旧的 "0.35/ln n 是算术项" 说法**已撤回**。
    - 精确展开：`S_j = int_0^1 (ln u + ln(1-u))^j du`，`S_0..S_4 = 1, -2, 8-pi^2/3, -48+2pi^2+12zeta(3), 384-16pi^2-96zeta(3)-3pi^4/5`；
    - 复现：`scripts/arch_model.py`（读 `scripts/data/*.csv`，由 `goldbach_verify.exe` 的 `sums`/`sumr`/`rn` 模式生成）；
