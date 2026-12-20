@@ -1,0 +1,12 @@
+import re,io
+h=io.open('refs/gs.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>','',h,flags=re.S)
+h=re.sub(r'<style.*?</style>','',h,flags=re.S)
+t=re.sub(r'<[^>]+>',' ',h)
+t=re.sub(r'&#x27;',"'",t); t=re.sub(r'&amp;','&',t); t=re.sub(r'&lt;','<',t); t=re.sub(r'&gt;','>',t)
+t=re.sub(r'[ \t]+',' ',t)
+t=re.sub(r'\n\s*\n+','\n',t)
+io.open('refs/gs.txt','w',encoding='utf-8').write(t)
+print(len(t))
+i=t.find('Theorem 1')
+print(t[i-200:i+2500] if i>0 else 'not found')
