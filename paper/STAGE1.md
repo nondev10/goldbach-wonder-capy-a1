@@ -462,6 +462,21 @@ Languasco–Zaccagnini 的 $\log^3$ 再压两个 $\log$，也只是把窗口推�
 *自我更正*：本节初稿曾以 $y^2/2$ 为比较对象、假设偏差 $O(y^{1-\delta})$——那是空真的（$\mathfrak S$ 的乘性涨落
 使 $\sum J(n)$ 对 $y^2/2$ 的偏差已是 $y^{1+o(1)}$）。正确的比较对象是 $G-J$。
 
+### 6.6 parity 相关 $F(N)$ 的**平均**是无条件真的（命题 6.9）
+
+Huang–Li 的等价：$\tilde r(N)\sim\mathfrak S(N)N\iff F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$。
+逐点做不到，但平均可以：
+
+**命题 6.9（PROVED，无条件）** $S(X):=\sum_{N\le X}F(N)=\sum_{m<X}\mu(m)\psi(X-m)=o(X^2)$。
+
+*证明*：$\psi(y)=y+E(y)$ ⇒ $S=X M(X)-\sum_{m<X}m\mu(m)+\sum_{m<X}\mu(m)E(X-m)=o(X^2)$：
+三项分别用 $M(x)=o(x)$（PNT 等价形式）、分部求和、$|E(y)|\ll ye^{-c\sqrt{\ln y}}$。$\square$
+
+**意义**：缺的**不是算术真相**（平均已无条件为真；逐点数值 $|F|/N\sim10^{-4}$），而是
+$$\text{同一个量的平均}\Rightarrow\text{每一个 }N,$$
+与 §6.3（Tao 的对数平均）是**同一道缝**。数值（`scripts/parity_cum.c`，数据 `scripts/data/parity_cum_1e7.csv`）：
+$|S(X)|/X^2=1.48\cdot10^{-3},\,2.11\cdot10^{-4},\,5.31\cdot10^{-5},\,1.41\cdot10^{-5},\,1.96\cdot10^{-6}$（$X=10^3..10^7$）。
+
 ---
 
 ## 7. 数值证据（辅助理论，可复现）
