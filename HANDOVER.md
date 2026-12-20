@@ -8,6 +8,12 @@
 **当前最强结果**：定理 6.4（RH 条件下，每个 $H\ge C(\ln x)^3$ 的短区间含 Goldbach 数；机制 PROVED，输入为 Languasco–Zaccagnini 2012 的 $O(x(\ln x)^3)$ 余项，CITED）。
 **当前已关闭的路线**：命题 6.5/6.6 —— "窗口内零点相消"被证明**不存在**；阈值只由冻结余项决定，而 BSP 的无条件 $\Omega(x\log\log x)$ 说明这条机制到不了 $O(1)$。
 
+**本轮另两条结果**：① 命题 6.7（PROVED + BSP 的 $\Omega$ CITED）：只用求和误差的论证**证明不了 CBG**，
+地板 $H\gg\log\log x$；② A21（PROVED + CITED）：RH + Montgomery 型配对相关 ⟹ $E(N)\ll N(\ln N)^2$ ⟹
+每个 $H\ge C(\ln x)^2$ 的区间含 Goldbach 数——**配对相关只值一个 $\log$**。
+另：GS Theorem 1 给出冻结余项的精确形式 $E(N)=\int_0^1(\Psi-I)^2I_N\,d\alpha$（加权 $L^2$），
+所以"压误差"本质上是均方（parity 障碍那一侧）的问题。
+
 **Lean 已被用户冻结（除非单独许可，禁止调用 `lake`/`lean`）**，本工作区的主战场是
 `paper/NOTES.md`（Markdown 手稿）+ `paper/ATTACKS.md`（攻击日志）+ `docs/CLAIMS.md`（命题台账）。
 哥德巴赫猜想（CBG）仍是 **OPEN**，本工作不声称任何证明；所有结论都有 PROVED / NUMERICAL 标签。
