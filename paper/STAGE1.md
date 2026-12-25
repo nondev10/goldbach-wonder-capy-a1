@@ -477,6 +477,25 @@ $$\text{同一个量的平均}\Rightarrow\text{每一个 }N,$$
 与 §6.3（Tao 的对数平均）是**同一道缝**。数值（`scripts/parity_cum.c`，数据 `scripts/data/parity_cum_1e7.csv`）：
 $|S(X)|/X^2=1.48\cdot10^{-3},\,2.11\cdot10^{-4},\,5.31\cdot10^{-5},\,1.41\cdot10^{-5},\,1.96\cdot10^{-6}$（$X=10^3..10^7$）。
 
+### 6.7 $F$ 的二阶矩 = 全平移 Chowla 和（命题 6.10，L² 路线写死）
+
+自然的下一步是控制 $L^2$。但
+
+**命题 6.10（PROVED，恒等式）**
+$$\sum_{N\le X}F(N)^2=\sum_{n_1,n_2\ge1}\Lambda(n_1)\Lambda(n_2)\,C(n_1-n_2;X-n_1),\qquad C(h;Y)=\sum_{m\le Y}\mu(m)\mu(m+h).$$
+*证明*：展开平方，对 $N$ 求和作替换 $m=N-n_1$（$h=n_1-n_2$）。$\square$
+
+**即**：$F$ 的 $L^2$ 大小 $\Leftrightarrow$ **所有平移**上 $\mu$-$\mu$ 加性相关的带权总和（权重 $\Lambda\Lambda$）。
+任何"证二阶矩小再用 Cauchy–Schwarz/大筛"的论证都**预设全平移 Chowla**，这是逻辑顺序上的障碍。
+定量死点：对角项 $\sum_{N\le X}D(N)\asymp X^2\ln X$，实测 $\sum F^2/\sum D=0.827$（$N\le4\cdot10^6$），
+非对角 Chowla 部分占 $-17\%$、与对角同阶；即便拿到 $\sum F^2\asymp X^2\ln X$，Cauchy–Schwarz 只给
+$\frac1X\sum|F|\ll X^{1/2}(\ln X)^{1/2}$，离逐点 $|F(N)|\le\varepsilon N$ 差 $X^{1/2}$ 倍；
+逐点需要高阶矩 $\Rightarrow$ 高阶 Chowla（对数平均三点都未知）。**L²/大筛路线关死。**
+
+顺带校准：$|F(N)|/\sqrt N\approx1.89\to2.02$、$F(N)^2/N\approx6.5$–$7.7$ 在 $10^3$–$4\cdot10^6$ 上几乎不变
+（max $|F|/\sqrt N=30.1$ @ $N=4\,084\,080$），即 $F(N)=\pm\Theta(\sqrt N)$：**真相比目标小 $N^{1/2}$ 倍以上**。
+新程序 `scripts/parity_fft.py`（numpy FFT 卷积，与暴力一致到 $10^{-10}$；数据 `scripts/data/parity_fft_1e6.txt`、`parity_fft_4e6.txt`）。
+
 ---
 
 ## 7. 数值证据（辅助理论，可复现）
@@ -491,7 +510,8 @@ $|S(X)|/X^2=1.48\cdot10^{-3},\,2.11\cdot10^{-4},\,5.31\cdot10^{-5},\,1.41\cdot10
 | 精确矩与累积量 | 见 §2.2–2.3 | `moments.py` | NUMERICAL |
 | 拱项精确求和 | 见 §3.2 两表（$X\le10^9$） | `sums`/`sumr`，`arch_model.py` | NUMERICAL |
 | 逐点 $r(10^k)$ | $k\le9$：$r(10^9)=4\,548\,410$ | `rn` | NUMERICAL |
-| parity 相关 $F(N)$ | 见 §6.2（$N\le10^9$） | `parity_corr.c` | NUMERICAL |
+| parity 相关 $F(N)$ | 见 §6.2（$N\le10^9$）；$|F|/\sqrt N\approx1.9\to2.0$，$F^2/N\approx6.5$–$7.7$（$N\le4\cdot10^6$），即 $F=\pm\Theta(\sqrt N)$ | `parity_corr.c`, `parity_fft.py` | NUMERICAL |
+| $F$ 的二阶矩分解 | $\sum F^2/\sum D=0.827$（对角 $D=\sum\Lambda^2\mu^2$，$N\le4\cdot10^6$）；非对角 Chowla 部分占 $-17\%$，与对角同阶 | `parity_fft.py`（numpy FFT） | NUMERICAL |
 | 次弧 $\sup$ 反例 | 见 §4.1（$n=10^8$） | 内联 numpy | NUMERICAL |
 | 单零点窗口和 | $\gamma_1..\gamma_5$，$|S|/(Hx^{1/2})=1.000001\sim1.000250$（命题 6.5） | `window_zeros.py` | NUMERICAL |
 | 彗星与天花板 | 见 §2.5 | `comet_ray.py`, `plot_comet.py` | NUMERICAL |
@@ -687,6 +707,7 @@ $$H\ \gg\ x\,(\ln x)^{1-2A}\quad\text{（$A$ 任意大）},$$
 | `scripts/goldbach_verify.c` | 主计算器：`verify`（全量验证）、`records`（贪心长度）、`sumr`（精确计数 $A(X)$）、`sums`（精确奇异级数求和 $T_j,U_j$）、`rn`（逐点 $r(10^k)$）、`comet`（彗星数据） | `gcc -O3 -march=native -o goldbach_verify.exe goldbach_verify.c -lm` |
 | `scripts/goldbach_seg.c` | 分段验证器（大范围） | 见文件头 |
 | `scripts/parity_corr.c` | 计算 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$（Möbius 符号翻转筛） | `./parity_corr.exe 1000000000`（43 s） |
+| `scripts/parity_fft.py` | 整条序列 $F(N)$（numpy FFT 卷积 $\Lambda*\mu$）与二阶矩分解 $D=\Lambda^2*\mu^2$；与暴力逐项一致到 $10^{-10}$ | `python parity_fft.py 4194304`（~40 s） |
 | `scripts/window_zeros.py` | 命题 6.5 的核对：单零点窗口和 $|S|/(Hx^{1/2})$ 与相位误差 | `python window_zeros.py` |
 | `scripts/arch_model.py` | 拱项系数 $S_j$ 的精确闭式 + 与精确计数的对比表 | 读 `scripts/data/*.csv` |
 | `scripts/moments.py` | 精确矩、累积量、$k$ 族 | 输出 `moments_out.txt` |

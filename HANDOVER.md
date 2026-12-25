@@ -194,3 +194,19 @@ oalign`；写表格后务必 `cat -A` 检查行尾是否为两个反斜杠。
 oalign`；写表格后 `cat -A` 复核。
 - 本机 `zipfile` 才能解 Lean 的 zip；`7z` 打不开。
 - `lake`/`lean` 的核心库没有 `le_refl`/`by_contra`/`linarith`/`Nat.find`/`Nat.sqrt` 的引理。
+
+---
+
+## 2026-12-25 — A23：$F$ 的二阶矩 = 全平移 Chowla 和（L² 路线写死）
+
+- 新命题 **6.10**（恒等式，PROVED）：$\sum_{N\le X}F(N)^2=\sum_{n_1,n_2}\Lambda(n_1)\Lambda(n_2)C(n_1-n_2;X-n_1)$，
+  $C(h;Y)=\sum_{m\le Y}\mu(m)\mu(m+h)$。⇒ 任何 $L^2$/大筛论证**预设全平移 Chowla**。
+- 定量死点：对角 $D=\Lambda^2*\mu^2$ 给 $\sum_{N\le X}D\asymp X^2\ln X$；实测（$N\le4\cdot10^6$）
+  $\sum F^2/\sum D=0.827$，非对角 Chowla 部分占 $-17\%$（同阶）。即便拿到正确阶 $\sum F^2\asymp X^2\ln X$，
+  Cauchy–Schwarz 只给平均 $\ll X^{1/2}(\ln X)^{1/2}$，与逐点目标 $|F|\le\varepsilon N$ 差 $X^{1/2}$ 倍。
+- 新数值（`scripts/parity_fft.py`，numpy FFT；数据 `scripts/data/parity_fft_1e6.txt`、`parity_fft_4e6.txt`）：
+  $|F(N)|/\sqrt N\approx1.89\to2.02$，$F(N)^2/N\approx6.5$–$7.7$（$10^3$–$4\cdot10^6$，几乎不变），
+  max $|F|/\sqrt N=30.1$ @ $N=4\,084\,080$。⇒ $F(N)=\pm\Theta(\sqrt N)$：真相离目标 $o(N)$ 有 $\sqrt N$ 余量。
+- 提醒：`parity_fft.py` 的 `grundy_sieve` 里 $\Lambda$ 用 SPF 生成（已验证 $m=p^k$ 处为 $\ln p$），
+  与暴力逐项在 $10^{-10}$ 内一致——可当基准用。
+- 接下来：一阶平均（6.9）与二阶（6.10）都已清，剩下唯一入口仍是**逐点 parity breaking**（Huang–Li 的 $EH_\mu$）。
