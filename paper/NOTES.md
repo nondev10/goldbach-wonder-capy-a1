@@ -513,6 +513,10 @@ $$S(X)=X\sum_{m<X}\mu(m)-\sum_{m<X}m\,\mu(m)+\sum_{m<X}\mu(m)E(X-m).$$
 **对照**：Tao 2016 的"对数平均 Chowla"是**固定平移、对底数取对数平均**——两者是不同对象，不能互推。
 （在卷积（全平移）设置里对数平均是初等的；在固定平移设置里它是 Tao 定理。）
 
+**等差级数版（PROVED，2026-12-26 补）**：对固定 $q$ 与 $(a,q)=1$，
+$$\sum_{\substack{N\le X\ N\equiv a(q)}}F(N)=rac{1}{arphi(q)}\sum_{\substack{m<X\(m-a,q)=1}}\mu(m)(X-m)+o\Big(rac{X^{2}}{arphi(q)}\Big)=o\Big(rac{X^2}{arphi(q)}\Big).$$
+*证明*：交换求和，内层用 AP 中的素数定理 $\psi(y;q,b)=rac{y}{arphi(q)}+O(ye^{-c\sqrt{\ln y}})$（$(b,q)=1$；否则只有 $O(\ln^2y)$ 个素数幂项）；主项剩下 $\sum_m\mu(m)(X-m)$ 的受限和，按 $M(t)=o(t)$ 分部求和即得。$\square$
+
 **加权的平均（PROVED，2026-12-26 补）**：对任意固定 $k\ge0$
 $$\sum_{N\le X}N^{k}F(N)=o(X^{k+2}),\qquad	ext{更精确 }\ll X^{k+2}e^{-c\sqrt{\ln X}}.$$
 *证明*：$\sum_{N\le X}N^{k}F(N)=\sum_{m<X}\mu(m)\sum_{n<X-m}(n+m)^{k}\Lambda(n)
