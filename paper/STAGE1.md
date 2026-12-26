@@ -553,6 +553,20 @@ $N=10^6$：$\Sigma_+=393643.0$，$\Sigma_-=393571.8$，$F=71.22$，$|F|/E=9.05\c
 **命题 6.15（PROVED）**：$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$（$\mu=\lambda\mu^2$，$\mu^2=\sum_{d^2\mid\cdot}\mu(d)$；$N=300$ 数值验证）。
 双线性形式，需要 $\lambda$ 扭曲的等差素数计数 ⇒ parity 输入。
 
+### 6.11 $EH_\mu$、$\lambda$-双线性、以及 $C(h)$ 的平移求和恒等式
+
+**$EH_\mu$（Huang–Li）**：$\sum_{q\le N^{	heta'}}\max_{y<N}\max_{(a,q)=1}\Big|\sum_{n\le y,n\equiv a(q)}\Lambda(n)\mu(N-n)-rac1{arphi(q)}F_y(N)\Big|\ll N(\ln N)^{-A}$。
+它就是"$F$ 的类等分布"；`refs/hl.txt` 原文。**弱化（2026-12-26）**：证明只用到 $a\equiv N\pmod k$（$E_3(lpha)$ 与 Lemma 4），
+故 $\max_a$ 可去；$\max_{y<N}$ 不可去。随机模型下左边 $pprox2N^{1/2+	heta'/2}\sqrt{\ln N}$ ⇒ 与 $	heta'<1$ 相容；
+联合 $	heta+	heta'>1$ 配 BV（$	heta\le1/2$）⇒ 需要 $	heta'>1/2$。实测（$N=2^{18}$）：$\sum_{k\le256}|D_k|=25418$ vs 随机 $\sqrt{VK}=27731$。
+
+**$\lambda$-双线性**：$F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N)$；
+$T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$（比 $F$ 大 47 倍 @ $10^6$）⇒ 相消在 $d$ 求和里。
+小 $e$ 段只须 $\lambda$ 在等差级数的分布；大 $e$ 段重新引入 $(\lambda,\mu)$-二元相关（A31）。
+
+**命题 6.17（PROVED）** $\sum_{h\ge1}C(h;Y)=rac12igl(M(Y)^2-\sum_{m\le Y}\mu^2(m)igr)=-rac{3}{\pi^2}Y+o(Y)$。
+⇒ 非对角部分按 $h$ 求和带负漂移，解释实测 $\sum F^2/\sum D=0.815$（数量级差一个 $\ln$，只能当启发）。
+
 ---
 
 ## 7. 数值证据（辅助理论，可复现）
