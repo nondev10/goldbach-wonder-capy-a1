@@ -683,7 +683,8 @@ $q=7$ 时 $1.05$、$q=17,19,23$ 时 $2.1$–$2.2$（极值比 $\approx2$，与 $
 
 **弱化版（2026-12-26）**：原文的 $EH_\mu$ 带 $\max_a$，但证明里（$E_3(lpha)$ 与 Lemma 4）只用到 $a\equiv N\pmod k$ 这一类；
 $\max_{y<N}$ 则不能去掉（Lemma 4 要 $y$-部分求和）。故足以假设
-$EH_\mu^{m weak}(N^{	heta'}):\ \sum_{k\le N^{	heta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-rac1{arphi(k)}F(N)\Big|\ll N(\ln N)^{-A}$。
+$EH_\mu^{
+m weak}(N^{	heta'}):\ \sum_{k\le N^{	heta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-rac1{arphi(k)}F(N)\Big|\ll N(\ln N)^{-A}$。
 实测（$N=2^{16}$）：$\sum_{k\le K}|D_k|$ 按 $\sqrt K$ 增长（$K=256$ 时 6712.6；随机模型 $\sqrt{VK}=12990$，系数 0.52），
 即 $pprox\sqrt{VK}=\sqrt{\sum\Lambda^2\mu^2\cdot K}$；取 $K=N^{1-	heta}$ 得 $N^{1-	heta/2}\sqrt{\ln N}$ —— 与要求相容但远未进渐近区。
 
@@ -720,6 +721,10 @@ $$\mathrm{CBG}\iff \inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0,\qquad
 **偶数 $N$ 的标准化分布**（$N\le4\cdot10^6$，`parity_fft.py` 数据）：记 $c(N)=\mathcal A(N)$，
 $\mathbb{E}|F|/\sqrt{c(N)N}=2.70$（中位 $2.26$），$\mathbb{E}F^2/(c(N)N)=11.67$ ⇒ 标准差 $pprox3.42$，
 与高斯模型 $\mathbb{E}|X|=\sigma\sqrt{2/\pi}$ 自洽（$0.798	imes3.42=2.73$）。
+**高斯性检验**（偶数 $N\le1.67\cdot10^7$，$z=F/\sqrt{c(N)N}$）：sd $=3.485$；分位数（$1,5,25,50,75,95,99\%$）的 $z/m sd$ 为
+$(-2.41,-1.66,-0.67,0.00,0.66,1.61,2.28)$，高斯为 $(-2.33,-1.64,-0.67,0,0.67,1.64,2.33)$；超额峰度 $0.31$；
+$\mathbb E|z|/m sd=0.793$（高斯 $0.798$）。⇒ 几乎纯高斯。
+
 与"对角模型" $\sum_{n<N}\Lambda^2(n)\mu^2(N-n)pprox c(N)N\ln N$ 比较：$11.67/\ln(4\cdot10^6)=0.765$ vs $c(N)pprox0.81$（比值 0.94）。
 相邻相关性（偶数 $N\le4\cdot10^6$）：$\mathrm{corr}(F(N),F(N+2))=0.0004$，lag 4 为 $-0.0017$ ⇒ $F$ 值近似独立噪声。
 
