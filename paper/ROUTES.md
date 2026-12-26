@@ -55,3 +55,6 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 1. 找 $EH_\mu$ 的"加平均"版本：例如把 $EH_\mu$ 换成"对 $N$ 在短区间上平均"是否足够？（Huang–Li 的证明对每个 $N$ 用，但 $R_3$ 项可能只需要平均）
 2. 试 $\lambda$-AP 的研究级结果（Matomäki–Radziwiłł、Matomäki–Radziwiłł–Tao 熵方法）能否给出小 $e$ 段要的一致界。
 3. 试把常数 $c(N)$ 从 0.7485 往下压（任何严格改进都是新结果）。
+
+**R2 更新（2026-12-26，v2 文献）**：RH 下最优已知阈值是 $C(\ln x)^2$（Kátai；Montgomery–Vaughan），
+不经过 LZ-2012 的 $(\ln x)^3$；Cesàro 窗口公式的障碍是与 $H$ 无关的 $N(\ln(2N/H))^2$。

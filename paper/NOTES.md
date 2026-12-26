@@ -357,6 +357,13 @@ Forum of Mathematics Pi；**CITED**）证明了两点**对数平均** Chowla 猜
 **定理 6.4（RH 条件下；机制 PROVED，输入 CITED）**
 存在绝对常数 $C$，使得当 $H\ge C(\ln x)^3$ 时，每个区间 $(x,x+H]$ 都含 $\Omega$ 中的元素。
 
+**补注（2026-12-26，来自 v2 的文献核实）**：RH 下的阈值**最优已知是 $C(\ln x)^2$**（Kátai，Montgomery–Vaughan，
+见 Languasco 1998 引言；与本文的 $(\ln x)^3$ 不冲突，后者只来自 Languasco–Zaccagnini 2012 的 $O(y(\ln y)^3)$ 余项）。
+精细工具是 Languasco–Zaccagnini 2017（arXiv:1606.00869）的 Cesàro 窗口和：
+$$\sum_{n=N-H}^{N+H}R(n)\Big(1-rac{|n-N|}{H}\Big)=HN-rac2H\sum_horac{(N+H)^{ho+2}-2N^{ho+2}+(N-H)^{ho+2}}{ho(ho+1)(ho+2)}+O\!\Big(Nig(\ln	frac{2N}{H}ig)^2+H(\ln N)^2\ln(2H)\Big),$$
+零点项被三阶差分压住，**唯一障碍是与 $H$ 无关的 $N(\ln(2N/H))^2$**；取 $H=(\ln N)^2$ 时与主项 $HN$ 同阶 ⇒ 正好卡死。
+这与本文 §6.5 的"阈值只由冻结余项决定"一致。
+
 *证明*：由 Languasco–Zaccagnini（RH），对 $y\ge3$，
 $$
 \sum_{n\le y}G(n)=\frac{y^2}{2}-2\sum_{\rho}\frac{y^{\rho+1}}{\rho(\rho+1)}+O\bigl(y(\ln y)^3\bigr),
