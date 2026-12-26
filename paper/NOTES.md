@@ -729,6 +729,11 @@ m weak}(N^{	heta'}):\ \sum_{k\le N^{	heta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)
 实测（$N=2^{16}$）：$\sum_{k\le K}|D_k|$ 按 $\sqrt K$ 增长（$K=256$ 时 6712.6；随机模型 $\sqrt{VK}=12990$，系数 0.52），
 即 $pprox\sqrt{VK}=\sqrt{\sum\Lambda^2\mu^2\cdot K}$；取 $K=N^{1-	heta}$ 得 $N^{1-	heta/2}\sqrt{\ln N}$ —— 与要求相容但远未进渐近区。
 
+**它要求的相消比"随机"还多 $N^{-1/4}$**（定量）：随机模型 $\sum_{k\le K}|D_k|pprox\sqrt{K\,\sum\Lambda^2\mu^2}pprox\sqrt{K N\ln N}$；
+取 $K=N^{	heta'}$ 得 $N^{(1+	heta')/2}\sqrt{\ln N}$。而 $EH_\mu$ 要的是 $\ll N(\ln N)^{-A}$：
+比值 $=N^{(	heta'-1)/2}(\ln N)^{-A-1/2}$。配 (BV)（$	heta=1/2$）需 $	heta'>1/2$：即至少 $	heta'=1/2$ 时
+**要求比随机模型再小 $N^{-1/4}$**。这不是涨落，必须是结构性相消（Chowla）——所以 $EH_\mu$ 不可能是"随机涨落"的推论。
+
 **补充（为什么必须是 $\ln^{-A}$ 而不是幂节省）**：Huang–Li 的 $E_3(lpha)$ 里是
 $\ln N\sum_{k\le N/lpha}|	ext{dev}(k)|$，而 $k$ 要到 $N^{1-	heta}$。若类偏差只有 $O(N^{1-\delta})$，
 这个和就是 $N^{2-	heta-\delta}\ln N>N$ —— **幂节省不够**，必须是对数级的均匀性（$\ln^{-A}$ 任 $A$）。
