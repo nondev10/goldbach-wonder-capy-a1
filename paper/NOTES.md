@@ -595,6 +595,19 @@ $$\sum_{N\le X}F(N)^{2k}=\sum_{n_1,\dots,n_{2k}}\prod_i\Lambda(n_i)\cdot C_{2k}
 反过来，要证明任何关于 $F$ 分布的正命题（$2k$ 阶矩、指数尾等）都要 Chowla 的 $2k$ 点版本。
 现有技术（含 Tao 的对数平均）只覆盖二点、且仅对数平均。
 
+### 6.8d GRH 下 $F$ 的一个点态界：$|F(N)|\ll N(\ln N)^{3}$（命题 6.19）
+
+**做法**：$\Lambda(n)=\sum_{d\mid n}\mu(d)\ln(n/d)$ 与 $N-m=dk$ 给
+$$F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk).$$
+内层用分部求和：$ig|\sum_{k\le t}\mu(N-dk)ig|\le2\max_{y\le N}ig|\sum_{m\le y,\,m\equiv N(d)}\mu(m)ig|$。
+**GRH（对所有 Dirichlet $L$ 函数）**给 $ig|\sum_{m\le y,m\equiv c(q)}\mu(m)ig|\ll y^{1/2}(\ln y)^{2}$（对 $q\le y$，$q$ 只进 $\ln$）。
+于是内层 $\ll \ln N\cdot\min(N^{1/2}\ln^{2}N,\,N/d)$；对 $d$ 求和：
+$$F(N)\ll\ln N\Big[\sum_{d\le N^{1/2}}N^{1/2}\ln^{2}N+\sum_{d>N^{1/2}}N/d\Big]\ll N(\ln N)^{3}.$$
+
+**读法**：这是 $F$ 的**第一个点态 $o(N)$ 以下、但仍是 $N/\ln^3$ 的界**（无条件只到 $c(N)N\le0.7485N$，命题 6.11′）。
+GRH 把"常数级缺口"换成了"$(\ln N)^{-3}$ 的相对误差"——但**不是 $o(N)$**：要跨过去需要的是 AP 分布比 GRH 强
+$N^{1/2}	o N/\ln^{A}$ 这一步（正是 $EH_\mu$/Chowla 的那一步）。
+
 ### 6.9 逐点界的**第一条**非平凡界：$|F(N)|\le c(N)N$，$c(N)\le0.7485$ 对几乎所有偶数（2026-12-26 新增）
 
 命题 6.9/6.10 处理了平均与 $L^2$。逐点呢？**平凡界** $|F(N)|\le\sum_{n<N}\Lambda(n)=N(1+o(1))$；
