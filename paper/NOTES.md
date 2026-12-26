@@ -615,6 +615,8 @@ $\psi=\frac{N}{\varphi(d^2)}+O(N e^{-c\sqrt{\ln N}})$；$d$ 与 $N$ 不互素时
 **命题 6.11′（PROVED，输入 Bombieri–Vinogradov；不用 Siegel–Walfisz，且误差显式）** 对偶数 $N$，
 $$E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N+Oigl(N^{3/4}(\ln N)^{1+B/2}igr),\qquad c(N)=\sum_{(d,N)=1}rac{\mu(d)}{arphi(d^2)}=\prod_{\substack{p
 mid N}}\Bigl(1-rac1{p(p-1)}\Bigr).$$
+
+（同一证明对**一切** $N$ 成立，不要求偶数：只是 $2\mid N$ 时乘积中 $p=2$ 的因子自动缺席。$c(N)\le1$ 恒成立。）
 *证明*：$E(N)=\sum_{d\le\sqrt N}\mu(d)\,\psi(N;d^2,N)$，$\psi(N;q,N)=\sum_{n<N,n\equiv N(q)}\Lambda(n)$。取 $D=N^{1/4}(\ln N)^{-B/2}$。
 $d\le D$ 段：模 $d^2\le N^{1/2}(\ln N)^{-B}$，Bombieri–Vinogradov 给
 $\sum_{d\le D}\mu(d)\psi(N;d^2,N)=N\sum_{\substack{d\le D\ (d,N)=1}}rac{\mu(d)}{arphi(d^2)}+O(N(\ln N)^{-A})$
