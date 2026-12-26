@@ -285,3 +285,15 @@ oalign`；写表格后 `cat -A` 复核。
   "对位移取对数平均"是初等的（$\sum F/N$：−9.3…−36.4），与 Tao 的"对底数取对数平均"是不同对象。
 - 文档：STAGE1 §6.4 更正 Linnik/Kátai 归属；README 加"理论主稿"索引；`.gitignore` 加 `__pycache__/`。
 - 下一步优先（第五轮）：$EH_\mu^{\rm weak}$ 的分布何时能无条件得到（哪怕弱形式）；常数 $c(N)$ 的任何严格改进；λ-AP 一致界。
+
+## 2026-12-26 13:13 — 第五轮收尾（12:20–13:20）
+
+- 复跑验证阶梯：`goldbach_verify.exe verify 10000000000`（7m18s：sieve 65.8s，verify 262.3s；
+  verified_even=4 999 999 999，max minimal prime 1877 @ 7473202036；Bertrand 到 5e9，最大间隙 354 @ 4302407359）—— 与 `docs/FRONTIER.md` 一致。
+- A33：$EH_\mu$ 弱化（去 $\max_a$）+ 弱版左边实测（$N=2^{16}$：6713；$N=2^{18}$：25418 vs 随机 27731）。
+- A34 / 命题 6.17：$\sum_{h\ge1}C(h;Y)=\frac12(M(Y)^2-\sum_{m\le Y}\mu^2(m))=-0.304Y$（精确），解释非对角负漂移。
+- A35 / 命题 6.18：$\sum_{N\le X}F^{2k}$ = $2k$ 点 μ 相关之和 ⇒ 实测高斯性 = Chowla 全阶的数值体现。
+- 文档：`paper/SUMMARY.md`（一页总览）、STAGE1 §6.11、README 索引、ROUTES 加 Cantarini 2026 条目。
+- **外部数据**（用户提示）：Oliveira e Silva 的 Goldbach 验证页 https://sweet.ua.pt/tos/goldbach.html
+  （到 $4\cdot10^{18}$，含最小 Goldbach 分拆用到的素数统计表）可下载对照；OEIS A002375 = 哥德巴赫分拆数。
+- 下一步：读 Cantarini arXiv:2607.09110 的"平均"结构，看能否弱化 $EH_\mu$ 的 $\theta'>1/2$ 需求。
