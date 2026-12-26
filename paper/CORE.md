@@ -103,6 +103,28 @@ $$C_{2k}(h_2,\dots,h_{2k};Y):=\sum_{m\le Y}\prod_{i=1}^{2k}\mu(m+h_i)\quad(h_1=0
 
 *证明*：同命题 2。$\square$
 
+## 命题 7（GRH 下这条路线能到哪：$|F(N)|\ll N(\ln N)^{2}$）
+
+假设 GRH（对所有 Dirichlet $L$ 函数）：对任意 $q\le y$ 与 $(c,q)=1$，
+$ig|\sum_{m\le y,\,m\equiv c(q)}\mu(m)ig|\ll y^{1/2}(\ln y)^{2}$。则
+$$F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk)\ \ll\ N(\ln N)^{2}.$$
+*证明*：由 $\Lambda=\mu*\ln$ 得上面的恒等式。内层由分部求和
+$\le\ln N\cdot 2\max_{y\le N}ig|\sum_{m\le y,m\equiv N(d)}\mu(m)ig|\ll\ln N\cdot\min\{N^{1/2}(\ln N)^{2},\,N/d\}$，
+对 $d$ 求和（分 $d\le N^{1/2}(\ln N)^{-2}$ 与其余）得 $\ll N(\ln N)^{2}$。$\square$
+
+*读法*：这**不比**无条件的 $c(N)N\le0.7485N$（命题 4）好。也就是说：在"$\Lambda=\mu*\ln$ 展开 + 类求和"这条路上，
+GRH 给的是 $N(\ln N)^{2}$，距 $o(N)$ 差 $\ln^{2}$；真正要的是形如 $N(\ln N)^{-A}$ 的类求和，即 $EH_\mu$。
+
+---
+
+## 命题 8（$EH_\mu$ 比随机模型再强 $N^{-1/4}$）
+
+$EH_\mu(N^{	heta'})$ 的左边 $\sum_{k\le N^{	heta'}}|D_k|$ 的**随机模型**值是
+$pprox\sqrt{K\sum\Lambda^{2}\mu^{2}}pprox\sqrt{KN\ln N}=N^{(1+	heta')/2}\sqrt{\ln N}$。
+而 $EH_\mu$ 要求 $\ll N(\ln N)^{-A}$。比值 $=N^{(	heta'-1)/2}(\ln N)^{-A-1/2}$。
+与 Bombieri–Vinogradov（给出 $EH$ 到 $	heta\le1/2$）配，需要 $	heta'>1/2$，故 $	heta'=1/2$ 就要
+**比随机模型再小 $N^{-1/4}$**：这不是涨落能给的，必须是结构性相消（Chowla）。
+
 ---
 
 ## 依赖图
