@@ -1,0 +1,47 @@
+# 一页总览（2026-12-26）
+
+**问题**：每个偶数 $N\ge4$ 是否是两个素数之和（CBG）。**状态**：未解决；本目录不含证明。
+
+**归约（Huang–Li 2022）**：令
+$$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
+则 $\mathrm{CBG}\iff F(N)=o(N)$（且等价于 $\tilde r(N)\sim\mathfrak S(N)N$）。所有攻击最终都回到这一句。
+
+## 关于 $F$ 我们已经知道什么（全部可复现）
+
+| 事实 | 命题 | 状态 |
+|---|---|---|
+| $\sum_{N\le X}F(N)=\sum_{m<X}\mu(m)\psi(X-m)=o(X^2)$，定量 $\ll X^2e^{-c\sqrt{\ln X}}$ | 6.9 | **PROVED** 无条件 |
+| $\sum_{N\le X}F(N)^2=\sum_{n_1,n_2}\Lambda(n_1)\Lambda(n_2)C(n_1-n_2;X-n_1)$，$C(h;Y)=\sum_{m\le Y}\mu(m)\mu(m+h)$ | 6.10 | **PROVED**（恒等式）|
+| $\lvert F(N)\rvert\le E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，$c(N)=\prod_{p\ge3,p\nmid N}\bigl(1-\frac1{p(p-1)}\bigr)\le0.7485$ | 6.11 | **PROVED**（S-W）|
+| $c(N)=\mathcal A(N)$：Huang–Li Thm 1.1 的损失常数（其 $S_2=-\mathfrak S F+O(N\ln^{-A})$） | 6.14 | **CITED + 观察** |
+| $\sum_N F(N)N^{-s}=\frac{1}{2\pi i}\int_{(c)}\frac{\Gamma(z)\Gamma(s-z)}{\Gamma(s)}\bigl(-\frac{\zeta'}{\zeta}(z)\bigr)\frac{dz}{\zeta(s-z)}$（Barnes 卷积） | 6.12 | **PROVED** |
+| $F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N)$ | 6.15/6.16 | **PROVED** |
+| CBG ⇔ minor-arc 积分 $\int_{\mathfrak m}S_\Lambda S_\mu e(-N\alpha)=o(N)$ | 6.13 | **PROVED (SKETCH)** |
+
+**一句话**：$\mathrm{CBG}\iff\inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0$；**已证 $c\le0.7485$，实测 $c\approx2.4/\sqrt N$**。
+
+## 数值画像（偶数 $N\le1.7\cdot10^7$，FFT 卷积）
+
+- $F(N)/\sqrt{c(N)N}$ 近似 $\mathcal N(0,3.49^2)$：分位 $(1,5,25,50,75,95,99)\%$ 的 $z/\sigma=(-2.41,-1.66,-0.67,0,0.66,1.61,2.28)$，高斯 $(-2.33,-1.64,-0.67,0,0.67,1.64,2.33)$；超额峰度 $0.31$。
+- 两半：$\Sigma_\pm=\sum_{n<N,\mu(N-n)=\pm1}\Lambda(n)\approx0.39N$，$N=10^6$ 时 $F=71.22$（$|F|/E=9.05\cdot10^{-5}$）。
+- 二阶矩：$\sum F^2/\sum D=0.815$（$D=\Lambda^2*\mu^2$，对角），非对角（Chowla）部分 $-18\%$。
+- 相邻 $N$ 独立（corr 0.0004）；$T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$（比 $F$ 大 47 倍）。
+
+## 已写死的门（带定量死点）
+
+1. **平均/窗口**：只用 $|\sum_{n\le y}(G-J)|\le E(y)$ 的论证 ⇒ 窗口 $H\gg E(x)/x$；BSP 的无条件 $\Omega(x\log\log x)$ ⇒ 地板 $\log\log x$，**永不到 $O(1)$**（命 6.7）。
+2. **$L^2$/大筛**：$F$ 的二阶矩 = 全平移 Chowla 和 ⇒ 预设了比已知强得多的 Chowla（命 6.10）。
+3. **圆周法**：现有输入（Vinogradov、Davenport、Parseval）全弱于平凡界 $N$（命 6.13）。
+4. **逐点常数**：$0.7485$ 是最优的 $\mu^2$-密度界，再往下就是 parity 本身（命 6.11）。
+5. **$\lambda$-AP**：小 $e$ 段要 λ-AP 一致分布，大 $e$ 段要 $(\lambda,\mu)$ 相关（A31）。
+6. **三元切片、整除类排除、$\sup$ 型条件、窗口相消**：均已证伪（见 `ATTACKS.md`）。
+
+## 还活着的门
+
+- $EH_\mu$（Huang–Li）的**弱化版**：$\sum_{k\le N^{\theta'},(k,N)=1}\bigl|\sum_{n<N,n\equiv N(k)}\Lambda(n)\mu(N-n)-\frac1{\varphi(k)}F(N)\bigr|\ll N(\ln N)^{-A}$，需 $\theta'>1/2$；
+- 把常数 $c(N)$ 从 $0.7485$ 往下压任何一点；
+- 对 $\lambda$ 的等差级数一致分布（Matomäki–Radziwiłł 方向）；
+- 任何能把 $(\lambda,\mu)$-二元相关变成定理的工具。
+
+**文件**：`STAGE1.md`（阶段论文）、`NOTES.md`（手稿）、`ATTACKS.md`（A1–A33）、`ROUTES.md`（路线表）、
+`../docs/CLAIMS.md`（台账）。
