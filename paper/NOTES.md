@@ -612,6 +612,19 @@ $E(N)=\sum_{d\le\sqrt N}\mu(d)\,\psi(N;d^2,N)$（$\psi$ 为 $n<N,\ n\equiv N\bmo
 $\psi=\frac{N}{\varphi(d^2)}+O(N e^{-c\sqrt{\ln N}})$；$d$ 与 $N$ 不互素时主项为 $0$（类中只有 $O(1)$ 个素数幂）。
 用 $|\psi|\le(\frac{N}{d^2}+1)\ln N$ 估尾 $d>D$ 得 $O(N\ln N/D+\sqrt N\ln N)=o(N)$。$\square$
 
+**命题 6.11′（PROVED，输入 Bombieri–Vinogradov；不用 Siegel–Walfisz，且误差显式）** 对偶数 $N$，
+$$E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N+Oigl(N^{3/4}(\ln N)^{1+B/2}igr),\qquad c(N)=\sum_{(d,N)=1}rac{\mu(d)}{arphi(d^2)}=\prod_{\substack{p
+mid N}}\Bigl(1-rac1{p(p-1)}\Bigr).$$
+*证明*：$E(N)=\sum_{d\le\sqrt N}\mu(d)\,\psi(N;d^2,N)$，$\psi(N;q,N)=\sum_{n<N,n\equiv N(q)}\Lambda(n)$。取 $D=N^{1/4}(\ln N)^{-B/2}$。
+$d\le D$ 段：模 $d^2\le N^{1/2}(\ln N)^{-B}$，Bombieri–Vinogradov 给
+$\sum_{d\le D}\mu(d)\psi(N;d^2,N)=N\sum_{\substack{d\le D\ (d,N)=1}}rac{\mu(d)}{arphi(d^2)}+O(N(\ln N)^{-A})$
+（$(d,N)>1$ 的类贡献 $O(\ln^2N)$）。又 $\sum_{d>D}rac{1}{darphi(d)}\llrac1D$，故主项 $=c(N)N+O(N/D)$。
+尾 $d>D$：$|\psi|\le(rac{N}{d^2}+1)\ln N$ ⇒ $\ll N\ln N/D+\sqrt N\ln N=O(N^{3/4}(\ln N)^{1+B/2})$。$\square$
+
+*说明*：这比原版（用 S-W、误差未写出）更干净：S-W 只在 $q\le(\ln N)^6$ 有效，而 BV 直接允许模到 $N^{1/2}$，
+于是尾部从 $d>N^{1/4}$ 起算。常数一侧也自动变成 $\prod_{p
+mid N}(1-rac1{p(p-1)})$（$2\mid N$ 时就是 $c(N)$）。
+
 **数值核对**（`scripts/phi_bound.py`，FFT 卷积 $\Lambda*\mu^2$，$N\le4\cdot10^6$）：
 
 | $N$ | $E(N)/N$ | $c(N)$ |
