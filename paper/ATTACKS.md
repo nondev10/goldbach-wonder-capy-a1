@@ -657,3 +657,26 @@ $$\frac1X\sum_{N\le X}|F(N)|\ll X^{1/2}(\ln X)^{1/2},$$
 即 $F(N)=\pm\Theta(\sqrt N)$：真相比目标 $o(N)$ 小 $N^{1/2}$ 倍以上，缺的完全是证明端。
 
 **状态**：🚫 L²/大筛路线**写死**（和 A4 同族：任何"平均信息"都不能推出逐点）。
+
+---
+
+### A24. 逐点界的第一条非平凡界：$|F(N)|\le c(N)N\le0.75N$（✅ PROVED，输入 Siegel–Walfisz）
+
+**动机**：6.9/6.10 清了平均与 $L^2$；逐点只有平凡 $|F|\le\sum_{n<N}\Lambda(n)\sim N$。
+Cauchy–Schwarz 无效：$\sqrt{\sum\Lambda^2}\sqrt{\sum\mu^2}=\frac{\sqrt6}{\pi}N\sqrt{\ln N}>N$。
+
+**做法**：只用 $\mu$ 的**零点**（非无平方因子 ⇒ $\mu=0$）。$|F(N)|\le E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)$。
+$\mu^2(m)=\sum_{d^2\mid m}\mu(d)$ ⇒ $E(N)=\sum_{d\le\sqrt N}\mu(d)\psi(N;d^2,N)$；
+Siegel–Walfisz（模 $\le(\ln N)^6$）给主项 $N\sum_{(d,2N)=1}\mu(d)/\varphi(d^2)$；
+尾 $d>(\ln N)^3$ 用 $|\psi|\le(N/d^2+1)\ln N$ 得 $o(N)$。
+
+$$c(N)=\prod_{\substack{p\ge3\p\nmid N}}\Bigl(1-\frac1{p(p-1)}\Bigr)\le1,\qquad
+c(2^a)=0.74847,\ c(10^k)=0.78789.$$
+
+**数值**（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$，$N\le4\cdot10^6$，数据 `scripts/data/phi_bound_4e6.txt`）：
+$E(10^4)/10^4=0.7900$ vs $c=0.7879$；$E(10^6)/10^6=0.7872$；$E(2^{18})/2^{18}=0.7452$ vs $0.7485$；
+$E(300000)/300000=0.9436$ vs $0.9454$；平均 $=0.6079=6/\pi^2$ ✓。
+
+**死点（这就是这条路的天花板）**：见证到的是 $1\to0.7485$ 的"去掉零点"缩减；而实际 $|F(N)|\approx2\sqrt N$。
+剩下的要从 $0.7485N$ 降到 $o(N)$，需要的是 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$ 的**符号相消**——
+即素数上 $\mu$ 的反射相关，**就是 parity 问题本身**。中间没有台阶。→ 此路线写死。

@@ -496,6 +496,21 @@ $\frac1X\sum|F|\ll X^{1/2}(\ln X)^{1/2}$，离逐点 $|F(N)|\le\varepsilon N$ �
 （max $|F|/\sqrt N=30.1$ @ $N=4\,084\,080$），即 $F(N)=\pm\Theta(\sqrt N)$：**真相比目标小 $N^{1/2}$ 倍以上**。
 新程序 `scripts/parity_fft.py`（numpy FFT 卷积，与暴力一致到 $10^{-10}$；数据 `scripts/data/parity_fft_1e6.txt`、`parity_fft_4e6.txt`）。
 
+### 6.8 逐点界的第一条非平凡界：$|F(N)|\le c(N)N\le0.75N$（命题 6.11）
+
+**命题 6.11（PROVED，输入 Siegel–Walfisz）** 对偶数 $N$，
+$|F(N)|\le\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，其中
+$c(N)=\prod_{p\ge3,\,p\nmid N}\bigl(1-\frac{1}{p(p-1)}\bigr)\le1$（$c(2^a)=0.74847$，$c(10^k)=0.78789$）。
+
+*证明*：$\mu^2(m)=\sum_{d^2\mid m}\mu(d)$ ⇒ $E(N)=\sum_{d\le\sqrt N}\mu(d)\psi(N;d^2,N)$；
+Siegel–Walfisz 给主项，尾用 $|\psi|\le(N/d^2+1)\ln N$。$\square$
+
+数值（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$）：$E(10^6)/10^6=0.7872$ vs $0.7879$，
+$E(2^{18})/2^{18}=0.7452$ vs $0.7485$，平均 $6/\pi^2$ ✓。
+
+**死点**：这已把"常数"从 $1$ 压到 $0.7485$（几乎每个偶数），但真值是 $2\sqrt N$。
+再往下走要的是 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$ 的**符号**相消——parity 问题本身，**无中间台阶**。
+
 ---
 
 ## 7. 数值证据（辅助理论，可复现）

@@ -549,6 +549,42 @@ $$|F(N)|/\sqrt N\approx1.89\to2.02,\qquad F(N)^2/N\approx6.5\text{–}7.7$$
 所以 $F(N)=\pm\Theta(\sqrt N)$ 型涨落：**真相离目标 $o(N)$ 有 $\sqrt N$ 的余量**，缺的全是证明端。
 （注意实测方差 $\approx6.5N$ 比"独立随机模型" $0.6079N\ln N\approx8.4N$ 还小，说明 $\mu$ 与 $\Lambda$ 的卷积有额外结构抵消，但这一点目前没有定量解释。）
 
+### 6.9 逐点界的**第一条**非平凡界：$|F(N)|\le c(N)N$，$c(N)\le0.7485$ 对几乎所有偶数（2026-12-26 新增）
+
+命题 6.9/6.10 处理了平均与 $L^2$。逐点呢？**平凡界** $|F(N)|\le\sum_{n<N}\Lambda(n)=N(1+o(1))$；
+Cauchy–Schwarz 无用（$\sqrt{\sum\Lambda^2}\sqrt{\sum\mu^2}=\tfrac{\sqrt6}{\pi}N\sqrt{\ln N}>N$）。
+但只需利用 $\mu$ 的**零点**（$m$ 非无平方因子 ⇒ $\mu(m)=0$），就能拿到一个真正的常数级改进：
+
+**命题 6.11（PROVED，输入 Siegel–Walfisz）** 对偶数 $N$，
+$$|F(N)|\le E(N):=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)\,N\,(1+o(1)),\qquad
+c(N)=\sum_{\substack{d\ge1\\(d,2N)=1}}\frac{\mu(d)}{\varphi(d^2)}=\prod_{\substack{p\ge3\\p\nmid N}}\Bigl(1-\frac1{p(p-1)}\Bigr)\le1,$$
+且 $c(N)=0.74847\ldots$ 对 $N=2^a$（$N$ 无奇素因子），$c(N)=0.78789\ldots$ 对 $N=10^k$；$c(N)\to1$ 只当 $N$ 被许多小奇素数整除。
+
+*证明*：$|F(N)|\le E(N)$ 显然。写 $\mu^2(m)=\sum_{d^2\mid m}\mu(d)$：
+$E(N)=\sum_{d\le\sqrt N}\mu(d)\,\psi(N;d^2,N)$（$\psi$ 为 $n<N,\ n\equiv N\bmod d^2$ 上的 $\Lambda$ 和）。
+对 $d\le D=(\ln N)^3$ 用 Siegel–Walfisz（模 $d^2\le(\ln N)^6$）：
+$\psi=\frac{N}{\varphi(d^2)}+O(N e^{-c\sqrt{\ln N}})$；$d$ 与 $N$ 不互素时主项为 $0$（类中只有 $O(1)$ 个素数幂）。
+用 $|\psi|\le(\frac{N}{d^2}+1)\ln N$ 估尾 $d>D$ 得 $O(N\ln N/D+\sqrt N\ln N)=o(N)$。$\square$
+
+**数值核对**（`scripts/phi_bound.py`，FFT 卷积 $\Lambda*\mu^2$，$N\le4\cdot10^6$）：
+
+| $N$ | $E(N)/N$ | $c(N)$ |
+|---|---|---|
+| $10^4$ | 0.7900 | 0.7879 |
+| $10^6$ | 0.7872 | 0.7879 |
+| $2^{18}$ | 0.7452 | 0.7485 |
+| $300\,000$ | 0.9436 | 0.9454 |
+| 平均 $N\le4\cdot10^6$ | 0.6079 | $=6/\pi^2$ ✓ |
+
+（平均 $\to6/\pi^2$ 是应当的：对 $N$ 平均后 $N-n$ 均匀，无平方因子密度就是 $6/\pi^2$。）
+
+**意义与死点**：这是本题**第一条无条件逐点上界**：典型 $c(N)\approx0.75$（或 $0.787$），即 $|F(N)|\le0.75N$ 对绝大多数偶数。
+而实测 $|F(N)|\approx2\sqrt N$（§6.8）。所以：
+- 已证明的是**去掉 $\mu$ 的零**带来的 $\approx 25\%$ 缩减（$1\to0.7485$）；
+- 还需要的是**$\pm1$ 之间的相消**：$\sum_{p<N}\ln p\,\mu(N-p)=o(N)$，即"素数上 $\mu$ 的反射"这件事——**正是 parity 问题**。
+  两者之间没有任何中间台阶：从"$\mu^2$ 的密度"到"$\mu$ 的符号"这一步就是猜想本身。
+  故这条界**写死**：可证部分到此为止（A24）。
+
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 
 文献与 §3.4 里常见一类论证："$A(X)$ 很大"、"平均意义下 $r(n)\sim$ 模型"。上一节与本节的数值都表明这些

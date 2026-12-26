@@ -210,3 +210,12 @@ oalign`；写表格后 `cat -A` 复核。
 - 提醒：`parity_fft.py` 的 `grundy_sieve` 里 $\Lambda$ 用 SPF 生成（已验证 $m=p^k$ 处为 $\ln p$），
   与暴力逐项在 $10^{-10}$ 内一致——可当基准用。
 - 接下来：一阶平均（6.9）与二阶（6.10）都已清，剩下唯一入口仍是**逐点 parity breaking**（Huang–Li 的 $EH_\mu$）。
+
+## 2026-12-26 — A24：第一条无条件逐点上界（命题 6.11）
+
+- $|F(N)|\le E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，$c(N)=\prod_{p\ge3,p\nmid N}(1-\frac1{p(p-1)})\le1$
+  （$c(2^a)=0.74847$，$c(10^k)=0.78789$）。证明：$\mu^2=\sum_{d^2\mid\cdot}\mu(d)$ + Siegel–Walfisz + 尾项；
+  Cauchy–Schwarz 无效（给 $0.778N\sqrt{\ln N}>N$）。
+- 数值（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$，$N\le4\cdot10^6$，数据 `scripts/data/phi_bound_4e6.txt`）：
+  $E(10^6)/10^6=0.7872$ vs $c=0.7879$；$E(2^{18})/2^{18}=0.7452$ vs $0.7485$；平均 $0.6079=6/\pi^2$ ✓。
+- 死点：真值 $2\sqrt N$；从 $0.7485N$ 到 $o(N)$ 需要 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$（parity 本身）。路线写死。
