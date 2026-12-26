@@ -656,6 +656,40 @@ $q=7$ 时 $1.05$、$q=17,19,23$ 时 $2.1$–$2.2$（极值比 $\approx2$，与 $
 
 **死点**：把 $\sum_{q\le N^{\theta'}}$ 的和压到 $N(\ln N)^{-A}$ 需要类间相关（非随机），即 Chowla。
 
+### 6.13 常数缺口：Huang–Li 定理里的 $\mathcal A(N)$ 就是我们的 $c(N)$（命题 6.14，2026-12-26）
+
+Huang–Li 的 Theorem 1.1（`refs/hl.txt`）：若 $EH(N^{\theta}(\ln N)^{2A+8})$ 与 $EH_\mu(N^{1-\theta})$ 成立，则
+$$\tilde r(N)\ge\mathfrak S(N)(1-\mathcal A(N))N+O\Big(\frac{N}{(\ln N)^A}\Big),\qquad
+\mathcal A(N)=\prod_{\substack{p\nmid N\\ p>2}}\Bigl(1-\frac1{p(p-1)}\Bigr).$$
+**观察（命题 6.14）**：$\mathcal A(N)$ 与命题 6.11 的 $c(N)$ **逐项相同**。不是巧合：
+他们的 $S_2(\alpha)=-\mathfrak S(N)\sum_{n<N}\Lambda(n)\mu(N-n)+O(N(\ln N)^{-A})=-\mathfrak S(N)F(N)+\cdots$，
+而 $|F(N)|\le c(N)N$ 正是命题 6.11 的界 ⇒ 代入即得 Theorem 1.1 的常数。
+
+**于是 CBG 的"剩余距离"有了一个无量纲刻度**：
+$$\mathrm{CBG}\iff \inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0,\qquad
+\text{已证 } c\le0.7485,\quad\text{实测 } c\approx 2/\sqrt N\to0 .$$
+
+**两半的平衡**（`scripts/parity_split.py`，FFT，$N\le4\cdot10^6$）：
+记 $\Sigma_\pm(N)=\sum_{n<N,\ \mu(N-n)=\pm1}\Lambda(n)$，则 $F=\Sigma_+-\Sigma_-$，$E=\Sigma_++\Sigma_-\sim c(N)N$：
+
+| $N$ | $\Sigma_+$ | $\Sigma_-$ | $F$ | $E$ | $\lvert F\rvert/E$ | $E/N$ |
+|---|---|---|---|---|---|---|
+| $10^3$ | 383.9 | 419.4 | $-35.45$ | 803.3 | $4.41\cdot10^{-2}$ | 0.8033 |
+| $10^4$ | 4181.4 | 3718.5 | $462.96$ | 7899.9 | $5.86\cdot10^{-2}$ | 0.7900 |
+| $10^5$ | 39460.7 | 39552.7 | $-91.98$ | 79013.4 | $1.16\cdot10^{-3}$ | 0.7901 |
+| $10^6$ | 393643.0 | 393571.8 | $71.22$ | 787214.8 | $9.05\cdot10^{-5}$ | 0.7872 |
+
+两半各约 $0.39N$，必须相消到 $o(N)$；实测在 $N=10^6$ 相消到 $9\cdot10^{-5}$（平均 $3.3\cdot10^{-3}$，$\max|F|/N=0.71$ 只在小 $N$）。
+
+### 6.14 一个 $\lambda$-双线性分解（命题 6.15，PROVED）
+
+由 $\mu=\lambda\mu^2$ 与 $\mu^2(m)=\sum_{d^2\mid m}\mu(d)$：
+$$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\,\lambda(k).$$
+（数值验证 $N=300$：$-145.0726$ 两边一致。）这是一个**双线性**形式：$\lambda$ 与 $\Lambda$ 在等差数列 $N \bmod d^2$ 上。
+
+**倒点**：要 $F=o(N)$ 就需要"$\lambda$ 扭曲的、模 $d^2$ 的素数计数"型信息；已知的 $\lambda$-平均结果
+（Matomäki–Radziwiłł–Tao 的短区间/等差 $\lambda$ 平均）都**不含** $\Lambda$ 权 ⇒ 等价于 parity 输入。
+
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 
 文献与 §3.4 里常见一类论证："$A(X)$ 很大"、"平均意义下 $r(n)\sim$ 模型"。上一节与本节的数值都表明这些

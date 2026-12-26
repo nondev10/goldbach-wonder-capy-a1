@@ -809,3 +809,20 @@ $\varphi$ 大时比值 $\to2$ 左右（比随机略大：$\sum_a$ 的偏差以�
 **死点**：$EH_\mu$ 的 $\theta'>1/2$ 需要：逐 $q$ 的类偏差是"随机量级"→ 但为了 $\sum_{q\le Q}$ 的**和**达到 $N(\ln N)^{-A}$，
 在 $\theta'>1/2$ 时这个和超过主项 $N$ 的 $\sqrt{\ln N}$ 的份额要靠**类间的相互抵消**（不是随机的），
 也就是"类偏差之间有相关性"⇒ 又回到 Chowla。**无已知技术。R1d 写死。**
+
+---
+
+### A29. 常数缺口 + λ-双线性分解（本轮的两件新事实）
+
+1. **命题 6.14**：Huang–Li Theorem 1.1 的损失常数 $\mathcal A(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$ 与命题 6.11 的 $c(N)$ **逐项相同**
+   （因为他们的 $S_2=-\mathfrak S(N)F(N)+O(N(\ln N)^{-A})$，代入 $|F|\le c(N)N$ 即得）。
+   ⇒ CBG 的剩余距离 = 无量纲常数 $c$ 从 $0.7485$ 压到 $0$：
+   $\mathrm{CBG}\iff\inf\{c: |F(N)|\le cN\ \text{最终}\}=0$。
+   **两半测量**（`scripts/parity_split.py`，FFT $\Lambda*1_{\mu=\pm1}$，$N\le4\cdot10^6$）：
+   $\Sigma_\pm\approx0.39N$ 各半，$|F|/E=9.05\cdot10^{-5}$ @ $10^6$，均值 $3.26\cdot10^{-3}$。
+2. **命题 6.15**：$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$（由 $\mu=\lambda\mu^2$、$\mu^2=\sum_{d^2|\cdot}\mu(d)$；数值 $N=300$ 一致）。
+   双线性形式，需要"$\lambda$ 扭曲的等差数列素数计数"⇒ 仍是 parity 输入。
+
+**死点**：常数 $c$ 的下一档改进没有任何已知技术；文献里 $\lambda$ 在移位素数上的单点平均被明写为"intractable"
+（见 Carella 综述与本轮 web 检索），只知其**双重平均**（$\sum_{a\le z}\sum_{p\le x}\lambda(p+a)=o(z\pi(x))$）——
+那正是命题 6.9 的无条件平均。
