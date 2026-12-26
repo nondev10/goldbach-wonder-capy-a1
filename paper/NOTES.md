@@ -360,7 +360,14 @@ Forum of Mathematics Pi；**CITED**）证明了两点**对数平均** Chowla 猜
 **补注（2026-12-26，来自 v2 的文献核实）**：RH 下的阈值**最优已知是 $C(\ln x)^2$**（Kátai，Montgomery–Vaughan，
 见 Languasco 1998 引言；与本文的 $(\ln x)^3$ 不冲突，后者只来自 Languasco–Zaccagnini 2012 的 $O(y(\ln y)^3)$ 余项）。
 精细工具是 Languasco–Zaccagnini 2017（arXiv:1606.00869）的 Cesàro 窗口和：
-$$\sum_{n=N-H}^{N+H}R(n)\Big(1-rac{|n-N|}{H}\Big)=HN-rac2H\sum_horac{(N+H)^{ho+2}-2N^{ho+2}+(N-H)^{ho+2}}{ho(ho+1)(ho+2)}+O\!\Big(Nig(\ln	frac{2N}{H}ig)^2+H(\ln N)^2\ln(2H)\Big),$$
+$$\sum_{n=N-H}^{N+H}R(n)\Big(1-rac{|n-N|}{H}\Big)=HN-rac2H\sum_
+horac{(N+H)^{
+ho+2}-2N^{
+ho+2}+(N-H)^{
+ho+2}}{
+ho(
+ho+1)(
+ho+2)}+O\!\Big(Nig(\ln	frac{2N}{H}ig)^2+H(\ln N)^2\ln(2H)\Big),$$
 零点项被三阶差分压住，**唯一障碍是与 $H$ 无关的 $N(\ln(2N/H))^2$**；取 $H=(\ln N)^2$ 时与主项 $HN$ 同阶 ⇒ 正好卡死。
 这与本文 §6.5 的"阈值只由冻结余项决定"一致。
 
@@ -542,8 +549,9 @@ $$\sum_{N\le X}D(N)\sim\frac{6}{\pi^2}\sum_{N\le X}N\ln N\asymp X^2\ln X .$$
 | $10^4$–$10^5$ | 5.92 | 6.65 | 1.079 | 7.00 |
 | $10^5$–$10^6$ | 7.33 | 6.51 | 0.873 | 8.40 |
 | $10^6$–$4\cdot10^6$ | 8.33 | 6.89 | 0.825 | 9.27 |
+| $10^6$–$8.4\cdot10^6$ | 8.65 | 7.10 | 0.819 | 9.69 |
 
-（$N\le4\cdot10^6$ 全体：$\sum F^2/\sum D=0.827$，即**非对角（Chowla）部分为 $-17\%$，与对角同阶**。
+（$N\le8.4\cdot10^6$ 全体：$\sum F^2/\sum D=0.819$；$N\le4\cdot10^6$ 时 $0.827$，即**非对角（Chowla）部分为 $-17\%$，与对角同阶**。
 没有任何理由认为它能被单独证明小。）于是即使把 $\sum F^2$ 控制到正确阶 $\asymp X^2\ln X$，
 Cauchy–Schwarz 只给
 $$\frac1X\sum_{N\le X}|F(N)|\le\Bigl(\frac{\sum F^2}{X}\Bigr)^{1/2}\ll X^{1/2}(\ln X)^{1/2},$$

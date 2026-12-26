@@ -1,0 +1,13 @@
+N=8388608
+       1000<N<=10000     mean|F|/N=2.877e-02 mean|F|/sqrtN=1.886 max|F|/sqrtN=21.225 mean F^2/N=7.739  ln(hi)=9.21
+      10000<N<=100000    mean|F|/N=8.897e-03 mean|F|/sqrtN=1.853 max|F|/sqrtN=29.930 mean F^2/N=6.653  ln(hi)=11.51
+     100000<N<=1000000   mean|F|/N=2.915e-03 mean|F|/sqrtN=1.928 max|F|/sqrtN=29.768 mean F^2/N=6.508  ln(hi)=13.82
+    1000000<N<=8388608   mean|F|/N=1.050e-03 mean|F|/sqrtN=2.058 max|F|/sqrtN=30.109 mean F^2/N=7.104  ln(hi)=15.94
+  sum F^2 (N>1000) = 2.53016e+14;  /N^2 = 3.596e+00;  /(N log N) = 1891931.739
+  max |F| over N<=N = 75091.2 at N=8273265
+  sum D(4th-moment diagonal) = 3.08843e+14;  off-diagonal sum(F^2-D) = -5.58262e+13;  ratio (F^2 sum)/D = 0.8192
+    1000<N<=10000: mean D/N=4.499  mean F^2/N=7.739  ratio=1.6342  0.6079*lnN=5.60
+    10000<N<=100000: mean D/N=5.923  mean F^2/N=6.653  ratio=1.0789  0.6079*lnN=7.00
+    100000<N<=1000000: mean D/N=7.333  mean F^2/N=6.508  ratio=0.8726  0.6079*lnN=8.40
+    1000000<N<=8388608: mean D/N=8.649  mean F^2/N=7.104  ratio=0.8186  0.6079*lnN=9.69
+  mean F over N<=N = -8.126  (i.e. sum F / N = -8.1249)
