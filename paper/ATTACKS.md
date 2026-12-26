@@ -918,3 +918,25 @@ $\mathbb E|G|/\sqrt N=0.80$（$F$ 是 2.35），$\mathrm{corr}(G,F)=-0.52$；$F+
 $\sum F^2/\sum D=0.8145$，$10^6$–$10^7$ 段 $\mathbb E F^2/N=7.16$；$N\le3.4\cdot10^7$ 的 FFT 因内存失败（`MemoryError`，2^26 复数数组），记录在案。
 偶数 $N$ 的标准化矩有轻微上漂（$\mathbb E F^2/(c(N)N)$：$11.0\to12.3$，$10^5\to8.4\cdot10^6$），未解释。
 $\tilde r(N)-\mathfrak S(N)N$ 与 $-\mathfrak S(N)F(N)$ 在 $N\le10^6$ 上相关 0.65、标准差比 1.51 ⇒ 这个"等价"只在渐近阶成立（当前尺度里圆法误差更大）。
+
+---
+
+### A33. $EH_\mu$ 的弱化版 + 它左边在 $N=2^{16}$ 上的实测（本轮）
+
+**(a) 弱化（读原文得出）**：Huang–Li 的 $EH_\mu$ 带 $\max_{a}$；但他们的 $E_3(\alpha)$ 与 Lemma 4 只用到
+$a\equiv N\pmod k$ 这一类（因为被和的对象是 $n\equiv N$）。所以足以假设
+$$EH_\mu^{\rm weak}(N^{\theta'}):\quad \sum_{\substack{k\le N^{\theta'}\(k,N)=1}}\Big|\sum_{\substack{n<N\ n\equiv N(k)}}\Lambda(n)\mu(N-n)-\frac1{\varphi(k)}F(N)\Big|\ll\frac{N}{(\ln N)^A}.$$
+（$\max_a$ 可以去掉；$\max_{y<N}$ 不能去掉 —— Lemma 4 用 $y$-部分的求和。）
+
+**(b) 实测**：$N=2^{16}$，$D_k=\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-\frac{F(N)}{\varphi(k)}$：
+
+| $K$ | $\sum_{k\le K}|D_k|$ | $N/(\ln N)^2$ | $N/\ln N$ | $\sqrt{VK}$（随机模型） |
+|---|---|---|---|---|
+| 8 | 315.5 | 532.8 | 5909.3 | 2296 |
+| 32 | 1601.0 | 532.8 | 5909.3 | 4593 |
+| 128 | 4307.0 | 532.8 | 5909.3 | 9185 |
+| 256 | 6712.6 | 532.8 | 5909.3 | 12990 |
+
+增长 $\approx\sqrt K$（与随机模型同形，系数 0.5）⇒ $\sum_{k\le K}|D_k|\approx\sqrt{VK}$: 
+取 $K=N^{1-\theta}$ 得 $\approx N^{1-\theta/2}\sqrt{\ln N}$，与要求的 $N(\ln N)^{-A}$ 相容（因 $\theta>0$），
+但在 $N=2^{16}$ 还远没有进入渐近区（实测已超过 $N/\ln N$）。

@@ -681,6 +681,12 @@ $q=7$ 时 $1.05$、$q=17,19,23$ 时 $2.1$–$2.2$（极值比 $\approx2$，与 $
 
 **死点**：把 $\sum_{q\le N^{\theta'}}$ 的和压到 $N(\ln N)^{-A}$ 需要类间相关（非随机），即 Chowla。
 
+**弱化版（2026-12-26）**：原文的 $EH_\mu$ 带 $\max_a$，但证明里（$E_3(lpha)$ 与 Lemma 4）只用到 $a\equiv N\pmod k$ 这一类；
+$\max_{y<N}$ 则不能去掉（Lemma 4 要 $y$-部分求和）。故足以假设
+$EH_\mu^{m weak}(N^{	heta'}):\ \sum_{k\le N^{	heta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-rac1{arphi(k)}F(N)\Big|\ll N(\ln N)^{-A}$。
+实测（$N=2^{16}$）：$\sum_{k\le K}|D_k|$ 按 $\sqrt K$ 增长（$K=256$ 时 6712.6；随机模型 $\sqrt{VK}=12990$，系数 0.52），
+即 $pprox\sqrt{VK}=\sqrt{\sum\Lambda^2\mu^2\cdot K}$；取 $K=N^{1-	heta}$ 得 $N^{1-	heta/2}\sqrt{\ln N}$ —— 与要求相容但远未进渐近区。
+
 **补充（为什么必须是 $\ln^{-A}$ 而不是幂节省）**：Huang–Li 的 $E_3(lpha)$ 里是
 $\ln N\sum_{k\le N/lpha}|	ext{dev}(k)|$，而 $k$ 要到 $N^{1-	heta}$。若类偏差只有 $O(N^{1-\delta})$，
 这个和就是 $N^{2-	heta-\delta}\ln N>N$ —— **幂节省不够**，必须是对数级的均匀性（$\ln^{-A}$ 任 $A$）。
