@@ -511,6 +511,19 @@ $E(2^{18})/2^{18}=0.7452$ vs $0.7485$，平均 $6/\pi^2$ ✓。
 **死点**：这已把"常数"从 $1$ 压到 $0.7485$（几乎每个偶数），但真值是 $2\sqrt N$。
 再往下走要的是 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$ 的**符号**相消——parity 问题本身，**无中间台阶**。
 
+### 6.9 解析侧：$\Phi(s)=\sum_N F(N)N^{-s}$ 是 Barnes 卷积（命题 6.12）
+
+**命题 6.12（PROVED）** 对 $\Re s>2$，
+$$\Phi(s)=\frac{1}{2\pi i}\int_{(c)}\frac{\Gamma(z)\Gamma(s-z)}{\Gamma(s)}\Bigl(-\frac{\zeta'}{\zeta}(z)\Bigr)\frac{dz}{\zeta(s-z)},\qquad 1<c<\Re s-1 .$$
+（Beta 积分逐项代入。）挪过 $z=1$ 的主项是 $\frac{1}{s-1}\frac{1}{\zeta(s-1)}$，系数序列是 $N\mu(N)$：
+即"主项猜 $S(X)\approx\sum_{N\le X}N\mu(N)$"。
+数值（`scripts/barnes_check.py`）：两者同阶（$X=10^6$：$-1.41\cdot10^7$ vs $2.26\cdot10^8$，$(S-T)/X^{3/2}=-0.24$），
+差值不更小 ⇒ 只是尺度解释。
+
+**死点**：这是光滑（Beta 核）版本，按 Prop 5.7 光滑权丢 $O(1)$ 相对精度；挪线后余项奇点由零点对
+$(\rho,\rho')$ 决定（二元对象）；而圆周法现有输入 $|S_\mu|\ll_A N(\ln N)^{-A}$、$\int|S_\mu|^2=\frac6{\pi^2}N$
+只给 $N^2(\ln N)^{-A}$、$N\sqrt{\ln N}$，**都弱于平凡界 $N$**。→ 路线写死。
+
 ---
 
 ## 7. 数值证据（辅助理论，可复现）

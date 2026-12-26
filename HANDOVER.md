@@ -219,3 +219,10 @@ oalign`；写表格后 `cat -A` 复核。
 - 数值（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$，$N\le4\cdot10^6$，数据 `scripts/data/phi_bound_4e6.txt`）：
   $E(10^6)/10^6=0.7872$ vs $c=0.7879$；$E(2^{18})/2^{18}=0.7452$ vs $0.7485$；平均 $0.6079=6/\pi^2$ ✓。
 - 死点：真值 $2\sqrt N$；从 $0.7485N$ 到 $o(N)$ 需要 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$（parity 本身）。路线写死。
+
+## 2026-12-26 — A25：$F$ 的 Dirichlet 级数是 Barnes 卷积（命题 6.12）
+
+- 恒等式（PROVED）：$\Phi(s)=\sum_N F(N)N^{-s}=\frac{1}{2\pi i}\int_{(c)}\frac{\Gamma(z)\Gamma(s-z)}{\Gamma(s)}(-\frac{\zeta'}{\zeta}(z))\frac{dz}{\zeta(s-z)}$，$1<c<\Re s-1$，$\Re s>2$。
+- 挪过 $z=1$ 主项 $\frac{1}{s-1}\frac{1}{\zeta(s-1)}$ ↔ 系数序列 $N\mu(N)$；数值 $S$ 与 $T=\sum N\mu(N)$ 同阶
+  （`scripts/barnes_check.py`，数据 `scripts/data/barnes_check_1e6.txt`）⇒ 只给尺度解释。
+- 死点：光滑核（Prop 5.7 精度墙）、零点对 $(\rho,\rho')$ 的二元结构、圆周法现有输入弱于平凡界 $N$。路线写死。
