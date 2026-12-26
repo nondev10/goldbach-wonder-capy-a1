@@ -967,3 +967,27 @@ $$\sum_{h\ge1}C(h;Y)=\frac12\Bigl(M(Y)^2-\sum_{m\le Y}\mu^2(m)\Bigr)=-\frac{3}{\
 $$\sum_{N\le X}F(N)^{2k}=\sum_{n_1,\dots,n_{2k}}\Big(\prod_i\Lambda(n_i)\Big)C_{2k}(n_2-n_1,\dots,n_{2k}-n_1;X-n_1),$$
 $C_{2k}$ 是 $2k$ 点 $\mu$ 相关。⇒ 实测的近高斯（峰度 0.31）正是 Chowla 全阶结构在数值上的体现；
 任何"分布结论"都要 $2k$ 点 Chowla。没有新入口，但把"为什么数值上这么漂亮"精确化了。
+
+---
+
+### A36. 只用 (P)+筛+BV 能不能推 $F=o(N)$？（逐步做，看断在哪一行）
+
+**起点**：$F(N)=\sum_{m<N}\mu(m)\Lambda(N-m)$。用 $\Lambda(n)=\sum_{d\mid n}\mu(d)\ln(n/d)$：
+$$F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\;\mu(N-dk).$$
+**第一步（按 $d$ 切）**：取 $D=N^{1/3}$。
+- $d\le D$ 段：内层 $\sum_{k<K}\ln k\,\mu(N-dk)$ 是"$\mu$ 在模 $d$ 的等差类里、带 $\ln$ 权"的和。
+  由分部求和，它 $\le\ln N\cdot\max_{r\le K}\big|\sum_{k\le r,\,k\equiv N d^{-1}(d)}\mu(k)\big|$。
+  需要：**$\mu$ 在等差级数里的分布** $\sum_{k\le r,k\equiv c(d)}\mu(k)\ll r(\ln r)^{-A}$，**对 $d\le N^{1/3}$ 一致**。
+- $d>D$ 段：内层 $K=N/d<N^{2/3}$；粗估 $|\cdot|\le K\ln N$，乘 $\sum_d$ 得 $N\ln N\sum_{d>D}\frac{?}{}$… 逐项计数
+  $\sum_{d>D}\ln N\cdot$（项数）$\le N\ln N\log$—不收敛；正确做法是再用一次 $\mu$ 的结构（Vaughan）或者
+  按 $k$ 重新分组（$k\le N^{2/3}$ 固定、$d$ 到 $N/k$）——那又回到同一个问题。
+
+**断点（精确）**：第一步就要
+$$\text{(Dμ)}\qquad \sum_{q\le Q}\max_c\Big|\sum_{k\le r,\,k\equiv c(q)}\mu(k)\Big|\ \ll\ r(\ln r)^{-A},\qquad Q=N^{1/3}.$$
+**已知的对照**：
+- 固定模（$q\le(\ln r)^A$）：Siegel–Walfisz ✓；
+- 大筛给出 $L^2$ 平均：$\sum_{q\le Q}q\sum_a\big|\sum_{k\equiv a}\mu\big|^2\le(N+Q^2)\sum\mu^2$，
+  但 $L^2\to L^1$ 要 $\sqrt{\#}$，给 $N^{1/2}Q$ 级，差 $Q$ 倍；
+- **BV 没有 $\mu$-版本**（BV 是 $\Lambda$ 的；把 $\mu$ 换进去需要"$\mu$ 在 AP 的分布"本身）。
+**结论**：(Dμ) 正是 $EH_\mu$ 的"无 $\Lambda$ 权"版；它等价于 $\lambda$ 在 AP 的分布型命题（差一个 $\mu^2$），
+所以这一尝试**死在同一道 parity 墙上**（无新信息，但把"最少需要什么"写清楚了：只要 (Dμ) 对 $Q=N^{1/3}$）。
