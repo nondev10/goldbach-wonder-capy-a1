@@ -627,10 +627,15 @@ $$\frac{\Gamma(1)\Gamma(s-1)}{\Gamma(s)}\cdot\frac{1}{\zeta(s-1)}=\frac{1}{s-1}\
 
 新建 `paper/ROUTES.md`：把 R1a–R8 全部标价。留下的只有 R1b（Vaughan/Type I–II）与 R1d（$EH_\mu$）——同一个 parity 门槛。
 
-**命题 6.13（梗概，输入 Siegel–Walfisz）** 取 $\mathfrak M=\{|\alpha-a/q|\le1/(qQ):q\le Q=(\ln N)^A\}$，则
+**命题 6.13（梗概，输入 Siegel–Walfisz）** 取 $\mathfrak M=\{|\alpha-a/q|\le\frac{1}{4qQ}（弧宽乘 1/4 以保证互不相交、真正形成划分）:q\le Q=(\ln N)^A\}$，则
 $$F(N)=\int_0^1S_\Lambda(\alpha)S_\mu(\alpha)e(-N\alpha)d\alpha=\int_{\mathfrak m}S_\Lambda S_\mu e(-N\alpha)d\alpha+o(N).$$
 （主弧上 $S_\Lambda=\frac{\mu(q)}{\varphi(q)}\sum_{n<N}e(n\beta)+O(N^2Q^{-1}e^{-c\sqrt{\ln N}})$；
 $\beta$-积分 $\asymp\min(\frac2{qQ},\frac1{|n+m-N|})$；由 $\sum_a e(-Na/q)\sum_m\mu(m)e(ma/q)=q\sum_{m\equiv N(q)}\mu(m)\ll qNe^{-c\sqrt{\ln N}}$ 及 S-W 求和。）
+
+
+**数值警示（$N=2^{14}$，网格 $M=2^{15}$，弧宽砍 4 倍）**：$Q=16$ 时测度 $0.317$，主弧 $+73.96$、minor $-246.69$，总 $F=-172.73$；
+$Q=256$ 时测度 $0.959$，主弧 $-143.84$、minor $-28.89$。两部分都 $pprox10^{-2}N$ —— 所以"主弧 $=o(N)$"是一个
+**弱**陈述（与 $Fpprox2.4\sqrt N$ 相比毫无定量内容）。
 
 **唯一定量目标** $\mathcal I_{\mathfrak m}(N)=o(N)$。用 $L^2$ 打它的精确成本：
 $|\mathcal I_{\mathfrak m}|\le\sqrt{N\ln N}\,\|S_\mu\|_{L^2(\mathfrak m)}$ ⇒ 只需 $\|S_\mu\|_{L^2(\mathfrak m)}=o(\sqrt{N/\ln N})$；
