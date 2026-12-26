@@ -252,6 +252,17 @@ oalign`；写表格后 `cat -A` 复核。
   ⇒ CBG ⇔ $\inf\{c:|F(N)|\le cN\}=0$（已证 $\le0.7485$，实测 $\approx2.4/\sqrt N$）。
 - `scripts/parity_split.py`（FFT）：$\Sigma_\pm\approx0.39N$ 各半；$N=10^6$：$F=71.22$，$|F|/E=9.05\cdot10^{-5}$。
 - 偶数 $N\le4\cdot10^6$ 标准化：$\mathbb E|F|/\sqrt{c(N)N}=2.70$，$\mathbb E F^2/(c(N)N)=11.67$（$\sigma\approx3.42$，高斯自洽）。
-  注意：奇数 $N$ 的 $F$ 极小（$N-n$ 偶数且需无平方因子 ⇒ 只剩 $N-n=2$ 型项）——统计只对偶数 $N$。
+  更正：奇数 $N$ 的 $F$ 不是可忽略的（$\mu(N-n)=-\mu((N-n)/2)$，仍是同型对象）：$N\le10^6$ 实测偶数 $\mathbb{E}|F|/\sqrt N=2.34$、奇数 $1.50$。
 - **命题 6.15**：$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$（$N=300$ 数值验证）。
 - 文献检索（本轮）：$\lambda$ 在移位素数上的单点平均被明写为 intractable；只知双重平均 $=o(z\pi(x))$（= 命题 6.9）。
+
+## 2026-12-26 — 本日第三轮（10:36 起，60 分钟+）小结
+
+- A30：命题 6.16（λ-双线性拆分的收敛版）：$F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N)$；
+  内层是 λ-AP 一致分布问题（Matomäki–Radziwill 型只到"几乎所有模"）。
+- 数值诊断：$T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是纯随机量级（$N=10^6$：$T_1=-3345$，$\sqrt{N\ln N}=3715$），
+  而 $F=71.22$ ⇒ **相消发生在 $d$ 的求和里**（$|T_1|/|F|=47$）。
+- 检验 Huang–Li 的中心关系 $\tilde r-\mathfrak S N\approx-\mathfrak S F$：在 $N\le10^6$ 不可见
+  （比值 0.92/3.28/-0.81），因为 $O(N(\ln N)^{-A})$ 的误差比 $\mathfrak S F$ 大 —— 它是"渐近阶"陈述。
+- STAGE1 摘要加了第 (六) 段（常数缺口、$F$ 的完整画像）。
+- 注意：`\b`（`\big`）在 heredoc 里会被吃掉一个字符（本次修过一次）；写 LaTeX 用 `edit` 工具或 Python 写文件。
