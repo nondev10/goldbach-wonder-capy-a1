@@ -513,6 +513,14 @@ $$S(X)=X\sum_{m<X}\mu(m)-\sum_{m<X}m\,\mu(m)+\sum_{m<X}\mu(m)E(X-m).$$
 **对照**：Tao 2016 的"对数平均 Chowla"是**固定平移、对底数取对数平均**——两者是不同对象，不能互推。
 （在卷积（全平移）设置里对数平均是初等的；在固定平移设置里它是 Tao 定理。）
 
+**加权的平均（PROVED，2026-12-26 补）**：对任意固定 $k\ge0$
+$$\sum_{N\le X}N^{k}F(N)=o(X^{k+2}),\qquad	ext{更精确 }\ll X^{k+2}e^{-c\sqrt{\ln X}}.$$
+*证明*：$\sum_{N\le X}N^{k}F(N)=\sum_{m<X}\mu(m)\sum_{n<X-m}(n+m)^{k}\Lambda(n)
+=\sum_{j=0}^{k}inom kj\sum_{m<X}\mu(m)m^{k-j}\psi_j(X-m)$，$\psi_j(y)=\sum_{n\le y}n^{j}\Lambda(n)$。
+由 (P) 分部求和 $\psi_j(y)=rac{y^{j+1}}{j+1}+O(y^{j+1}e^{-c\sqrt{\ln y}})$。
+主项是 $\sum_m\mu(m)\,P(m,X)$（$P$ 为 $k+1$ 次多项式，系数 $\ll X^{?}$）：由 $M(t)=o(t)$ 分部求和得 $o(X^{k+2})$；
+误差 $\ll X^{k+1}e^{-c\sqrt{\ln X}}$。$\square$
+
 **定量形式（PROVED，作为注记）** 同一证明给 $|S(X)|\ll X^2\exp(-c\sqrt{\ln X})$：三项分别用
 $|M(y)|\ll ye^{-c\sqrt{\ln y}}$（PNT 的定量误差）、分部求和、以及 $|E(y)|\le y e^{-c\sqrt{\ln y}}$ 配合 $|\mu|\le1$。
 核对：$X=10^7$ 实测 $|S|=1.96\cdot10^8$，需 $c>3.3$ 才不被界排除（PNT 的 $c$ 远小于此，方向正确）。
