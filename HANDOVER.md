@@ -236,3 +236,12 @@ oalign`；写表格后 `cat -A` 复核。
   但 $\|S_\mu\|_2^2=\frac6{\pi^2}N$，且 $L^2$ 整体控制 ⇔ 全平移 Chowla（Prop 6.10）⇒ 无入口。
 - 其他输入全弱于平凡界 $N$：CS $N\sqrt{\ln N}$；Vinogradov+$\|S_\mu\|_1$ → $N^{1.3}$；Davenport → $N^2(\ln N)^{-A}$。
 - 下一步优先：R1b（Vaughan/Type I–II，"μ 扭曲 BV"）或 R1d（$EH_\mu$）。
+
+## 2026-12-26 — A27/A28：R1b/R1d 动手的结果
+
+- A27：$\mu$ 的 Vaughan 拆分把 R1b 归约到 **TV 型** "$\mu$-扭曲 BV"：
+  $\big|\sum_{a\le A}\mu(a)\sum_b\mu(b)\Lambda(N-ab)\big|\le\varepsilon N$（$AB\asymp N$）。它比二点 Chowla 更深（三元相关）⇒ 写死。
+- A28：拉到了 Huang–Li 的 $EH_\mu$ 原文（`refs/hl.txt`，arXiv:2005.03811v2）。
+  观察：$EH_\mu$ 就是 "$F$ 的类等分布"；随机模型给 $\theta'<1$ 的甜区，联合 $\theta+\theta'>1$ + BV 需 $\theta'>1/2$。
+  数值（`scripts/eh_mu_check.py`，$N=2^{16}$，`scripts/data/eh_mu_65536.txt`）：逐 $q$ 偏差 $\approx(0\text{–}2.2)\times\sqrt{V/\varphi}$，无超随机迹象。
+- 状态：R1a–R1d 全部有几句话的死点描述，详见 `paper/ROUTES.md` 与 `ATTACKS.md` A26–A28。

@@ -640,6 +640,22 @@ $L^2$ 的整体控制 $\Leftrightarrow$ 全平移 Chowla ⇒ 无已知入口。
 其余输入全弱于平凡界 $N$：CS $\to N\sqrt{\ln N}$；Vinogradov $N^{4/5+\varepsilon}$ 配 $\|S_\mu\|_1$ → $N^{1.3}$；
 Davenport $\sup|S_\mu|\ll_A N(\ln N)^{-A}$ 配 $\|S_\Lambda\|_1\le N$ → $N^2(\ln N)^{-A}$。
 
+### 6.12 $EH_\mu$ 的精确形状、随机模型甜区与数值画像（2026-12-26 新增）
+
+Huang–Li 的假设（原文拉取，`refs/hl.txt`）：对 $0<\theta'<1$、任意 $A>0$
+$$EH_\mu(N^{\theta'}):\ \sum_{q\le N^{\theta'}}\max_{y<N}\max_{(a,q)=1}\Big|\sum_{\substack{n\le y\\ n\equiv a(q)}}\Lambda(n)\mu(N-n)-\frac1{\varphi(q)}\sum_{n\le y}\Lambda(n)\mu(N-n)\Big|\ll\frac{N}{(\ln N)^A}.$$
+括号里被减去的是 $\frac1{\varphi(q)}F_y(N)$，所以 $EH_\mu$ 就是"$F$ 的类等分布"，其 Fourier 对偶是命题 6.13。
+
+**随机模型的甜区**：类偏差 $\approx\sqrt{N\ln N/\varphi(q)}$ ⇒ LHS $\approx2N^{1/2+\theta'/2}\sqrt{\ln N}$；
+与要求 $\ll N(\ln N)^{-A}$ 相容只要 $\theta'<1$。联合条件 $\theta+\theta'>1$ 加 BV（$\theta\le1/2$）⇒ 需要 $\theta'>1/2$
+——在甜区内，但无任何已知技术（$\theta'=0$ 也未知）。
+
+**数值**（`scripts/eh_mu_check.py`，$N=2^{16}$，`scripts/data/eh_mu_65536.txt`）：逐 $q$ 的 $\max_a|S_a-S/\varphi|$ 与
+$\sqrt{V/\varphi}$（$V=\sum_{n<N}\Lambda^2=659089$）之比：$q=2$ 时 $0.00$（类几乎相等，$|F|=8.2$ 极小）、
+$q=7$ 时 $1.05$、$q=17,19,23$ 时 $2.1$–$2.2$（极值比 $\approx2$，与 $\sqrt{2\ln\varphi}$ 同量级）。**无超随机迹象**。
+
+**死点**：把 $\sum_{q\le N^{\theta'}}$ 的和压到 $N(\ln N)^{-A}$ 需要类间相关（非随机），即 Chowla。
+
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 
 文献与 §3.4 里常见一类论证："$A(X)$ 很大"、"平均意义下 $r(n)\sim$ 模型"。上一节与本节的数值都表明这些

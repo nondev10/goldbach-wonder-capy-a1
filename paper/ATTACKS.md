@@ -739,3 +739,73 @@ $$|\mathcal I_{\mathfrak m}|\le\|S_\Lambda\|_{L^2(\mathfrak m)}\|S_\mu\|_{L^2(\m
 **其他可用输入都弱于平凡界 $N$**（核对）：CS 整体 $\to N\sqrt{\ln N}$；Vinogradov $\sup_{\mathfrak m}|S_\Lambda|\ll N^{4/5+\varepsilon}$
 配 $\|S_\mu\|_1\le\sqrt{N|\mathfrak m|}$ → $N^{1.3}$；Davenport $\sup|S_\mu|\ll_A N(\ln N)^{-A}$ 配 $\|S_\Lambda\|_1\le N$ → $N^2(\ln N)^{-A}$。
 三者全 $>N$。
+
+---
+
+### A27. R1b 动手：把 $\mu$ 拆成 Type I/II 后要的是什么（"μ 扭曲 BV"的精确形状）
+
+**做法**：在 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$ 里把 $\mu(m)$ 按"有没有小因子"拆开。
+用 $\sum_{d\mid m}\mu(d)=[m=1]$（等价于 $\mu*\mu=\delta$）作标准的 Vaughan 拆分：Type I 是 $d\le U$ 的短和，
+Type II 是"大因子"部分 $m=ab$，$a,b\ge U$ 且 $(a,b)=1$（此时 $\mu(m)=\mu(a)\mu(b)$）。记
+$$\mathrm{(TV)}_N:\qquad 
+\Big|\sum_{\substack{a\le A,\ u\le A'}}\mu(a)\mu(u)\sum_{\substack{b\le B}}\mu(b)\,\Lambda(N-ab)\Big|\le\varepsilon N ,
+\qquad A A' \asymp N^{1/3},\ B\asymp N^{1/3}.$$
+**（形状说明）**：Type II 的两头和 $N$ 的关系是"加法条件 $N-ab$ 落在素数上"。等价地写成
+$$\sum_{a\le A}\mu(a)\,\psi(N;\,a\cdot \cdot)\ \text{型：要把 }\Lambda\text{ 在公差 }a\text{ 的类上、并用 }\mu(b)\text{ 加权求和}.$$
+**这就是 "$\mu$-扭曲的 Bomberi–Vinogradov"**：Bombieri–Vinogradov 给（无扭曲）
+$\sum_{q\le Q}\max_a|\psi(x;q,a)-x/\varphi(q)|\ll x(\ln x)^{-B}$ with $Q\le x^{1/2}(\ln x)^{-B}$；
+Siegel–Walfisz 给到 $q\le(\ln x)^A$。
+
+**定量死点**：
+1. 扭曲的 BV **无条件为 0 条**（它比 un-twisted BV 强：取 $\mu\equiv1$ 就回 BV，但 $\mu$ 的权重要求
+   $\sum_b\mu(b)\Lambda(N-ab)$ 逐 $a$ 都小——这正是 Chowla/parity 型信息）；
+2. 由 Cauchy–Schwarz 在 $a$ 上，TV 型的界需要 $\sum_{a\le A}\big|\sum_b\mu(b)\Lambda(N-ab)\big|^2$ 的估计，
+   展开后出现 $\sum_{b_1,b_2}\mu(b_1)\mu(b_2)\sum_a\Lambda(N-ab_1)\Lambda(N-ab_2)$
+   ——**三元**（$\Lambda\Lambda\mu\mu$）相关，比二点 Chowla 更深；
+3. 反向：即使假设全平移二点 Chowla，也**推不出** TV（需要"素数的两种线性形式 + μ 权"）。
+⇒ **R1b 写死**（与 A23/A24 同族：都要的是"符号"信息）。
+
+**结论**：`paper/ROUTES.md` 里 R1a–R1d 全部落到同一句话。剩下的可做工作只能是：
+(i) 把 R1d 的 $EH_\mu$ 各种弱化形式逐个试；(ii) 找新等价（R8）。
+
+---
+
+### A28. R1d 动手：$EH_\mu$ 的精确形状、随机模型给它的甜区、以及数值画像
+
+**原文形式**（Huang–Li, arXiv:2005.03811v2, §1；本地 `refs/hl.txt`）：对 $0<\theta'<1$、任意 $A>0$
+$$EH_\mu(N^{\theta'}):\quad 
+\sum_{q\le N^{\theta'}}\max_{y<N}\max_{(a,q)=1}
+\left|\sum_{\substack{n\le y\ n\equiv a(q)}}\Lambda(n)\mu(N-n)
+-\frac1{\varphi(q)}\sum_{n\le y}\Lambda(n)\mu(N-n)\right|\ \ll\ \frac{N}{(\ln N)^A}.$$
+**观察 1**：括号里被减掉的那项就是 $\frac{1}{\varphi(q)}F_y(N)$，其中 $F_y(N)=\sum_{n\le y}\Lambda(n)\mu(N-n)$ ——
+即"把我们的 $F$ 限制到模 $q$ 的类上"。所以 $EH_\mu$ 是"$F$ 的类等分布"，它的 Fourier 对偶正好是命题 6.13 的主弧计算。
+
+**观察 2（新）**：$EH_\mu$ 按随机模型被要求"要多大就多大"的区间。
+随机模型：类偏差 $\approx\sqrt{\tfrac1{\varphi(q)}\sum_{n<N}\Lambda^2(n)\mu^2(N-n)}\approx\sqrt{N\ln N/\varphi(q)}$。
+于是 LHS $\approx\sqrt{N\ln N}\sum_{q\le Q}\varphi(q)^{-1/2}\approx 2N^{1/2}Q^{1/2}\sqrt{\ln N}
+=2N^{1/2+\theta'/2}\sqrt{\ln N}$。
+与要求 $\ll N(\ln N)^{-A}$ 比较：**只要 $\theta'<1$ 就与随机模型相容**（差一个 $N^{\theta'/2-1/2}\sqrt{\ln N}$）。
+而 Huang–Li 的联合条件 $\theta+\theta'>1$，配上无条件已知的 $EH$ 水平 $\theta\le1/2$（Bombieri–Vinogradov）
+⇒ 需要的正是 $\theta'>1/2$：**仍在随机模型的甜区内**，但 $\theta'>1/2$ 的 $EH_\mu$ 无任何已知技术（$\theta'=0$ 都未知）。
+
+**数值画像**（`scripts/eh_mu_check.py`，$N=2^{16}=65536$，数据 `scripts/data/eh_mu_65536.txt`）：
+取 $y=N$（放宽 $y<N$），逐 $q$ 算 $\max_{(a,q)=1}|S_a-S/\varphi(q)|$，与 $\sqrt{V/\varphi(q)}$ 比（$V=\sum_{n<N}\Lambda^2=659089$，$F(N)=8.2$）：
+
+| $q$ | $\varphi$ | 实测 $\max_a\lvert S_a-S/\varphi\rvert$ | $\sqrt{V/\varphi}$ | 比 |
+|---|---|---|---|---|
+| 2 | 1 | 0.7 | 811.8 | 0.00 |
+| 3 | 2 | 37.0 | 574.1 | 0.06 |
+| 5 | 4 | 83.0 | 405.9 | 0.20 |
+| 7 | 6 | 346.5 | 331.4 | 1.05 |
+| 11 | 10 | 334.2 | 256.7 | 1.30 |
+| 17 | 16 | 445.9 | 203.0 | 2.20 |
+| 19 | 18 | 397.2 | 191.4 | 2.08 |
+| 23 | 22 | 373.2 | 173.1 | 2.16 |
+
+**读法**：小 $\varphi$（即 $q$ 能被小素数整除）时实测远小于随机值（类之间几乎相等：因为 $|F(N)|=8.2$ 本身极小）、
+$\varphi$ 大时比值 $\to2$ 左右（比随机略大：$\sum_a$ 的偏差以零和约束在 $\varphi-1$ 个自由格里，最大者比单个典型值大，
+标准极值比 $\approx2$ 与 $\sqrt{2\log\varphi}$ 同量级）。**没有任何"超随机"的迹象。**
+
+**死点**：$EH_\mu$ 的 $\theta'>1/2$ 需要：逐 $q$ 的类偏差是"随机量级"→ 但为了 $\sum_{q\le Q}$ 的**和**达到 $N(\ln N)^{-A}$，
+在 $\theta'>1/2$ 时这个和超过主项 $N$ 的 $\sqrt{\ln N}$ 的份额要靠**类间的相互抵消**（不是随机的），
+也就是"类偏差之间有相关性"⇒ 又回到 Chowla。**无已知技术。R1d 写死。**
