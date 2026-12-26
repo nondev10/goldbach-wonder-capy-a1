@@ -18,6 +18,12 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 | $F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N)$ | 6.15/6.16 | **PROVED** |
 | CBG ⇔ minor-arc 积分 $\int_{\mathfrak m}S_\Lambda S_\mu e(-N\alpha)=o(N)$ | 6.13 | **PROVED (SKETCH)** |
 
+**推导侧还有**（2026-12-26 第六轮）：
+- $E(N)=c(N)N+O(N^{3/4}(\ln N)^{1+B/2})$ 用 **Bombieri–Vinogradov**（不用 S–W），对一切 $N$；
+- 光滑权正交性：$\sum_{N\le X}F(N)w(N)=o(X^2(1+V))$（统一了 $k$ 次矩、等差级数版）；
+- $\sum_{N\le X}F(N)F(N+h)$ 也是 Chowla 和；对角线（孪生素数）预测被数值否证（$h=2$ 实测 $-0.039X^2$ vs 预测 $+0.40X^2$）；
+- GRH 下 $\Lambda=\mu*\ln$ 路线只给 $|F(N)|\ll N(\ln N)^2$（不如无条件 $0.7485N$）⇒ GRH 不解决问题。
+
 **一句话**：$\mathrm{CBG}\iff\inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0$；**已证 $c\le0.7485$，实测 $c\approx2.4/\sqrt N$**。
 
 ## 数值画像（偶数 $N\le1.7\cdot10^7$，FFT 卷积）
