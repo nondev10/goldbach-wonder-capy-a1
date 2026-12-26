@@ -698,6 +698,16 @@ $$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\,\lambda(k).$$
 **倒点**：要 $F=o(N)$ 就需要"$\lambda$ 扭曲的、模 $d^2$ 的素数计数"型信息；已知的 $\lambda$-平均结果
 （Matomäki–Radziwiłł–Tao 的短区间/等差 $\lambda$ 平均）都**不含** $\Lambda$ 权 ⇒ 等价于 parity 输入。
 
+### 6.15 $\lambda$-双线性拆分：大 $d$ 段可丢，小 $d$ 段是 $\lambda$-AP 问题（命题 6.16）
+
+由命题 6.15 切开 $d$：对 $\delta\in(0,1/4)$，
+$$F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N).$$
+剩下的内层是"$\lambda$ 加权的模 $d^2$ 素数计数"；展开 $\Lambda$ 后归结为**λ 在等差级数里的一致分布**
+（对每个 $e\le K$ 一致，带 $\ln$ 权）——Matomäki–Radziwiłł 型结果只到"几乎所有模"或 $e\le(\ln K)^A$。
+
+**数值诊断**（$T_d=\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$）：$N=10^6$：$F=71.22$，$T_1=-3345.00$（$|T_1|/|F|=47$），
+而 $\sqrt{N\ln N}=3715$ ⇒ $T_1$ 是纯随机模型量级、无相消；相消发生在 $d$ 的求和里。
+
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 
 文献与 §3.4 里常见一类论证："$A(X)$ 很大"、"平均意义下 $r(n)\sim$ 模型"。上一节与本节的数值都表明这些

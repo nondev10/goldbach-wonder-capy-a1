@@ -826,3 +826,46 @@ $\varphi$ 大时比值 $\to2$ 左右（比随机略大：$\sum_a$ 的偏差以�
 **死点**：常数 $c$ 的下一档改进没有任何已知技术；文献里 $\lambda$ 在移位素数上的单点平均被明写为"intractable"
 （见 Carella 综述与本轮 web 检索），只知其**双重平均**（$\sum_{a\le z}\sum_{p\le x}\lambda(p+a)=o(z\pi(x))$）——
 那正是命题 6.9 的无条件平均。
+
+---
+
+### A30. 用 λ-双线性分解（命题 6.15）做一次真拆分：大 $d$ 段是 $o(N)$，小 $d$ 段 = λ-AP 问题
+
+**命题 6.16（PROVED，初等）** 对任意 $\delta\in(0,1/4)$，
+$$F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N).$$
+*证明*：从命题 6.15 切开 $d\le N^{1/2-\delta}$ 与 $d>N^{1/2-\delta}$。段 $d>N^{1/2-\delta}$ 中 $k<N/d^2<N^{2\delta}$，
+逐对 $(d,k)$ 计 $\Lambda\le\ln N$：对数 $\le\sum_{d>N^{1/2-\delta}}N^{2\delta}\ll N^{1/2-\delta}\cdot N^{2\delta}=N^{1/2+\delta}$，
+乘 $\ln N$ 得 $\ll N^{1/2+\delta}\ln N=o(N)$。$\square$
+
+**剩下的段长什么样**：取 $\delta$ 很小，则 $d$ 最多到 $N^{1/2-\delta}$，$k$ 最多到 $N^{1-2\delta}$。
+内层 $\sum_{k<K}\lambda(k)\Lambda(N-kd^2)$ 是"$\lambda$ 加权的、模 $d^2$ 的素数（幂）计数"。
+展开 $\Lambda(m)=\sum_{e\mid m}\mu(e)\ln(m/e)$：
+$$\sum_{k<K}\lambda(k)\Lambda(N-kd^2)=\sum_{e}\mu(e)\sum_{\substack{k<K\ e\mid N-kd^2}}\lambda(k)\ln\frac{N-kd^2}{e},$$
+在 $(e,d)=1$ 时条件就是 $k\equiv Nd^{-2}\pmod e$ —— **λ 在等差级数里的和**（Matomäki–Radziwiłł 型，
+但对**每个** $e\le K$ 一致，且带宽 $\ln$ 权）。
+
+**死点（定量）**：
+1. 已知 λ-AP 结果（Matomäki–Radziwiłł 2016；Zhan 等）只对"几乎所有模"或 $e\le(\ln K)^A$ 给 $o(K/\varphi(e))$，
+   而这里 $\sum_{e\le K}\cdots$ 需要**一致**的界：逐 $e$ 用 $o(K/\varphi(e))$ 求和得 $o(K\ln K)$，比目标差 $\ln$；
+2. 把 $e>E$ 的段按平凡界估：$\sum_{e>E}\frac{K}{e}\ln N\asymp K\ln N\ln(K/E)$，除非 $E\approx K$ 否则不收敛；
+   $E\approx K$ 时又要求 $e$ 达到 $K$ 的 λ-AP 一致分布 —— 那是 Bombieri–Vinogradov 级别的 λ 版本（无已知结果）；
+3. 换句话说，这条分解把 $F$ 的困难度原封不动地搬到了"λ 在等差级数里、一致到模 $K$"上。
+
+**结论**：命题 6.15/6.16 给出了一个新的、完全初等的入口，但它的死角仍是 parity（λ 的一致 AP 分布）。
+
+**数值诊断（A30 后续，`scripts/parity_fft.py` 的 λ 侧）**：$T_d(N)=\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$。
+
+| $N$ | $F(N)$ | $T_1$ | $\lvert T_1\rvert/\lvert F\rvert$ | $\sqrt{N\ln N}$ |
+|---|---|---|---|---|
+| $10^4$ | 462.96 | 213.92 | 0.46 | 303.5 |
+| $10^5$ | $-91.98$ | $-444.13$ | 4.83 | 1073.0 |
+| $10^6$ | 71.22 | $-3345.00$ | 47.0 | 3715.0 |
+
+$d=1$ 的 "$\lambda$-$\Lambda$ 卷积" 本身就是随机模型量级 $\sqrt{N\ln N}$（**毫无相消**），
+$F$ 是这些 $T_d$ 之和、但小了 $\sqrt{\ln N}$ 倍 ⇒ **相消发生在 $d$ 的求和里**。
+这也说明为什么在命题 6.16 里"逐 $d$ 处理"是必须的：每个 $T_d$ 都很大，只有总和才小。
+（另一个小观察：$T_2(N)=0$（或 $O(1)$）当 $N$ 偶：$N-4k$ 偶 ⇒ 只能是 $2^j$。）
+
+**小结（本日第三轮的完整盘点，写在 `paper/ROUTES.md`）**：R1a（minor arc）、R1b（μ 扭曲 BV）、R1c（筛法 parity）、
+R1d（$EH_\mu$）、R2（短区间）、R3–R8 全部有定量死点；**唯一还没写出死点的就是"λ 的一致 AP 分布"与
+"$\lambda$ 在移位素数上的单点平均"这两句与 parity 等价的话**。
