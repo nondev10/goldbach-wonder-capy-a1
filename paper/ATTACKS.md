@@ -899,3 +899,17 @@ $$T_d=-\sum_{k<K}\lambda(k)\sum_{e\mid N-kd^2}\mu(e)\ln e .$$
 （两段同阶，小段稍大；分解 $\Lambda(m)=-\sum_{e\mid m}\mu(e)\ln e$ 已核对）。
 **旁证**：$G(N)=\sum_{k<N}\lambda(k)\mu(N-k)\;(=\sum_k\lambda(k)\lambda(N-k)\mu^2(N-k))$，偶数 $N\le10^6$：
 $\mathbb E|G|/\sqrt N=0.80$（$F$ 是 2.35），$\mathrm{corr}(G,F)=-0.52$；$F+G$ 的 $\mathbb E|\cdot|/\sqrt N=2.04$（无强相消）。
+
+---
+
+### A32. 连 $\sum_{N\le X}|F(N)|=o(X^2)$ 都证不出（负结果，但把"平均 ⇒ 逐点"的边界钉住）
+
+想给"几乎处处"版本做台阶：问 $\frac1X\sum_{N\le X}|F(N)|$ 能否 $=o(X)$？
+- 只有符号平均：命题 6.9 给 $\sum_{N\le X}F(N)=o(X^2)$，**不能**约束 $|F|$。
+- 逐点上界 $|F(N)|\le c(N)N$ 给 $\sum|F|\le\tfrac12(0.81+o)X^2$ —— 只到 $0.4X^2$，不是 $o(X^2)$。
+- $L^2$：$\sum|F|\le\sqrt{X\sum F^2}$，而 $\sum F^2$ 是 Chowla（命题 6.10）。
+- 结论：**$L^1$ 平均同样不可得**；已知的"几乎全部"（Estermann：例外集 $O(X\ln^{-A})$）只给 $\tilde r(N)\ge1$，
+  不给 $|F(N)|=o(N)$。
+
+**意义**：把"缺什么"再收紧一格——连"$F$ 的平均绝对值小"这种弱得多的命题都缺；
+所以任何"先做平均再逐点"的框架（包括 Tao 型）在 $F$ 这条轴上都没有立足点。
