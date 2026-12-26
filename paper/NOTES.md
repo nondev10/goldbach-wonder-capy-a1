@@ -681,6 +681,12 @@ $$\mathrm{CBG}\iff \inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0,\qquad
 
 两半各约 $0.39N$，必须相消到 $o(N)$；实测在 $N=10^6$ 相消到 $9\cdot10^{-5}$（平均 $3.3\cdot10^{-3}$，$\max|F|/N=0.71$ 只在小 $N$）。
 
+**偶数 $N$ 的标准化分布**（$N\le4\cdot10^6$，`parity_fft.py` 数据）：记 $c(N)=\mathcal A(N)$，
+$\mathbb{E}|F|/\sqrt{c(N)N}=2.70$（中位 $2.26$），$\mathbb{E}F^2/(c(N)N)=11.67$ ⇒ 标准差 $pprox3.42$，
+与高斯模型 $\mathbb{E}|X|=\sigma\sqrt{2/\pi}$ 自洽（$0.798	imes3.42=2.73$）。
+与"对角模型" $\sum_{n<N}\Lambda^2(n)\mu^2(N-n)pprox c(N)N\ln N$ 比较：$11.67/\ln(4\cdot10^6)=0.765$ vs $c(N)pprox0.81$（比值 0.94）。
+（注意：奇数 $N$ 的 $F(N)$ 极小——$N-n$ 为偶数且须无平方因子，只有 $N-n=2$ 一类的项——所以统计只对偶数 $N$ 说。）
+
 ### 6.14 一个 $\lambda$-双线性分解（命题 6.15，PROVED）
 
 由 $\mu=\lambda\mu^2$ 与 $\mu^2(m)=\sum_{d^2\mid m}\mu(d)$：

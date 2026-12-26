@@ -524,6 +524,22 @@ $$\Phi(s)=\frac{1}{2\pi i}\int_{(c)}\frac{\Gamma(z)\Gamma(s-z)}{\Gamma(s)}\Bigl(
 $(\rho,\rho')$ 决定（二元对象）；而圆周法现有输入 $|S_\mu|\ll_A N(\ln N)^{-A}$、$\int|S_\mu|^2=\frac6{\pi^2}N$
 只给 $N^2(\ln N)^{-A}$、$N\sqrt{\ln N}$，**都弱于平凡界 $N$**。→ 路线写死。
 
+### 6.10 常数缺口：Huang–Li 的 $\mathcal A(N)$ 就是 $c(N)$（命题 6.14）；一个 $\lambda$-双线性分解（命题 6.15）
+
+Huang–Li Theorem 1.1：若 $EH(N^\theta(\ln N)^{2A+8})$ 与 $EH_\mu(N^{1-\theta})$ 成立，则
+$\tilde r(N)\ge\mathfrak S(N)(1-\mathcal A(N))N+O(N(\ln N)^{-A})$，$\mathcal A(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$。
+**这就是命题 6.11 的 $c(N)$**（他们 $S_2=-\mathfrak S(N)F(N)+O(N(\ln N)^{-A})$，代入 $|F|\le c(N)N$）。
+于是
+$$\mathrm{CBG}\iff\inf\{c: |F(N)|\le cN\ \text{最终}\}=0,\qquad\text{已证 }c\le0.7485,\ \text{实测 }c\approx 2.4/\sqrt N.$$
+
+**两半平衡**（`scripts/parity_split.py`）：$\Sigma_\pm=\sum_{n<N,\mu(N-n)=\pm1}\Lambda(n)$，各约 $0.39N$：
+$N=10^6$：$\Sigma_+=393643.0$，$\Sigma_-=393571.8$，$F=71.22$，$|F|/E=9.05\cdot10^{-5}$。
+**标准化分布**（偶数 $N\le4\cdot10^6$）：$\mathbb E|F|/\sqrt{c(N)N}=2.70$，$\mathbb E F^2/(c(N)N)=11.67$（$\sigma\approx3.42$）
+——高斯模型自洽，且与对角模型 $c(N)N\ln N$ 吻合到 0.94。
+
+**命题 6.15（PROVED）**：$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$（$\mu=\lambda\mu^2$，$\mu^2=\sum_{d^2\mid\cdot}\mu(d)$；$N=300$ 数值验证）。
+双线性形式，需要 $\lambda$ 扭曲的等差素数计数 ⇒ parity 输入。
+
 ---
 
 ## 7. 数值证据（辅助理论，可复现）

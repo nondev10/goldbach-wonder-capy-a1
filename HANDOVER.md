@@ -245,3 +245,13 @@ oalign`；写表格后 `cat -A` 复核。
   观察：$EH_\mu$ 就是 "$F$ 的类等分布"；随机模型给 $\theta'<1$ 的甜区，联合 $\theta+\theta'>1$ + BV 需 $\theta'>1/2$。
   数值（`scripts/eh_mu_check.py`，$N=2^{16}$，`scripts/data/eh_mu_65536.txt`）：逐 $q$ 偏差 $\approx(0\text{–}2.2)\times\sqrt{V/\varphi}$，无超随机迹象。
 - 状态：R1a–R1d 全部有几句话的死点描述，详见 `paper/ROUTES.md` 与 `ATTACKS.md` A26–A28。
+
+## 2026-12-26 — A29：常数缺口 + 两半平衡 + λ-双线性（本日第二轮，≥60 分钟）
+
+- **命题 6.14**：Huang–Li Thm 1.1 的 $\mathcal A(N)$ 与命题 6.11 的 $c(N)$ 逐项相同
+  ⇒ CBG ⇔ $\inf\{c:|F(N)|\le cN\}=0$（已证 $\le0.7485$，实测 $\approx2.4/\sqrt N$）。
+- `scripts/parity_split.py`（FFT）：$\Sigma_\pm\approx0.39N$ 各半；$N=10^6$：$F=71.22$，$|F|/E=9.05\cdot10^{-5}$。
+- 偶数 $N\le4\cdot10^6$ 标准化：$\mathbb E|F|/\sqrt{c(N)N}=2.70$，$\mathbb E F^2/(c(N)N)=11.67$（$\sigma\approx3.42$，高斯自洽）。
+  注意：奇数 $N$ 的 $F$ 极小（$N-n$ 偶数且需无平方因子 ⇒ 只剩 $N-n=2$ 型项）——统计只对偶数 $N$。
+- **命题 6.15**：$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$（$N=300$ 数值验证）。
+- 文献检索（本轮）：$\lambda$ 在移位素数上的单点平均被明写为 intractable；只知双重平均 $=o(z\pi(x))$（= 命题 6.9）。
