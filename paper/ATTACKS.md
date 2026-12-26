@@ -869,3 +869,33 @@ $F$ 是这些 $T_d$ 之和、但小了 $\sqrt{\ln N}$ 倍 ⇒ **相消发生在 
 **小结（本日第三轮的完整盘点，写在 `paper/ROUTES.md`）**：R1a（minor arc）、R1b（μ 扭曲 BV）、R1c（筛法 parity）、
 R1d（$EH_\mu$）、R2（短区间）、R3–R8 全部有定量死点；**唯一还没写出死点的就是"λ 的一致 AP 分布"与
 "$\lambda$ 在移位素数上的单点平均"这两句与 parity 等价的话**。
+
+---
+
+### A31. 顺着命题 6.16 试一条"λ-BV ⇒ CBG"：互补段把它卡住
+
+**想法**：命题 6.15/6.16 把 $F$ 变成 λ（纯乘性、无素数）与 $\Lambda$ 的双线性形式。
+能不能把 $\Lambda$ 也消掉、只留下 λ 在等差级数里的分布？若可以，就得到一条**不含素数的条件定理**。
+
+**做**：$T_d=\sum_{k<K}\lambda(k)\Lambda(N-kd^2)$，$K=N/d^2$。用 $\Lambda(m)=-\sum_{e\mid m}\mu(e)\ln e$：
+$$T_d=-\sum_{k<K}\lambda(k)\sum_{e\mid N-kd^2}\mu(e)\ln e .$$
+- **小 $e$ 段**（$e\le E$，$(e,d)=1$）：条件 $e\mid N-kd^2\iff k\equiv Nd^{-2}\pmod e$。于是
+  $-\sum_{e\le E,(e,d)=1}\mu(e)\ln e\sum_{k\equiv c(e),\,k<K}\lambda(k)$ —— **纯粹是 λ 在等差级数里的和**，
+  配"BV 型"假设（$\sum_{e\le Q}\max_c|\sum_{k\le K,k\equiv c(e)}\lambda(k)|\ll K(\ln K)^{-A}$，$Q\ge N^{1/2}$）
+  就会给出 $\ll K(\ln K)^{-A}\ln N$ ✓。$(e,d)>1$ 时 $e\mid N-kd^2$ 且 $\gcd(e,d)\mid N$：繁琐但少。
+- **大 $e$ 段**（$e>E$）：写 $e=m/h$，$h<m/E$：$h\mid N-kd^2$ 且权 $\mu\big(\frac{N-kd^2}{h}\big)\ln\frac{N-kd^2}{h}$。
+  **这一段的权里出现 $\mu$**，于是它变成 $\sum_{k}\lambda(k)\mu(\cdot)$ 型的**二元相关**——
+  既不是 λ 的 AP 分布，也不是 $\Lambda$ 的 AP 分布。
+
+**结论（正负各一半）**：
+1. （正）小 $e$ 段确实**只需 λ 的 AP 分布**，而 λ 的 AP 分布是纯乘性问题（Matomäki–Radziwiłł 已有
+   "几乎所有模"的结果），比 $EH_\mu$ 轻。
+2. （负）互补的大 $e$ 段重新引入 $\mu$ 的二元相关（Chowla 型） ⇒ **"λ-BV alone ⇒ CBG" 不成立**（这条路径上）。
+
+**死点**：两个真障碍都必须面对：λ 的一致 AP 分布（小 $e$）与 $(λ,\mu)$-二元相关（大 $e$）。
+这一点说明"只靠 λ 的 AP 分布"不可能证出 CBG——与 Huang–Li 需要 $EH_\mu$ 是一致的。
+
+**数值（A31 的两段）**：$N=10^5$，$T_1=-444.13$；小 $e\le\sqrt N$ 段 $-660.48$、大 $e$ 段 $+216.35$
+（两段同阶，小段稍大；分解 $\Lambda(m)=-\sum_{e\mid m}\mu(e)\ln e$ 已核对）。
+**旁证**：$G(N)=\sum_{k<N}\lambda(k)\mu(N-k)\;(=\sum_k\lambda(k)\lambda(N-k)\mu^2(N-k))$，偶数 $N\le10^6$：
+$\mathbb E|G|/\sqrt N=0.80$（$F$ 是 2.35），$\mathrm{corr}(G,F)=-0.52$；$F+G$ 的 $\mathbb E|\cdot|/\sqrt N=2.04$（无强相消）。
