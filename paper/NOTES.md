@@ -513,6 +513,15 @@ $$S(X)=X\sum_{m<X}\mu(m)-\sum_{m<X}m\,\mu(m)+\sum_{m<X}\mu(m)E(X-m).$$
 **对照**：Tao 2016 的"对数平均 Chowla"是**固定平移、对底数取对数平均**——两者是不同对象，不能互推。
 （在卷积（全平移）设置里对数平均是初等的；在固定平移设置里它是 Tao 定理。）
 
+**光滑权版（PROVED，2026-12-26 补；它统一了上面的特例）**：设 $|w|\le1$、$w$ 在 $[1,X]$ 上全变差 $V$，则
+$$\sum_{N\le X}F(N)w(N)=oig(X^2(1+V)ig),\qquad	ext{更精确 }\ll X^2(1+V)e^{-c\sqrt{\ln X}}.$$
+*证明*：交换：$=\sum_{n\le X}\Lambda(n)ig[\sum_{m\le X-n}\mu(m)w(n+m)ig]$。内层分部求和
+$=M(Y)w(Y+n)-\int_1^Y M(t)\,dw(t)$，故 $\ll(1+V)\,\max_{t\le X}|M(t)|\ll(1+V)Xe^{-c\sqrt{\ln X}}$（(P)）。
+乘 $\sum_{n\le X}\Lambda(n)symp X$ 即得。$\square$
+
+**读法**：$F$ 与**一切**光滑权正交——这是"平均侧"能给的全部；CBG 要的是 $L^1$ 控制（逐点），
+命题 6.9 的全部推论都在这句话里，视觉上统一。
+
 **等差级数版（PROVED，2026-12-26 补）**：对固定 $q$ 与 $(a,q)=1$，
 $$\sum_{\substack{N\le X\ N\equiv a(q)}}F(N)=rac{1}{arphi(q)}\sum_{\substack{m<X\(m-a,q)=1}}\mu(m)(X-m)+o\Big(rac{X^{2}}{arphi(q)}\Big)=o\Big(rac{X^2}{arphi(q)}\Big).$$
 *证明*：交换求和，内层用 AP 中的素数定理 $\psi(y;q,b)=rac{y}{arphi(q)}+O(ye^{-c\sqrt{\ln y}})$（$(b,q)=1$；否则只有 $O(\ln^2y)$ 个素数幂项）；主项剩下 $\sum_m\mu(m)(X-m)$ 的受限和，按 $M(t)=o(t)$ 分部求和即得。$\square$
