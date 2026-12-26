@@ -803,6 +803,11 @@ $$H\ \gg\ x\,(\ln x)^{1-2A}\quad\text{（$A$ 任意大）},$$
 13. A. Languasco, A. Zaccagnini, *The number of Goldbach representations of an integer*, Proc. Amer. Math. Soc. 140 (2012)（RH 下误差 $O(N(\ln N)^3)$）.
 14. T. Egami, K. Matsumoto, *Convolutions of the von Mangoldt function over arithmetic progressions* (2007)（猜想 $O(N^{1+\varepsilon})$）.
 15. D. A. Goldston, A. I. Suriajaya, *On an average Goldbach representation formula of Fujii*, Nagoya Math. J. 250 (2023), arXiv:2110.14250（无条件形式；与素数在短区间的方差的关系）.
+16. J.-J. Huang, H. Li, *On the connection between the Goldbach conjecture and the Elliott–Halberstam conjecture*, arXiv:2005.03811v2 (2022)（Theorem 1.1：$\mathcal A(N)$ 损失常数；$EH_\mu$ 的定义）.
+17. A. Languasco, *A conditional result on Goldbach numbers in short intervals*, Acta Arith. 83 (1998)（引言：Kátai 与 Montgomery–Vaughan 的 RH 下 $C(\ln x)^2$ 阈值）.
+18. A. Languasco, A. Zaccagnini, arXiv:1606.00869（RH 下的 Cesàro 窗口平均公式；障碍是 $N(\ln(2N/H))^2$）.
+19. K. Matomäki, M. Radziwiłł, *Multiplicative functions in arithmetic progressions*（λ 在等差级数中的分布）.
+20. T. Tao, *The logarithmically averaged Chowla and Elliott conjectures for two-point correlations*, Forum Math. Pi 4 (2016)（同 4 条）.
 
-（另有本工作区的内部文档：`paper/NOTES.md`（手稿）、`paper/ATTACKS.md`（攻击日志 A1–A18）、
+（另有本工作区的内部文档：`paper/NOTES.md`（手稿）、`paper/ATTACKS.md`（攻击日志 A1–A32）、`paper/ROUTES.md`（路线表）、
 `docs/CLAIMS.md`（命题台账）、`docs/LEAN_FROZEN.md`、`HANDOVER.md`。）
