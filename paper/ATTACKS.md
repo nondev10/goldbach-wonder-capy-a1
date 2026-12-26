@@ -706,3 +706,36 @@ $$\Phi(s)=\frac{1}{2\pi i}\int_{(c)}\frac{\Gamma(z)\Gamma(s-z)}{\Gamma(s)}\left(
    给出的 $N^2(\ln N)^{-A}$、$N\sqrt{\ln N}$ 都**弱于平凡界 $N$** ——从 $N$ 到 $o(N)$ 连第一步都迈不出。
 
 **结论**：这条路线写死；但它给出一个清晰的结构陈述（$F$ 是 $\zeta'/\zeta$ 与 $1/\zeta$ 的加性卷积）。
+
+---
+
+### A26. 路线盘点（`paper/ROUTES.md`）+ 把"唯一门"改写成 minor arc 积分（命题 6.13，梗概）
+
+**路线表**：新建 `paper/ROUTES.md`，把 R1a–R8 全部标价（需要什么输入 → 已知最好 → 差多少 → 状态）。
+结论：保留下来的只有 R1b（Vaughan/Type I–II，"μ 扭曲 BV"）与 R1d（$EH_\mu$），二者都是**同一个 parity 门槛**的不同写法。
+
+**本轮动手 R1a**：把 $F(N)$ 写成圆周积分
+$$F(N)=\int_0^1 S_\Lambda(\alpha)S_\mu(\alpha)e(-N\alpha)\,d\alpha .$$
+**命题 6.13（梗概，输入 Siegel–Walfisz）** 取 $\mathfrak M=\{| \alpha-a/q|\le1/(qQ): q\le Q=(\ln N)^A\}$，
+则主弧积分 $\int_{\mathfrak M}S_\Lambda S_\mu e(-N\alpha)\,d\alpha=o(N)$；于是
+$$F(N)=\int_{\mathfrak m}S_\Lambda(\alpha)S_\mu(\alpha)e(-N\alpha)\,d\alpha+o(N).$$
+梗概：主弧上 $S_\Lambda(a/q+\beta)=\frac{\mu(q)}{\varphi(q)}\sum_{n<N}e(n\beta)+O(N^2Q^{-1}e^{-c\sqrt{\ln N}})$（S-W）；
+$\beta$-积分为 $\asymp\min\big(\frac{2}{qQ},\frac1{|n+m-N|}\big)$，按 $c=n+m-N$ 分组后
+$\sum_a e(-Na/q)\sum_m\mu(m)e(ma/q)=q\sum_{m\equiv N(q)}\mu(m)\ll qNe^{-c\sqrt{\ln N}}$（S-W），
+对 $q\le Q$ 求和得 $QNe^{-c\sqrt{\ln N}}=o(N)$。
+
+**于是全部问题只剩一个数**：
+$$\boxed{\;\mathcal I_{\mathfrak m}(N):=\int_{\mathfrak m}S_\Lambda(\alpha)S_\mu(\alpha)e(-N\alpha)\,d\alpha=o(N)\;}$$
+这就是"唯一门"的最干净形状。**用 $L^2$ 打它的成本**（精确算）：设
+$\|S_\mu\|^2_{L^2(\mathfrak m)}=\int_{\mathfrak m}|S_\mu|^2$。由 CSV
+$$|\mathcal I_{\mathfrak m}|\le\|S_\Lambda\|_{L^2(\mathfrak m)}\|S_\mu\|_{L^2(\mathfrak m)}
+ \le \sqrt{N\ln N}\cdot\|S_\mu\|_{L^2(\mathfrak m)},$$
+要 $o(N)$ 只需 $\|S_\mu\|_{L^2(\mathfrak m)}=o\big(\sqrt{N/\ln N}\big)$。
+而 $\|S_\mu\|^2_{L^2}= \sum_{m<N}\mu^2(m)=\frac{6}{\pi^2}N+O(\sqrt N)$ 是 Parseval 恒等式 ——
+要的只是"$\mu$ 的 $L^2$ 质量从主弧上撤走"，即一个 $(\mathfrak m)$-局部化命题。**这就是本轮的定量死点**：
+这是一个 $L^2$ 局部化问题，而 §6.7 已证明 $L^2$ 上的整段控制 $\Leftrightarrow$ 全平移 Chowla（命题 6.10）——
+所以它等价于 Chowla 的一个弱形式，没有已知入口。
+
+**其他可用输入都弱于平凡界 $N$**（核对）：CS 整体 $\to N\sqrt{\ln N}$；Vinogradov $\sup_{\mathfrak m}|S_\Lambda|\ll N^{4/5+\varepsilon}$
+配 $\|S_\mu\|_1\le\sqrt{N|\mathfrak m|}$ → $N^{1.3}$；Davenport $\sup|S_\mu|\ll_A N(\ln N)^{-A}$ 配 $\|S_\Lambda\|_1\le N$ → $N^2(\ln N)^{-A}$。
+三者全 $>N$。

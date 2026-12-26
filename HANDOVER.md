@@ -226,3 +226,13 @@ oalign`；写表格后 `cat -A` 复核。
 - 挪过 $z=1$ 主项 $\frac{1}{s-1}\frac{1}{\zeta(s-1)}$ ↔ 系数序列 $N\mu(N)$；数值 $S$ 与 $T=\sum N\mu(N)$ 同阶
   （`scripts/barnes_check.py`，数据 `scripts/data/barnes_check_1e6.txt`）⇒ 只给尺度解释。
 - 死点：光滑核（Prop 5.7 精度墙）、零点对 $(\rho,\rho')$ 的二元结构、圆周法现有输入弱于平凡界 $N$。路线写死。
+
+## 2026-12-26 — A26：路线表 + 圆周法形状的"唯一门"（命题 6.13）
+
+- 新建 **`paper/ROUTES.md`**：R1a–R8 逐条标价（需要什么 → 已知 → 差多少 → 状态），并列出已写死清单。
+- 命题 6.13（梗概，输入 S-W）：$F(N)=\int_{\mathfrak m}S_\Lambda S_\mu e(-N\alpha)d\alpha+o(N)$，
+  主弧 $o(N)$ 用 S-W 算出（$\beta$-积分 $\asymp\min(\frac{2}{qQ},\frac1{|n+m-N|})$，$\sum_{m\equiv N(q)}\mu\ll N e^{-c\sqrt{\ln N}}$）。
+- 于是 CBG ⇔ $\mathcal I_{\mathfrak m}(N)=o(N)$。$L^2$ 成本：$\|S_\mu\|_{L^2(\mathfrak m)}=o(\sqrt{N/\ln N})$；
+  但 $\|S_\mu\|_2^2=\frac6{\pi^2}N$，且 $L^2$ 整体控制 ⇔ 全平移 Chowla（Prop 6.10）⇒ 无入口。
+- 其他输入全弱于平凡界 $N$：CS $N\sqrt{\ln N}$；Vinogradov+$\|S_\mu\|_1$ → $N^{1.3}$；Davenport → $N^2(\ln N)^{-A}$。
+- 下一步优先：R1b（Vaughan/Type I–II，"μ 扭曲 BV"）或 R1d（$EH_\mu$）。

@@ -1,0 +1,38 @@
+# ROUTES.md —— 目前所有还活着的证明路线（逐条标价）
+
+2026-12-26 建立。目的：当"觉得没事干"时，按本表逐条动手，不做已写死的路线。
+
+**入口的唯一性**：由前 24 轮攻击（`ATTACKS.md`），CBG 的缺口已被压到
+$$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
+（Huang–Li 归约；等价 $\tilde r(N)\sim\mathfrak S(N)N$）。所有"别的入口"都要先回到这句。下表按"离 $o(N)$ 有多远"排序。
+
+| # | 路线 | 需要什么输入 | 已知/已证 | 现差多少 | 状态 |
+|---|---|---|---|---|---|
+| R1a | 圆周法 minor arcs | $\int_{\mathfrak m}\lvert S_\Lambda S_\mu\rvert\le\varepsilon N$ | $\sup_{\mathfrak m}\lvert S_\Lambda\rvert\ll N^{4/5+\varepsilon}$（Vinogradov）；$\lVert S_\mu\rVert_2^2=\frac6{\pi^2}N$（Parseval） | 最好组合只给 $N^{4/5+\varepsilon}\cdot N^{1/2}=N^{1.3}$，或 $N\sqrt{\ln N}$ —— 都 $>N$ | ❌ 弱于平凡界 |
+| R1b | Vaughan 型 Type I/II 分解 + 均值 | "μ 扭曲的 Bombieri–Vinogradov"：$\sum_{q\le Q}\max_a\lvert\sum_{n\le N}\mu(n)\Lambda(N-n)\mathbf 1_{q\mid\cdot}\rvert\ll \cdots$ | BV（无扭曲）到 $Q\le N^{1/2}\ln^{-B}$；Siegel–Walfisz 到 $(\ln N)^A$ | 扭曲 BV 无任何无条件结果；等价于 parity 输入 | 🔶 本轮动手（见 A26） |
+| R1c | 筛法 parity breaking | 额外变量（Chen/GPY 型） | Chen 到 $1+2$；GPY 用两个额外线性形式 | 二元形式 $n,\,N-n$ 没有 spare variable，Selberg 筛常数 $\ge2$ | ❌ 原理性（parity 原理） |
+| R1d | 假设型：$EH_\mu$ / Chowla 特定形式 | $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$ | 无 | 即结论本身 | 🔶 Huang–Li 已把 CBG 归约到 $EH_\mu$ |
+| R1e | 对数平均（Tao 型） | 固定平移、对数权重的二点 Chowla | Tao 2016（$\lambda$，固定 $h$） | $F$ 是**卷积**不是相关；$\sum_{N\le X}F(N)/N\ll Xe^{-c\sqrt{\ln X}}$ 只等于 Prop 6.9 | ❌ 形状不对 |
+| R2 | 短区间：把 $H\ge C\ln^3x$ 压到 $O(1)$ | $\sum_{n\le x}(\tilde r-\text{model})\ll xH$ | RH：$H\ge C\ln^3x$（LZ 2012）；+对相关 $\Rightarrow H\ge C\ln^2x$ | BSP 的 $\Omega(x\log\log x)$ ⇒ 地板 $\log\log x$；$O(1)$ 即 CBG | ❌ 定量不可能（Prop 6.7） |
+| R3 | 例外集 + 无长间隙 | $E(X)\ll X^{1-\delta}$ 且好数之间无 $>\ln^3X$ 间隙 | $E(X)\ll X^{0.72}$（Pintz）；已有 RH 下"每 $\ln^3$ 区间有 Goldbach 数" | 后者更强，已覆盖 | ✅ 被 R2 包含 |
+| R4 | 加强假设（GRH / 对相关 / Chowla） | — | 各自只把 $\ln$ 的幂降一两个 | 没有一条到 $O(1)$ | ❌ 瓶颈不在假设强度 |
+| R5 | 带额外变量的筛法（GPY/Maynard） | 需要"$\ge k$ 个线性形式"的 setup | Maynard 窄间隙素数 | 二元形式没有自由度 | ❌ |
+| R6 | 有限域类比 / 结构转移 | — | 函数域 GC 是已知（依赖两个多项式不可约条件） | 转移回 $\mathbb Z$ 就丢 parity | ❌ |
+| R7 | 纯计算验证 + 解析尾 | 有限验证 + R2 的尾部 | 已验证到 $10^{10}$ | 尾部仍要 R2 | ❌ 依赖 R2 |
+| R8 | 新等价（换成关于 $\mu/\lambda$ 的陈述） | — | 已有 5 条（Huang–Li、Prop 6.9/6.10/6.11/6.12） | 全都指回 $F(N)=o(N)$ | 🔶 可继续找 |
+
+## 已写死（不要重做）
+
+- 只依赖矩/平均信息的论证（A4 元定理 + A15 渐近 + A23 $L^2=\text{Chowla}$）。
+- 三元切片（A1）；整除类排除（A8）；次弧 $\sup$ 型条件（A12）；窗口相消（Prop 6.5）；
+  短区间把 $\theta$ 压到 0（A19 已撤回）。
+- 光滑权（Prop 5.7 精度墙；A25 又一例）。
+
+## 本轮选择
+
+**R1b**：把 $\mu$ 的 Vaughan 型分解 + Type I/II 记账做出来，看看"μ 扭曲 BV"到底是什么强度、缺多少。
+（另一个候选是 R1d：$EH_\mu$——但它是非初等的大猜想，本轮先在 R1b 里把它的必要形状写清楚。）
+
+## 结论怎么写
+
+每条路线都要写：**需要什么输入 → 已知最好 → 精确差几个数量级 → 要么死点要么新命题**。

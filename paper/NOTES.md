@@ -623,6 +623,23 @@ $$\frac{\Gamma(1)\Gamma(s-1)}{\Gamma(s)}\cdot\frac{1}{\zeta(s-1)}=\frac{1}{s-1}\
 **结论**：$\Phi$ 的 Barnes 表示是一个安静但重要的结构陈述（$F$ 就是 $\zeta'/\zeta$ 与 $1/\zeta$ 的加性卷积），
 但它与 A23/A24 殊途同归：**没有零点的信息就没有 $o(N)$**。
 
+### 6.11 路线表与"唯一门"的圆周法形状：$\mathcal I_{\mathfrak m}(N)=o(N)$（命题 6.13，梗概，2026-12-26 新增）
+
+新建 `paper/ROUTES.md`：把 R1a–R8 全部标价。留下的只有 R1b（Vaughan/Type I–II）与 R1d（$EH_\mu$）——同一个 parity 门槛。
+
+**命题 6.13（梗概，输入 Siegel–Walfisz）** 取 $\mathfrak M=\{|\alpha-a/q|\le1/(qQ):q\le Q=(\ln N)^A\}$，则
+$$F(N)=\int_0^1S_\Lambda(\alpha)S_\mu(\alpha)e(-N\alpha)d\alpha=\int_{\mathfrak m}S_\Lambda S_\mu e(-N\alpha)d\alpha+o(N).$$
+（主弧上 $S_\Lambda=\frac{\mu(q)}{\varphi(q)}\sum_{n<N}e(n\beta)+O(N^2Q^{-1}e^{-c\sqrt{\ln N}})$；
+$\beta$-积分 $\asymp\min(\frac2{qQ},\frac1{|n+m-N|})$；由 $\sum_a e(-Na/q)\sum_m\mu(m)e(ma/q)=q\sum_{m\equiv N(q)}\mu(m)\ll qNe^{-c\sqrt{\ln N}}$ 及 S-W 求和。）
+
+**唯一定量目标** $\mathcal I_{\mathfrak m}(N)=o(N)$。用 $L^2$ 打它的精确成本：
+$|\mathcal I_{\mathfrak m}|\le\sqrt{N\ln N}\,\|S_\mu\|_{L^2(\mathfrak m)}$ ⇒ 只需 $\|S_\mu\|_{L^2(\mathfrak m)}=o(\sqrt{N/\ln N})$；
+而 $\|S_\mu\|_2^2=\frac6{\pi^2}N$（Parseval）。**死点**：这是一个 $L^2$ 局部化命题，而命题 6.10 已证
+$L^2$ 的整体控制 $\Leftrightarrow$ 全平移 Chowla ⇒ 无已知入口。
+
+其余输入全弱于平凡界 $N$：CS $\to N\sqrt{\ln N}$；Vinogradov $N^{4/5+\varepsilon}$ 配 $\|S_\mu\|_1$ → $N^{1.3}$；
+Davenport $\sup|S_\mu|\ll_A N(\ln N)^{-A}$ 配 $\|S_\Lambda\|_1\le N$ → $N^2(\ln N)^{-A}$。
+
 ### 5.7 为什么"总量/窗口"永远证明不了逐点正性（定量元定理）
 
 文献与 §3.4 里常见一类论证："$A(X)$ 很大"、"平均意义下 $r(n)\sim$ 模型"。上一节与本节的数值都表明这些
