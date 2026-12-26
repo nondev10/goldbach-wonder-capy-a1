@@ -423,6 +423,10 @@ Languasco–Zaccagnini 的 $N(\ln N)^3$ 已经是 $\theta=0$，所以阈值本�
 **v2 引用的说法成立**（出处是 Fujii → BSP 2010 → LZ 2012 这条链，不是 Linnik/Kátai）。
 一般刻度（修正版）：误差 $N^{1+\theta}(\ln N)^A$ $\Rightarrow$ 阈值 $x^{\theta}(\ln x)^A$。
 
+**2026-12-26 更正（并入 v2 的文献核实）**：旧句"不是 Linnik/Kátai"应改：Linnik 确实给过 $L^{3+arepsilon}$，
+而 **Kátai 与 Montgomery–Vaughan 独立地把 RH 下的阈值改到 $C(\ln x)^2$**（见 Languasco, Acta Arith. 83 (1998) 引言）；
+所以最优已知是 $C(\ln x)^2$，它**不经过** LZ-2012 的余项。本文 $(\ln x)^3$ 的推导仍正确，只是非最优。
+
 **还能再压吗？（A18，两条 PROVED 命题）** 下一问是"窗口内零点相消能否再把阈值压小"。**不能**：
 
 **命题 6.5（窗口内不可能相消；PROVED + NUMERICAL）** 设 $x\ge2$，$2\le H\le\frac x2$，$\rho=\frac12+i\gamma$，
