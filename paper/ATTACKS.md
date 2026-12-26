@@ -945,3 +945,7 @@ $$EH_\mu^{\rm weak}(N^{\theta'}):\quad \sum_{\substack{k\le N^{\theta'}\(k,N)=1}
 $\sum_{h<X/2}W(h)=0.742\,\sum F^2$（截断到 $h<X/2$ 抓到 74%），其中 $h=0$ 占 90%；
 各 $h$ 区间：$h\in[1,16)$：$-2.6e6$、$[16,64)$：$+4.3e6$、$[64,256)$：$-3.0e7$、$[1024,4096)$：$+7.7e7$（$\sum F^2=9.92e8$）。
 ⇒ 非对角项分散在所有 $h$ 上、无单一主导 —— 与"要对所有平移同时用 Chowla"一致。
+
+**附：$L^1$ 的最好可用界（初等）** $\sum_{N\le X}|F(N)|\le\sum_{n<N<X}\Lambda(n)\mu^2(N-n)
+=\sum_{n<X}\Lambda(n)\cdotrac{6}{\pi^2}(X-n)(1+o(1))=rac{3}{\pi^2}X^2+o(X^2)$（用 $\sum_{n<X}\Lambda(n)\sim X$）。
+即 $\sum_{N\le X}|F(N)|\le0.304\,X^2$；而真值量级只有 $X^{3/2}$。
