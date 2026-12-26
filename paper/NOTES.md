@@ -607,6 +607,18 @@ $$\sum_{N\le X}F(N)^{2k}=\sum_{n_1,\dots,n_{2k}}\prod_i\Lambda(n_i)\cdot C_{2k}
 反过来，要证明任何关于 $F$ 分布的正命题（$2k$ 阶矩、指数尾等）都要 Chowla 的 $2k$ 点版本。
 现有技术（含 Tao 的对数平均）只覆盖二点、且仅对数平均。
 
+### 6.8e $F$ 的**平移相关**也是 Chowla 和；而对角线预测被数值否证
+
+同命题 6.10 的推导：对固定 $h$，
+$$\sum_{N\le X}F(N)F(N+h)=\sum_{n_1,n_2}\Lambda(n_1)\Lambda(n_2)\,C(n_1-n_2+h;\,X-n_1).$$
+对角线（$n_2=n_1+h$）给出 $rac{6}{\pi^2}\sum_{n\le X}\Lambda(n)\Lambda(n+h)(X-n)pproxrac{3}{\pi^2}\mathfrak S_h X^2$
+（$\mathfrak S_h$ 为孪生素数的奇异级数：$h=2$ 时 $pprox1.32$，$h=6$ 时 $pprox2.64$）。
+**预测**（若对角线主导）：$\sum F(N)F(N+2)/\sum F^2pproxrac{0.40X^2}{0.226X^2\ln X}=rac{1.77}{\ln X}$。
+**数值否证**：$N\le2^{20}$ 实测 $\sum_{N\le X}F(N)F(N+2)/X^2=-0.039$（$h=6$：$+0.071$；$h=4$：$-0.034$），
+而预测是 $+0.40$（$h=6$：$+0.79$）⇒ **非对角（Chowla）项在 $h
+e0$ 时把对角线抵掉**
+（与 $h=0$ 时"对角线占 90%"形成对照）。$\mathrm{corr}(F(N),F(N+h))$ 实测在 $-0.03$ 到 $+0.09$ 之间。
+
 ### 6.8d GRH 下 $F$ 的一个点态界：$|F(N)|\ll N(\ln N)^{3}$（命题 6.19）
 
 **做法**：$\Lambda(n)=\sum_{d\mid n}\mu(d)\ln(n/d)$ 与 $N-m=dk$ 给
