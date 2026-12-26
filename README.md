@@ -18,6 +18,16 @@
 | 独立 C 验证器（到 10¹⁰） | `scripts/goldbach_verify.c` | 证据（非证明） |
 | Goldbach 彗星图 / HL 预测对比 | `scripts/plot_comet.py` | 数值实验 |
 
+## 理论主稿（Markdown，2026-12 起）
+
+| 文件 | 内容 |
+| --- | --- |
+| `paper/STAGE1.md` | 阶段论文：奇异级数、拱项展开、六道墙、条件前沿、缺失量 $F$ 的完整画像（含"常数缺口"） |
+| `paper/NOTES.md` | 手稿（随手记，编号 §1–§6） |
+| `paper/ATTACKS.md` | 攻击日志 A1–A33（每条都有定量死点）|
+| `paper/ROUTES.md` | 路线表（还活着的路线 + 已写死清单） |
+| `docs/CLAIMS.md` | 命题台账（PROVED / CITED / NUMERICAL / OPEN） |
+
 ## 设计原则（为什么这样做）
 
 1. **零依赖**：`lakefile.toml` 里没有任何 `require`，不 import Mathlib，也不 import 任何第三方 Goldbach 开发。整库 `lake build` 秒级完成，任何人可以独立复核。
