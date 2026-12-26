@@ -676,6 +676,11 @@ $q=7$ 时 $1.05$、$q=17,19,23$ 时 $2.1$–$2.2$（极值比 $\approx2$，与 $
 
 **死点**：把 $\sum_{q\le N^{\theta'}}$ 的和压到 $N(\ln N)^{-A}$ 需要类间相关（非随机），即 Chowla。
 
+**补充（为什么必须是 $\ln^{-A}$ 而不是幂节省）**：Huang–Li 的 $E_3(lpha)$ 里是
+$\ln N\sum_{k\le N/lpha}|	ext{dev}(k)|$，而 $k$ 要到 $N^{1-	heta}$。若类偏差只有 $O(N^{1-\delta})$，
+这个和就是 $N^{2-	heta-\delta}\ln N>N$ —— **幂节省不够**，必须是对数级的均匀性（$\ln^{-A}$ 任 $A$）。
+这解释了为什么 $EH_\mu$ 的形式看起来比"$O(N^{1-\delta})$"还强。
+
 ### 6.13 常数缺口：Huang–Li 定理里的 $\mathcal A(N)$ 就是我们的 $c(N)$（命题 6.14，2026-12-26）
 
 Huang–Li 的 Theorem 1.1（`refs/hl.txt`）：若 $EH(N^{\theta}(\ln N)^{2A+8})$ 与 $EH_\mu(N^{1-\theta})$ 成立，则
