@@ -24,9 +24,13 @@
 | --- | --- |
 | `paper/STAGE1.md` | 阶段论文：奇异级数、拱项展开、六道墙、条件前沿、缺失量 $F$ 的完整画像（含"常数缺口"） |
 | `paper/NOTES.md` | 手稿（随手记，编号 §1–§6） |
-| `paper/ATTACKS.md` | 攻击日志 A1–A33（每条都有定量死点）|
+| `paper/ATTACKS.md` | 攻击日志 A1–A38（每条都有定量死点）|
 | `paper/ROUTES.md` | 路线表（还活着的路线 + 已写死清单） |
 | `docs/CLAIMS.md` | 命题台账（PROVED / CITED / NUMERICAL / OPEN） |
+| `paper/CORE.md` | 8 条自足证明的命题（含依赖图） |
+| `paper/STATE.md` | 蕴含图：CBG 的等价、已证命题表、条件定理表、定量距离、路线表 |
+| `paper/HL_AUDIT.md` | Huang–Li（arXiv:2005.03811）Thm 1.1 的证明骨架核对 |
+| `paper/LWW_AUDIT.md` | Lü–Wang–Wu（arXiv:2610.20242）骨架核对；**Quasi-RH ⟹ CBG** 的条件链 |
 
 ## 设计原则（为什么这样做）
 
