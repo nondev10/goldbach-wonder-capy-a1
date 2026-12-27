@@ -1054,3 +1054,17 @@ $$\sum_{n\le N}\Lambda(n)\mu(n-N)=\sum_{n<N}\Lambda(n)\mu(N-n)=F(N).$$
 
 **另一条**：Li–Liu 的 $E_+(N)\ll N^{1/2}(\log N)^{100}$ 表明 quasi-RH 下"坏偶数"的**个数**已可控制到 $N^{1/2+o(1)}$，
 但没有控制"哪个"；与我们 $|F(N)|$ 的逐点控制要求（$o(N)$）相比，两者都停在"除外集"。
+
+### 6.19 命题 6.19 的推广：$\Lambda=\mu*\ln$ 路线对零点界不敏感（quasi-RH 也一样）
+
+设 $\Theta\in[1/2,1)$ 满足"类求和"界
+$$\max_{q\le y}\max_{(c,q)=1}\Big|\sum_{m\le y,\,m\equiv c(q)}\mu(m)\Big|\ll_\Theta y^{\Theta}(\ln y)^{2}.$$
+（GRH：$\Theta=1/2$；quasi-RH：$\Theta=$ 零点自由半平面的边界 $<1$。）
+
+**结论**：同一条 $\Lambda=\mu*\ln$ 展开仍只给 $|F(N)|\ll_\Theta N(\ln N)^{2}$ —— **与 $\Theta$ 无关**。
+*证*：$F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk)$，内层 $\ll\ln N\cdot\min\{N^{\Theta}\ln^{2}N,\ (N/d)\ln(N/d)\}$。
+分 $d\le D$ 与 $d>D$：前者 $\ll D N^{\Theta}\ln^{3}N$，后者 $\ll N(\ln(N/D))^{2}$。
+取 $D=N^{1-\Theta}$：前者 $N\ln^{3}$，后者 $N\Theta^{2}\ln^{2}$；取 $D=N^{1-\Theta}\ln^{-4}$：前者 $N\ln^{-1}$，后者仍 $N\ln^{2}$。$\square$
+
+**读法**：这条路的瓶颈是**尾项** $d>D$ 的平凡估计，不是零点自由区。⇒ 无论 GRH 还是 quasi-RH，都过不去。
+任何想用 quasi-RH 得 CBG 的证明**必须**走别的路（例如 LWW 的 $\mathcal W$-筛权路，§6.17）。
