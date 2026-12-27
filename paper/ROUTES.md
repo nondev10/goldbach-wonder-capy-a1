@@ -47,14 +47,14 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 | R1b | 归约到 **μ 扭曲 BV**（TV 型，三元相关） | A27 |
 | R1c | 原理性（parity 原理，筛常数 ≥2） | A1 |
 | R1d | $EH_\mu$ 精确形式、甜区 $\theta'<1$、需 $\theta'>1/2$；实测逐 $q$ 偏差 $\approx1$–$2\sqrt{V/\varphi}$ | A28 |
-| 新：常数缺口 | CBG ⇔ $\inf\{c:|F|\le cN\}=0$；已证 $0.7485$（=HL 的 $\mathcal A(N)$），实测 $c\approx2.4/\sqrt N$ | Prop 6.11/6.14, A29 |
+| 新：常数缺口 | CBG ⇔ $\inf\{c:|F|\le cN\}=0$；已证 $0.74792$（=HL 的 $\mathcal A(N)$），实测 $c\approx2.4/\sqrt N$ | Prop 6.11/6.14, A29 |
 | 新：λ-双线性 | $F=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_k\Lambda(N-kd^2)\lambda(k)+o(N)$；小 $e$ 段要 λ-AP，大 $e$ 段要 $(λ,μ)$ 相关 | Prop 6.15/6.16, A30 |
 | 新：λ-AP 路 | "λ-BV alone ⇒ CBG" 不成立（互补段重新引入 μ 相关） | A31 |
 
 **下一步（第四轮优先）**
 1. 找 $EH_\mu$ 的"加平均"版本：例如把 $EH_\mu$ 换成"对 $N$ 在短区间上平均"是否足够？（Huang–Li 的证明对每个 $N$ 用，但 $R_3$ 项可能只需要平均）
 2. 试 $\lambda$-AP 的研究级结果（Matomäki–Radziwiłł、Matomäki–Radziwiłł–Tao 熵方法）能否给出小 $e$ 段要的一致界。
-3. 试把常数 $c(N)$ 从 0.7485 往下压（任何严格改进都是新结果）。
+3. 试把常数 $c(N)$ 从 0.74792 往下压（任何严格改进都是新结果）。
 
 **R2 更新（2026-12-26，v2 文献）**：RH 下最优已知阈值是 $C(\ln x)^2$（Kátai；Montgomery–Vaughan），
 不经过 LZ-2012 的 $(\ln x)^3$；Cesàro 窗口公式的障碍是与 $H$ 无关的 $N(\ln(2N/H))^2$。
@@ -76,7 +76,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 
 **已做（本轮）**
 - 命题 6.11′：$E(N)=c(N)N+O(N^{3/4}(\ln N)^{1+B/2})$，输入 Bombieri–Vinogradov（不用 S-W）。
-- 命题 6.19：GRH 下 $\Lambda=\mu*\ln$ 路线只给 $N(\ln N)^2$（不如 $0.7485N$）⇒ GRH 此路不通。
+- 命题 6.19：GRH 下 $\Lambda=\mu*\ln$ 路线只给 $N(\ln N)^2$（不如 $0.74792N$）⇒ GRH 此路不通。
 - 光滑权正交：$\sum F(N)w(N)=o(X^2(1+V))$；短窗口：$H\ge x^{7/12+\varepsilon}$ ⇒ 窗口平均 $o(Hx)$。
 - `HL_AUDIT.md`（Huang–Li 证明骨架核对）、`STATE.md`（蕴含图）、`CORE.md`（自足命题集）。
 - Cantarini 2026 线索：加权平均给 $N^{1/2+\varepsilon}$；但"反光滑"不行（斜坡带无控制）。
@@ -84,7 +84,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 
 **下一步（本轮最后时段列的全部路线，逐条标价）**
 1. $EH_\mu$ at $\theta'>1/2$（唯一入口）——从 Cantarini 的"算 3 个平均"找结构性输入（未成）。
-2. 任何 $c(N)<0.7485$ 的改进——需要 $\mu$ 的符号信息（无入口）。
+2. 任何 $c(N)<0.74792$ 的改进——需要 $\mu$ 的符号信息（无入口）。
 3. λ-AP 一致界——A31 说只能解决小 $e$ 段。
 4. 新等价——P2/P6/P7 这类恒等式已尽量列全（都是 Chowla 和）。
 5. 完全不同的几何/概率重述（例如把 $F$ 看作随机游走）——只在启发层（6.18 的"高斯性 = Chowla"已说明）。

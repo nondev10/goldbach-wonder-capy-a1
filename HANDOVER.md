@@ -214,11 +214,11 @@ oalign`；写表格后 `cat -A` 复核。
 ## 2026-12-26 — A24：第一条无条件逐点上界（命题 6.11）
 
 - $|F(N)|\le E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，$c(N)=\prod_{p\ge3,p\nmid N}(1-\frac1{p(p-1)})\le1$
-  （$c(2^a)=0.74847$，$c(10^k)=0.78789$）。证明：$\mu^2=\sum_{d^2\mid\cdot}\mu(d)$ + Siegel–Walfisz + 尾项；
+  （$c(2^a)=0.74791$，$c(10^k)=0.78728$）。证明：$\mu^2=\sum_{d^2\mid\cdot}\mu(d)$ + Siegel–Walfisz + 尾项；
   Cauchy–Schwarz 无效（给 $0.778N\sqrt{\ln N}>N$）。
 - 数值（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$，$N\le4\cdot10^6$，数据 `scripts/data/phi_bound_4e6.txt`）：
-  $E(10^6)/10^6=0.7872$ vs $c=0.7879$；$E(2^{18})/2^{18}=0.7452$ vs $0.7485$；平均 $0.6079=6/\pi^2$ ✓。
-- 死点：真值 $2\sqrt N$；从 $0.7485N$ 到 $o(N)$ 需要 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$（parity 本身）。路线写死。
+  $E(10^6)/10^6=0.7872$ vs $c=0.7873$；$E(2^{18})/2^{18}=0.7452$ vs $0.74792$；平均 $0.6079=6/\pi^2$ ✓。
+- 死点：真值 $2\sqrt N$；从 $0.74792N$ 到 $o(N)$ 需要 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$（parity 本身）。路线写死。
 
 ## 2026-12-26 — A25：$F$ 的 Dirichlet 级数是 Barnes 卷积（命题 6.12）
 
@@ -249,7 +249,7 @@ oalign`；写表格后 `cat -A` 复核。
 ## 2026-12-26 — A29：常数缺口 + 两半平衡 + λ-双线性（本日第二轮，≥60 分钟）
 
 - **命题 6.14**：Huang–Li Thm 1.1 的 $\mathcal A(N)$ 与命题 6.11 的 $c(N)$ 逐项相同
-  ⇒ CBG ⇔ $\inf\{c:|F(N)|\le cN\}=0$（已证 $\le0.7485$，实测 $\approx2.4/\sqrt N$）。
+  ⇒ CBG ⇔ $\inf\{c:|F(N)|\le cN\}=0$（已证 $\le0.74792$，实测 $\approx2.4/\sqrt N$）。
 - `scripts/parity_split.py`（FFT）：$\Sigma_\pm\approx0.39N$ 各半；$N=10^6$：$F=71.22$，$|F|/E=9.05\cdot10^{-5}$。
 - 偶数 $N\le4\cdot10^6$ 标准化：$\mathbb E|F|/\sqrt{c(N)N}=2.70$，$\mathbb E F^2/(c(N)N)=11.67$（$\sigma\approx3.42$，高斯自洽）。
   更正：奇数 $N$ 的 $F$ 不是可忽略的（$\mu(N-n)=-\mu((N-n)/2)$，仍是同型对象）：$N\le10^6$ 实测偶数 $\mathbb{E}|F|/\sqrt N=2.34$、奇数 $1.50$。
@@ -304,7 +304,7 @@ oalign`；写表格后 `cat -A` 复核。
   对一切 N 成立（不要求偶数）；常数 $c(N)=\prod_{p\nmid N}(1-\frac1{p(p-1)})$。
 - **`paper/CORE.md`**：把 8 条能写全证明的命题（6.9、6.10、6.11′、6.17、6.18、6.15–16、6.19、EH_μ 的"超随机 $N^{-1/4}$"）写成自足形式 + 依赖图。
 - **命题 6.19（GRH 路线）**：$|F(N)|\ll N(\ln N)^2$（用 $\Lambda=\mu*\ln$ 展开 + GRH 类求和 $y^{1/2}\ln^2$）——
-  反而不如无条件 $0.7485N$。⇒ 这条路 GRH 不解决问题。
+  反而不如无条件 $0.74792N$。⇒ 这条路 GRH 不解决问题。
 - **A36**：只用 (P)+筛+BV 推 $F=o(N)$ 的逐步尝试：断在 (Dμ)（$\mu$ 在 AP 的分布，$Q=N^{1/3}$）。
 
 ## 2026-12-27 — 第七轮（12:36 起，纯推导）

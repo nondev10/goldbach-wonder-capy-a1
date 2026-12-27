@@ -47,10 +47,10 @@ $O(x(\ln x)^3)$ 余项）。这不是本工作的原创机制，但它把"平均
 **(六) 把"最后一步"写成一个人人都能检查的定量命题。** Huang–Li 归约下的缺失量
 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$ 被算到了底：一阶平均无条件 $o(X^2)$（命题 6.9）；
 二阶矩**恰是**全平移 Chowla 和（命题 6.10）故 $L^2$/大筛路线写死；无条件逐点上界
-$|F(N)|\le c(N)N$、$c(N)=\prod_{p\ge3,p\nmid N}(1-\frac1{p(p-1)})\le0.7485$（命题 6.11）——
+$|F(N)|\le c(N)N$、$c(N)=\prod_{p\ge3,p\nmid N}(1-\frac1{p(p-1)})\le0.74792$（命题 6.11）——
 而这个 $c(N)$ **恰好就是** Huang–Li 定理里的损失常数 $\mathcal A(N)$（命题 6.14）。于是
 $$\mathrm{CBG}\iff\inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0,$$
-**已证 $c\le0.7485$，实测 $c\approx2.4/\sqrt N$**（$F$ 的典型大小 $2.4\sqrt{c(N)N}$，近似高斯，相邻 $N$ 独立）。
+**已证 $c\le0.74792$，实测 $c\approx2.4/\sqrt N$**（$F$ 的典型大小 $2.4\sqrt{c(N)N}$，近似高斯，相邻 $N$ 独立）。
 另给出圆周法下的等价形状（CBG ⇔ 一个 minor-arc 积分 $=o(N)$，命题 6.13）与一个 $\lambda$-双线性分解（命题 6.15–6.16）。
 
 **关键词**：哥德巴赫猜想；奇异级数；拱项展开；圆法；奇偶障碍；Elliott–Halberstam；Chowla 猜想；短区间
@@ -513,15 +513,15 @@ $\frac1X\sum|F|\ll X^{1/2}(\ln X)^{1/2}$，离逐点 $|F(N)|\le\varepsilon N$ �
 
 **命题 6.11（PROVED，输入 Siegel–Walfisz）** 对偶数 $N$，
 $|F(N)|\le\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，其中
-$c(N)=\prod_{p\ge3,\,p\nmid N}\bigl(1-\frac{1}{p(p-1)}\bigr)\le1$（$c(2^a)=0.74847$，$c(10^k)=0.78789$）。
+$c(N)=\prod_{p\ge3,\,p\nmid N}\bigl(1-\frac{1}{p(p-1)}\bigr)\le1$（$c(2^a)=0.74791$，$c(10^k)=0.78728$）。
 
 *证明*：$\mu^2(m)=\sum_{d^2\mid m}\mu(d)$ ⇒ $E(N)=\sum_{d\le\sqrt N}\mu(d)\psi(N;d^2,N)$；
 Siegel–Walfisz 给主项，尾用 $|\psi|\le(N/d^2+1)\ln N$。$\square$
 
-数值（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$）：$E(10^6)/10^6=0.7872$ vs $0.7879$，
-$E(2^{18})/2^{18}=0.7452$ vs $0.7485$，平均 $6/\pi^2$ ✓。
+数值（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$）：$E(10^6)/10^6=0.7872$ vs $0.7873$，
+$E(2^{18})/2^{18}=0.7452$ vs $0.74792$，平均 $6/\pi^2$ ✓。
 
-**死点**：这已把"常数"从 $1$ 压到 $0.7485$（几乎每个偶数），但真值是 $2\sqrt N$。
+**死点**：这已把"常数"从 $1$ 压到 $0.74792$（几乎每个偶数），但真值是 $2\sqrt N$。
 再往下走要的是 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$ 的**符号**相消——parity 问题本身，**无中间台阶**。
 
 ### 6.9 解析侧：$\Phi(s)=\sum_N F(N)N^{-s}$ 是 Barnes 卷积（命题 6.12）
@@ -543,7 +543,7 @@ Huang–Li Theorem 1.1：若 $EH(N^\theta(\ln N)^{2A+8})$ 与 $EH_\mu(N^{1-\thet
 $\tilde r(N)\ge\mathfrak S(N)(1-\mathcal A(N))N+O(N(\ln N)^{-A})$，$\mathcal A(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$。
 **这就是命题 6.11 的 $c(N)$**（他们 $S_2=-\mathfrak S(N)F(N)+O(N(\ln N)^{-A})$，代入 $|F|\le c(N)N$）。
 于是
-$$\mathrm{CBG}\iff\inf\{c: |F(N)|\le cN\ \text{最终}\}=0,\qquad\text{已证 }c\le0.7485,\ \text{实测 }c\approx 2.4/\sqrt N.$$
+$$\mathrm{CBG}\iff\inf\{c: |F(N)|\le cN\ \text{最终}\}=0,\qquad\text{已证 }c\le0.74792,\ \text{实测 }c\approx 2.4/\sqrt N.$$
 
 **两半平衡**（`scripts/parity_split.py`）：$\Sigma_\pm=\sum_{n<N,\mu(N-n)=\pm1}\Lambda(n)$，各约 $0.39N$：
 $N=10^6$：$\Sigma_+=393643.0$，$\Sigma_-=393571.8$，$F=71.22$，$|F|/E=9.05\cdot10^{-5}$。
@@ -578,7 +578,7 @@ $T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$（比 $F$ 大
 ### 6.13 GRH 下"$\Lambda=\mu*\ln$"路线只到 $N(\ln N)^{2}$
 
 由 $\Lambda=\mu*\ln$ 得 $F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk)$；
-用 GRH 的类求和 $\ll y^{1/2}\ln^2$ 与分部求和得 $|F(N)|\ll N(\ln N)^2$ —— **不如**无条件的 $0.7485N$。
+用 GRH 的类求和 $\ll y^{1/2}\ln^2$ 与分部求和得 $|F(N)|\ll N(\ln N)^2$ —— **不如**无条件的 $0.74792N$。
 ⇒ 走这条路 GRH 不解决问题（与"GRH 不蕴含 CBG"一致，且给了定量版本）。
 
 ### 6.14 外部线索：Cantarini 2026 的加权平均显式公式
@@ -759,10 +759,10 @@ $$H\ \gg\ x\,(\ln x)^{1-2A}\quad\text{（$A$ 任意大）},$$
 - 条件前沿：$EH+EH_\mu$ 的归约与容错度，缺失输入的实测大小，"平均 $\Rightarrow$ 逐点"的精确定位（§6）。
 - 缺失量 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$ 的**完整定量画像**（§6.6–6.10）：
   一阶平均无条件 $o(X^2)$（Prop 6.9）；二阶矩 = 全平移 Chowla 和（Prop 6.10）⇒ $L^2$ 路线关死；
-  逐点上界 $|F(N)|\le c(N)N$、$c(N)\le0.7485$（Prop 6.11）——它恰好是 Huang–Li 定理里的损失常数 $\mathcal A(N)$（Prop 6.14）；
+  逐点上界 $|F(N)|\le c(N)N$、$c(N)\le0.74792$（Prop 6.11）——它恰好是 Huang–Li 定理里的损失常数 $\mathcal A(N)$（Prop 6.14）；
   实测 $F(N)$ 伽马近似高斯、$\mathbb E|F|/\sqrt{c(N)N}=2.70$；
   圆周法下 CBG ⇔ 一个 minor-arc 积分 $=o(N)$（Prop 6.13）；$\lambda$-双线性分解（Prop 6.15）。
-  总结成一句：$\mathrm{CBG}\iff\inf\{c: |F(N)|\le cN\ \text{最终}\}=0$，**已证 $c\le0.7485$，实测 $c\approx2.4/\sqrt N$**。
+  总结成一句：$\mathrm{CBG}\iff\inf\{c: |F(N)|\le cN\ \text{最终}\}=0$，**已证 $c\le0.74792$，实测 $c\approx2.4/\sqrt N$**。
 - 短区间一侧：RH 条件下**每个** $H\ge C(\ln x)^3$ 的区间含 Goldbach 数（定理 6.4，经 Languasco–Zaccagnini 的
   $O(x(\ln x)^3)$ 余项），并证明该机制的**极限**：窗口内不存在零点相消（命题 6.5），阈值只由冻结余项决定，
   且 BSP 的 $\Omega(x\log\log x)$ 下界说明这条机制到不了 $O(1)$（命题 6.6）。
@@ -772,7 +772,7 @@ $$H\ \gg\ x\,(\ln x)^{1-2A}\quad\text{（$A$ 任意大）},$$
 - **没有证明 CBG**，也没有给出任何新的无条件"正比例/几乎全部"改进（那类结果已有更强的文献结论）。
 - **没有**任何 Lean 形式化主张（工具链冻结）。
 - **没有**新的解析工具：本文的贡献是"把已知的东西算准、把障碍写成定量命题"，不是"突破"。
-- **没有**把常数 $c(N)=0.7485$ 再降低（Prop 6.11 的 $\mu^2$-密度是最优的；往下走就是 parity）。
+- **没有**把常数 $c(N)=0.74792$ 再降低（Prop 6.11 的 $\mu^2$-密度是最优的；往下走就是 parity）。
 
 ### 10.3 给后来者的判据
 

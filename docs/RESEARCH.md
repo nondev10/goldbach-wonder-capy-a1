@@ -64,7 +64,7 @@ $$\sum_{m\le n}|R_3(m)|^2 \le \int_{\mathfrak m}|S(\alpha)|^4 d\alpha ,$$
 条件性结果：**在 Dirichlet $L$-函数的 GRH 下**，CBG 对所有充分大偶数成立（Hardy–Littlewood 1923 的思想；现代显式版本由 Zinoviev、以及 2026 年的 Lean 形式化给出：$N\ge 4\times10^{18}$ 时 $N=p+m$，$\Omega(m)\le 2$）。注意 GRH 本身未证，因此这不是 CBG 的证明，而是 "CBG ← GRH" 的条件定理。
 
 > ⚠ **更正（2026-12-27）**：上句的"GRH ⇒ CBG"**不成立**（至少不是已知的）。见 `paper/NOTES.md` §6.19 与 `paper/STATE.md` §3：
-> 在 GRH 下，本文的 $\Lambda=\mu*\ln$ 类求和路线只给 $|F(N)|\ll N(\ln N)^2$，**不如**无条件的 $0.7485N$。
+> 在 GRH 下，本文的 $\Lambda=\mu*\ln$ 类求和路线只给 $|F(N)|\ll N(\ln N)^2$，**不如**无条件的 $0.74792N$。
 > 目前真正的条件前沿是：(i) Huang–Li 的 $EH+EH_\mu$；(ii) GRH + Hypothesis S（Liu–Li 2026，投影法）；
 > (iii) Quasi-RH（弱得多）经 Lü–Wang–Wu 2026 Remark 3（未证注记）⇒ CBG。见 `paper/LWW_AUDIT.md`。
 > 上句里 "$N=p+m$, $\Omega(m)\le2$" 是 Chen 型（1+2）而非 CBG，请勿混读。

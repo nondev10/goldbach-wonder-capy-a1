@@ -78,7 +78,7 @@ $\sum_{d>D}\big|\psi\big|\ll N\ln N\sum_{d>D}d^{-2}+\sqrt N\ln N=O\bigl(N\ln N/D
 **推论 4a（常数缺口）**：由 (HL) 的 Theorem 1.1 与 $S_2=-\mathfrak S(N)F(N)+O(N(\ln N)^{-A})$，
 $\mathcal A(N)=c(N)$ 逐项相同（两边都是 $\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$，$2\mid N$ 时一致），故
 $$\mathrm{CBG}\iff \inf\{c:\ |F(N)|\le cN\ \text{对一切大 }N\}=0,$$
-而已知 $c\le0.74847\ldots$（$N=2^{a}$ 取到）。
+而已知 $c\le0.74791\ldots$（$N=2^{a}$ 取到）。
 
 ---
 
@@ -112,7 +112,7 @@ $$F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk)\ \ll\ N(\ln N)^{2}.$$
 $\le\ln N\cdot 2\max_{y\le N}\big|\sum_{m\le y,m\equiv N(d)}\mu(m)\big|\ll\ln N\cdot\min\{N^{1/2}(\ln N)^{2},\,N/d\}$，
 对 $d$ 求和（分 $d\le N^{1/2}(\ln N)^{-2}$ 与其余）得 $\ll N(\ln N)^{2}$。$\square$
 
-*读法*：这**不比**无条件的 $c(N)N\le0.7485N$（命题 4）好。也就是说：在"$\Lambda=\mu*\ln$ 展开 + 类求和"这条路上，
+*读法*：这**不比**无条件的 $c(N)N\le0.74792N$（命题 4）好。也就是说：在"$\Lambda=\mu*\ln$ 展开 + 类求和"这条路上，
 GRH 给的是 $N(\ln N)^{2}$，距 $o(N)$ 差 $\ln^{2}$；真正要的是形如 $N(\ln N)^{-A}$ 的类求和，即 $EH_\mu$。
 
 ---

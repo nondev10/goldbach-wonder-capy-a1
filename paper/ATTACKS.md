@@ -667,14 +667,14 @@ Siegel–Walfisz（模 $\le(\ln N)^6$）给主项 $N\sum_{(d,2N)=1}\mu(d)/\varph
 尾 $d>(\ln N)^3$ 用 $|\psi|\le(N/d^2+1)\ln N$ 得 $o(N)$。
 
 $$c(N)=\prod_{\substack{p\ge3\p\nmid N}}\Bigl(1-\frac1{p(p-1)}\Bigr)\le1,\qquad
-c(2^a)=0.74847,\ c(10^k)=0.78789.$$
+c(2^a)=0.74791,\ c(10^k)=0.78728.$$
 
 **数值**（`scripts/phi_bound.py`，FFT $\Lambda*\mu^2$，$N\le4\cdot10^6$，数据 `scripts/data/phi_bound_4e6.txt`）：
-$E(10^4)/10^4=0.7900$ vs $c=0.7879$；$E(10^6)/10^6=0.7872$；$E(2^{18})/2^{18}=0.7452$ vs $0.7485$；
+$E(10^4)/10^4=0.7900$ vs $c=0.7873$；$E(10^6)/10^6=0.7872$；$E(2^{18})/2^{18}=0.7452$ vs $0.74792$；
 $E(300000)/300000=0.9436$ vs $0.9454$；平均 $=0.6079=6/\pi^2$ ✓。
 
-**死点（这就是这条路的天花板）**：见证到的是 $1\to0.7485$ 的"去掉零点"缩减；而实际 $|F(N)|\approx2\sqrt N$。
-剩下的要从 $0.7485N$ 降到 $o(N)$，需要的是 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$ 的**符号相消**——
+**死点（这就是这条路的天花板）**：见证到的是 $1\to0.74792$ 的"去掉零点"缩减；而实际 $|F(N)|\approx2\sqrt N$。
+剩下的要从 $0.74792N$ 降到 $o(N)$，需要的是 $\sum_{p<N}\ln p\,\mu(N-p)=o(N)$ 的**符号相消**——
 即素数上 $\mu$ 的反射相关，**就是 parity 问题本身**。中间没有台阶。→ 此路线写死。
 
 ---
@@ -812,7 +812,7 @@ $\varphi$ 大时比值 $\to2$ 左右（比随机略大：$\sum_a$ 的偏差以�
 
 1. **命题 6.14**：Huang–Li Theorem 1.1 的损失常数 $\mathcal A(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$ 与命题 6.11 的 $c(N)$ **逐项相同**
    （因为他们的 $S_2=-\mathfrak S(N)F(N)+O(N(\ln N)^{-A})$，代入 $|F|\le c(N)N$ 即得）。
-   ⇒ CBG 的剩余距离 = 无量纲常数 $c$ 从 $0.7485$ 压到 $0$：
+   ⇒ CBG 的剩余距离 = 无量纲常数 $c$ 从 $0.74792$ 压到 $0$：
    $\mathrm{CBG}\iff\inf\{c: |F(N)|\le cN\ \text{最终}\}=0$。
    **两半测量**（`scripts/parity_split.py`，FFT $\Lambda*1_{\mu=\pm1}$，$N\le4\cdot10^6$）：
    $\Sigma_\pm\approx0.39N$ 各半，$|F|/E=9.05\cdot10^{-5}$ @ $10^6$，均值 $3.26\cdot10^{-3}$。
@@ -994,7 +994,7 @@ $$\text{(Dμ)}\qquad \sum_{q\le Q}\max_c\Big|\sum_{k\le r,\,k\equiv c(q)}\mu(k)\
 
 **新增（都是推导）**：
 1. 命题 6.11′（BV 版）：$E(N)=c(N)N+O(N^{3/4}(\ln N)^{1+B/2})$，一切 $N$，输入 Bombieri–Vinogradov。
-2. 命题 6.19（GRH 路线）：$|F(N)|\ll N(\ln N)^2$ —— 不如无条件 $0.7485N$ ⇒ GRH 在这条路上不解决。
+2. 命题 6.19（GRH 路线）：$|F(N)|\ll N(\ln N)^2$ —— 不如无条件 $0.74792N$ ⇒ GRH 在这条路上不解决。
 3. 光滑权正交性：$\sum_{N\le X}F(N)w(N)=o(X^2(1+V))$（统一了所有"平均侧"推论）。
 4. 加权平均：$\sum_{N\le X}N^kF(N)=o(X^{k+2})$；等差级数版：$\sum_{N\le X,N\equiv a(q)}F(N)=o(X^2/\varphi(q))$。
 5. 平移相关：$\sum_{N\le X}F(N)F(N+h)=\sum\Lambda\Lambda\,C(n_1-n_2+h;X-n_1)$；

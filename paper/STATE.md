@@ -7,7 +7,7 @@
 $$\mathrm{CBG}\iff \tilde r(N)\sim\mathfrak S(N)N\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le cN\}=0 .$$
 （第一、二个 ⇔ 是 Huang–Li（CITED）；第三个是定义。）
 
-**已证**：$c\le 0.74847$（命题 6.11′，BV 版）。**实测**：$c(N)\approx 2.4/\sqrt{c(N)N}\to 0$。
+**已证**：$c\le 0.74791$（命题 6.11′，BV 版）。**实测**：$c(N)\approx 2.4/\sqrt{c(N)N}\to 0$。
 
 ## 1. 关于 $F$ 的无条件命题（全部 PROVED）
 
@@ -31,7 +31,7 @@ $$\underbrace{\text{平均侧}}_{\text{无条件的：P1、光滑权正交}}
 
 - 平均侧已经完全算清（P1 是最强形状）→ 没有"再算一个平均"的空间。
 - 二阶矩 = Chowla（P2）→ $L^2$/大筛路线的**充分必要**门槛。
-- 逐点：无条件只到 $0.7485N$（P3：常数由 $\mu^2$ 密度定）。
+- 逐点：无条件只到 $0.74792N$（P3：常数由 $\mu^2$ 密度定）。
 
 ## 3. 条件定理（已知输入 ⇒ 结论）
 
@@ -40,14 +40,14 @@ $$\underbrace{\text{平均侧}}_{\text{无条件的：P1、光滑权正交}}
 | $EH(N^{\theta}(\ln N)^{2A+8})+EH_\mu(N^{1-\theta})$，$\theta+\theta'>1$ | CBG | Huang–Li Thm 1.1 |
 | **Quasi-RH（一切 Dirichlet $L$：$\exists\theta<1$，$\Re s>\theta$ 无零点）** | **CBG**（经 LWW 2026 Remark 3 得 $F(N)=o(N)$；见 §6） | 6.17 / LWW_AUDIT |
 | Bombieri–Vinogradov（无条件） | $E(N)=c(N)N+O(N^{3/4}\ln)$（P3 证明里唯一的输入） | 6.11′ |
-| GRH（所有 Dirichlet $L$） | $|F(N)|\ll N(\ln N)^2$，**不如** 0.7485N | 6.19 |
+| GRH（所有 Dirichlet $L$） | $|F(N)|\ll N(\ln N)^2$，**不如** 0.74792N | 6.19 |
 | GRH + 对相关 / Montgomery | RH 下短区间 $H\ge C(\ln x)^2$（Kátai, MV） | §6.4 |
 
 ## 4. 三条"定量距离"（用来比较谁是瓶颈）
 
 1. $EH_\mu$ 的左边，随机模型 $\approx N^{(1+\theta')/2}\sqrt{\ln N}$；它要求 $\ll N(\ln N)^{-A}$
    ⇒ 配 BV 后需 $\theta'>1/2$，且**比随机再多省 $N^{-1/4}$**（CORE 命题 8）⇒ 不是涨落，是结构相消。
-2. 逐点常数：$c\le0.7485$ 与真相 $2.4/\sqrt N$ 差 $\sqrt N$。
+2. 逐点常数：$c\le0.74792$ 与真相 $2.4/\sqrt N$ 差 $\sqrt N$。
 3. 短区间：$H\ge C(\ln x)^2$（RH+), $H\gg\log\log x$ 的地板（BSP 的 $\Omega$）——差 $\log$ 的幂。
 4. 新路线 A′（Quasi-RH ⟹ CBG）：**不是定量距离**，而是一条**未证的文献注记**（LWW Remark 3）；
    需要补的细节 = LWW Prop 2.2 的小模数限制 $q\le(\log x)^{B}$（见 `LWW_AUDIT.md` §6）。

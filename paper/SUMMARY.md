@@ -12,7 +12,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 |---|---|---|
 | $\sum_{N\le X}F(N)=\sum_{m<X}\mu(m)\psi(X-m)=o(X^2)$，定量 $\ll X^2e^{-c\sqrt{\ln X}}$ | 6.9 | **PROVED** 无条件 |
 | $\sum_{N\le X}F(N)^2=\sum_{n_1,n_2}\Lambda(n_1)\Lambda(n_2)C(n_1-n_2;X-n_1)$，$C(h;Y)=\sum_{m\le Y}\mu(m)\mu(m+h)$ | 6.10 | **PROVED**（恒等式）|
-| $\lvert F(N)\rvert\le E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，$c(N)=\prod_{p\ge3,p\nmid N}\bigl(1-\frac1{p(p-1)}\bigr)\le0.7485$ | 6.11 | **PROVED**（S-W）|
+| $\lvert F(N)\rvert\le E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，$c(N)=\prod_{p\ge3,p\nmid N}\bigl(1-\frac1{p(p-1)}\bigr)\le0.74792$ | 6.11 | **PROVED**（S-W）|
 | $c(N)=\mathcal A(N)$：Huang–Li Thm 1.1 的损失常数（其 $S_2=-\mathfrak S F+O(N\ln^{-A})$） | 6.14 | **CITED + 观察** |
 | $\sum_N F(N)N^{-s}=\frac{1}{2\pi i}\int_{(c)}\frac{\Gamma(z)\Gamma(s-z)}{\Gamma(s)}\bigl(-\frac{\zeta'}{\zeta}(z)\bigr)\frac{dz}{\zeta(s-z)}$（Barnes 卷积） | 6.12 | **PROVED** |
 | $F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N)$ | 6.15/6.16 | **PROVED** |
@@ -22,7 +22,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 - $E(N)=c(N)N+O(N^{3/4}(\ln N)^{1+B/2})$ 用 **Bombieri–Vinogradov**（不用 S–W），对一切 $N$；
 - 光滑权正交性：$\sum_{N\le X}F(N)w(N)=o(X^2(1+V))$（统一了 $k$ 次矩、等差级数版）；
 - $\sum_{N\le X}F(N)F(N+h)$ 也是 Chowla 和；对角线（孪生素数）预测被数值否证（$h=2$ 实测 $-0.039X^2$ vs 预测 $+0.40X^2$）；
-- GRH 下 $\Lambda=\mu*\ln$ 路线只给 $|F(N)|\ll N(\ln N)^2$（不如无条件 $0.7485N$）⇒ GRH 不解决问题。
+- GRH 下 $\Lambda=\mu*\ln$ 路线只给 $|F(N)|\ll N(\ln N)^2$（不如无条件 $0.74792N$）⇒ GRH 不解决问题。
 
 **第七轮（2026-12-27）新增**
 - `STATE.md`（蕴含图）、`CORE.md`（8 条自足命题）、`HL_AUDIT.md`（HL 骨架）、`LWW_AUDIT.md`（LWW 骨架）；
@@ -31,7 +31,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
   ⇒ 取 $x=N,h_1=-N$ 得 **Quasi-RH ⟹ CBG**（条件定理；Remark 3 无证明 ⇒ CITED）；
 - $\sum_{h\le H}C(h;Y)$ 的部分和**非线性**（数值）⇒ Chebyshev 型漂移论证死；Cantarini 2026 的带特征平均主项 $\asymp N$（$\Omega(N)$）。
 
-**一句话**：$\mathrm{CBG}\iff\inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0$；**已证 $c\le0.7485$，实测 $c\approx2.4/\sqrt N$**。
+**一句话**：$\mathrm{CBG}\iff\inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0$；**已证 $c\le0.74792$，实测 $c\approx2.4/\sqrt N$**。
 
 ## 数值画像（偶数 $N\le1.7\cdot10^7$，FFT 卷积）
 
@@ -45,7 +45,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 1. **平均/窗口**：只用 $|\sum_{n\le y}(G-J)|\le E(y)$ 的论证 ⇒ 窗口 $H\gg E(x)/x$；BSP 的无条件 $\Omega(x\log\log x)$ ⇒ 地板 $\log\log x$，**永不到 $O(1)$**（命 6.7）。
 2. **$L^2$/大筛**：$F$ 的二阶矩 = 全平移 Chowla 和 ⇒ 预设了比已知强得多的 Chowla（命 6.10）。
 3. **圆周法**：现有输入（Vinogradov、Davenport、Parseval）全弱于平凡界 $N$（命 6.13）。
-4. **逐点常数**：$0.7485$ 是最优的 $\mu^2$-密度界，再往下就是 parity 本身（命 6.11）。
+4. **逐点常数**：$0.74792$ 是最优的 $\mu^2$-密度界，再往下就是 parity 本身（命 6.11）。
 5. **$\lambda$-AP**：小 $e$ 段要 λ-AP 一致分布，大 $e$ 段要 $(\lambda,\mu)$ 相关（A31）。
 6. **三元切片、整除类排除、$\sup$ 型条件、窗口相消**：均已证伪（见 `ATTACKS.md`）。
 
@@ -53,7 +53,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 
 - **A′（条件）**：Quasi-RH（一致零点自由半平面）⟹ CBG（经 LWW 2026 Remark 3；见 `LWW_AUDIT.md`）——不要求相消猜想，缺的是该注记的证明细节；
 - $EH_\mu$（Huang–Li）的**弱化版**：$\sum_{k\le N^{\theta'},(k,N)=1}\bigl|\sum_{n<N,n\equiv N(k)}\Lambda(n)\mu(N-n)-\frac1{\varphi(k)}F(N)\bigr|\ll N(\ln N)^{-A}$，需 $\theta'>1/2$；
-- 把常数 $c(N)$ 从 $0.7485$ 往下压任何一点；
+- 把常数 $c(N)$ 从 $0.74792$ 往下压任何一点；
 - 对 $\lambda$ 的等差级数一致分布（Matomäki–Radziwiłł 方向）；
 - 任何能把 $(\lambda,\mu)$-二元相关变成定理的工具。
 
