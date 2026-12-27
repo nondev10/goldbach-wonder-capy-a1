@@ -48,6 +48,8 @@ $$\underbrace{\text{平均侧}}_{\text{无条件的：P1、光滑权正交}}
    ⇒ 配 BV 后需 $\theta'>1/2$，且**比随机再多省 $N^{-1/4}$**（CORE 命题 8）⇒ 不是涨落，是结构相消。
 2. 逐点常数：$c\le0.7485$ 与真相 $2.4/\sqrt N$ 差 $\sqrt N$。
 3. 短区间：$H\ge C(\ln x)^2$（RH+), $H\gg\log\log x$ 的地板（BSP 的 $\Omega$）——差 $\log$ 的幂。
+4. 新路线 A′（Quasi-RH ⟹ CBG）：**不是定量距离**，而是一条**未证的文献注记**（LWW Remark 3）；
+   需要补的细节 = LWW Prop 2.2 的小模数限制 $q\le(\log x)^{B}$（见 `LWW_AUDIT.md` §6）。
 
 ## 5. 要走的路（按"离 CBG 的距离"排）——都要动手试
 
