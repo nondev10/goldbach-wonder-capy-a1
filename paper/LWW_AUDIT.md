@@ -100,3 +100,24 @@ $\big|1/L(\sigma+i\tau,\chi)\big|\ll \log(q(|\tau|+1)+3)$（标准的零点自�
 §5 主弧的 Prop 5.3 同理。剩下的（真正的）工作是 §4 Type II：在 $h\asymp x$ 时它要处理的
 $\sum_{m>U,n>V}\mu(m)c_V(n)\mu(mn+h)$ 的 $h$ 是 $\asymp x$；这一步与 $h$ 无关的推理在 LWW 里由算子方法给出，
 但**他们只在 $h=2$ 写下来**。⇒ 下一步就去核 §4 是否用到 $|h|$ 小的事实（如果不用，Remark 3 就成立）。
+
+---
+
+## 10. §4（Type II）里"$h=2$"用在何处（2026-12-27 13:45，读后判断）
+
+LWW §4 的主对象是 $T(M,N)=\sum_{M<m\le2M,\,N<n\le2N}\alpha_m\beta_n\mu(mn+2)\mathcal W(mn+2)$（(4.3)）。
+
+- 关键化简（§4 中反复出现）：把 $a=\prod p_i$（$p_i\in\mathcal P_i$ 且 $p_i\mid mn+2$）提出来，写 $mn+2=ah$，
+  用 $\mu(ah)=(-1)^{K}\mu(h)$（当 $(a,h)=1$）。**这一步用到"$p\mid mn+2\Rightarrow p\nmid mn$"**：
+  由 $mn+2\equiv 2\pmod p$ 与 $p\ge3$ 得 $p\nmid m$、$p\nmid n$。这是 **"2" 的专用性质**。
+- 对我们（$F(N)$ 的 Type II：$\sum_{d>U,\,k>V,\,dk<N}\mu(d)\Lambda(k)\mu(N-dk)$ 的 Vaughan 化）：
+  $p\mid N-dk\Rightarrow p\mid N-dk$ 与 $p\mid k$ 推出 $p\mid N$；若 $p\mid N$（$N$ 常被小素数整除），
+  就**没有**"$p$ 与 $mn$ 互素"的化简。局部因子必须按 $(p,N)$ 分情况（即奇异级数 $\mathfrak S(N)$ 的局部修正）。
+- ⇒ 二点：
+  1. **这道"小位移的互素性"是 §4 唯一显式的 $h=2$ 依赖**（其余是 $\mathcal W$ 的局部密度计算，可按 $(p,h)$ 改）；
+  2. 换到 $h=-N$ 时出现的是"$p\mid N$ 的局部因子"，与 Huang–Li 的 $\mathcal A(N)=c(N)$ 是同一批局部因子
+     —— 也就是我们的命题 6.14 的常数缺口所在的同一处。
+
+**结论（这轮推进）**：Remark 3 的"细节"不是纯技术性的：它要先处理 $p\mid N$ 的局部因子。这给出下一轮最具体的待办：
+> 把 LWW §4 的 $\mathcal W$-权与 $(a,h)=1$ 的化简按 $p\mid N$ 修正，验证 Type II 在 $h=-N$ 时是否照样闭合；
+> 若闭合，且 (Q$_\Theta$) 成立（§9），则 Quasi-RH ⟹ CBG 就补完了。
