@@ -117,6 +117,17 @@ GRH 给的是 $N(\ln N)^{2}$，距 $o(N)$ 差 $\ln^{2}$；真正要的是形如 
 
 ---
 
+## 命题 7′（同一路线对 quasi-RH 也不敏感：任何 $\Theta<1$ 都只到 $N(\ln N)^2$）
+
+设 $\Theta\in[1/2,1)$ 且 $\max_{q\le y}\max_{(c,q)=1}\big|\sum_{m\le y,m\equiv c(q)}\mu(m)\big|\ll_\Theta y^{\Theta}(\ln y)^{2}$。
+则（同命题 7 的证明，分 $d\le N^{1-\Theta}$ 与 $d>N^{1-\Theta}$）
+$$|F(N)|\ll_\Theta N(\ln N)^{2}.$$
+*证明*：内层 $\ll\ln N\cdot\min\{N^{\Theta}\ln^{2}N,\,(N/d)\ln(N/d)\}$。前段 $\le N\ln^{3}N$；后段
+$\le N\int_{N^{1-\Theta}}^{N}\ln(N/t)\,dt/t\le\frac{\Theta^{2}}{2}N(\ln N)^{2}$。$\square$
+
+*读法*：瓶颈是尾段 $d>N^{1-\Theta}$ 的**平凡估计**，不是零点界。⇒ 想把 CBG 从 quasi-RH 推出来，
+**必须走 LWW 筛权路**（见 `LWW_AUDIT.md`），不能走 $\Lambda=\mu*\ln$ 展开。
+
 ## 命题 8（$EH_\mu$ 比随机模型再强 $N^{-1/4}$）
 
 $EH_\mu(N^{\theta'})$ 的左边 $\sum_{k\le N^{\theta'}}|D_k|$ 的**随机模型**值是
