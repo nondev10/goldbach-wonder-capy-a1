@@ -21,7 +21,7 @@ $$\mathrm{CBG}\iff \tilde r(N)\sim\mathfrak S(N)N\iff F(N):=\sum_{n<N}\Lambda(n)
 | P6 | 6.18 | $\sum F^{2k}=\sum\prod\Lambda\cdot C_{2k}$（$2k$ 点 Chowla）|
 | P7 | 6.18′ | $\sum_N F(N)F(N+h)=\sum\Lambda\Lambda\,C(n_1-n_2+h;\cdot)$ |
 | P8 | 6.12 | $\sum_N F(N)N^{-s}$ = $\zeta'/\zeta$ 与 $1/\zeta$ 的 Barnes 卷积 |
-| P9 | 6.19′ | 任何 $\Theta<1$ 的类求和界都只给 $|F(N)|\ll N(\ln N)^2$（路线对零点界不敏感）|
+| P9 | 6.19′ | （**条件**：类求和 $\ll y^{\Theta}$，$\Theta<1$）仍只给 $|F(N)|\ll N(\ln N)^2$：路线对零点界不敏感 |
 
 ## 2. 缺口的三层形状（互不推出，但都指同一件做不到的事）
 
