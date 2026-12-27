@@ -88,3 +88,15 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 3. λ-AP 一致界——A31 说只能解决小 $e$ 段。
 4. 新等价——P2/P6/P7 这类恒等式已尽量列全（都是 Chowla 和）。
 5. 完全不同的几何/概率重述（例如把 $F$ 看作随机游走）——只在启发层（6.18 的"高斯性 = Chowla"已说明）。
+
+### 第七轮收尾（13:04）：新条件路线 A′ 与下一步
+
+**新条件路线 A′（弱条件）**：Quasi-RH（一切 Dirichlet $L$ 在 $\Re s>\theta<1$ 无零点）⟹ CBG
+　（LWW 2026 Remark 3 给 $\sum_{n\le x}\Lambda(n)\mu(n+h_1)=o(x)$ 对 $h_1\asymp x$，取 $h_1=-N$）。
+　缺的只是该注记的证明细节（位置：LWW Prop 2.2 的 $q\le(\log x)^{B}$ 限制）。
+**不受益的路线**：$\Lambda=\mu*\ln$ + 类求和：对任何 $\Theta<1$ 都只给 $N\ln^2$（6.19 推广）。
+
+**下一步（按优先级）**
+1. 细读 LWW Prop 2.2/§4：把 $q\le(\log x)^B$ 换成 quasi-RH 的幂节省是否够？—— 这是"补上 Remark 3"的唯一可做之事。
+2. 把 LWW 的 $\mathcal W$-筛权借来试 $h\asymp x$ 的 Type II（我们的 A38 三重型）；哪怕给出 $h\le x^{1-\delta}$ 也值。
+3. 其它：$c(N)$ 改进、λ-AP、新等价（见上）。
