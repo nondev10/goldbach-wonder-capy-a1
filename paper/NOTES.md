@@ -1008,3 +1008,32 @@ $$\sum_{n\le N\beta}\sum_{m\le N\beta-n}\Lambda(n)\chi(n)\mu(m)f\Big(\frac{n+m}{
 3. 结论：**平均侧**对 twisted 和（特征 $\chi$ 非主）也封死到 $\Omega(N)$；
    这把命题 6.9/6.13 的"平均 $=o$"边界从无特征版本扩展到有特征版本。
 4. 这与命题 6.12（$\Phi=\zeta'/\zeta * 1/\zeta$ 的 Barnes 卷积）是同一机制的两面：都是零点对 $\rho,\rho_\chi$ 的双重和。
+
+### 6.17 决定性新输入：LWW 2026 无条件证了 $\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$；Quasi-RH 下直接给 CBG（2026-12-27 新增）
+
+**文献**：G. Lü, Z. Wang, J. Wu, *On the Hardy–Littlewood–Chowla conjecture*, arXiv:2610.20242v2（2026-10-14，v2 11-19）。
+
+- **Thm 1（无条件）**：$\sum_{p\le x}\mu(p+2)=o(\pi(x))$，等价 $\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$。
+  这是 Hardy–Littlewood–Chowla 猜想 $k=\ell=1$ 的**第一个无条件的二点实例**（parity 壁垒在这一情形被打破）。
+  Remark 1：方法对满足 BV 型条件的任何有界乘法函数 $f$ 同样有效（如 $\lambda$）。
+- **Remark 3（原话意思）**：为简单只做 $h_1=2$；**在 Dirichlet $L$-函数的 Quasi-RH 下可以把位移推广到一切 $h_1\asymp x$**，细节留给读者。
+
+**把它接到我们的对象上**：取 $x=N$、$h_1=-N$，并用 $\mu(-m)=\mu(m)$：
+$$\sum_{n\le N}\Lambda(n)\mu(n-N)=\sum_{n<N}\Lambda(n)\mu(N-n)=F(N).$$
+⇒ **Quasi-RH（Dirichlet $L$，一致）⟹ $F(N)=o(N)$ ⟹ CBG。**
+
+**Quasi-RH 的含义**：存在固定 $\theta<1$，使**一切** Dirichlet $L$（含 $\zeta$）在 $\Re s>\theta$ 无零点（对所有模数、所有高度一致）。
+比 GRH 弱得多。**本工作区未核实** 2026-09/10 的若干手稿声称 $\theta=7/8$（OpenAI）与 $\theta=11/12$（另一稿）。
+若其中之一成立，则上式给出 CBG 的无条件证明（**前提是 Remark 3 的"细节"成立**）。
+
+**诚实标记**：Thm 1 = PROVED（他人，已读摘要+Theorem 1 陈述）；Remark 3 = CITED（**只是注记，无证明**）。
+因此本文只能记作：**条件定理（Quasi-RH ⟹ CBG）**，条件来自文献注记，不是我们证出的。
+
+**对照本文此前的路线图（STATE.md §5）**：
+- 此前"条件前沿"是 Huang–Li 的 $EH+EH_\mu$（$\theta+\theta'>1$），需要比 BV 强的多档猜想；
+- 现在多出一条**弱得多**的条件路线：只需 Quasi-RH 的**零点自由半平面**（"$\theta$ 无关"），它不要求任何相消猜想。
+- 而**无条件**地做 $h_1\asymp x$ 仍然是缺口：LWW 的证明在 $h$ 小的时候用到了"移位后仍落在同一筛权结构里"；
+  对 $h\asymp x$，他们要求 Quasi-RH 来处理相应的大模数特征和/主弧。
+
+**读法（本轮最要紧的一条）**：CBG 的"条件距离"从"$EH+EH_\mu$"压缩到了"**一条一致零点自由半平面**"；
+这与我们 A38 的死点（三重相关）并不冲突：LWW 的 Type II 是对**一个固定小移位**做的，长移位时正撞上 A38 的三重型。
