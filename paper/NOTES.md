@@ -1037,3 +1037,20 @@ $$\sum_{n\le N}\Lambda(n)\mu(n-N)=\sum_{n<N}\Lambda(n)\mu(N-n)=F(N).$$
 
 **读法（本轮最要紧的一条）**：CBG 的"条件距离"从"$EH+EH_\mu$"压缩到了"**一条一致零点自由半平面**"；
 这与我们 A38 的死点（三重相关）并不冲突：LWW 的 Type II 是对**一个固定小移位**做的，长移位时正撞上 A38 的三重型。
+
+### 6.18 2026 年末的文献地形（本轮检索，2026-12-27）
+
+| 文献 | 内容 | 与我们 |
+|---|---|---|
+| Lü–Wang–Wu, arXiv:2610.20242v2 | **无条件** $\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$；Remark 3：Quasi-RH 下 $h_1\asymp x$ | §6.17：Quasi-RH ⟹ CBG |
+| Hughes, arXiv:2612.15815 | 用 LWW 的"determinant method"：$\sum_{n\le x}\mu(a_1n+b_1)f(a_2n+b_2)=O(xL^{-1/2+\eta})$ 对一切 $|f|\le1$ 乘法函数一致；比较 $\sum_{p\le x}(\log p)f(p+\nu)$ 与 Cramér 模型筛后 $\Lambda_w$ | 说明 LWW 方法已可移植；**但仍是固定位移**（$b_2$ 固定） |
+| Li–Liu, arXiv:2610.26756 | 若一切原 Dirichlet $L$ 零点 $\Re\le\Theta<11/12$（quasi-RH）⇒ Goldbach 例外集 $E_+(N)\ll N^{1/2}(\log N)^{100}$ | 世界状态：quasi-RH 已被宣称证出（OpenAI 2026-09-30，$\theta=7/8$；后经 Liu、Xu–Sang 改进） |
+| hexagonmath 2612.01076 | GRH + Hypothesis S（谱零点自由）⇒ CBG（投影法） | 另一条条件路线 |
+| hexagonmath 2612.01454 | Dirichlet GRH 下二元 Goldbach 的均方估计（例外集） | 条件前沿 |
+
+**关键的世界状态**：若 quasi-RH（$\theta<1$ 的零点自由半平面，一致）确已成立，那么 §6.17 的链条
+（LWW Remark 3 ⇒ $F(N)=o(N)$ ⇒ CBG）会给出 **CBG 的无条件证明** —— 但文献中**没有人**这样宣称。
+⇒ 我们只能把它记为"条件定理"，并且把"Remark 3 的细节"当成真正的缺口（§LWW_AUDIT §6）。
+
+**另一条**：Li–Liu 的 $E_+(N)\ll N^{1/2}(\log N)^{100}$ 表明 quasi-RH 下"坏偶数"的**个数**已可控制到 $N^{1/2+o(1)}$，
+但没有控制"哪个"；与我们 $|F(N)|$ 的逐点控制要求（$o(N)$）相比，两者都停在"除外集"。
