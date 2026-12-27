@@ -16,3 +16,11 @@ for h in (2, 4, 6, -2, -4, -6):
     v = [cs[np.searchsorted(xs, x) - 1] / x for x in (10**3, 10**4, 10**5, 10**6)]
     print("h=%+d  H/x at x=1e3,1e4,1e5,1e6: %s   max|H|/x = %.4g"
           % (h, " ".join("%+.3g" % t for t in v), np.max(np.abs(cs) / xs)))
+
+# --- primes version: sum_{p<=x} mu(p+2) / pi(x)  (LWW Thm 1 / Lichtman bound)
+pr = np.where(lam[1:N+1] > 0)[0] + 1
+vals = mu[np.minimum(pr + 2, N)]
+cs = np.cumsum(vals)
+for x in (10**3, 10**4, 10**5, 10**6):
+    k = np.searchsorted(pr, x)
+    print("x=%7d  sum_{p<=x}mu(p+2)=%+6d  pi=%6d  ratio=%+.4f" % (x, cs[k-1], k, cs[k-1]/k))
