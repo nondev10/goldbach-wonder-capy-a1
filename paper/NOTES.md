@@ -1001,3 +1001,22 @@ $$
 - **条件前沿**（§5.6）：Huang–Li 把 CBG 归约为 $EH+EH_\mu$、$\theta+\theta'>1$；缺失量
   $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$ 已测（$|F|\approx\sqrt{N\ln N}$）——**真假不是障碍，手段才是**。
 - **一句话**：主项已经算到 $0.2\%$，全部困难在**误差项**；而误差项需要的"逐点平方根抵消"在现有技术中没有任何入口。
+
+
+### 6.16 Cantarini 2026 Thm 14 的精确形式与"带特征平均 $symp N$"（2026-12-27 新增）
+
+设 RH、原非主 $\chimod q$ 的 GRH、$\zeta$ 零点单重、弱 Gonek–Hejhal（$\sum_{|\gamma|\le U}|\zeta'(ho)|^{-1}\ll U\sqrt{\log U}$），
+$f\in W^{2,1}(0,eta)$，$f(eta)=f'(eta^-)=0$，则
+
+$$\sum_{n\le Neta}\sum_{m\le Neta-n}\Lambda(n)\chi(n)\mu(m)f\Big(rac{n+m}{N}\Big)
+= -\sum_{ho}rac{N^{ho}}{\zeta'(ho)}\sum_{ho_\chi}N^{ho_\chi}K(ho,ho_\chi)\int_0^eta f''(w)w^{ho+ho_\chi+1}dw
++ O_arepsilon\Big(N^{1/2+arepsilon}\log^2(2q)\int_0^eta|f''|w^{3/2+arepsilon}\Big).$$
+
+**读法**：
+1. GRH 下 $|N^{ho+ho_\chi}|=N$，$|K(ho,ho_\chi)|\ll m^{-5/2}$（$m=\max(|\gamma|,|\gamma_\chi|)$）⇒
+   主项 $symp_f N$：**带特征的平滑加权和有一个 $symp N$ 的、$\log N$ 的几乎周期主项，不是 $o(N)$**。
+2. 与随机模型比较：$\sqrt{\sum_{t\le N}t\log t}symp N\sqrt{\log N}$，故这里相对随机只有 $\sqrt{\log N}$ 的节省，
+   而该节省恰好全部来自上述"$N$ 大小的确定性主项"。
+3. 结论：**平均侧**对 twisted 和（特征 $\chi$ 非主）也封死到 $\Omega(N)$；
+   这把命题 6.9/6.13 的"平均 $=o$"边界从无特征版本扩展到有特征版本。
+4. 这与命题 6.12（$\Phi=\zeta'/\zeta * 1/\zeta$ 的 Barnes 卷积）是同一机制的两面：都是零点对 $ho,ho_\chi$ 的双重和。
