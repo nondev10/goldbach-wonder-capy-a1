@@ -1,0 +1,46 @@
+# LWW_AUDIT.md — Lü–Wang–Wu (arXiv:2610.20242v2) 骨架核对（2026-12-27）
+
+**论文**：G. Lü, Z. Wang, J. Wu, *On the Hardy–Littlewood–Chowla conjecture*,
+arXiv:2610.20242v2（v1 2026-10-14，v2 2026-11-19）。下载：`refs/lww.html`（部分，1.8/2.9 MB）、`refs/lww.txt`。
+
+## 1. 定理（原话编号）
+
+- **Thm 1**：$\sum_{p\le x}\mu(p+2)=o(\pi(x))$；等价 $\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$（部分求和）。
+  第一次无条件地处理 HL–Chowla 猜想（$k=\ell=1$，$a_1=0$，$h_1=2$）。
+- **Thm 2**：$\#\{p\le x:\mu(p+2)=\kappa\}=\big(\tfrac12\prod_{p>2}(1-\tfrac1{p(p-1)})+o(1)\big)\pi(x)$（$\kappa=\pm1$）。
+- **Prop 6.1**：固定 $h\ne0$，$\sum_{p\le x,\,p+h\ge1}\mu^2(p+h)\log p=A_h x+O_B(x(\log x)^{-B})$，
+  $A_h=\prod_{p\nmid h}(1-\frac1{p(p-1)})$ —— **与我们 6.11′/6.14 的 $c(N)$ 同一个常数**（他们是对素数求和、我们是所有 $n$）。
+- **Remark 1**：方法对满足 BV 型条件的有界乘法函数 $f$ 同样有效（如 $\lambda$）。
+- **Remark 3（关键）**：「为简单只做 $h_1=2$；**在 Dirichlet $L$ 的 Quasi-RH 下**可把位移推广到**一切 $h_1\asymp x$**；细节留给读者。」
+
+## 2. 证明骨架
+
+| 步骤 | 位置 | 内容 |
+|---|---|---|
+| Vaughan 恒等式 | Prop 2.1 | $\sum_{x<n\le2x}\Lambda(n)F(n)=T_1(F)-T_2(F)+T_3(F)+O(\|F\|_\infty Z)$，$Z=\exp(L^{0.24})$，$U=V=x^{1/5}$ |
+| 特征–Mellin 估计 | Prop 2.2 | $\chi\bmod q$，**$1\le q\le(\log x)^B$** —— 只处理**小模数** |
+| 辅助权 | §2.3 | $\mathcal W(n)=\prod_i \rho^{\omega_i(n)-1}\omega_i(n)/V_i$（区间 $\mathcal P_i$ 的素数因子计数），$m_{\mathcal W}\asymp1$ |
+| Type I | Prop 3.1 | $T_1,T_2\ll_A x(\log x)^{-A}$ |
+| Type II | Prop 4.2–4.5 | 算子 / 二次型 / $\mathrm{SL}_2(\mathbb Z)$ 及移位算子的矩估计 |
+| 主弧 | Prop 5.3 | 由 §4 与 Prop 2.2 得 $Q_Y=Q_Y^{\rm maj}+O(MNYL^{-A'})$ |
+| 收尾 | §5.3 | 组合得 Thm 1 |
+
+## 3. 和我们工作的对应
+
+1. 他们的 $\sum_{n\le x}\Lambda(n)\mu(n+2)$ 是 Huang–Li 的 $F$ 的**短位移**版；
+   取 $x=N$、$h_1=-N$（$\mu$ 偶）⇒ $\sum_{n\le N}\Lambda(n)\mu(n-N)=F(N)$ —— 我们的 $F$ 是 $h_1\asymp x$ 的**边界情形**。
+2. 常数 $A_h$（Prop 6.1）= 我们的 $c(N)$：同一条 $\prod(1-\frac1{p(p-1)})$。
+3. 小模数限制 $q\le(\log x)^B$（Prop 2.2）正是 **Quasi-RH** 进入的位置：$h\asymp x$ 时要处理到大模数特征和。
+
+## 4. 由此得到的条件定理（本工作区能合法写下的最强一句）
+
+$$\text{Quasi-RH}(\text{一切 Dirichlet }L)\ \Longrightarrow\ \sum_{n\le x}\Lambda(n)\mu(n+h_1)=o(x)\ \ (\forall h_1\asymp x)
+\ \Longrightarrow\ F(N)=o(N)\ \Longrightarrow\ \text{CBG}.$$
+
+**诚实标记**：Thm 1 = PROVED（他人论文）；Remark 3 = **CITED（注记，无证明）** ⇒ 上框只能作**条件定理**。
+
+## 5. 缺口 = 把 Prop 2.2 的小模数限制去掉（或把 Quasi-RH 的细节补上）
+
+我们自己的 A38 说明：长度 $\asymp x$ 的位移上，Type II 段出现 $(d,k,N-dk)$ 的**三重相关**；
+LWW 的小位移证明靠 $\mathcal W$–筛权绕开这一点。⇒ **无条件 $h\asymp x$ 仍缺**，
+缺的正是一致零点自由半平面（Quasi-RH）下的大模数特征和估计。
