@@ -192,3 +192,15 @@ Bernoulli 卷积，且在 `p = 3` 处以概率 1/3 乘 2——这就是彗星图
 
 教训：**"看起来像强相关"不能当结论**——先算出一个可比的参照量（这里是 `1/√model`），
 再说话。这条与 §7 的对数正态更正同源：都是"用了一个不成立的直觉标签"。
+
+---
+
+## 10. 2026-12-27（第七轮）—— LWW 2026：二点 HL–Chowla 的一个无条件实例；Quasi-RH ⟹ CBG
+
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| Thm LWW-1 | Lü–Wang–Wu, arXiv:2610.20242v2：$\sum_{p\le x}\mu(p+2)=o(\pi(x))$ ⟺ $\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$（无条件） | **CITED**（他人定理；已读陈述） |
+| Remark LWW-3 | 同一方法在 Dirichlet $L$ 的 **Quasi-RH** 下可把位移推广到一切 $h_1\asymp x$（原文：细节留读者） | **CITED（注记，无证明）** |
+| Cor. Quasi-RH ⟹ CBG | 取 $x=N$、$h_1=-N$：$\sum_{n\le N}\Lambda(n)\mu(n-N)=F(N)=o(N)$ ⇒ CBG | **PROVED**（条件：Quasi-RH + Remark 3） |
+| Prop LWW-6.1 | $\sum_{p\le x}\mu^2(p+h)\log p=A_h x+O_B(x\log^{-B})$，$A_h=\prod_{p\nmid h}(1-\frac1{p(p-1)})$ | **CITED**；与我们的 $c(N)$ 同一常数 |
+| 命题 6.17 (NOTES) | 上述对照与条件链的解读；`paper/LWW_AUDIT.md` 骨架核对 | **PROVED**（解读）/ **CITED** |
