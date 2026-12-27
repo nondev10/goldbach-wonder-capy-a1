@@ -855,3 +855,21 @@ $$H\ \gg\ x\,(\ln x)^{1-2A}\quad\text{（$A$ 任意大）},$$
 
 （另有本工作区的内部文档：`paper/NOTES.md`（手稿）、`paper/ATTACKS.md`（攻击日志 A1–A32）、`paper/ROUTES.md`（路线表）、
 `docs/CLAIMS.md`（命题台账）、`docs/LEAN_FROZEN.md`、`HANDOVER.md`。）
+
+---
+
+### 6.15 条件定理（2026-12-27）：Quasi-RH ⟹ CBG（经 Lü–Wang–Wu 2026）
+
+**文献**：Lü–Wang–Wu, arXiv:2610.20242v2，Thm 1（**无条件**）：
+$$\sum_{p\le x}\mu(p+2)=o(\pi(x))\iff\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x).$$
+**Remark 3（原话意思）**：$h_1=2$ 只是为简单；在 **Dirichlet $L$ 的 Quasi-RH** 下可把位移推广到一切 $h_1\asymp x$（细节留给读者）。
+
+**推论（条件）**：取 $x=N$、$h_1=-N$（$\mu$ 为偶函数）：
+$$\sum_{n\le N}\Lambda(n)\mu(n-N)=\sum_{n<N}\Lambda(n)\mu(N-n)=F(N)=o(N)\ \Longrightarrow\ \mathrm{CBG}.$$
+
+**诚实标记**：Thm 1 = PROVED（他人论文）；Remark 3 = **CITED（无证明注记）** ⇒ 上面只能是**条件定理**。
+Quasi-RH（$\exists\theta<1$：一切 Dirichlet $L$ 在 $\Re s>\theta$ 无零点）比 GRH 弱得多；
+2026 年若干手稿声称 $\theta=7/8$（本工作区未核实）。
+
+**缺口 = Remark 3 的细节**：LWW 的 Prop 2.2 的 "特征–Mellin 估计" 只在 $q\le(\log x)^{B}$ 有任意对数节省；
+$h\asymp x$ 时模数会到 $\asymp x$，需要 (Q$_\Theta$) 型的幂节省。见 `paper/LWW_AUDIT.md` §6–§7。
