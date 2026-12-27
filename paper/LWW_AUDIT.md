@@ -65,3 +65,17 @@ $$\text{(Q}_\Theta\text{)}\qquad \forall X\ge3,\ \forall\chi\bmod q,\ q\le X,\
 那么在 LWW 的每一步里，凡是用到 (2.6) 的地方都能用 (Q$_\Theta$) 的**幂节省**更好（$H^\theta\ll H L^{-A}$）；
 唯一要检查的是 "区域大小 $H$ 与 $X$ 的关系"（(2.6) 中 $\mathcal X$ 是由 $H$ 定义的大数）。
 ⇒ **Remark 3 的证明 = (Q$_\Theta$) + LWW 证明的逐行代换**。这在本文没有做，留给下一位。
+
+## 8. 把 (Q$_\Theta$) 从 quasi-RH 推出来的草稿（我们这个版本，未完成但自洽）
+
+**引理 (Q$_\Theta$) 的推导梗概**：设 quasi-RH(Θ) 成立（一切 Dirichlet $L$ 在 $\Re s>\Theta$ 无零点）。
+对 $(\chi\bmod q)$、$y\ge3$：由 Perron
+$$\sum_{n\le y}\mu(n)\chi(n)=\frac{1}{2\pi i}\int_{(c)}\frac{y^{s}}{s}\frac{ds}{L(s,\chi)}\qquad(c>1),$$
+把积分线挪到 $\Re s=\Theta+\eta$（$\eta>0$ 固定小）。在 $\Re s\ge\Theta+\eta$ 上由 quasi-RH 得
+$1/L(s,\chi)\ll (q(|t|+1))^{o(1)}$（标准零密度/零点自由区的后果），故
+$\sum_{n\le y}\mu(n)\chi(n)\ll_\eta y^{\Theta+\eta}\log(2qy)$。
+带 $n^{it}$ 的版本同理（把 $s$ 换成 $s-it$，零点集平移 $it$，实部不变）。
+⇒ **(Q$_\Theta$) 在 quasi-RH 下成立**（$\theta:=\Theta+\eta<1$ 任意固定）。
+
+**剩下的**：把 LWW 的每处 (2.6) 用此引理代換后验证其余步骤仍闭合——本文未做；
+但这是"补上 Remark 3"最直接的计划，且**所有输入都在 quasi-RH 之内**。
