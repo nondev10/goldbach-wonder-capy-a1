@@ -24,6 +24,13 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 - $\sum_{N\le X}F(N)F(N+h)$ 也是 Chowla 和；对角线（孪生素数）预测被数值否证（$h=2$ 实测 $-0.039X^2$ vs 预测 $+0.40X^2$）；
 - GRH 下 $\Lambda=\mu*\ln$ 路线只给 $|F(N)|\ll N(\ln N)^2$（不如无条件 $0.7485N$）⇒ GRH 不解决问题。
 
+**第七轮（2026-12-27）新增**
+- `STATE.md`（蕴含图）、`CORE.md`（8 条自足命题）、`HL_AUDIT.md`（HL 骨架）、`LWW_AUDIT.md`（LWW 骨架）；
+- 命题 6.19 的推广：$\Lambda=\mu*\ln$ 路线对**任何**零点自由半平面（$\Theta<1$，quasi-RH 也在内）都只给 $N\ln^2$（尾项平凡估计是瓶颈）；
+- **LWW 2026（arXiv:2610.20242）**：无条件 $\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$；其 Remark 3 称 **Quasi-RH 下位移可到 $h_1\asymp x$**
+  ⇒ 取 $x=N,h_1=-N$ 得 **Quasi-RH ⟹ CBG**（条件定理；Remark 3 无证明 ⇒ CITED）；
+- $\sum_{h\le H}C(h;Y)$ 的部分和**非线性**（数值）⇒ Chebyshev 型漂移论证死；Cantarini 2026 的带特征平均主项 $\asymp N$（$\Omega(N)$）。
+
 **一句话**：$\mathrm{CBG}\iff\inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0$；**已证 $c\le0.7485$，实测 $c\approx2.4/\sqrt N$**。
 
 ## 数值画像（偶数 $N\le1.7\cdot10^7$，FFT 卷积）
@@ -44,10 +51,11 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 
 ## 还活着的门
 
+- **A′（条件）**：Quasi-RH（一致零点自由半平面）⟹ CBG（经 LWW 2026 Remark 3；见 `LWW_AUDIT.md`）——不要求相消猜想，缺的是该注记的证明细节；
 - $EH_\mu$（Huang–Li）的**弱化版**：$\sum_{k\le N^{\theta'},(k,N)=1}\bigl|\sum_{n<N,n\equiv N(k)}\Lambda(n)\mu(N-n)-\frac1{\varphi(k)}F(N)\bigr|\ll N(\ln N)^{-A}$，需 $\theta'>1/2$；
 - 把常数 $c(N)$ 从 $0.7485$ 往下压任何一点；
 - 对 $\lambda$ 的等差级数一致分布（Matomäki–Radziwiłł 方向）；
 - 任何能把 $(\lambda,\mu)$-二元相关变成定理的工具。
 
-**文件**：`STAGE1.md`（阶段论文）、`NOTES.md`（手稿）、`ATTACKS.md`（A1–A33）、`ROUTES.md`（路线表）、
-`../docs/CLAIMS.md`（台账）。
+**文件**：`STAGE1.md`（阶段论文）、`NOTES.md`（手稿）、`ATTACKS.md`（A1–A38）、`ROUTES.md`（路线表）、
+`../docs/CLAIMS.md`（台账）、`STATE.md`、`CORE.md`、`HL_AUDIT.md`、`LWW_AUDIT.md`。
