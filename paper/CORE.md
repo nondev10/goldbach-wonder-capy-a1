@@ -53,10 +53,10 @@ $\frac1X\sum_{N\le X}|F(N)|\ll X^{-\delta/2}$；这条只给平均，给不了�
 ## 命题 3（Chowla 相关的平移求和，命题 6.17）
 
 记 $C(h;Y)=C(h;Y-h)$（即把两个变量都限制在 $[1,Y]$ 内：$\sum_{m\le Y-h}\mu(m)\mu(m+h)$）。则**精确地**
-$$\sum_{h\ge1}C(h;Y-h)=rac12\Bigl(M(Y)^{2}-\sum_{m\le Y}\mu^{2}(m)\Bigr)=-rac{3}{\pi^{2}}Y+o(Y).$$
+$$\sum_{h\ge1}C(h;Y-h)=\frac12\Bigl(M(Y)^{2}-\sum_{m\le Y}\mu^{2}(m)\Bigr)=-\frac{3}{\pi^{2}}Y+o(Y).$$
 
 *证明*：$M(Y)^{2}=\sum_{s,t\le Y}\mu(s)\mu(t)$ 按 $h=t-s$ 分组：$h=0$ 给出 $\sum\mu^{2}$，
-$|h|\ge1$ 的 $h$ 与 $-h$ 给出相同的 $C(|h|;Y-|h|)$。再用 (P) 的 $M(Y)=o(Y)$ 与 (S) 的 $\sum\mu^{2}\simrac6{\pi^2}Y$。$\square$
+$|h|\ge1$ 的 $h$ 与 $-h$ 给出相同的 $C(|h|;Y-|h|)$。再用 (P) 的 $M(Y)=o(Y)$ 与 (S) 的 $\sum\mu^{2}\sim\frac6{\pi^2}Y$。$\square$
 
 ---
 
@@ -106,10 +106,10 @@ $$C_{2k}(h_2,\dots,h_{2k};Y):=\sum_{m\le Y}\prod_{i=1}^{2k}\mu(m+h_i)\quad(h_1=0
 ## 命题 7（GRH 下这条路线能到哪：$|F(N)|\ll N(\ln N)^{2}$）
 
 假设 GRH（对所有 Dirichlet $L$ 函数）：对任意 $q\le y$ 与 $(c,q)=1$，
-$ig|\sum_{m\le y,\,m\equiv c(q)}\mu(m)ig|\ll y^{1/2}(\ln y)^{2}$。则
+$\big|\sum_{m\le y,\,m\equiv c(q)}\mu(m)\big|\ll y^{1/2}(\ln y)^{2}$。则
 $$F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk)\ \ll\ N(\ln N)^{2}.$$
 *证明*：由 $\Lambda=\mu*\ln$ 得上面的恒等式。内层由分部求和
-$\le\ln N\cdot 2\max_{y\le N}ig|\sum_{m\le y,m\equiv N(d)}\mu(m)ig|\ll\ln N\cdot\min\{N^{1/2}(\ln N)^{2},\,N/d\}$，
+$\le\ln N\cdot 2\max_{y\le N}\big|\sum_{m\le y,m\equiv N(d)}\mu(m)\big|\ll\ln N\cdot\min\{N^{1/2}(\ln N)^{2},\,N/d\}$，
 对 $d$ 求和（分 $d\le N^{1/2}(\ln N)^{-2}$ 与其余）得 $\ll N(\ln N)^{2}$。$\square$
 
 *读法*：这**不比**无条件的 $c(N)N\le0.7485N$（命题 4）好。也就是说：在"$\Lambda=\mu*\ln$ 展开 + 类求和"这条路上，
@@ -119,10 +119,10 @@ GRH 给的是 $N(\ln N)^{2}$，距 $o(N)$ 差 $\ln^{2}$；真正要的是形如 
 
 ## 命题 8（$EH_\mu$ 比随机模型再强 $N^{-1/4}$）
 
-$EH_\mu(N^{	heta'})$ 的左边 $\sum_{k\le N^{	heta'}}|D_k|$ 的**随机模型**值是
-$pprox\sqrt{K\sum\Lambda^{2}\mu^{2}}pprox\sqrt{KN\ln N}=N^{(1+	heta')/2}\sqrt{\ln N}$。
-而 $EH_\mu$ 要求 $\ll N(\ln N)^{-A}$。比值 $=N^{(	heta'-1)/2}(\ln N)^{-A-1/2}$。
-与 Bombieri–Vinogradov（给出 $EH$ 到 $	heta\le1/2$）配，需要 $	heta'>1/2$，故 $	heta'=1/2$ 就要
+$EH_\mu(N^{\theta'})$ 的左边 $\sum_{k\le N^{\theta'}}|D_k|$ 的**随机模型**值是
+$\approx\sqrt{K\sum\Lambda^{2}\mu^{2}}\approx\sqrt{KN\ln N}=N^{(1+\theta')/2}\sqrt{\ln N}$。
+而 $EH_\mu$ 要求 $\ll N(\ln N)^{-A}$。比值 $=N^{(\theta'-1)/2}(\ln N)^{-A-1/2}$。
+与 Bombieri–Vinogradov（给出 $EH$ 到 $\theta\le1/2$）配，需要 $\theta'>1/2$，故 $\theta'=1/2$ 就要
 **比随机模型再小 $N^{-1/4}$**：这不是涨落能给的，必须是结构性相消（Chowla）。
 
 ---

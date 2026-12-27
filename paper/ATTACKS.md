@@ -119,10 +119,7 @@ $\sum r'=\sum r$、$\sum r'^2=\sum r^2$：把 $n_0$ 的 1 个表示"搬"到某�
 （精确 Laplace 变换）去比较两个问题的奇异级数，从而量化"还差多远"？
 
 **计算**：$1+2$ 的计数是把集合 $\{n-p\}$ 用小素数 $\ell\le n^{1/3}$ 筛过之后剩下的元素
-（素数或 $P_2$）。该集合的**局部密度**：对奇素数 $\ell
-mid n$，条件 $\ell
-mid n-p$ 即 $p
-ot\equiv n\ (\ell)$，
+（素数或 $P_2$）。该集合的**局部密度**：对奇素数 $\ell\nmid n$，条件 $\ell\nmid n-p$ 即 $p\not\equiv n\ (\ell)$，
 密度因子 $1-\frac1{\ell-1}$；$\ell\mid n$ 时因子为 $1$。这与 $1+1$ 的局部因子**逐字相同**，于是
 $$
 \mathfrak{S}^{(1,2)}(n)=\mathfrak{S}^{(1,1)}(n)=\mathfrak{S}(n).
@@ -187,8 +184,7 @@ $$
 $\ell(p)\le\sqrt{N_p}<2^{a/2}$。两条计数：
 
 - 上界视角：$\#\{p<n\}=\pi(n)-1\approx n/\ln n$；
-- 对每个 $\ell\le\sqrt n$，满足 $\ell\mid n-p$ 的 $p$ 有 $\approx\pi(n)/(\ell-1)$ 个（$p$ 在模 $\ell$ 上均匀，因 $\ell
-mid n$）。
+- 对每个 $\ell\le\sqrt n$，满足 $\ell\mid n-p$ 的 $p$ 有 $\approx\pi(n)/(\ell-1)$ 个（$p$ 在模 $\ell$ 上均匀，因 $\ell\nmid n$）。
 
 于是"能被某个小素数整除"的总计数是
 $$
@@ -947,7 +943,7 @@ $\sum_{h<X/2}W(h)=0.742\,\sum F^2$（截断到 $h<X/2$ 抓到 74%），其中 $h
 ⇒ 非对角项分散在所有 $h$ 上、无单一主导 —— 与"要对所有平移同时用 Chowla"一致。
 
 **附：$L^1$ 的最好可用界（初等）** $\sum_{N\le X}|F(N)|\le\sum_{n<N<X}\Lambda(n)\mu^2(N-n)
-=\sum_{n<X}\Lambda(n)\cdotrac{6}{\pi^2}(X-n)(1+o(1))=rac{3}{\pi^2}X^2+o(X^2)$（用 $\sum_{n<X}\Lambda(n)\sim X$）。
+=\sum_{n<X}\Lambda(n)\cdot\frac{6}{\pi^2}(X-n)(1+o(1))=\frac{3}{\pi^2}X^2+o(X^2)$（用 $\sum_{n<X}\Lambda(n)\sim X$）。
 即 $\sum_{N\le X}|F(N)|\le0.304\,X^2$；而真值量级只有 $X^{3/2}$。
 
 ---

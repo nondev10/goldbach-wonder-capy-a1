@@ -360,14 +360,7 @@ Forum of Mathematics Pi；**CITED**）证明了两点**对数平均** Chowla 猜
 **补注（2026-12-26，来自 v2 的文献核实）**：RH 下的阈值**最优已知是 $C(\ln x)^2$**（Kátai，Montgomery–Vaughan，
 见 Languasco 1998 引言；与本文的 $(\ln x)^3$ 不冲突，后者只来自 Languasco–Zaccagnini 2012 的 $O(y(\ln y)^3)$ 余项）。
 精细工具是 Languasco–Zaccagnini 2017（arXiv:1606.00869）的 Cesàro 窗口和：
-$$\sum_{n=N-H}^{N+H}R(n)\Big(1-rac{|n-N|}{H}\Big)=HN-rac2H\sum_
-horac{(N+H)^{
-ho+2}-2N^{
-ho+2}+(N-H)^{
-ho+2}}{
-ho(
-ho+1)(
-ho+2)}+O\!\Big(Nig(\ln	frac{2N}{H}ig)^2+H(\ln N)^2\ln(2H)\Big),$$
+$$\sum_{n=N-H}^{N+H}R(n)\Big(1-\frac{|n-N|}{H}\Big)=HN-\frac2H\sum_\rho\frac{(N+H)^{\rho+2}-2N^{\rho+2}+(N-H)^{\rho+2}}{\rho(\rho+1)(\rho+2)}+O\!\Big(N\big(\ln\tfrac{2N}{H}\big)^2+H(\ln N)^2\ln(2H)\Big),$$
 零点项被三阶差分压住，**唯一障碍是与 $H$ 无关的 $N(\ln(2N/H))^2$**；取 $H=(\ln N)^2$ 时与主项 $HN$ 同阶 ⇒ 正好卡死。
 这与本文 §6.5 的"阈值只由冻结余项决定"一致。
 
@@ -508,35 +501,35 @@ $$S(X)=X\sum_{m<X}\mu(m)-\sum_{m<X}m\,\mu(m)+\sum_{m<X}\mu(m)E(X-m).$$
 第一项 $=X\,M(X)=o(X^2)$（素数定理的等价形式 $M(x)=o(x)$）；第二项由分部求和及 $M(t)=o(t)$ 得 $o(X^2)$；
 第三项用 $|E(y)|\ll y\exp(-c\sqrt{\ln y})$ 得 $\ll X^2e^{-c'\sqrt{\ln X}}=o(X^2)$（把 $y=X-m$ 分块求和即可）。$\square$
 
-**"对位移取对数平均"是平凡的**：$\sum_{N\le X}rac{F(N)}{N}=\sum_{n<N}\Lambda(n)\sum_{m}rac{\mu(m)}{n+m}$，
+**"对位移取对数平均"是平凡的**：$\sum_{N\le X}\frac{F(N)}{N}=\sum_{n<N}\Lambda(n)\sum_{m}\frac{\mu(m)}{n+m}$，
 由 $M(x)=o(x)$ 分部求和即得 $\ll Xe^{-c\sqrt{\ln X}}$（数值：$-9.3,-14.5,-22.1,-36.4$ 对 $X=10^3,10^4,10^5,10^6$，极慢增长）。
 **对照**：Tao 2016 的"对数平均 Chowla"是**固定平移、对底数取对数平均**——两者是不同对象，不能互推。
 （在卷积（全平移）设置里对数平均是初等的；在固定平移设置里它是 Tao 定理。）
 
 **光滑权版（PROVED，2026-12-26 补；它统一了上面的特例）**：设 $|w|\le1$、$w$ 在 $[1,X]$ 上全变差 $V$，则
-$$\sum_{N\le X}F(N)w(N)=oig(X^2(1+V)ig),\qquad	ext{更精确 }\ll X^2(1+V)e^{-c\sqrt{\ln X}}.$$
-*证明*：交换：$=\sum_{n\le X}\Lambda(n)ig[\sum_{m\le X-n}\mu(m)w(n+m)ig]$。内层分部求和
+$$\sum_{N\le X}F(N)w(N)=o\big(X^2(1+V)\big),\qquad\text{更精确 }\ll X^2(1+V)e^{-c\sqrt{\ln X}}.$$
+*证明*：交换：$=\sum_{n\le X}\Lambda(n)\big[\sum_{m\le X-n}\mu(m)w(n+m)\big]$。内层分部求和
 $=M(Y)w(Y+n)-\int_1^Y M(t)\,dw(t)$，故 $\ll(1+V)\,\max_{t\le X}|M(t)|\ll(1+V)Xe^{-c\sqrt{\ln X}}$（(P)）。
-乘 $\sum_{n\le X}\Lambda(n)symp X$ 即得。$\square$
+乘 $\sum_{n\le X}\Lambda(n)\asymp X$ 即得。$\square$
 
 **读法**：$F$ 与**一切**光滑权正交——这是"平均侧"能给的全部；CBG 要的是 $L^1$ 控制（逐点），
 命题 6.9 的全部推论都在这句话里，视觉上统一。
 
-**短窗口版（PROVED，输入 Huxley 的短区间 PNT）**：设 $H\ge x^{7/12+arepsilon}$，则
+**短窗口版（PROVED，输入 Huxley 的短区间 PNT）**：设 $H\ge x^{7/12+\varepsilon}$，则
 $$\sum_{x<N\le x+H}F(N)=o(Hx).$$
-*证明*：$=\sum_m\mu(m)ig[\psi(x+H-m)-\psi(x-m)ig]$。取 $Y=x-x^{lpha}$（$lpha=7/12+arepsilon$）。
-$m\le Y$ 时起点 $x-m\ge x^{lpha}$、长度 $H\ge x^lpha$，Huxley 的短区间 PNT 给括号 $=H(1+o(1))$ ⇒ 这部分 $=H(M(Y)+o(Y))=o(Hx)$。
-$m>Y$ 时括号 $\le(H+x^{lpha})\ln x$，项数 $\le x^{lpha}$ ⇒ 这部分 $\ll x^{lpha}H\ln x=o(Hx)$。$\square$
+*证明*：$=\sum_m\mu(m)\big[\psi(x+H-m)-\psi(x-m)\big]$。取 $Y=x-x^{\alpha}$（$\alpha=7/12+\varepsilon$）。
+$m\le Y$ 时起点 $x-m\ge x^{\alpha}$、长度 $H\ge x^\alpha$，Huxley 的短区间 PNT 给括号 $=H(1+o(1))$ ⇒ 这部分 $=H(M(Y)+o(Y))=o(Hx)$。
+$m>Y$ 时括号 $\le(H+x^{\alpha})\ln x$，项数 $\le x^{\alpha}$ ⇒ 这部分 $\ll x^{\alpha}H\ln x=o(Hx)$。$\square$
 
 **等差级数版（PROVED，2026-12-26 补）**：对固定 $q$ 与 $(a,q)=1$，
-$$\sum_{\substack{N\le X\ N\equiv a(q)}}F(N)=rac{1}{arphi(q)}\sum_{\substack{m<X\(m-a,q)=1}}\mu(m)(X-m)+o\Big(rac{X^{2}}{arphi(q)}\Big)=o\Big(rac{X^2}{arphi(q)}\Big).$$
-*证明*：交换求和，内层用 AP 中的素数定理 $\psi(y;q,b)=rac{y}{arphi(q)}+O(ye^{-c\sqrt{\ln y}})$（$(b,q)=1$；否则只有 $O(\ln^2y)$ 个素数幂项）；主项剩下 $\sum_m\mu(m)(X-m)$ 的受限和，按 $M(t)=o(t)$ 分部求和即得。$\square$
+$$\sum_{\substack{N\le X\ N\equiv a(q)}}F(N)=\frac{1}{\varphi(q)}\sum_{\substack{m<X\(m-a,q)=1}}\mu(m)(X-m)+o\Big(\frac{X^{2}}{\varphi(q)}\Big)=o\Big(\frac{X^2}{\varphi(q)}\Big).$$
+*证明*：交换求和，内层用 AP 中的素数定理 $\psi(y;q,b)=\frac{y}{\varphi(q)}+O(ye^{-c\sqrt{\ln y}})$（$(b,q)=1$；否则只有 $O(\ln^2y)$ 个素数幂项）；主项剩下 $\sum_m\mu(m)(X-m)$ 的受限和，按 $M(t)=o(t)$ 分部求和即得。$\square$
 
 **加权的平均（PROVED，2026-12-26 补）**：对任意固定 $k\ge0$
-$$\sum_{N\le X}N^{k}F(N)=o(X^{k+2}),\qquad	ext{更精确 }\ll X^{k+2}e^{-c\sqrt{\ln X}}.$$
+$$\sum_{N\le X}N^{k}F(N)=o(X^{k+2}),\qquad\text{更精确 }\ll X^{k+2}e^{-c\sqrt{\ln X}}.$$
 *证明*：$\sum_{N\le X}N^{k}F(N)=\sum_{m<X}\mu(m)\sum_{n<X-m}(n+m)^{k}\Lambda(n)
-=\sum_{j=0}^{k}inom kj\sum_{m<X}\mu(m)m^{k-j}\psi_j(X-m)$，$\psi_j(y)=\sum_{n\le y}n^{j}\Lambda(n)$。
-由 (P) 分部求和 $\psi_j(y)=rac{y^{j+1}}{j+1}+O(y^{j+1}e^{-c\sqrt{\ln y}})$。
+=\sum_{j=0}^{k}\binom{k}{j}\sum_{m<X}\mu(m)m^{k-j}\psi_j(X-m)$，$\psi_j(y)=\sum_{n\le y}n^{j}\Lambda(n)$。
+由 (P) 分部求和 $\psi_j(y)=\frac{y^{j+1}}{j+1}+O(y^{j+1}e^{-c\sqrt{\ln y}})$。
 主项是 $\sum_m\mu(m)\,P(m,X)$（$P$ 为 $k+1$ 次多项式，系数 $\ll X^{?}$）：由 $M(t)=o(t)$ 分部求和得 $o(X^{k+2})$；
 误差 $\ll X^{k+1}e^{-c\sqrt{\ln X}}$。$\square$
 
@@ -607,20 +600,20 @@ $$|F(N)|/\sqrt N\approx1.89\to2.02,\qquad F(N)^2/N\approx6.5\text{–}7.7$$
 ### 6.8b Chowla 相关**按平移求和**的精确恒等式（命题 6.17）
 
 $C(h;Y)=\sum_{m\le Y}\mu(m)\mu(m+h)$ 满足（配对 $(m,m+h)$ 的所有有序对）
-$$\sum_{h\ge1}C(h;Y)=rac12\Bigl(M(Y)^2-\sum_{m\le Y}\mu^2(m)\Bigr)=-rac{3}{\pi^2}Y+o(Y)$$
+$$\sum_{h\ge1}C(h;Y)=\frac12\Bigl(M(Y)^2-\sum_{m\le Y}\mu^2(m)\Bigr)=-\frac{3}{\pi^2}Y+o(Y)$$
 （$M(Y)=o(Y)$）。数值 $Y=1000$：左边 $-302.0$，右边 $-302.0$ ✓。
 **部分和的数值（$Y=2^{14}$）**：$A(H)=\sum_{h\le H}C(h;Y)$：$H=10$: $89$；$30$: $329$；$100$: $625$；$300$: $-1497$；
 $1000$: $-2323$；$3000$: $-4340$；$8000$: $-4138$；$16000$: $-4476$（总极限 $-0.304Y=-4980$）。
 ⇒ 部分和**不是** $H$ 的线性函数（先正后负饱和）⇒ 想用"Chebyshev 型分部求和 + 线性漂移"去估加权和的企图不成立。
 
-**用处**：$\sum_{N\le X}F(N)^2$ 的非对角部分（命题 6.10）按 $h$ 求和时带**负漂移** $pprox-0.3Y$，这就是实测
+**用处**：$\sum_{N\le X}F(N)^2$ 的非对角部分（命题 6.10）按 $h$ 求和时带**负漂移** $\approx-0.3Y$，这就是实测
 $\sum F^2/\sum D=0.815<1$（非对角 $-18\%$）的定性解释。**但**：要把它变成定理需要权重 $\Lambda(n_1)\Lambda(n_2)$
 在 $h$ 上"足够光滑"——它们不是（孪生素数型），所以这只是启发。
 
 ### 6.8c 高阶矩 = 高阶 Chowla（命题 6.18）
 
 同命题 6.10 的推导：对 $k\ge1$，
-$$\sum_{N\le X}F(N)^{2k}=\sum_{n_1,\dots,n_{2k}}\prod_i\Lambda(n_i)\cdot C_{2k}igl(n_2-n_1,\dots,n_{2k}-n_1;\,X-n_1igr),$$
+$$\sum_{N\le X}F(N)^{2k}=\sum_{n_1,\dots,n_{2k}}\prod_i\Lambda(n_i)\cdot C_{2k}\bigl(n_2-n_1,\dots,n_{2k}-n_1;\,X-n_1\bigr),$$
 其中 $C_{2k}(h_2,\dots,h_{2k};Y)=\sum_{m\le Y}\prod_{i}\mu(m+h_i)$（$h_1=0$）是 $2k$ 点 $\mu$ 相关。
 **因此**：实测的"$F/\sqrt{c(N)N}$ 几乎严格高斯（峰度 0.31）"意味着 **Chowla 全阶结构在数值上成立**；
 反过来，要证明任何关于 $F$ 分布的正命题（$2k$ 阶矩、指数尾等）都要 Chowla 的 $2k$ 点版本。
@@ -630,20 +623,19 @@ $$\sum_{N\le X}F(N)^{2k}=\sum_{n_1,\dots,n_{2k}}\prod_i\Lambda(n_i)\cdot C_{2k}
 
 同命题 6.10 的推导：对固定 $h$，
 $$\sum_{N\le X}F(N)F(N+h)=\sum_{n_1,n_2}\Lambda(n_1)\Lambda(n_2)\,C(n_1-n_2+h;\,X-n_1).$$
-对角线（$n_2=n_1+h$）给出 $rac{6}{\pi^2}\sum_{n\le X}\Lambda(n)\Lambda(n+h)(X-n)pproxrac{3}{\pi^2}\mathfrak S_h X^2$
-（$\mathfrak S_h$ 为孪生素数的奇异级数：$h=2$ 时 $pprox1.32$，$h=6$ 时 $pprox2.64$）。
-**预测**（若对角线主导）：$\sum F(N)F(N+2)/\sum F^2pproxrac{0.40X^2}{0.226X^2\ln X}=rac{1.77}{\ln X}$。
+对角线（$n_2=n_1+h$）给出 $\frac{6}{\pi^2}\sum_{n\le X}\Lambda(n)\Lambda(n+h)(X-n)\approx\frac{3}{\pi^2}\mathfrak S_h X^2$
+（$\mathfrak S_h$ 为孪生素数的奇异级数：$h=2$ 时 $\approx1.32$，$h=6$ 时 $\approx2.64$）。
+**预测**（若对角线主导）：$\sum F(N)F(N+2)/\sum F^2\approx\frac{0.40X^2}{0.226X^2\ln X}=\frac{1.77}{\ln X}$。
 **数值否证**：$N\le2^{20}$ 实测 $\sum_{N\le X}F(N)F(N+2)/X^2=-0.039$（$h=6$：$+0.071$；$h=4$：$-0.034$），
-而预测是 $+0.40$（$h=6$：$+0.79$）⇒ **非对角（Chowla）项在 $h
-e0$ 时把对角线抵掉**
+而预测是 $+0.40$（$h=6$：$+0.79$）⇒ **非对角（Chowla）项在 $h\ne 0$ 时把对角线抵掉**
 （与 $h=0$ 时"对角线占 90%"形成对照）。$\mathrm{corr}(F(N),F(N+h))$ 实测在 $-0.03$ 到 $+0.09$ 之间。
 
 ### 6.8d GRH 下 $F$ 的一个点态界：$|F(N)|\ll N(\ln N)^{3}$（命题 6.19）
 
 **做法**：$\Lambda(n)=\sum_{d\mid n}\mu(d)\ln(n/d)$ 与 $N-m=dk$ 给
 $$F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk).$$
-内层用分部求和：$ig|\sum_{k\le t}\mu(N-dk)ig|\le2\max_{y\le N}ig|\sum_{m\le y,\,m\equiv N(d)}\mu(m)ig|$。
-**GRH（对所有 Dirichlet $L$ 函数）**给 $ig|\sum_{m\le y,m\equiv c(q)}\mu(m)ig|\ll y^{1/2}(\ln y)^{2}$（对 $q\le y$，$q$ 只进 $\ln$）。
+内层用分部求和：$\big|\sum_{k\le t}\mu(N-dk)\big|\le2\max_{y\le N}\big|\sum_{m\le y,\,m\equiv N(d)}\mu(m)\big|$。
+**GRH（对所有 Dirichlet $L$ 函数）**给 $\big|\sum_{m\le y,m\equiv c(q)}\mu(m)\big|\ll y^{1/2}(\ln y)^{2}$（对 $q\le y$，$q$ 只进 $\ln$）。
 于是内层 $\ll \ln N\cdot\min(N^{1/2}\ln^{2}N,\,N/d)$；对 $d$ 求和：
 $$F(N)\ll\ln N\Big[\sum_{d\le N^{1/2}}N^{1/2}\ln^{2}N+\sum_{d>N^{1/2}}N/d\Big]\ll N(\ln N)^{3}.$$
 
@@ -655,14 +647,14 @@ $$F(N)\ll\ln N\Big[\sum_{d\le N^{1/2}}N^{1/2}\ln^{2}N+\sum_{d>N^{1/2}}N/d\Big]\l
 ### 6.8f 一条外部线索：Cantarini 2026 的"加权平均"型显式公式
 
 arXiv:2607.09110v2（2026）研究 HL 的 $EH_\mu$ 偏差的**带符号加权平均**（对加法参数在求和端点取平均），
-对象正是 $\sum_{n,m}\Lambda(n)\chi(n)\mu(m)figl(rac{n+m}{N}igr)$ 与带 $\log m$ 的版本。要点（据摘要与 §1）：
+对象正是 $\sum_{n,m}\Lambda(n)\chi(n)\mu(m)f\bigl(\frac{n+m}{N}\bigr)$ 与带 $\log m$ 的版本。要点（据摘要与 §1）：
 - 在 GRH（所有 Dirichlet $L$）+ ζ 零点单重 + 弱 Gonek–Hejhal 下，给出**显式公式**；对固定 Sobolev 权 $f$ 与原始非主特征 $\chi$，
   余项为 $O_{f,\epsilon}(N^{1/2+\epsilon}\log^2(2q))$；主项是一个 $\log N$ 的几乎周期函数。
 - 他 §1 还写了一个"初等比较"：RH 下（$\sum_{m\le x}\mu(m)\ll x^{1/2+\epsilon}$）就有
-  $\sum_{q\le Q}\max_{(a,q)=1}ig|\sum_t f(t/N)\Delta_g(t;q,a)ig|\ll_{f,\epsilon}N^{3/2+\epsilon}$。
+  $\sum_{q\le Q}\max_{(a,q)=1}\big|\sum_t f(t/N)\Delta_g(t;q,a)\big|\ll_{f,\epsilon}N^{3/2+\epsilon}$。
 
-**一条否定（同轮的检查）**："$O_{f,\epsilon}$ 常数对 $f$ 线性" 并不能自动"反光滑"到点态。取逼近指示函数的权 $f_	heta$
-（$|f_	heta|\le1$，$\int|f_	heta'|=1$），$\sum_n a_n f_	heta(n/X)$ 与部分和 $\sum_{n\le	heta X}a_n$ 差一个宽度 $\delta X$ 的斜坡带上的和；
+**一条否定（同轮的检查）**："$O_{f,\epsilon}$ 常数对 $f$ 线性" 并不能自动"反光滑"到点态。取逼近指示函数的权 $f_\theta$
+（$|f_\theta|\le1$，$\int|f_\theta'|=1$），$\sum_n a_n f_\theta(n/X)$ 与部分和 $\sum_{n\le\theta X}a_n$ 差一个宽度 $\delta X$ 的斜坡带上的和；
 而这个带上的和没有独立估计 ⇒ **光滑平均的幂节省不能直接给出部分和的界**。所以这条线索能给的是"平均的幂节省"，
 不是逐点；要用它必须另有"斜坡带"的控制。
 
@@ -690,23 +682,21 @@ $\psi=\frac{N}{\varphi(d^2)}+O(N e^{-c\sqrt{\ln N}})$；$d$ 与 $N$ 不互素时
 用 $|\psi|\le(\frac{N}{d^2}+1)\ln N$ 估尾 $d>D$ 得 $O(N\ln N/D+\sqrt N\ln N)=o(N)$。$\square$
 
 **命题 6.11′（PROVED，输入 Bombieri–Vinogradov；不用 Siegel–Walfisz，且误差显式）** 对偶数 $N$，
-$$E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N+Oigl(N^{3/4}(\ln N)^{1+B/2}igr),\qquad c(N)=\sum_{(d,N)=1}rac{\mu(d)}{arphi(d^2)}=\prod_{\substack{p
-mid N}}\Bigl(1-rac1{p(p-1)}\Bigr).$$
+$$E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N+O\bigl(N^{3/4}(\ln N)^{1+B/2}\bigr),\qquad c(N)=\sum_{(d,N)=1}\frac{\mu(d)}{\varphi(d^2)}=\prod_{\substack{p\nmid N}}\Bigl(1-\frac1{p(p-1)}\Bigr).$$
 
 （同一证明对**一切** $N$ 成立，不要求偶数：只是 $2\mid N$ 时乘积中 $p=2$ 的因子自动缺席。$c(N)\le1$ 恒成立。）
 *证明*：$E(N)=\sum_{d\le\sqrt N}\mu(d)\,\psi(N;d^2,N)$，$\psi(N;q,N)=\sum_{n<N,n\equiv N(q)}\Lambda(n)$。取 $D=N^{1/4}(\ln N)^{-B/2}$。
 $d\le D$ 段：模 $d^2\le N^{1/2}(\ln N)^{-B}$，Bombieri–Vinogradov 给
-$\sum_{d\le D}\mu(d)\psi(N;d^2,N)=N\sum_{\substack{d\le D\ (d,N)=1}}rac{\mu(d)}{arphi(d^2)}+O(N(\ln N)^{-A})$
-（$(d,N)>1$ 的类贡献 $O(\ln^2N)$）。又 $\sum_{d>D}rac{1}{darphi(d)}\llrac1D$，故主项 $=c(N)N+O(N/D)$。
-尾 $d>D$：$|\psi|\le(rac{N}{d^2}+1)\ln N$ ⇒ $\ll N\ln N/D+\sqrt N\ln N=O(N^{3/4}(\ln N)^{1+B/2})$。$\square$
+$\sum_{d\le D}\mu(d)\psi(N;d^2,N)=N\sum_{\substack{d\le D\ (d,N)=1}}\frac{\mu(d)}{\varphi(d^2)}+O(N(\ln N)^{-A})$
+（$(d,N)>1$ 的类贡献 $O(\ln^2N)$）。又 $\sum_{d>D}\frac{1}{d\varphi(d)}\ll\frac1D$，故主项 $=c(N)N+O(N/D)$。
+尾 $d>D$：$|\psi|\le(\frac{N}{d^2}+1)\ln N$ ⇒ $\ll N\ln N/D+\sqrt N\ln N=O(N^{3/4}(\ln N)^{1+B/2})$。$\square$
 
 *数值核对*：$N=10^6$：$c(N)N=787\,304.6$，实测 $E=787\,214.8$（差 $-89.8$），界 $N^{3/4}\ln^{3/2}N=3.5\cdot10^{5}$ ✓；
 $N=10^4$：$c(N)N=7873.0$，$E=7899.9$（差 $+26.9$）✓。
 小模类求和（GRH 想定）的数值：$y\le10^6$、$q\le7$，$\max_c|\sum_{m\le y,m\equiv c}\mu(m)|\le253\ll y^{1/2}=1000$ ✓ 一致。
 
 *说明*：这比原版（用 S-W、误差未写出）更干净：S-W 只在 $q\le(\ln N)^6$ 有效，而 BV 直接允许模到 $N^{1/2}$，
-于是尾部从 $d>N^{1/4}$ 起算。常数一侧也自动变成 $\prod_{p
-mid N}(1-rac1{p(p-1)})$（$2\mid N$ 时就是 $c(N)$）。
+于是尾部从 $d>N^{1/4}$ 起算。常数一侧也自动变成 $\prod_{p\nmid N}(1-\frac1{p(p-1)})$（$2\mid N$ 时就是 $c(N)$）。
 
 **数值核对**（`scripts/phi_bound.py`，FFT 卷积 $\Lambda*\mu^2$，$N\le4\cdot10^6$）：
 
@@ -776,8 +766,8 @@ $\beta$-积分 $\asymp\min(\frac2{qQ},\frac1{|n+m-N|})$；由 $\sum_a e(-Na/q)\s
 
 
 **数值警示（$N=2^{14}$，网格 $M=2^{15}$，弧宽砍 4 倍）**：$Q=16$ 时测度 $0.317$，主弧 $+73.96$、minor $-246.69$，总 $F=-172.73$；
-$Q=256$ 时测度 $0.959$，主弧 $-143.84$、minor $-28.89$。两部分都 $pprox10^{-2}N$ —— 所以"主弧 $=o(N)$"是一个
-**弱**陈述（与 $Fpprox2.4\sqrt N$ 相比毫无定量内容）。
+$Q=256$ 时测度 $0.959$，主弧 $-143.84$、minor $-28.89$。两部分都 $\approx10^{-2}N$ —— 所以"主弧 $=o(N)$"是一个
+**弱**陈述（与 $F\approx2.4\sqrt N$ 相比毫无定量内容）。
 
 **唯一定量目标** $\mathcal I_{\mathfrak m}(N)=o(N)$。用 $L^2$ 打它的精确成本：
 $|\mathcal I_{\mathfrak m}|\le\sqrt{N\ln N}\,\|S_\mu\|_{L^2(\mathfrak m)}$ ⇒ 只需 $\|S_\mu\|_{L^2(\mathfrak m)}=o(\sqrt{N/\ln N})$；
@@ -803,21 +793,20 @@ $q=7$ 时 $1.05$、$q=17,19,23$ 时 $2.1$–$2.2$（极值比 $\approx2$，与 $
 
 **死点**：把 $\sum_{q\le N^{\theta'}}$ 的和压到 $N(\ln N)^{-A}$ 需要类间相关（非随机），即 Chowla。
 
-**弱化版（2026-12-26）**：原文的 $EH_\mu$ 带 $\max_a$，但证明里（$E_3(lpha)$ 与 Lemma 4）只用到 $a\equiv N\pmod k$ 这一类；
+**弱化版（2026-12-26）**：原文的 $EH_\mu$ 带 $\max_a$，但证明里（$E_3(\alpha)$ 与 Lemma 4）只用到 $a\equiv N\pmod k$ 这一类；
 $\max_{y<N}$ 则不能去掉（Lemma 4 要 $y$-部分求和）。故足以假设
-$EH_\mu^{
-m weak}(N^{	heta'}):\ \sum_{k\le N^{	heta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-rac1{arphi(k)}F(N)\Big|\ll N(\ln N)^{-A}$。
+$EH_\mu^{\mathrm{weak}(N^{\theta'}):\ \sum_{k\le N^{\theta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-\frac1{\varphi(k)}F(N)\Big|\ll N(\ln N)^{-A}$。
 实测（$N=2^{16}$）：$\sum_{k\le K}|D_k|$ 按 $\sqrt K$ 增长（$K=256$ 时 6712.6；随机模型 $\sqrt{VK}=12990$，系数 0.52），
-即 $pprox\sqrt{VK}=\sqrt{\sum\Lambda^2\mu^2\cdot K}$；取 $K=N^{1-	heta}$ 得 $N^{1-	heta/2}\sqrt{\ln N}$ —— 与要求相容但远未进渐近区。
+即 $\approx\sqrt{VK}=\sqrt{\sum\Lambda^2\mu^2\cdot K}$；取 $K=N^{1-\theta}$ 得 $N^{1-\theta/2}\sqrt{\ln N}$ —— 与要求相容但远未进渐近区。
 
-**它要求的相消比"随机"还多 $N^{-1/4}$**（定量）：随机模型 $\sum_{k\le K}|D_k|pprox\sqrt{K\,\sum\Lambda^2\mu^2}pprox\sqrt{K N\ln N}$；
-取 $K=N^{	heta'}$ 得 $N^{(1+	heta')/2}\sqrt{\ln N}$。而 $EH_\mu$ 要的是 $\ll N(\ln N)^{-A}$：
-比值 $=N^{(	heta'-1)/2}(\ln N)^{-A-1/2}$。配 (BV)（$	heta=1/2$）需 $	heta'>1/2$：即至少 $	heta'=1/2$ 时
+**它要求的相消比"随机"还多 $N^{-1/4}$**（定量）：随机模型 $\sum_{k\le K}|D_k|\approx\sqrt{K\,\sum\Lambda^2\mu^2}\approx\sqrt{K N\ln N}$；
+取 $K=N^{\theta'}$ 得 $N^{(1+\theta')/2}\sqrt{\ln N}$。而 $EH_\mu$ 要的是 $\ll N(\ln N)^{-A}$：
+比值 $=N^{(\theta'-1)/2}(\ln N)^{-A-1/2}$。配 (BV)（$\theta=1/2$）需 $\theta'>1/2$：即至少 $\theta'=1/2$ 时
 **要求比随机模型再小 $N^{-1/4}$**。这不是涨落，必须是结构性相消（Chowla）——所以 $EH_\mu$ 不可能是"随机涨落"的推论。
 
-**补充（为什么必须是 $\ln^{-A}$ 而不是幂节省）**：Huang–Li 的 $E_3(lpha)$ 里是
-$\ln N\sum_{k\le N/lpha}|	ext{dev}(k)|$，而 $k$ 要到 $N^{1-	heta}$。若类偏差只有 $O(N^{1-\delta})$，
-这个和就是 $N^{2-	heta-\delta}\ln N>N$ —— **幂节省不够**，必须是对数级的均匀性（$\ln^{-A}$ 任 $A$）。
+**补充（为什么必须是 $\ln^{-A}$ 而不是幂节省）**：Huang–Li 的 $E_3(\alpha)$ 里是
+$\ln N\sum_{k\le N/\alpha}|\text{dev}(k)|$，而 $k$ 要到 $N^{1-\theta}$。若类偏差只有 $O(N^{1-\delta})$，
+这个和就是 $N^{2-\theta-\delta}\ln N>N$ —— **幂节省不够**，必须是对数级的均匀性（$\ln^{-A}$ 任 $A$）。
 这解释了为什么 $EH_\mu$ 的形式看起来比"$O(N^{1-\delta})$"还强。
 
 ### 6.13 常数缺口：Huang–Li 定理里的 $\mathcal A(N)$ 就是我们的 $c(N)$（命题 6.14，2026-12-26）
@@ -846,18 +835,17 @@ $$\mathrm{CBG}\iff \inf\{c:\ |F(N)|\le cN\ \text{最终}\}=0,\qquad
 两半各约 $0.39N$，必须相消到 $o(N)$；实测在 $N=10^6$ 相消到 $9\cdot10^{-5}$（平均 $3.3\cdot10^{-3}$，$\max|F|/N=0.71$ 只在小 $N$）。
 
 **偶数 $N$ 的标准化分布**（$N\le4\cdot10^6$，`parity_fft.py` 数据）：记 $c(N)=\mathcal A(N)$，
-$\mathbb{E}|F|/\sqrt{c(N)N}=2.70$（中位 $2.26$），$\mathbb{E}F^2/(c(N)N)=11.67$ ⇒ 标准差 $pprox3.42$，
-与高斯模型 $\mathbb{E}|X|=\sigma\sqrt{2/\pi}$ 自洽（$0.798	imes3.42=2.73$）。
+$\mathbb{E}|F|/\sqrt{c(N)N}=2.70$（中位 $2.26$），$\mathbb{E}F^2/(c(N)N)=11.67$ ⇒ 标准差 $\approx3.42$，
+与高斯模型 $\mathbb{E}|X|=\sigma\sqrt{2/\pi}$ 自洽（$0.798\times3.42=2.73$）。
 **与"独立随机符号"模型的差**：模型的方差是 $V_1=\sum_{n<N}\Lambda^2(n)\mu^2(N-n)$，数值 $V_1/N=8.30$（$N=10^5$，
 $V_1/(N\ln N)=0.721$），而实测 $\mathbb E F^2/N=6.51$（同区间）：**实测比独立模型小 22%** ⇒ 存在额外的负相关（尚未定量解释）。
 
-**高斯性检验**（偶数 $N\le1.67\cdot10^7$，$z=F/\sqrt{c(N)N}$）：sd $=3.485$；分位数（$1,5,25,50,75,95,99\%$）的 $z/
-m sd$ 为
+**高斯性检验**（偶数 $N\le1.67\cdot10^7$，$z=F/\sqrt{c(N)N}$）：sd $=3.485$；分位数（$1,5,25,50,75,95,99\%$）的 $z/\mathrm{sd}$ 为
 $(-2.41,-1.66,-0.67,0.00,0.66,1.61,2.28)$，高斯为 $(-2.33,-1.64,-0.67,0,0.67,1.64,2.33)$；超额峰度 $0.31$；
 $\mathbb E|z|/
 m sd=0.793$（高斯 $0.798$）。⇒ 几乎纯高斯。
 
-与"对角模型" $\sum_{n<N}\Lambda^2(n)\mu^2(N-n)pprox c(N)N\ln N$ 比较：$11.67/\ln(4\cdot10^6)=0.765$ vs $c(N)pprox0.81$（比值 0.94）。
+与"对角模型" $\sum_{n<N}\Lambda^2(n)\mu^2(N-n)\approx c(N)N\ln N$ 比较：$11.67/\ln(4\cdot10^6)=0.765$ vs $c(N)\approx0.81$（比值 0.94）。
 相邻相关性（偶数 $N\le4\cdot10^6$）：$\mathrm{corr}(F(N),F(N+2))=0.0004$，lag 4 为 $-0.0017$ ⇒ $F$ 值近似独立噪声。
 
 （奇数 $N$：$N-n$ 为偶数 ⇒ $\mu(N-n)=-\mu((N-n)/2)$（$(N-n)/2$ 奇），仍是同型对象。实测 $N\le10^6$：偶数 $\mathbb{E}|F|/\sqrt N=2.34$、$\mathbb{E}F^2/N=9.16$；奇数 $1.50$、$3.91$——**不是**可忽略的。此句为初稿错误，已改。）
@@ -1003,20 +991,20 @@ $$
 - **一句话**：主项已经算到 $0.2\%$，全部困难在**误差项**；而误差项需要的"逐点平方根抵消"在现有技术中没有任何入口。
 
 
-### 6.16 Cantarini 2026 Thm 14 的精确形式与"带特征平均 $symp N$"（2026-12-27 新增）
+### 6.16 Cantarini 2026 Thm 14 的精确形式与"带特征平均 $\asymp N$"（2026-12-27 新增）
 
-设 RH、原非主 $\chimod q$ 的 GRH、$\zeta$ 零点单重、弱 Gonek–Hejhal（$\sum_{|\gamma|\le U}|\zeta'(ho)|^{-1}\ll U\sqrt{\log U}$），
-$f\in W^{2,1}(0,eta)$，$f(eta)=f'(eta^-)=0$，则
+设 RH、原非主 $\chi\bmod q$ 的 GRH、$\zeta$ 零点单重、弱 Gonek–Hejhal（$\sum_{|\gamma|\le U}|\zeta'(\rho)|^{-1}\ll U\sqrt{\log U}$），
+$f\in W^{2,1}(0,\beta)$，$f(\beta)=f'(\beta^-)=0$，则
 
-$$\sum_{n\le Neta}\sum_{m\le Neta-n}\Lambda(n)\chi(n)\mu(m)f\Big(rac{n+m}{N}\Big)
-= -\sum_{ho}rac{N^{ho}}{\zeta'(ho)}\sum_{ho_\chi}N^{ho_\chi}K(ho,ho_\chi)\int_0^eta f''(w)w^{ho+ho_\chi+1}dw
-+ O_arepsilon\Big(N^{1/2+arepsilon}\log^2(2q)\int_0^eta|f''|w^{3/2+arepsilon}\Big).$$
+$$\sum_{n\le N\beta}\sum_{m\le N\beta-n}\Lambda(n)\chi(n)\mu(m)f\Big(\frac{n+m}{N}\Big)
+= -\sum_{\rho}\frac{N^{\rho}}{\zeta'(\rho)}\sum_{\rho_\chi}N^{\rho_\chi}K(\rho,\rho_\chi)\int_0^\beta f''(w)w^{\rho+\rho_\chi+1}dw
++ O_\varepsilon\Big(N^{1/2+\varepsilon}\log^2(2q)\int_0^\beta|f''|w^{3/2+\varepsilon}\Big).$$
 
 **读法**：
-1. GRH 下 $|N^{ho+ho_\chi}|=N$，$|K(ho,ho_\chi)|\ll m^{-5/2}$（$m=\max(|\gamma|,|\gamma_\chi|)$）⇒
-   主项 $symp_f N$：**带特征的平滑加权和有一个 $symp N$ 的、$\log N$ 的几乎周期主项，不是 $o(N)$**。
-2. 与随机模型比较：$\sqrt{\sum_{t\le N}t\log t}symp N\sqrt{\log N}$，故这里相对随机只有 $\sqrt{\log N}$ 的节省，
+1. GRH 下 $|N^{\rho+\rho_\chi}|=N$，$|K(\rho,\rho_\chi)|\ll m^{-5/2}$（$m=\max(|\gamma|,|\gamma_\chi|)$）⇒
+   主项 $\asymp_f N$：**带特征的平滑加权和有一个 $\asymp N$ 的、$\log N$ 的几乎周期主项，不是 $o(N)$**。
+2. 与随机模型比较：$\sqrt{\sum_{t\le N}t\log t}\asymp N\sqrt{\log N}$，故这里相对随机只有 $\sqrt{\log N}$ 的节省，
    而该节省恰好全部来自上述"$N$ 大小的确定性主项"。
 3. 结论：**平均侧**对 twisted 和（特征 $\chi$ 非主）也封死到 $\Omega(N)$；
    这把命题 6.9/6.13 的"平均 $=o$"边界从无特征版本扩展到有特征版本。
-4. 这与命题 6.12（$\Phi=\zeta'/\zeta * 1/\zeta$ 的 Barnes 卷积）是同一机制的两面：都是零点对 $ho,ho_\chi$ 的双重和。
+4. 这与命题 6.12（$\Phi=\zeta'/\zeta * 1/\zeta$ 的 Barnes 卷积）是同一机制的两面：都是零点对 $\rho,\rho_\chi$ 的双重和。

@@ -66,9 +66,9 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 
 - **Cantarini, arXiv:2607.09110v2 (2026)**：*Averages in the Elliott–Halberstam problem twisted by the Möbius function*。
   他研究 Huang–Li 的 $EH_\mu$ 偏差的**非主特征部分**的带符号加权平均（对加法参数在求和端点取平均），
-  在 GRH + ζ 零点单重 + 弱 Gonek–Hejhal 下给显式公式，余项 $O_{f,arepsilon}(N^{1/2+arepsilon}\log^2(2q))$。
+  在 GRH + ζ 零点单重 + 弱 Gonek–Hejhal 下给显式公式，余项 $O_{f,\varepsilon}(N^{1/2+\varepsilon}\log^2(2q))$。
   ⇒ **R1d 有 2026 年的相关进展**，但那是"假设 GRH+…下的显式公式"，不是 $EH_\mu$ 本身，也不给 CBG。
-  值得下一步细读：他的平均结构是否能把 $EH_\mu$ 的 $	heta'>1/2$ 需求降下来（他做的是"平均"）。
+  值得下一步细读：他的平均结构是否能把 $EH_\mu$ 的 $\theta'>1/2$ 需求降下来（他做的是"平均"）。
 
 ---
 

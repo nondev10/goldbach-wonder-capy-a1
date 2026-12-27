@@ -423,7 +423,7 @@ Languasco–Zaccagnini 的 $N(\ln N)^3$ 已经是 $\theta=0$，所以阈值本�
 **v2 引用的说法成立**（出处是 Fujii → BSP 2010 → LZ 2012 这条链，不是 Linnik/Kátai）。
 一般刻度（修正版）：误差 $N^{1+\theta}(\ln N)^A$ $\Rightarrow$ 阈值 $x^{\theta}(\ln x)^A$。
 
-**2026-12-26 更正（并入 v2 的文献核实）**：旧句"不是 Linnik/Kátai"应改：Linnik 确实给过 $L^{3+arepsilon}$，
+**2026-12-26 更正（并入 v2 的文献核实）**：旧句"不是 Linnik/Kátai"应改：Linnik 确实给过 $L^{3+\varepsilon}$，
 而 **Kátai 与 Montgomery–Vaughan 独立地把 RH 下的阈值改到 $C(\ln x)^2$**（见 Languasco, Acta Arith. 83 (1998) 引言）；
 所以最优已知是 $C(\ln x)^2$，它**不经过** LZ-2012 的余项。本文 $(\ln x)^3$ 的推导仍正确，只是非最优。
 
@@ -555,25 +555,25 @@ $N=10^6$：$\Sigma_+=393643.0$，$\Sigma_-=393571.8$，$F=71.22$，$|F|/E=9.05\c
 
 ### 6.11 $EH_\mu$、$\lambda$-双线性、以及 $C(h)$ 的平移求和恒等式
 
-**$EH_\mu$（Huang–Li）**：$\sum_{q\le N^{	heta'}}\max_{y<N}\max_{(a,q)=1}\Big|\sum_{n\le y,n\equiv a(q)}\Lambda(n)\mu(N-n)-rac1{arphi(q)}F_y(N)\Big|\ll N(\ln N)^{-A}$。
-它就是"$F$ 的类等分布"；`refs/hl.txt` 原文。**弱化（2026-12-26）**：证明只用到 $a\equiv N\pmod k$（$E_3(lpha)$ 与 Lemma 4），
-故 $\max_a$ 可去；$\max_{y<N}$ 不可去。随机模型下左边 $pprox2N^{1/2+	heta'/2}\sqrt{\ln N}$ ⇒ 与 $	heta'<1$ 相容；
-联合 $	heta+	heta'>1$ 配 BV（$	heta\le1/2$）⇒ 需要 $	heta'>1/2$。实测（$N=2^{18}$）：$\sum_{k\le256}|D_k|=25418$ vs 随机 $\sqrt{VK}=27731$。
+**$EH_\mu$（Huang–Li）**：$\sum_{q\le N^{\theta'}}\max_{y<N}\max_{(a,q)=1}\Big|\sum_{n\le y,n\equiv a(q)}\Lambda(n)\mu(N-n)-\frac1{\varphi(q)}F_y(N)\Big|\ll N(\ln N)^{-A}$。
+它就是"$F$ 的类等分布"；`refs/hl.txt` 原文。**弱化（2026-12-26）**：证明只用到 $a\equiv N\pmod k$（$E_3(\alpha)$ 与 Lemma 4），
+故 $\max_a$ 可去；$\max_{y<N}$ 不可去。随机模型下左边 $\approx2N^{1/2+\theta'/2}\sqrt{\ln N}$ ⇒ 与 $\theta'<1$ 相容；
+联合 $\theta+\theta'>1$ 配 BV（$\theta\le1/2$）⇒ 需要 $\theta'>1/2$。实测（$N=2^{18}$）：$\sum_{k\le256}|D_k|=25418$ vs 随机 $\sqrt{VK}=27731$。
 
 **$\lambda$-双线性**：$F(N)=\sum_{d\le N^{1/2-\delta}}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)+O(N^{1/2+2\delta}\ln N)$；
 $T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$（比 $F$ 大 47 倍 @ $10^6$）⇒ 相消在 $d$ 求和里。
 小 $e$ 段只须 $\lambda$ 在等差级数的分布；大 $e$ 段重新引入 $(\lambda,\mu)$-二元相关（A31）。
 
-**命题 6.17（PROVED）** $\sum_{h\ge1}C(h;Y)=rac12igl(M(Y)^2-\sum_{m\le Y}\mu^2(m)igr)=-rac{3}{\pi^2}Y+o(Y)$。
+**命题 6.17（PROVED）** $\sum_{h\ge1}C(h;Y)=\frac12\bigl(M(Y)^2-\sum_{m\le Y}\mu^2(m)\bigr)=-\frac{3}{\pi^2}Y+o(Y)$。
 ⇒ 非对角部分按 $h$ 求和带负漂移，解释实测 $\sum F^2/\sum D=0.815$（数量级差一个 $\ln$，只能当启发）。
 
 ### 6.12 三条"平均侧"的统一形状与短窗口版
 
 **光滑权正交（PROVED）**：$|w|\le1$、全变差 $V$ ⇒ $\sum_{N\le X}F(N)w(N)=o(X^2(1+V))$。
-它一次推出：$S(X)=o(X^2)$、加权矩 $\sum N^kF(N)=o(X^{k+2})$、等差级数版 $\sum_{N\equiv a(q)}F(N)=o(X^2/arphi(q))$。
+它一次推出：$S(X)=o(X^2)$、加权矩 $\sum N^kF(N)=o(X^{k+2})$、等差级数版 $\sum_{N\equiv a(q)}F(N)=o(X^2/\varphi(q))$。
 **这是"平均侧"能给的全部**。
 
-**短窗口（PROVED，输入 Huxley 的短区间 PNT）**：$H\ge x^{7/12+arepsilon}$ ⇒ $\sum_{x<N\le x+H}F(N)=o(Hx)$。
+**短窗口（PROVED，输入 Huxley 的短区间 PNT）**：$H\ge x^{7/12+\varepsilon}$ ⇒ $\sum_{x<N\le x+H}F(N)=o(Hx)$。
 
 ### 6.13 GRH 下"$\Lambda=\mu*\ln$"路线只到 $N(\ln N)^{2}$
 
@@ -583,10 +583,10 @@ $T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$（比 $F$ 大
 
 ### 6.14 外部线索：Cantarini 2026 的加权平均显式公式
 
-arXiv:2607.09110v2：对 $\sum_{n,m}\Lambda(n)\chi(n)\mu(m)figl(rac{n+m}{N}igr)$（$\chi$ 非主）在 GRH+零点单重+弱 Gonek–Hejhal 下给显式公式，
-固定 Sobolev 权 $f$、原始 $\chi$ 时余项 $O_{f,arepsilon}(N^{1/2+arepsilon}\log^2(2q))$。
+arXiv:2607.09110v2：对 $\sum_{n,m}\Lambda(n)\chi(n)\mu(m)f\bigl(\frac{n+m}{N}\bigr)$（$\chi$ 非主）在 GRH+零点单重+弱 Gonek–Hejhal 下给显式公式，
+固定 Sobolev 权 $f$、原始 $\chi$ 时余项 $O_{f,\varepsilon}(N^{1/2+\varepsilon}\log^2(2q))$。
 **注意**：由"光滑平均的幂节省"**不能**反光滑到部分和（斜坡带 $\delta X$ 上的和没有独立估计）⇒ 不能直接给逐点。
-它在 §1 还给出 RH 下（用 $\sum\mu\ll x^{1/2+arepsilon}$）初等界 $\ll_{f,arepsilon}N^{3/2+arepsilon}$。
+它在 §1 还给出 RH 下（用 $\sum\mu\ll x^{1/2+\varepsilon}$）初等界 $\ll_{f,\varepsilon}N^{3/2+\varepsilon}$。
 
 **HL 骨架核对**见 `paper/HL_AUDIT.md`；蕴含图见 `paper/STATE.md`。
 
