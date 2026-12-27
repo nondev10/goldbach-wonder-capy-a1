@@ -1068,3 +1068,18 @@ $$\max_{q\le y}\max_{(c,q)=1}\Big|\sum_{m\le y,\,m\equiv c(q)}\mu(m)\Big|\ll_\Th
 
 **读法**：这条路的瓶颈是**尾项** $d>D$ 的平凡估计，不是零点自由区。⇒ 无论 GRH 还是 quasi-RH，都过不去。
 任何想用 quasi-RH 得 CBG 的证明**必须**走别的路（例如 LWW 的 $\mathcal W$-筛权路，§6.17）。
+
+### 6.20 又一个世界状态更新：二点 Chowla 已经（定量地）证出来了（Lichtman 2026-11）
+
+**Lichtman, arXiv:2611.28392（2026-11-20）**：对任意固定 $\varepsilon\in(0,1)$，
+$$\sum_{n\le x}\mu(n)\mu(n+1)\ll_\varepsilon\frac{x}{(\log x)^{1-\varepsilon}},\qquad
+\sum_{p\le x}\mu(p+2)\ll_\varepsilon\frac{\pi(x)}{(\log x)^{1/2-\varepsilon}}.$$
+（改进了"OpenAI 的 $x/(\log x)^c$（$c>0$ 极小）"；用 Helfgott–Radziwiłł–Pilatte 的图展开 + MRT 的 Fourier 方法 + 对 LWW 的 determinant 方法的改进。）
+
+**对我们的意义（诚实评估）**
+- 我们的"$L^2$/大筛"墙（命题 6.10）要求的是**全平移** Chowla：$\sum_{|h|<X}\Lambda\Lambda\,C(h;X)$。
+  现在**每个固定 $h$** 的 $C(h;X)\ll X\log^{-1+\varepsilon}$ 是定理了（他们的方法对固定 $h$ 应同样有效），
+  但 $h$ 需跑到 $X$，**一致性是缺的**：用固定 $h$ 的界，和式 $\le X\log^{-1+\varepsilon}\sum_{n_1,n_2}\Lambda\Lambda\approx X^3\log^{-1}$ —— 无用。
+  ⇒ 命题 6.10 的门**不变**（仍需要 $h$ 一致的 Chowla）。
+- 但对"$h$ 固定"的问题（例如 $h=2$ 的 $\mu$ 相关），我们的"窗口/平均"路线可以引更强输入了。
+- 与 A38 的关系：A38 死在三重相关 $(d,k,N-dk)$ 且要**一致**的特征扭曲；Lichtman 的结果仍是固定位移。
