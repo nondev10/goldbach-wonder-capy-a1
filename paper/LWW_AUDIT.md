@@ -55,3 +55,13 @@ LWW 的小位移证明靠 $\mathcal W$–筛权绕开这一点。⇒ **无条件
   只能用 Quasi-RH 的幂节省（$\ll \mathcal X^{\theta}$）去换 —— 这就是 Remark 3 所说的「细节」。
 - **我们这边的对应**：A38 说 $h\asymp x$ 的 Type II 会出 $(d,k,N-dk)$ 三重相关；LWW 用 $\mathcal W$-筛权避免三重化，
   但在大模数处需要 Quasi-RH。两条描述（我们的三重型 / 他们的小模数限制）是同一堵墙的两个面。
+
+## 7. 要"补上 Remark 3"到底需要什么（可写成引理的形状）
+
+LWW 的 (2.6)（$q\le(\log\mathcal X)^{A_0}$，任意对数幂的节省）需要被替换成对**大模数**的估计。
+若假设下面的 (Q$_\Theta$)（Quasi-RH 的期望推论）：
+$$\text{(Q}_\Theta\text{)}\qquad \forall X\ge3,\ \forall\chi\bmod q,\ q\le X,\ 
+\sup_{|t|\le X^C}\sup_{I\subset[H,2H]}\Big|\sum_{n\in I}\mu(n)\chi(n)n^{it}\Big|\ll_\Theta H^{\theta}\quad(\theta<1),$$
+那么在 LWW 的每一步里，凡是用到 (2.6) 的地方都能用 (Q$_\Theta$) 的**幂节省**更好（$H^\theta\ll H L^{-A}$）；
+唯一要检查的是 "区域大小 $H$ 与 $X$ 的关系"（(2.6) 中 $\mathcal X$ 是由 $H$ 定义的大数）。
+⇒ **Remark 3 的证明 = (Q$_\Theta$) + LWW 证明的逐行代换**。这在本文没有做，留给下一位。
