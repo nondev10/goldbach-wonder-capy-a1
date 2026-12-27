@@ -627,7 +627,7 @@ $$\sum_{N\le X}F(N)F(N+h)=\sum_{n_1,n_2}\Lambda(n_1)\Lambda(n_2)\,C(n_1-n_2+h;\,
 （$\mathfrak S_h$ 为孪生素数的奇异级数：$h=2$ 时 $\approx1.32$，$h=6$ 时 $\approx2.64$）。
 **预测**（若对角线主导）：$\sum F(N)F(N+2)/\sum F^2\approx\frac{0.40X^2}{0.226X^2\ln X}=\frac{1.77}{\ln X}$。
 **数值否证**：$N\le2^{20}$ 实测 $\sum_{N\le X}F(N)F(N+2)/X^2=-0.039$（$h=6$：$+0.071$；$h=4$：$-0.034$），
-而预测是 $+0.40$（$h=6$：$+0.79$）⇒ **非对角（Chowla）项在 $h\ne 0$ 时把对角线抵掉**
+而预测是 $+0.40$（$h=6$：$+0.79$）⇒ **非对角（Chowla）项在 $h\ne 0$ 时把对角线抵掉**
 （与 $h=0$ 时"对角线占 90%"形成对照）。$\mathrm{corr}(F(N),F(N+h))$ 实测在 $-0.03$ 到 $+0.09$ 之间。
 
 ### 6.8d GRH 下 $F$ 的一个点态界：$|F(N)|\ll N(\ln N)^{3}$（命题 6.19）
@@ -682,7 +682,7 @@ $\psi=\frac{N}{\varphi(d^2)}+O(N e^{-c\sqrt{\ln N}})$；$d$ 与 $N$ 不互素时
 用 $|\psi|\le(\frac{N}{d^2}+1)\ln N$ 估尾 $d>D$ 得 $O(N\ln N/D+\sqrt N\ln N)=o(N)$。$\square$
 
 **命题 6.11′（PROVED，输入 Bombieri–Vinogradov；不用 Siegel–Walfisz，且误差显式）** 对偶数 $N$，
-$$E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N+O\bigl(N^{3/4}(\ln N)^{1+B/2}\bigr),\qquad c(N)=\sum_{(d,N)=1}\frac{\mu(d)}{\varphi(d^2)}=\prod_{\substack{p\nmid N}}\Bigl(1-\frac1{p(p-1)}\Bigr).$$
+$$E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N+O\bigl(N^{3/4}(\ln N)^{1+B/2}\bigr),\qquad c(N)=\sum_{(d,N)=1}\frac{\mu(d)}{\varphi(d^2)}=\prod_{\substack{p\nmid N}}\Bigl(1-\frac1{p(p-1)}\Bigr).$$
 
 （同一证明对**一切** $N$ 成立，不要求偶数：只是 $2\mid N$ 时乘积中 $p=2$ 的因子自动缺席。$c(N)\le1$ 恒成立。）
 *证明*：$E(N)=\sum_{d\le\sqrt N}\mu(d)\,\psi(N;d^2,N)$，$\psi(N;q,N)=\sum_{n<N,n\equiv N(q)}\Lambda(n)$。取 $D=N^{1/4}(\ln N)^{-B/2}$。
@@ -696,7 +696,7 @@ $N=10^4$：$c(N)N=7873.0$，$E=7899.9$（差 $+26.9$）✓。
 小模类求和（GRH 想定）的数值：$y\le10^6$、$q\le7$，$\max_c|\sum_{m\le y,m\equiv c}\mu(m)|\le253\ll y^{1/2}=1000$ ✓ 一致。
 
 *说明*：这比原版（用 S-W、误差未写出）更干净：S-W 只在 $q\le(\ln N)^6$ 有效，而 BV 直接允许模到 $N^{1/2}$，
-于是尾部从 $d>N^{1/4}$ 起算。常数一侧也自动变成 $\prod_{p\nmid N}(1-\frac1{p(p-1)})$（$2\mid N$ 时就是 $c(N)$）。
+于是尾部从 $d>N^{1/4}$ 起算。常数一侧也自动变成 $\prod_{p\nmid N}(1-\frac1{p(p-1)})$（$2\mid N$ 时就是 $c(N)$）。
 
 **数值核对**（`scripts/phi_bound.py`，FFT 卷积 $\Lambda*\mu^2$，$N\le4\cdot10^6$）：
 
@@ -795,7 +795,7 @@ $q=7$ 时 $1.05$、$q=17,19,23$ 时 $2.1$–$2.2$（极值比 $\approx2$，与 $
 
 **弱化版（2026-12-26）**：原文的 $EH_\mu$ 带 $\max_a$，但证明里（$E_3(\alpha)$ 与 Lemma 4）只用到 $a\equiv N\pmod k$ 这一类；
 $\max_{y<N}$ 则不能去掉（Lemma 4 要 $y$-部分求和）。故足以假设
-$EH_\mu^{\mathrm{weak}(N^{\theta'}):\ \sum_{k\le N^{\theta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-\frac1{\varphi(k)}F(N)\Big|\ll N(\ln N)^{-A}$。
+$EH_\mu^{\mathrm{weak}(N^{\theta'}):\ \sum_{k\le N^{\theta'},(k,N)=1}\Big|\sum_{n<N, n\equiv N(k)}\Lambda(n)\mu(N-n)-\frac1{\varphi(k)}F(N)\Big|\ll N(\ln N)^{-A}$。
 实测（$N=2^{16}$）：$\sum_{k\le K}|D_k|$ 按 $\sqrt K$ 增长（$K=256$ 时 6712.6；随机模型 $\sqrt{VK}=12990$，系数 0.52），
 即 $\approx\sqrt{VK}=\sqrt{\sum\Lambda^2\mu^2\cdot K}$；取 $K=N^{1-\theta}$ 得 $N^{1-\theta/2}\sqrt{\ln N}$ —— 与要求相容但远未进渐近区。
 
@@ -840,7 +840,7 @@ $\mathbb{E}|F|/\sqrt{c(N)N}=2.70$（中位 $2.26$），$\mathbb{E}F^2/(c(N)N)=11
 **与"独立随机符号"模型的差**：模型的方差是 $V_1=\sum_{n<N}\Lambda^2(n)\mu^2(N-n)$，数值 $V_1/N=8.30$（$N=10^5$，
 $V_1/(N\ln N)=0.721$），而实测 $\mathbb E F^2/N=6.51$（同区间）：**实测比独立模型小 22%** ⇒ 存在额外的负相关（尚未定量解释）。
 
-**高斯性检验**（偶数 $N\le1.67\cdot10^7$，$z=F/\sqrt{c(N)N}$）：sd $=3.485$；分位数（$1,5,25,50,75,95,99\%$）的 $z/\mathrm{sd}$ 为
+**高斯性检验**（偶数 $N\le1.67\cdot10^7$，$z=F/\sqrt{c(N)N}$）：sd $=3.485$；分位数（$1,5,25,50,75,95,99\%$）的 $z/\mathrm{sd}$ 为
 $(-2.41,-1.66,-0.67,0.00,0.66,1.61,2.28)$，高斯为 $(-2.33,-1.64,-0.67,0,0.67,1.64,2.33)$；超额峰度 $0.31$；
 $\mathbb E|z|/
 m sd=0.793$（高斯 $0.798$）。⇒ 几乎纯高斯。

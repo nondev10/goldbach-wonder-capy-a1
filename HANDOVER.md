@@ -313,3 +313,13 @@ oalign`；写表格后 `cat -A` 复核。
 - 命题 6.11′（BV 版、误差 $N^{3/4+o(1)}$）；6.19（GRH 路线只到 $N\ln^2$）；光滑权正交；短窗口版（Huxley）。
 - `STATE.md`（蕴含图 + 三条定量距离）、`HL_AUDIT.md`（HL 定理骨架核对）、`CORE.md` 扩到 8 条。
 - Cantarini 2026（arXiv:2607.09110v2）线索 + "反光滑不行"的说明；$\sum_{h\le H}C(h)$ 部分和非线性（数值）。
+
+### 第七轮补充（12:53–12:58）：**文献突破** — LWW 2026 + Quasi-RH ⟹ CBG
+
+- 读到 arXiv:2610.20242v2（Lü–Wang–Wu）：无条件 $\sum_{p\le x}\mu(p+2)=o(\pi(x))$（Thm 1，HL–Chowla 的二点实例）。
+  **Remark 3：在 Dirichlet $L$ 的 Quasi-RH 下，位移可推广到一切 $h_1\asymp x$**（细节留读者）。
+- 取 $x=N$、$h_1=-N$ ⇒ $F(N)=o(N)$ ⇒ **CBG 在 Quasi-RH 下成立**（条件定理；Remark 3 无证明 ⇒ CITED）。
+- 新文件 `paper/LWW_AUDIT.md`（骨架核对）；`paper/NOTES.md` §6.17；`paper/STATE.md` §6 与 A′ 路线；`docs/CLAIMS.md` §10。
+- 下载：`refs/lww.html`（部分 1.8MB/2.9MB）、`refs/lww.txt`。
+- 下一步（给接手者）：细读 LWW Prop 2.2（小模数 $q\le(\log x)^B$ 限制）与 Prop 4.x，看 Quasi-RH 如何替换；
+  或者反过来把 $h\asymp x$ 的 Type II 三重相关难点击穿（A38）。
