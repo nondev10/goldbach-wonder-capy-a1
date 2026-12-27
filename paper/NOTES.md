@@ -522,6 +522,12 @@ $=M(Y)w(Y+n)-\int_1^Y M(t)\,dw(t)$，故 $\ll(1+V)\,\max_{t\le X}|M(t)|\ll(1+V)X
 **读法**：$F$ 与**一切**光滑权正交——这是"平均侧"能给的全部；CBG 要的是 $L^1$ 控制（逐点），
 命题 6.9 的全部推论都在这句话里，视觉上统一。
 
+**短窗口版（PROVED，输入 Huxley 的短区间 PNT）**：设 $H\ge x^{7/12+arepsilon}$，则
+$$\sum_{x<N\le x+H}F(N)=o(Hx).$$
+*证明*：$=\sum_m\mu(m)ig[\psi(x+H-m)-\psi(x-m)ig]$。取 $Y=x-x^{lpha}$（$lpha=7/12+arepsilon$）。
+$m\le Y$ 时起点 $x-m\ge x^{lpha}$、长度 $H\ge x^lpha$，Huxley 的短区间 PNT 给括号 $=H(1+o(1))$ ⇒ 这部分 $=H(M(Y)+o(Y))=o(Hx)$。
+$m>Y$ 时括号 $\le(H+x^{lpha})\ln x$，项数 $\le x^{lpha}$ ⇒ 这部分 $\ll x^{lpha}H\ln x=o(Hx)$。$\square$
+
 **等差级数版（PROVED，2026-12-26 补）**：对固定 $q$ 与 $(a,q)=1$，
 $$\sum_{\substack{N\le X\ N\equiv a(q)}}F(N)=rac{1}{arphi(q)}\sum_{\substack{m<X\(m-a,q)=1}}\mu(m)(X-m)+o\Big(rac{X^{2}}{arphi(q)}\Big)=o\Big(rac{X^2}{arphi(q)}\Big).$$
 *证明*：交换求和，内层用 AP 中的素数定理 $\psi(y;q,b)=rac{y}{arphi(q)}+O(ye^{-c\sqrt{\ln y}})$（$(b,q)=1$；否则只有 $O(\ln^2y)$ 个素数幂项）；主项剩下 $\sum_m\mu(m)(X-m)$ 的受限和，按 $M(t)=o(t)$ 分部求和即得。$\square$
