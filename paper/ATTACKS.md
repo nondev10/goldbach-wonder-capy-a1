@@ -1002,3 +1002,43 @@ $$\text{(Dμ)}\qquad \sum_{q\le Q}\max_c\Big|\sum_{k\le r,\,k\equiv c(q)}\mu(k)\
    ⇒ 非对角 Chowla 项把对角线整块抵掉。这是一条"理论预测被否定"的记录：对 $h\ne0$，$F$ 的自相关
    并不能用孪生素数的奇异级数来预测。
 6. **A36**：只用 (P)+筛+BV 推 $F=o(N)$ 的逐步尝试 → 断在 (Dμ)（$Q=N^{1/3}$ 的 μ-AP 分布）。
+
+---
+
+## A38. 无条件 $EH_\mu(N^{\theta'})$（$\theta'>0$ 任意小）的 Vaughan 尝试：死在三重相关
+
+**目标**：不用任何猜想，证某一档 $\theta'>0$：
+$$\sum_{q\le N^{\theta'}}\max_{(a,q)=1}\Big|\sum_{\substack{n\le y\ n\equiv a(q)}}\Lambda(n)\mu(N-n)-\frac1{\varphi(q)}F_y(N)\Big|\ll_A N(\ln N)^{-A}.$$
+
+**先看平凡界有多远**：$|\sum_{n\le y,n\equiv a}\Lambda(n)\mu(N-n)|\le\sum_{n\equiv a}\Lambda(n)\approx y/\varphi(q)$，
+故 LHS 的平凡界是 $y\sum_{q\le Q}1/\varphi(q)\asymp y\ln Q\approx N\ln N$。要求 $N\ln^{-A}$，即只需**对数级的节省**
+（比 $EH$ 那种 $y$ 对 $y^{1/2}$ 的差距弱得多）。这看起来值得一试。
+
+**两类平凡化简**：
+1. $(a,q)>1$ 的类：$n\equiv a$ 且 $\Lambda(n)\ne0$ 强制 $n=p^k$，个数 $O(\ln y)$，贡献 $\ll\ln^{2}y$ ⇒ 可忽略。
+2. $(a,q)=1$ 且 $(N,q)=1$：此时 $n\equiv a\Rightarrow N-n\equiv N-a$ 也是单位类，$\mu(N-n)$ 只在 $(m,q)=1$ 上。
+   于是 $\Delta(q,a)$ 是"$\Lambda$ 在 $a$ 类 与 $\mu$ 在 $N-a$ 类 的相关"。
+
+**分解**：用 $\Lambda=\mu*\ln$：$\Lambda(n)=\sum_{d\mid n}\mu(d)\ln(n/d)$，得
+$$\sum_{n\le y,\ n\equiv a(q)}\Lambda(n)\mu(N-n)=\sum_{d\le y,\ (d,q)=1}\mu(d)\sum_{\substack{k\le y/d\ dk\equiv a(q)}}\ln k\,\mu(N-dk).$$
+内层：$k$ 在类 $c=ad^{-1}(q)$ 里跑，$N-dk\equiv N-a$ 保持在同一类 ⇒ 内层是"$\ln k\cdot\mu(N-dk)$ 在模 $q$ 的一类上的和"。
+
+**结构性死点（逐段）**
+- 取 $d\le U=N^{\eta}$（$\eta$ 小）：内层 $=K\cdot\frac{1}{\varphi(q)}(\text{不含类条件的同类和})+$ 误差。
+  类条件的误差 **正是** 我们想证的东西（重言），要么换用特征：$\frac1{\varphi(q)}\sum_{\chi\ne\chi_0}\bar\chi(a)G_\chi$，
+  其中 $G_\chi(N,y)=\sum_{n\le y}\Lambda(n)\chi(n)\mu(N-n)$ —— **即 Huang–Li 的 twisted 对象本身**。
+- 对 $G_\chi$ 用 Vaughan：$\Lambda=a_1-a_2-a_3$，
+  $a_1(n)=\sum_{d\le U,d|n}\mu(d)\ln(n/d)$，$a_2(n)=\sum_{d\le V,d|n}\Lambda(d)\sum_{k\le U,k|n/d}\mu(k)$，
+  $a_3(n)=\sum_{dk=n,\,d>U,\,k>V}\Lambda(d)\mu(k)$。
+  - $a_1$ 段：$\sum_{d\le U}\mu(d)\chi(d)\sum_{k\le y/d}\ln k\,\chi(k)\mu(N-dk)$ ⇒ 每 $d$ 是一个"twisted $\mu$-和"，
+    可用 BV-型（$\mu$ 的 BV + $\chi$ 的 Pólya–Vinogradov），代价 $y^{1/2}$ 型，$U$ 一大就爆。
+  - $a_3$ 段：$\sum_{dk\le y,\,d>U,\,k>V}\Lambda(d)\mu(k)\chi(dk)\mu(N-dk)$ ——
+    **这是 $(d,\ k,\ N-dk)$ 三个线性型上的三重乘法相关（$\Lambda$, $\mu$, $\mu$）**，且要**对一切** $\chi$（$q\le N^{\theta'}$）一致。
+    这正是三阶 Chowla 的线性型版本，无任何已知结果。
+
+**死点（定量）**：$a_3$ 段的平凡界 $\asymp y\ln y$（正是我们需要的 $N\ln^{-A}$ 的 $(\ln N)^{A+1}$ 倍）；
+任何"Type II" 估计要求三线性型的幂节省 $\gtrsim(\ln N)^{-A-1}$ 且对 $\chi$ 一致 —— 这比 $EH_\mu$ 本身还强（$EH_\mu$ 只是 $q$ 求和后的平均型）。
+只用 $a_1,a_2$（丢掉 $a_3$）时留下 $(\ln y)$ 因子，永远到不了 $\ln^{-A}$。
+
+**结论**：无条件 $EH_\mu(N^{\theta'})$（即使 $\theta'$ 任意小）在这条路上等价于一个**三重相关 + 一致特征扭曲**的输入，
+比我们已有的一切实例都强。⇒ 这条路**无入口**，但与 A36（只用 PNT+sieve）不同，这里给出了精确的三次型死点。
