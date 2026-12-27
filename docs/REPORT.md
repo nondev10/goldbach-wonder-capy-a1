@@ -131,5 +131,5 @@ BertrandPostulate → ∀ n ≥ 2, ∀ k, n < 2^k →
 - **新的条件链（我们的判断）**：Lü–Wang–Wu arXiv:2610.20242v2 的 **Remark 3** 声称在 quasi-RH 下
   $\sum_{n\le x}\Lambda(n)\mu(n+h_1)=o(x)$ 对一切 $h_1\asymp x$；取 $x=N,h_1=-N$ 得 $F(N)=o(N)$ ⇒ **CBG**。
   该 Remark **无证明**（"leave the details"），所以只能写作条件定理。见 `paper/LWW_AUDIT.md`。
-- 同轮خرى：Lichtman arXiv:2611.28392 定量证了**二点 Chowla** $\sum_{n\le x}\mu(n)\mu(n+1)\ll_\varepsilon x(\log x)^{-1+\varepsilon}$。
+- 同轮另外：Lichtman arXiv:2611.28392 定量证了**二点 Chowla** $\sum_{n\le x}\mu(n)\mu(n+1)\ll_\varepsilon x(\log x)^{-1+\varepsilon}$。
 - 结论一句话：**反映在"条件前沿"上的新弱条件是 quasi-RH；但逐点 CBG 仍缺一个（未证的）细节。**
