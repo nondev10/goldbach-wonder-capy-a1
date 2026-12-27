@@ -567,6 +567,29 @@ $T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$（比 $F$ 大
 **命题 6.17（PROVED）** $\sum_{h\ge1}C(h;Y)=rac12igl(M(Y)^2-\sum_{m\le Y}\mu^2(m)igr)=-rac{3}{\pi^2}Y+o(Y)$。
 ⇒ 非对角部分按 $h$ 求和带负漂移，解释实测 $\sum F^2/\sum D=0.815$（数量级差一个 $\ln$，只能当启发）。
 
+### 6.12 三条"平均侧"的统一形状与短窗口版
+
+**光滑权正交（PROVED）**：$|w|\le1$、全变差 $V$ ⇒ $\sum_{N\le X}F(N)w(N)=o(X^2(1+V))$。
+它一次推出：$S(X)=o(X^2)$、加权矩 $\sum N^kF(N)=o(X^{k+2})$、等差级数版 $\sum_{N\equiv a(q)}F(N)=o(X^2/arphi(q))$。
+**这是"平均侧"能给的全部**。
+
+**短窗口（PROVED，输入 Huxley 的短区间 PNT）**：$H\ge x^{7/12+arepsilon}$ ⇒ $\sum_{x<N\le x+H}F(N)=o(Hx)$。
+
+### 6.13 GRH 下"$\Lambda=\mu*\ln$"路线只到 $N(\ln N)^{2}$
+
+由 $\Lambda=\mu*\ln$ 得 $F(N)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk)$；
+用 GRH 的类求和 $\ll y^{1/2}\ln^2$ 与分部求和得 $|F(N)|\ll N(\ln N)^2$ —— **不如**无条件的 $0.7485N$。
+⇒ 走这条路 GRH 不解决问题（与"GRH 不蕴含 CBG"一致，且给了定量版本）。
+
+### 6.14 外部线索：Cantarini 2026 的加权平均显式公式
+
+arXiv:2607.09110v2：对 $\sum_{n,m}\Lambda(n)\chi(n)\mu(m)figl(rac{n+m}{N}igr)$（$\chi$ 非主）在 GRH+零点单重+弱 Gonek–Hejhal 下给显式公式，
+固定 Sobolev 权 $f$、原始 $\chi$ 时余项 $O_{f,arepsilon}(N^{1/2+arepsilon}\log^2(2q))$。
+**注意**：由"光滑平均的幂节省"**不能**反光滑到部分和（斜坡带 $\delta X$ 上的和没有独立估计）⇒ 不能直接给逐点。
+它在 §1 还给出 RH 下（用 $\sum\mu\ll x^{1/2+arepsilon}$）初等界 $\ll_{f,arepsilon}N^{3/2+arepsilon}$。
+
+**HL 骨架核对**见 `paper/HL_AUDIT.md`；蕴含图见 `paper/STATE.md`。
+
 ---
 
 ## 7. 数值证据（辅助理论，可复现）
