@@ -55,3 +55,24 @@ $$\underbrace{\text{平均侧}}_{\text{无条件的：P1、光滑权正交}}
 - **B. 常数 $c(N)$ 改进**：任何严格的小改进都是新定理；入口应是"用一次 $\mu$ 的符号"（现在只用了 $\mu^2$）。
 - **C. λ-AP 一致界**：Matomäki–Radziwiłł 型；我们已证它 *只* 解决小 $e$ 段（A31）。
 - **D. 新等价**：把 CBG 换成关于 $\mu,\lambda$ 的别的陈述（P2、P6、P7 都是这类；没有新入口）。
+
+---
+
+## 6. 2026-12-27 新增：条件距离被压到"一条一致零点自由半平面"
+
+**LWW 2026**（Lü–Wang–Wu, arXiv:2610.20242v2）：
+- Thm 1（**无条件**）$\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$ —— HL–Chowla 猜想的第一个二点实例（$h_1=2$）。
+- **Remark 3**：在 Dirichlet $L$ 的 **Quasi-RH** 下，位移可推广到一切 $h_1\asymp x$（细节留读者）。
+
+取 $x=N$、$h_1=-N$（$\mu$ 是偶函数）⇒ $\sum_{n\le N}\Lambda(n)\mu(n-N)=F(N)$。于是：
+
+$$\boxed{\ \text{Quasi-RH}(\text{所有 Dirichlet }L)\ \Longrightarrow\ F(N)=o(N)\ \Longrightarrow\ \text{CBG}\ }$$
+
+（Quasi-RH = 存在固定 $\theta<1$ 使一切 Dirichlet $L$ 在 $\Re s>\theta$ 无零点；比 GRH 弱得多。）
+
+**诚实标记**：Thm 1 = PROVED（他人）；Remark 3 = CITED（**无证明的注记**）。
+所以上框只能当 **条件定理**，其条件来自文献注记——**不是**我们证出的。
+
+**与 §3 的关系**：§3 的 Huang–Li 条件要 $EH+EH_\mu$（比 BV 强的多档猜想）；
+这一条只要一个一致零点自由半平面。⇒ §5 的路线表里，"唯一入口 $EH_\mu$"的**条件版**被绕开了；
+**无条件**地做 $h_1\asymp x$ 仍缺（正是 A38 的三重型死点）。
