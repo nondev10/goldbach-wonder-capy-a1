@@ -100,3 +100,11 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 1. 细读 LWW Prop 2.2/§4：把 $q\le(\log x)^B$ 换成 quasi-RH 的幂节省是否够？—— 这是"补上 Remark 3"的唯一可做之事。
 2. 把 LWW 的 $\mathcal W$-筛权借来试 $h\asymp x$ 的 Type II（我们的 A38 三重型）；哪怕给出 $h\le x^{1-\delta}$ 也值。
 3. 其它：$c(N)$ 改进、λ-AP、新等价（见上）。
+
+## 2026-12-27 13:47（继续）：推进 Remark 3 的"细节"——定位与局部因子
+
+- 定位到 LWW §4 里**唯一显式用 $h=2$** 的地方：$p\mid mn+2\Rightarrow p\nmid mn$（互素化简 $\mu(ah)=(-1)^K\mu(h)$）。
+- 换成 $h=-N$ 后要改的只是**局部因子**：$p\nmid N$ 时密度 $1/p$；$p\mid N$ 时 $p\mid N-dk\iff p\mid dk$，密度 $(2p-1)/p^2$
+  ⇒ $V_i(N)$ 的修正公式（`LWW_AUDIT.md` §10.1）。这与 $c(N)$ 的局部因子同源。
+- 把 (Q$_\Theta$) 写成引理并给了 Perron 证明梗概（`LWW_AUDIT.md` §9）。
+- **下一步（唯一要紧的）**：按 $V_i(N)$ 重算 LWW §4 的 $\mathcal W$-平均与 Type II（4.2–4.5）是否闭合；闭合则 Quasi-RH ⟹ CBG 补完。
