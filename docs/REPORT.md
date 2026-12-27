@@ -121,3 +121,15 @@ BertrandPostulate → ∀ n ≥ 2, ∀ k, n < 2^k →
 - GRH ⇒ Linnik 型：每个充分大偶数 = 两素数 + 至多 7 个 2 的幂（无条件 8 个）。
 
 因此 **RH/GRH 的证明不推出哥德巴赫猜想**。详见 `paper/goldbach-notes.pdf` 第 4 节。
+
+---
+
+## 7. 附：quasi-RH 已（被宣称）证出 —— 对 CBG 的含义（2026-12-27 追加）
+
+- 2026-09/10 的 OpenAI 手稿声称**一切 Dirichlet $L$（含 $\zeta$）在 $\Re s>7/8$（或 $11/12$）无零点**（quasi-RH；见 Tao 2026-10 的博客与 Li–Liu arXiv:2610.26756 引言）。比 GRH 弱得多。
+- 在 quasi-RH 下，文献已有：Goldbach 例外集 $E_+(N)\ll N^{1/2}(\log N)^{100}$（Li–Liu arXiv:2610.26756）。**仍不含"每个"**。
+- **新的条件链（我们的判断）**：Lü–Wang–Wu arXiv:2610.20242v2 的 **Remark 3** 声称在 quasi-RH 下
+  $\sum_{n\le x}\Lambda(n)\mu(n+h_1)=o(x)$ 对一切 $h_1\asymp x$；取 $x=N,h_1=-N$ 得 $F(N)=o(N)$ ⇒ **CBG**。
+  该 Remark **无证明**（"leave the details"），所以只能写作条件定理。见 `paper/LWW_AUDIT.md`。
+- 同轮خرى：Lichtman arXiv:2611.28392 定量证了**二点 Chowla** $\sum_{n\le x}\mu(n)\mu(n+1)\ll_\varepsilon x(\log x)^{-1+\varepsilon}$。
+- 结论一句话：**反映在"条件前沿"上的新弱条件是 quasi-RH；但逐点 CBG 仍缺一个（未证的）细节。**
