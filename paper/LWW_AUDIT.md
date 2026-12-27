@@ -44,3 +44,14 @@ $$\text{Quasi-RH}(\text{一切 Dirichlet }L)\ \Longrightarrow\ \sum_{n\le x}\Lam
 我们自己的 A38 说明：长度 $\asymp x$ 的位移上，Type II 段出现 $(d,k,N-dk)$ 的**三重相关**；
 LWW 的小位移证明靠 $\mathcal W$–筛权绕开这一点。⇒ **无条件 $h\asymp x$ 仍缺**，
 缺的正是一致零点自由半平面（Quasi-RH）下的大模数特征和估计。
+
+## 6. Quasi-RH 进入的确切位置（读后的判断）
+
+- 关键输入是 **(2.6)**（引自其参考文献 [12] Lemma 3.9(ii)）：对 $q\le(\log \mathcal X)^{A_0}$，
+  $$\sup_{|t|\le \mathcal X}\sup_{I\subset[\mathcal X^{\alpha_0},2\mathcal X^{\alpha_0}]}\Big|\sum_{n\in I}\frac{\mu(rn)\chi(n)}{n^{1/2+it}}\Big|\ll \mathcal X^{\alpha_0/2}(\log \mathcal X)^{-A_0}$$
+  —— **任意对数幂**的节省，且只对 $q\le(\log \mathcal X)^{A_0}$。这正是零点自由区（PNT for $L(s,\chi)$，模数小）能给的。
+- 小位移 $h=2$ 时，一切特征和都落在 $q\le(\log x)^{O(1)}$ 里（筛权 $\mathcal W$ 的最大模数 $P=\prod p\in\mathcal P_i$ 是 $\exp(O(L^{1/5+}))$），故 (2.6) 够用。
+- 位移 $h\asymp x$ 时模数会到 $\asymp x$；这时 (2.6) 型的任意对数节省没有已知来源，
+  只能用 Quasi-RH 的幂节省（$\ll \mathcal X^{\theta}$）去换 —— 这就是 Remark 3 所说的「细节」。
+- **我们这边的对应**：A38 说 $h\asymp x$ 的 Type II 会出 $(d,k,N-dk)$ 三重相关；LWW 用 $\mathcal W$-筛权避免三重化，
+  但在大模数处需要 Quasi-RH。两条描述（我们的三重型 / 他们的小模数限制）是同一堵墙的两个面。
