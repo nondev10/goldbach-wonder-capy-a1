@@ -121,3 +121,14 @@ LWW §4 的主对象是 $T(M,N)=\sum_{M<m\le2M,\,N<n\le2N}\alpha_m\beta_n\mu(mn+
 **结论（这轮推进）**：Remark 3 的"细节"不是纯技术性的：它要先处理 $p\mid N$ 的局部因子。这给出下一轮最具体的待办：
 > 把 LWW §4 的 $\mathcal W$-权与 $(a,h)=1$ 的化简按 $p\mid N$ 修正，验证 Type II 在 $h=-N$ 时是否照样闭合；
 > 若闭合，且 (Q$_\Theta$) 成立（§9），则 Quasi-RH ⟹ CBG 就补完了。
+
+### 10.1 局部因子（$p\mid N$ 时的修正，下一轮直接要用的公式）
+
+对我们的 Type II 形式 $N-dk$：对模 $p$ 的密度，
+- $p\nmid N$：$\#\{(d,k)\bmod p: p\mid N-dk\}=p$（几何级，与 $mn+2$ 的 1 个 $a\equiv -2$ 情形同）⇒ 密度 $1/p$；
+- $p\mid N$：$p\mid N-dk\iff p\mid dk$ ⇒ 有 $p^2-(p-1)^2=2p-1$ 个解 ⇒ 密度 $\frac{2p-1}{p^2}$。
+
+于是"筛权平均"的局部因子 $V_i=\sum_{p\in\mathcal P_i}1/p$ 要改成
+$$V_i(N):=\sum_{p\in\mathcal P_i}\begin{cases}1/p,& p\nmid N\ (2p-1)/p^2,& p\mid N\end{cases}$$
+（差是 $O(\sum_{p\mid N}1/p)$ 级，与 $\mathcal A(N)=c(N)$ 的局部因子同源）。
+**这就是"$p\mid N$ 修正"的具体形状**：下一轮要把 LWW §4 的 $\mathcal W$ 平均按 $V_i(N)$ 重算。
