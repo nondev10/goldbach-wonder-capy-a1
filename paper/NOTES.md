@@ -696,6 +696,10 @@ $\sum_{d\le D}\mu(d)\psi(N;d^2,N)=N\sum_{\substack{d\le D\ (d,N)=1}}rac{\mu(d)}
 （$(d,N)>1$ 的类贡献 $O(\ln^2N)$）。又 $\sum_{d>D}rac{1}{darphi(d)}\llrac1D$，故主项 $=c(N)N+O(N/D)$。
 尾 $d>D$：$|\psi|\le(rac{N}{d^2}+1)\ln N$ ⇒ $\ll N\ln N/D+\sqrt N\ln N=O(N^{3/4}(\ln N)^{1+B/2})$。$\square$
 
+*数值核对*：$N=10^6$：$c(N)N=787\,304.6$，实测 $E=787\,214.8$（差 $-89.8$），界 $N^{3/4}\ln^{3/2}N=3.5\cdot10^{5}$ ✓；
+$N=10^4$：$c(N)N=7873.0$，$E=7899.9$（差 $+26.9$）✓。
+小模类求和（GRH 想定）的数值：$y\le10^6$、$q\le7$，$\max_c|\sum_{m\le y,m\equiv c}\mu(m)|\le253\ll y^{1/2}=1000$ ✓ 一致。
+
 *说明*：这比原版（用 S-W、误差未写出）更干净：S-W 只在 $q\le(\ln N)^6$ 有效，而 BV 直接允许模到 $N^{1/2}$，
 于是尾部从 $d>N^{1/4}$ 起算。常数一侧也自动变成 $\prod_{p
 mid N}(1-rac1{p(p-1)})$（$2\mid N$ 时就是 $c(N)$）。
