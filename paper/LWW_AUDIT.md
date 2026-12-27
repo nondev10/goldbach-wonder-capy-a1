@@ -79,3 +79,24 @@ $\sum_{n\le y}\mu(n)\chi(n)\ll_\eta y^{\Theta+\eta}\log(2qy)$。
 
 **剩下的**：把 LWW 的每处 (2.6) 用此引理代換后验证其余步骤仍闭合——本文未做；
 但这是"补上 Remark 3"最直接的计划，且**所有输入都在 quasi-RH 之内**。
+
+---
+
+## 9. 把 (Q$_\Theta$) 写成引理并给出证明（2026-12-27 13:40 追加）
+
+**引理 (Q$_\Theta$, 条件于 quasi-RH(Θ))**　设对所有 Dirichlet 特征 $\chi$（任意模数 $q$），$L(s,\chi)$ 在 $\Re s>\Theta$ 无零点。
+则对任意 $\eta>0$、任意 $q\le X$、任意 $\chi\bmod q$、$H\ge3$、$|t|\le X^{C}$：
+$$\Big|\sum_{n\le H}\mu(n)\chi(n)n^{it}\Big|\ \ll_{\Theta,\eta,C}\ H^{\Theta+\eta}\big(\log(q(H+|t|)+3)\big)^{2}.$$
+
+*证明梗概*　令 $b(s)=\sum_{n\ge1}\mu(n)\chi(n)n^{-s}=1/L(s,\chi)$（$\Re s>1$）。取 $c=1+1/\log H$，由 Perron（对 $n^{it}$ 扭曲：把 $s$ 换成 $s-it$）：
+$$\sum_{n\le H}\mu(n)\chi(n)n^{it}=\frac{1}{2\pi i}\int_{(c)}\frac{H^{s-it}}{s-it}\,\frac{ds}{L(s-it,\chi)}. $$
+在 $\Re s> \Theta$ 内 $1/L(\cdot,\chi)$ 解析（零点自由）且由零点自由区得到界
+$\big|1/L(\sigma+i\tau,\chi)\big|\ll \log(q(|\tau|+1)+3)$（标准的零点自由区推论，见 Davenport; 需要对 $\sigma\in[\Theta+\eta,\ 1]$ 一致）。
+把积分线挪到 $\Re s=\Theta+\eta$（无留数：$1/L$ 在零点自由区解析；$s=it$ 处 $1/L(s-it,\chi)=1/L(0,\chi)$ 需要 $L(0,\chi)\ne0$，否则用 $s=\varepsilon+it$ 的小平移）。
+剩下的是 $\int_{-\infty}^{\infty}\frac{H^{\Theta+\eta}}{|\Theta+\eta+i\tau|}\log(q(|\tau|+1))\,d\tau\ll H^{\Theta+\eta}\log^{2}$（尾 $\tau\ge H$ 用分部积分/截断）。
+另需 $\chi$ 非原特征时 $L$ 的零点/极点处理：只用 $1/L(s,\chi)$ 的零点自由（quasi-RH 对所有特征一致），$\square$（细节留给完整写作；此处是"形状正确"的草稿）。
+
+**这页与 LWW §2–§3 的接口**：把他们的 (2.6)–(2.7) 换成上面引理即可得到 Type I 段（Prop 3.1）的相同结论；
+§5 主弧的 Prop 5.3 同理。剩下的（真正的）工作是 §4 Type II：在 $h\asymp x$ 时它要处理的
+$\sum_{m>U,n>V}\mu(m)c_V(n)\mu(mn+h)$ 的 $h$ 是 $\asymp x$；这一步与 $h$ 无关的推理在 LWW 里由算子方法给出，
+但**他们只在 $h=2$ 写下来**。⇒ 下一步就去核 §4 是否用到 $|h|$ 小的事实（如果不用，Remark 3 就成立）。
