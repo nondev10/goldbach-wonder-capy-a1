@@ -57,7 +57,9 @@ def main():
     prod_all = 1.0
     for p in PRIMES:
         prod_all *= (1 - 1.0 / (p * (p - 1)))
-    print(f"prod_{{p>=3}} (1-1/(p(p-1))) = {prod_all:.5f}  (truncated at p<200; tail O(1/200))")
+    # NB: the value above is TRUNCATED at p<200; the true limit is 0.7479116...
+    #   (log tail = -sum_{p>200} 1/(p(p-1)) ~ -1/(200 log 200) = -9.4e-4).
+    print(f"prod_{{p>=3}} (1-1/(p(p-1))) = {prod_all:.5f}  (truncated at p<200; true limit 0.7479116)")
     a = lam[1:].astype(np.complex128)
     b = (mu.astype(np.float64) ** 2)[1:].astype(np.complex128)
     M = 1
