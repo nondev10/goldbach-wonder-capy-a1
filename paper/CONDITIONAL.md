@@ -162,6 +162,8 @@ $$\Big|\sum_{D<d\le 2D}\ \sum_{K<k\le 2K}\ a_d b_k \sum_{m<N/(dk)}\mu(N-dkm)\Big
 - 边界项 $O(V\ln N)=O(N^{1/3}\ln N)$ 可略。
 ⇒ $F(N)\ll_A N(\ln N)^{-A}$ 对任意 $A$，故 $F(N)=o(N)$。$\square$
 
+*数值核对*（$N=300$，$U=V=5$）：$F-T_1+T_2-T_3=2.302585=\ln 10=\sum_{n\le V}\Lambda(n)\mu(N-n)$（$298=2\cdot149,\ 295=5\cdot59$ 平方自由）——即**恰好**只剩边界项。
+
 **注 1**　证明中只用到 $a_d=\mu(d)$、$b_k=\Lambda(k)$（二进截断后）；故 (B) 可以只对这组系数陈述（弱化版）。
 
 **注 2**　(B) 与 LWW 的 §4 是同一件事的"无筛权"版本（他们是为了处理 $\mathcal W$ 才要算子机器的）；
