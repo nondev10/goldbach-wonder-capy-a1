@@ -39,6 +39,7 @@ $$\underbrace{\text{平均侧}}_{\text{无条件的：P1、光滑权正交}}
 |---|---|---|
 | $EH(N^{\theta}(\ln N)^{2A+8})+EH_\mu(N^{1-\theta})$，$\theta+\theta'>1$ | CBG | Huang–Li Thm 1.1 |
 | **Quasi-RH（一切 Dirichlet $L$：$\exists\theta<1$，$\Re s>\theta$ 无零点）** | **CBG**（经 LWW 2026 Remark 3 得 $F(N)=o(N)$；见 §6；装配表见 CONDITIONAL.md（(Q_Θ) 已证，缺 §4 的 $h=-N$ 复算）） | 6.17 / LWW_AUDIT / CONDITIONAL.md |
+| **双线性假设 (B)**（`CONDITIONAL.md` §7） | **CBG**（Vaughan 展开，完全自足；§7 定理 2） | CONDITIONAL |
 | Bombieri–Vinogradov（无条件） | $E(N)=c(N)N+O(N^{3/4}\ln)$（P3 证明里唯一的输入） | 6.11′ |
 | GRH（所有 Dirichlet $L$） | $|F(N)|\ll N(\ln N)^2$，**不如** 0.74792N | 6.19 |
 | GRH + 对相关 / Montgomery | RH 下短区间 $H\ge C(\ln x)^2$（Kátai, MV） | §6.4 |
