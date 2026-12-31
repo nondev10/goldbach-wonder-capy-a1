@@ -217,6 +217,8 @@ Bernoulli 卷积，且在 `p = 3` 处以概率 1/3 乘 2——这就是彗星图
 | `CONDITIONAL.md` §9 加权 BV | $\sum_{q\le Q}\tau(q)\max_y|S_q(y)|\ll_A NL^{-A}$，$Q=N^{1/2}L^{-B}$ | **PROVED**（经典 BV for $\mu$ + $\tau(q)\ll_\epsilon q^\epsilon$ 吸收；原 CITED-STANDARD） |
 | `CONDITIONAL.md` §2.1 引理 2 证明 | Perron 分母修正为 $\frac{H^s}{s}$；补留数项讨论 | **PROVED**（原稿分母有误，2026-12-31 修正） |
 | `CONDITIONAL.md` §3 常数 | $T_w(N)\ge\frac N4(\ln2+1)\approx0.423N$（旧稿写 0.85N，因子 2 错） | **PROVED**（已修） |
-| `CONDITIONAL.md` §11 定理 3 | 一致两点 Chowla (C) ⟹ (B) ⟹ CBG（CS over $d$ + 换元） | **PROVED**（条件性）；并注明 (C) 在 $X=N$、斜率 1 处含 CBG 本身（自指） |
+| `CONDITIONAL.md` §11 定理 3 | 一致两点 Chowla (C) ⟹ (B) ⟹ CBG（CS over $d$ + 换元） | **PROVED**（条件性）；(C) 在 $X=N$、斜率 1 处含 $C(N)$ 的界（原稿称"自指⟺CBG"，6.21 撤回后不再声称） |
+| `CONDITIONAL.md` §7 Vaughan 恒等式 | 第三项应为 $\sum_{k>V}$（旧稿 $k\le V$）；$n\le V$ 有边界项 | **PROVED**（2026-12-31 修正；$U=5,V=7,N=300$ 数值核对；$F-T_1+T_2-T_3=\ln10$ = 边界项） |
+| `CONDITIONAL.md` §7 假设 (B) 的范围 | $D,K\ge1$（旧稿 $D,K\ge N^{\delta}$ 与 $T_2$ 小块不符） | **已放宽**（条件性；定理 2 结论不变） |
 | A42 (ATTACKS) | 用 (Q$_\Theta$) 经特征正交换 AP 和：点态界 $N^\Theta$ 被 BV 完压 | 死点记录 |
 | A43 (ATTACKS) | (C) 归约的收尾与自指 | 死点记录 |
