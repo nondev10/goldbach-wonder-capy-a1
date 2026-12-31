@@ -24,3 +24,10 @@
 
 ## 我们的文件
 `paper/LWW_AUDIT.md`（LWW 骨架）、`paper/HL_AUDIT.md`（Huang–Li 骨架）、`paper/STATE.md`（蕴含图）、`paper/CORE.md`。
+
+## 2026-12-31 追记：Guo arXiv:2608.23500v5（v5: 2026-12-21）
+- **Thm 1.5**（APF）：$h\le e^{L^\eta}$（$h\notin\mathcal E_{x,\eta}$）、$M\in[e^{L^{(1-\varepsilon)/5}},\,e^{L^{1/5}}]$：
+  $\sup_\alpha\sum_{Z<y\le 2Z}\big|\sum_{t\le M}\lambda(y+ht)e(\alpha t)\big|\ll L^{-(1-\eta)/25000}MZ$（**对起点 $y$ 平均**）。
+- **Thm 1.3**（$h\le x$ 的尾段）：密度 $O_A(L^{-A})$ 的例外集 $\mathcal T_x$ 之外，
+  $\sup_{h<y\le x}\big|\sum_{h<n\le y}\lambda(n)\lambda(n+h)/n\big|\ll L(\log h)^{-c_*}$。
+- 对 $\mathrm{CBG}$ 的用处：**零**（方向是 correlation $\lambda(n)\lambda(n+h)$，我们是 reflection $\lambda(n)\lambda(N-n)$；且 $h\asymp x$ 时只覆盖尾段 $n>h$）。

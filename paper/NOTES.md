@@ -1113,3 +1113,22 @@ $$\Big|\sum_{n<N}\mu(n)\mu(N-n)\Big|\ \le\ \big(0.7479116+o(1)\big)\frac{N}{\ln 
 与固定位移的已知结果对照：Lichtman 2026 给 $\sum_{n\le x}\mu(n)\mu(n+1)\ll x(\ln x)^{-1+\varepsilon}$ ——
 两者都是 $1/\ln$ 级；差别是位移能否随 $N$ 跑。CBG 需要的是 $C(N)=o(N/\ln N)$：
 我们的无条件界把 $C(N)\ln N/N$ 压到常数 $0.748$，**差的正是"从常数到 $o(1)$"**（与 $F$ 的 $\sqrt N$ 鸿沟是同一件事，换个说法）。
+
+### 6.22 新文献：Guo 2026-12（arXiv:2608.23500v5）—— 位移 $h\le x$ 的对数加权两点相关
+
+**读到的确切陈述**（v5, 2026-12-21）
+- **Theorem 1.5（APF / 沿等差数列的 Fourier 均匀性）**：对 $1\le h\le e^{L^{\eta}}$（$h\notin\mathcal E_{x,\eta}$）、
+ $Z\ge e^{L^{(1+\eta)/2}}$、$e^{L^{(1-\varepsilon)/5}}\le M\le e^{L^{1/5}}$：
+ $\sup_\alpha\sum_{Z<y\le 2Z}\big|\sum_{t\le M}\lambda(y+ht)e(\alpha t)\big|\ll L^{-(1-\eta)/25000}MZ$。
+- **Theorem 1.3（$h\le x$ 的尾段）**：存在密度 $O_A(L^{-A})$ 的例外集 $\mathcal T_x\subset[1,x]$；
+  $h\notin\mathcal T_x$ 时 $\mathcal N_h(h,x)+\sup_{h<y\le x}\big|\sum_{h<n\le y}\frac{\lambda(n)\lambda(n+h)}{n}\big|\ll\mathcal R_x(h)$，
+  $\mathcal R_x(h)=L^{1-c}$ ($h\le H_{\rm lo}$) 或 $L(\log h)^{-c_*}$ ($H_{\rm lo}<h\le x$)。
+
+**对我们的用处（诚实评估：目前为零）**
+1. 它管的是 **correlation** $\lambda(n)\lambda(n+h)$（同一变量平移），而我们要的是 **reflection** $\lambda(n)\lambda(N-n)$
+ （$C(N)$，NOTES 6.21）；两者不同型。$h\asymp x$ 时它的结论又只覆盖 **尾段 $n>h$**（取 $x=N$ 时这段是空的）。
+2. 但它给了我们一类新的**可引用工具**：$h\asymp x$ 大位移下、**对 $y$ 平均**的"$\lambda$ 沿等差数列的 Fourier 均匀性"（Thm 1.5）。
+ 若把我们的 $S_q=\sum_{m\le N/q}\mu(N-qm)$ 看成"$h=q$、起点 $y=N-q$ 的等差数列和"，它缺的正是
+ "对起点 $y$ 平均"（我们是固定的 $y$）与 $h$ 的允许范围（$h\le e^{L^\eta}=x^{o(1)}$ 对 $q\asymp N^{1/2}$ 太窄）。
+3. **可记下的一条路线**：把 $F(N)$ 对 $N$ 做局部平均（例如对 $N\in[Y,2Y]$ 的 $L^2$ 或 $L^1$ 平均）后，用 Thm 1.5 型的 APF；
+ 但"平均 $\Rightarrow$ 逐点"正是我们已知的墙（NOTES 5.7）。
