@@ -360,7 +360,7 @@ e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回
 - **CONDITIONAL §2.1 引理 2**：Perron 分母写错（$\frac{H^s}{s-it}$ 应为 $\frac{H^s}{s}$），已修正并补留数项讨论。
 - **CONDITIONAL §3**：修掉一段被 `\f`/`\n` 吃掉的乱码，并把常数 $0.85N$ 修成 $0.423N=\frac N4(\ln2+1)$。
 - **CONDITIONAL §11 定理 3**：(C)（一致两点 Chowla）⟹ (B) ⟹ CBG：CS over $d$ 的对照计算与
-  小 $K$/大 $D$ 块的换元 $n=eu$；并注明 (C) 在 $X=N$、斜率 1 处**自指**（等价于 CBG），不是弱化。
+  小 $K$/大 $D$ 块的换元 $n=eu$；原写"(C) 在 $X=N$、斜率 1 处自指⟺CBG"——**该句已随 6.21 撤回**。
 - **ATTACKS A42**：用 (Q$_\Theta$) 经特征正交换 AP 和 ⇒ 点态 $|S_q|\le N^\Theta$，被 BV 彻底压住（死点定量）。
 - **ATTACKS A43**：(C) 归约的收尾与自指；下一步可问"短程片段（$c_iX\le N$, $X\le N^{1-\delta}$）是否真弱"。
 - 读 LWW §4.2：Type II 用的是 HRP 型算子/行列式机器（$\mathbf 1_{bmn-ars=-2(b-a)}$ 的算子构造），
