@@ -1103,3 +1103,13 @@ $$\mathrm{CBG}\iff F(N)=o(N)\iff C(N)=o(N/\ln N).$$
 **读法**：$\ln$ 权在 $F$ 里几乎是常数（只差两端 $O(N^{1/2})$ 个点），所以"$\Lambda$ 对 $\mu$"这条相关与"$\mu$ 对 $\mu$、位移 $N$"的经典 Chowla 情形**只差一个 $\ln N$**。我们攻的并不是新对象：目标就是 $\sum_{n<N}\mu(n)\mu(N-n)$ 这个**位移与量级同阶**的两点 Chowla 和。
 
 **与已知的对照**：$h$ 固定时（Lichtman 2026-11）$\sum_{n\le x}\mu(n)\mu(n+h)\ll x(\ln x)^{-1+\varepsilon}$；而 $h=N$ 时按上式须 $\ll N/\ln N$ 才有 CBG。差别只在"$h$ 与 $x$ 同阶"——MRT 型的平均定理（$\sum_{|h|\le H}\big|\sum_{n\le x}\mu(n)\mu(n+h)\big|=o(Hx)$）只给 $h$ 平均后的结论，给不出这一个 $h=N$。
+
+**推论 6.21b（无条件，立刻可得）** 对一切偶数 $N$：
+$$\Big|\sum_{n<N}\mu(n)\mu(N-n)\Big|\ \le\ \big(0.7479116+o(1)\big)\frac{N}{\ln N}.$$
+
+*证* 6.21 + 6.11′（$|F(N)|\le0.7479116\,N+O(N^{3/4}(\ln N)^{1+B/2})$）。$\square$
+
+**读法**：这是"位移 $=N$"的两点 Chowla 和的一个**无条件对数节省**：$C(N)\ll N/\ln N$。
+与固定位移的已知结果对照：Lichtman 2026 给 $\sum_{n\le x}\mu(n)\mu(n+1)\ll x(\ln x)^{-1+\varepsilon}$ ——
+两者都是 $1/\ln$ 级；差别是位移能否随 $N$ 跑。CBG 需要的是 $C(N)=o(N/\ln N)$：
+我们的无条件界把 $C(N)\ln N/N$ 压到常数 $0.748$，**差的正是"从常数到 $o(1)$"**（与 $F$ 的 $\sqrt N$ 鸿沟是同一件事，换个说法）。
