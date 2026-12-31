@@ -1084,35 +1084,32 @@ $$\sum_{n\le x}\mu(n)\mu(n+1)\ll_\varepsilon\frac{x}{(\log x)^{1-\varepsilon}},\
 - 但对"$h$ 固定"的问题（例如 $h=2$ 的 $\mu$ 相关），我们的"窗口/平均"路线可以引更强输入了。
 - 与 A38 的关系：A38 死在三重相关 $(d,k,N-dk)$ 且要**一致**的特征扭曲；Lichtman 的结果仍是固定位移。
 
-### 6.21 对称化恒等式：$F(N)$ 就是"位移为 $N$ 的两点 Chowla 和"乘 $\ln N$（2026-12-31 纸笔）
+### 6.21 【错误，已撤回】一个"对称化恒等式"的错，以及数值怎样抓住它（2026-12-31）
 
-**命题 6.21（PROVED，一行）** $\displaystyle F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$，且
-$$2F(N)=\sum_{n<N}\mu(n)\mu(N-n)\ln\big(n(N-n)\big).$$
+我（本轮）先写了 $(\mu*\Lambda)(n)=\mu(n)\ln n$ 并"推出"
+$F(N)=\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$、$2F(N)=\sum_{n<N}\mu(n)\mu(N-n)\ln(n(N-n))$，
+进而声称 $F(N)=\ln(N/2)C(N)+O(N^{1/2}\ln N)$ 与 $\mathrm{CBG}\iff C(N)=o(N/\ln N)$（$C(N):=\sum_{n<N}\mu(n)\mu(N-n)$）。
+**这三条全错，现撤回。** 两处错误：
 
-*证* 由 Dirichlet 级数 $\frac{1}{\zeta}\cdot\big(-\frac{\zeta'}{\zeta}\big)=-\frac{\zeta'}{\zeta^{2}}$ 得 $(\mu*\Lambda)(n)=\mu(n)\ln n$。故
-$\sum_{n<N}(\mu*\Lambda)(n)\mu(N-n)=\sum_{d<N}\mu(d)\sum_{k<N/d}\Lambda(k)\mu(N-dk)=F(N)$。第二式是 $n\leftrightarrow N-n$ 对称化（两式相加）。$\square$
+1. **符号错**：正确的恒等式是
+ $$(\mu*\Lambda)(n)=-\mu(n)\ln n$$
+ （Dirichlet 级数：$\frac1\zeta\cdot\big(-\frac{\zeta'}{\zeta}\big)=-\frac{\zeta'}{\zeta^{2}}$，而 $(1/\zeta)'=-\sum_n\mu(n)\ln n\,n^{-s}$）。
+2. **关键一步不等**：$\sum_{dk<N}\mu(d)\Lambda(k)\mu(N-dk)=-\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$（$n=dk$）
+ 与 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$ **不是同一个和**；我误把 $\sum_d\mu(d)\mu(N-dk)$ 当成了 $\mu(N-k)$。
 
-**推论（CBG 的重述）** 记 $\displaystyle C(N):=\sum_{n<N}\mu(n)\mu(N-n)$。则
-$$F(N)=\ln(N/2)\,C(N)+O\big(N^{1/2}\ln N\big).$$
+**数值抓住**（$N=200$，手算脚本）：$F(200)=-7.411538$，而 $\sum_{n<200}\mu(n)\ln n\,\mu(200-n)=-37.461839$；
+$\sum_{n<200}\mu(n)\mu(200-n)\ln(n(200-n))=-541.6217\ne 2F=-14.8231$。**⇒ 两式都不成立。**
 
-*证* $\ln\big(n(N-n)\big)=\ln(N^{2}/4)+\ln\big(1-(2n/N-1)^{2}\big)$。中段 $N^{1/2}\le n\le N-N^{1/2}$ 上 $\big|\ln\big(1-(2n/N-1)^{2}\big)\big|\le 8N^{-1/2}$（因 $n(N-n)\ge N^{3/2}(1-o(1))$），这一段贡献 $\le 8N^{1/2}$；两端各 $\le N^{1/2}$ 项而 $|\ln|\le\ln N$，贡献 $\le 2N^{1/2}\ln N$。$\square$
+**撤回清单**：NOTES 6.21/6.21b 的原陈述；`CONDITIONAL.md` §11 评注 1 里"自指 ⟺ CBG"的说法；
+`ATTACKS.md` A43 里同一句；`DISTANCE.md` §5；`docs/CLAIMS.md` §11 的相关行；`SUMMARY.md`/`BOARD.md`/`HANDOVER.md` 的相应行。
 
-于是
-$$\mathrm{CBG}\iff F(N)=o(N)\iff C(N)=o(N/\ln N).$$
+**不受影响（真）**：
+- $(\mu*\Lambda)(n)=-\mu(n)\ln n$（PROVED）；
+- Abel 恒等式 $F(N)=\sum_{d<N}\mu(d)I_d(N)$，$I_d=\sum_{k<N/d}\ln k\,\mu(N-dk)$（本来就有的那条，来自 $\Lambda=\mu*\ln$）；
+- 加权 BV（`CONDITIONAL.md` §9）、引理 2 的 Perron 修正、定理 3（(C) ⟹ (B) ⟹ CBG）——都不依赖 6.21。
 
-**读法**：$\ln$ 权在 $F$ 里几乎是常数（只差两端 $O(N^{1/2})$ 个点），所以"$\Lambda$ 对 $\mu$"这条相关与"$\mu$ 对 $\mu$、位移 $N$"的经典 Chowla 情形**只差一个 $\ln N$**。我们攻的并不是新对象：目标就是 $\sum_{n<N}\mu(n)\mu(N-n)$ 这个**位移与量级同阶**的两点 Chowla 和。
-
-**与已知的对照**：$h$ 固定时（Lichtman 2026-11）$\sum_{n\le x}\mu(n)\mu(n+h)\ll x(\ln x)^{-1+\varepsilon}$；而 $h=N$ 时按上式须 $\ll N/\ln N$ 才有 CBG。差别只在"$h$ 与 $x$ 同阶"——MRT 型的平均定理（$\sum_{|h|\le H}\big|\sum_{n\le x}\mu(n)\mu(n+h)\big|=o(Hx)$）只给 $h$ 平均后的结论，给不出这一个 $h=N$。
-
-**推论 6.21b（无条件，立刻可得）** 对一切偶数 $N$：
-$$\Big|\sum_{n<N}\mu(n)\mu(N-n)\Big|\ \le\ \big(0.7479116+o(1)\big)\frac{N}{\ln N}.$$
-
-*证* 6.21 + 6.11′（$|F(N)|\le0.7479116\,N+O(N^{3/4}(\ln N)^{1+B/2})$）。$\square$
-
-**读法**：这是"位移 $=N$"的两点 Chowla 和的一个**无条件对数节省**：$C(N)\ll N/\ln N$。
-与固定位移的已知结果对照：Lichtman 2026 给 $\sum_{n\le x}\mu(n)\mu(n+1)\ll x(\ln x)^{-1+\varepsilon}$ ——
-两者都是 $1/\ln$ 级；差别是位移能否随 $N$ 跑。CBG 需要的是 $C(N)=o(N/\ln N)$：
-我们的无条件界把 $C(N)\ln N/N$ 压到常数 $0.748$，**差的正是"从常数到 $o(1)$"**（与 $F$ 的 $\sqrt N$ 鸿沟是同一件事，换个说法）。
+**写死的教训**：任何"恒等式"在写进手稿前，先用 $N=200$ 这样的**小值直接算一遍**（本轮就是这一算抓住的）；
+"$dk$ 的和" 与 "$n$ 的和" 之间的换元，必须逐步核。
 
 ### 6.22 新文献：Guo 2026-12（arXiv:2608.23500v5）—— 位移 $h\le x$ 的对数加权两点相关
 
@@ -1126,7 +1123,7 @@ $$\Big|\sum_{n<N}\mu(n)\mu(N-n)\Big|\ \le\ \big(0.7479116+o(1)\big)\frac{N}{\ln 
 
 **对我们的用处（诚实评估：目前为零）**
 1. 它管的是 **correlation** $\lambda(n)\lambda(n+h)$（同一变量平移），而我们要的是 **reflection** $\lambda(n)\lambda(N-n)$
- （$C(N)$，NOTES 6.21）；两者不同型。$h\asymp x$ 时它的结论又只覆盖 **尾段 $n>h$**（取 $x=N$ 时这段是空的）。
+ （$C(N):=\sum_{n<N}\mu(n)\mu(N-n)$）；两者不同型。$h\asymp x$ 时它的结论又只覆盖 **尾段 $n>h$**（取 $x=N$ 时这段是空的）。
 2. 但它给了我们一类新的**可引用工具**：$h\asymp x$ 大位移下、**对 $y$ 平均**的"$\lambda$ 沿等差数列的 Fourier 均匀性"（Thm 1.5）。
  若把我们的 $S_q=\sum_{m\le N/q}\mu(N-qm)$ 看成"$h=q$、起点 $y=N-q$ 的等差数列和"，它缺的正是
  "对起点 $y$ 平均"（我们是固定的 $y$）与 $h$ 的允许范围（$h\le e^{L^\eta}=x^{o(1)}$ 对 $q\asymp N^{1/2}$ 太窄）。

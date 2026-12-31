@@ -101,6 +101,6 @@ EOF
 ## 6. 第十五轮（2026-12-31 22:37）注记
 
 - 用户批评"数值太多/wait 偷懒"：**本轮起以纸笔推导为主**（数值只做检验、不进证明）。
-- 本轮纯纸笔产出：NOTES 6.21（CBG ⟺ $C(N)=o(N/\ln N)$）、CONDITIONAL §9 加权 BV 的证明、
+- 本轮纯纸笔产出：CONDITIONAL §9 加权 BV 的证明、
   §2.1 Perron 修正、§3 乱码与常数修正、§11 定理 3（(C)⟹CBG）、ATTACKS A42/A43。
 - 提醒后来者：`CONDITIONAL.md` 里凡写 CITED-STANDARD 的，先检查能否用 $\tau$ 权吸收的办法一行证掉。

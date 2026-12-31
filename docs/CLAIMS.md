@@ -211,8 +211,9 @@ Bernoulli 卷积，且在 `p = 3` 处以概率 1/3 乘 2——这就是彗星图
 
 | 条目 | 内容 | 状态 |
 |---|---|---|
-| 命题 6.21 (NOTES) | $F(N)=\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$；$2F(N)=\sum_{n<N}\mu(n)\mu(N-n)\ln(n(N-n))$ | **PROVED**（$(\mu*\Lambda)(n)=\mu(n)\ln n$，一行） |
-| 推论 6.21′ (NOTES) | $F(N)=\ln(N/2)C(N)+O(N^{1/2}\ln N)$，$C(N)=\sum_{n<N}\mu(n)\mu(N-n)$；⇒ **CBG ⟺ $C(N)=o(N/\ln N)$** | **PROVED** |
+| 命题 6.21 (NOTES) | ~~$F(N)=\sum\mu(n)\ln n\,\mu(N-n)$；$2F(N)=\sum\mu(n)\mu(N-n)\ln(n(N-n))$~~ | **RETRACTED（2026-12-31，符号错；$N=200$ 数值反例）** |
+| 推论 6.21′ (NOTES) | ~~CBG ⟺ $C(N)=o(N/\ln N)$~~ | **RETRACTED** |
+| 恒等式（保留） | $(\mu*\Lambda)(n)=-\mu(n)\ln n$ | **PROVED** |
 | `CONDITIONAL.md` §9 加权 BV | $\sum_{q\le Q}\tau(q)\max_y|S_q(y)|\ll_A NL^{-A}$，$Q=N^{1/2}L^{-B}$ | **PROVED**（经典 BV for $\mu$ + $\tau(q)\ll_\epsilon q^\epsilon$ 吸收；原 CITED-STANDARD） |
 | `CONDITIONAL.md` §2.1 引理 2 证明 | Perron 分母修正为 $\frac{H^s}{s}$；补留数项讨论 | **PROVED**（原稿分母有误，2026-12-31 修正） |
 | `CONDITIONAL.md` §3 常数 | $T_w(N)\ge\frac N4(\ln2+1)\approx0.423N$（旧稿写 0.85N，因子 2 错） | **PROVED**（已修） |

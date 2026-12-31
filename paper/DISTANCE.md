@@ -44,14 +44,12 @@ $$\mathrm{CBG}\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le
 **最接近的一条路**：quasi-RH 经 LWW 的 Remark 3 到 CBG，只要补 LWW §4 在 $h=-N$ 的复算（(Q$_\Theta$) 已证、其余步骤已核对）；
 **最实在的无条件难点**：一个长度 $\asymp N$ 的位移上的双线性相消 (B)（= 三重相关，等价于"$\mu$ 在 AP 的一致分布"超过 level $1/2$）。
 
-## 5. 重述（2026-12-31 纸笔）：目标 = 一个位移与量级同阶的两点 Chowla 和
+## 5. 【已撤回】原本想说"目标 = 一个位移与量级同阶的两点 Chowla 和"
 
-NOTES 6.21 给出（PROVED）
-$$F(N)=\ln(N/2)\,C(N)+O(N^{1/2}\ln N),\qquad C(N):=\sum_{n<N}\mu(n)\mu(N-n),$$
-故 $\mathrm{CBG}\iff C(N)=o(N/\ln N)$。于是上表的"目标"可以全部改写成同一个两难的形式：
-$$\sum_{n<N}\mu(n)\mu(N-n)\ \overset{?}{=}\ o\!\left(\frac N{\ln N}\right).$$
-- 位移固定（$h=1$）的版本 2026 年是定理（Lichtman：$\ll xL^{-1+\varepsilon}$，Hughes：同上，均**固定**型）；
-- 位移 $h=N$（与量级同阶）是本节的全部缺口；MRT / Lichtman–Teräväinen 的"$h$ 平均"定理给不出单个 $h$。
-- (B) ⟸ (C)（一致两点 Chowla，`CONDITIONAL.md` §11）也是同一个 $C(N)$ 的推广（$X=N$、斜率 1 时自指）。
+2026-12-31 曾在这里写：$F(N)=\ln(N/2)C(N)+O(N^{1/2}\ln N)$，$C(N):=\sum_{n<N}\mu(n)\mu(N-n)$，故 $\mathrm{CBG}\iff C(N)=o(N/\ln N)$。
+**该恒等式是错的（符号错 + 一步换元不等），已撤回**，详见 `NOTES.md` 6.21。
+现在能说的只是：$C(N)$ 是我们关心的对象之一，但它与 $F(N)$ 的**关系**尚不清楚。
+
+其余各节（§1–§4 的表与三条定量距离）不依赖这条恒等式，仍然成立。
 
 **本轮新增的墙（A42）**：quasi-RH 的 (Q$_\Theta$) 经特征正交只给 $|S_q|\le N^\Theta$，被 BV 压住 ⇒ 不能给出 level $>1/2$。

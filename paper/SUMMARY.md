@@ -62,8 +62,8 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 
 ## 2026-12-31（第十五轮，纸笔）新增
 
-- **重述（NOTES 6.21，PROVED）**：$F(N)=\ln(N/2)\,C(N)+O(N^{1/2}\ln N)$，$C(N):=\sum_{n<N}\mu(n)\mu(N-n)$ ⇒
- **CBG ⟺ $C(N)=o(N/\ln N)$**；无条件推论 $|C(N)|\le(0.748+o(1))N/\ln N$。
+- ~~重述（NOTES 6.21）~~：**该恒等式是错的（符号错），已撤回**（见 NOTES 6.21 的撤回说明与 $N=200$ 的数值反例）。
+ 真命题只剩：$F(N)=\sum_d\mu(d)I_d(N)$（Abel）与 $(\mu*\Lambda)(n)=-\mu(n)\ln n$。
 - **已证**：`CONDITIONAL.md` §9 加权 BV（τ 权免费）；§2.1 Perron 分母修正；§3 常数 $0.423N$。
 - **条件**：§11 定理 3（一致两点 Chowla (C) ⟹ (B) ⟹ CBG），但 (C) 自指。
 - **新的死点**：A42（(Q$_\Theta$) 经特征正交被 BV 压住）、A43（(C) 归约）。

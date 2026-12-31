@@ -352,9 +352,10 @@ oalign`；写表格后 `cat -A` 复核。
 
 用户批评"数值验证太多"，要求以纸笔推导为主、不许 sleep。本轮全部为纸上推导：
 
-- **NOTES 6.21**（PROVED）：$(\mu*\Lambda)(n)=\mu(n)\ln n$ ⇒ $F(N)=\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$，
-  $2F(N)=\sum_{n<N}\mu(n)\mu(N-n)\ln(n(N-n))$，从而 $F(N)=\ln(N/2)C(N)+O(N^{1/2}\ln N)$，
-  **CBG ⟺ $C(N)=\sum_{n<N}\mu(n)\mu(N-n)=o(N/\ln N)$**（目标被重述成"位移=量级的两点 Chowla 和"）。
+- **NOTES 6.21：撤回**。曾写 $(\mu*\Lambda)(n)=\mu(n)\ln n$ 并"推出" $F(N)=\ln(N/2)C(N)+O(\cdot)$、
+  CBG ⟺ $C(N)=o(N/\ln N)$；**两者都错**（正确符号是 $(\mu*\Lambda)(n)=-\mu(n)\ln n$；且
+  $\sum_{dk<K}\mu(d)\Lambda(k)\mu(N-dk)
+e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回。
 - **CONDITIONAL §9 加权 BV**：从 CITED-STANDARD 变成 **PROVED**（经典 BV for $\mu$ + $\tau(q)\le q^{o(1)}$ 吸收，一行）。
 - **CONDITIONAL §2.1 引理 2**：Perron 分母写错（$\frac{H^s}{s-it}$ 应为 $\frac{H^s}{s}$），已修正并补留数项讨论。
 - **CONDITIONAL §3**：修掉一段被 `\f`/`\n` 吃掉的乱码，并把常数 $0.85N$ 修成 $0.423N=\frac N4(\ln2+1)$。
