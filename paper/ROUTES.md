@@ -115,3 +115,9 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 - **条件定理**：quasi-RH + LWW §4 在 $h=-N$ 时闭合 ⇒ CBG。唯一缺口 = LWW §4 的 Type II 复算。
 - **被否证**：绝对型假设 $\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|=o(N)$（(D$_\mu$)）—— 数值 $T_w(X)/X\approx2.1$ 不降 ⇒ 作废。
 - 数值：`scripts/deh_check.py`、`deh_check2.py`、`vaughan_split.py`（Vaughan 分段的 S1/S2 在 $h=2$ 与 $h=-N$ 同阶）。
+
+### 2026-12-31 20:14：单假设 (B)
+
+- 条件定理可写成：**(B) ⟹ CBG**（`CONDITIONAL.md` §7，Vaughan 展开自足证明）。
+- 试证 (B) 的第一枪（A39）：CS 后对角段 $\ll N\ln^2$ 可过，**非对角**是两线性型 $\mu$-$\mu$ 相关（无工具）。
+- 下一步仍然是：证明 (B)（等价地 LWW §4 在 $h=-N$ 的复算）。
