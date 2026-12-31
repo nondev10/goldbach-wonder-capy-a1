@@ -59,3 +59,13 @@ $\sum\mu(n)\mu(200-n)\ln(200n-... )=-541.62\ne2F$。已撤回并改掉 8 处引�
 2. **(C) 的可证片段**：试证 $c_iX\le N^{1-\delta}$ 的短程一致两点 Chowla 是否有素筛/大筛入口。
 3. **Guo 的 APF 定理（Thm 1.5）**：看是否有"固定起点"版本（或能否把 $y$-平均搬到"对 $N$ 局部平均"）。
 4. **对 (B) 用 dispersion / 二次矩的别的写法**（A41 已证 level-$1/2$ 边界，但 dispersion 未必等价于 BDH）。
+
+## 9. 本轮做过的核对（供将来复查）
+
+- `scripts/abel_check.py`（$N=2\cdot10^5$）：$F=\sum_d\mu(d)I_d$ 差 $8.2\cdot10^{-12}$；Abel 不等式 0 违规。
+- `scripts/qtheta_check.py`：$\max_{h\le10^6}|M(h;\chi)|/\sqrt h\le0.53$。
+- 新恒等式 6.24：$\max_{N\le8000}|F(N)+\sum_d\ln d\mu(d)S_d(N)|=2.3\cdot10^{-13}$。
+- 6.23：$N=20000$ 时 $I_1(N)=216.51$（$I_1/N=1.08\cdot10^{-2}$）。
+- §7 分解：$N=300,U=V=5$ 时 $F-T_1+T_2-T_3=\ln10$（= 边界项 $\sum_{n\le V}\Lambda(n)\mu(N-n)$）。
+- 6.21 的反例：$N=200$：$F=-7.411538$，$\sum\mu\ln n\mu=-37.461839$，$\sum\mu\mu\ln(n(N-n))=-541.6217$。
+- 6.10（$\sum F^2$ 恒等式）与 6.17：抽检通过。
