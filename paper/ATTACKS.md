@@ -1042,3 +1042,30 @@ $$\sum_{n\le y,\ n\equiv a(q)}\Lambda(n)\mu(N-n)=\sum_{d\le y,\ (d,q)=1}\mu(d)\s
 
 **结论**：无条件 $EH_\mu(N^{\theta'})$（即使 $\theta'$ 任意小）在这条路上等价于一个**三重相关 + 一致特征扭曲**的输入，
 比我们已有的一切实例都强。⇒ 这条路**无入口**，但与 A36（只用 PNT+sieve）不同，这里给出了精确的三次型死点。
+
+---
+
+## A39. 试图用 Cauchy–Schwarz + (Q$_\Theta$) 证 (B)（2026-12-31，手动推导）
+
+**目标**（`CONDITIONAL.md` §7 的假设 (B)）：对 $D,K\ge N^{1/5}$，
+$$B(D,K)=\sum_{d\sim D}\mu(d)\sum_{k\sim K}\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm)\ \overset{?}{=}\ o(N).$$
+
+**第一步（CS over $d$）**
+$$|B|^2\le D\sum_{d\sim D}\Big(\sum_{k\sim K}\Lambda(k)\sum_{m}\mu(N-dkm)\Big)^2
+=D\sum_{d\sim D}\sum_{k_1,k_2\sim K}\Lambda(k_1)\Lambda(k_2)\sum_{m_1,m_2}\mu(N-dk_1m_1)\mu(N-dk_2m_2).$$
+
+**第二步：把内层按"$k_1m_1$ 相等/不等"分裂**
+
+- *对角*（$k_1m_1=k_2m_2=:u$）：
+ $\sum_{u\le N/d}\mu^2(N-du)\big(\sum_{k_1m_1=u,\,k_1\sim K}\Lambda(k_1)\big)^2$。
+ 用 $\sum_{k|u,k\sim K}\Lambda(k)\le\ln u$ 与 $\sum_{u\le N/d}1\le N/d$：
+ 该段 $\ll (N/d)\ln^2 N$，乘上 $D$（外层的 CS 因子）得 $\ll N\ln^2N$ —— **可接受**（正好是我们要的量级）。
+- *非对角*（$u\ne v$）：得到
+ $$\sum_{u\ne v}\big(\cdots\big)\mu(N-du)\mu(N-dv)\quad\Longleftrightarrow\quad
+ \sum_{d\sim D}\sum_{m_1,m_2}\mu(N-dk_1m_1)\mu(N-dk_2m_2)\ (\text{两线性型上的 }\mu\text{-}\mu\text{ 相关}).$$
+
+**死点**：(Q$_\Theta$)（引理 2）管的是**单个**线性型的特征和；这里的非对角项是**两个**线性型
+$N-dk_1m_1$ 与 $N-dk_2m_2$ 的 $\mu$-$\mu$ 相关（且系数 $dk_i m_i$ 随变量变化，不是固定仿射型）。
+2026 年的两点 Chowla 结果（Lichtman arXiv:2611.28392、Hughes arXiv:2612.15815）只处理**固定**仿射型；
+这里 $k_i,m_i$ 都在变 ⇒ 不能套用。
+⇒ CS 路线的死点在"非对角 $\mu$-$\mu$ 相关"；要把 (B) 证出来必须先有这一项的控制。
