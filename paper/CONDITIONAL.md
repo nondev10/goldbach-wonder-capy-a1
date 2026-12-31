@@ -106,3 +106,11 @@ $$T_3=\sum_{m>U,\ n>V,\ mn<N}\mu(m)c_V(n)\,\mu(N-mn)\,\mathcal W(N-mn).$$
 ⇒ 条件证明的"缺口"是一块**有名字、有位置**的东西：LWW §4 在 $h=-N$ 的复算（$=\mu(mn+2)$ 换成 $\mu(N-mn)$）。
 
 （同期的 Hexagon 2611.00959 也把"reflected form of Lü–Wang–Wu's bilinear estimates"当作假设用——说明这是当下自然的条件化点。）
+
+---
+
+## 5. 数值旁证（(Q$_\Theta$) 的形状）
+
+`scripts/qtheta_check.py`（$N\le10^6$）：对 $\chi_3,\chi_4,\chi_5$ 的 $\mu$–特征和最坏前缀值
+$$\max_{h\le H}\Big|\sum_{n\le h}\mu(n)\chi(n)\Big|/\sqrt H\ \le\ 0.52\quad(H\le10^6),$$
+与引理 2（Griffiths 端的 $\Theta=1/2$）相容。
