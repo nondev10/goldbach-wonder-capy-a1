@@ -1127,7 +1127,7 @@ $$|S_q|\ll N^{\Theta+\eta}(\ln N)^2\qquad(\text{对一切 }q).$$
 
 ---
 
-## A43. CS over $d$ 归约的收尾：一致两点 Chowla (C) ⟹ CBG，但 (C) 自指（2026-12-31，纸笔）
+## A43. CS over $d$ 归约的收尾：一致两点 Chowla (C) ⟹ CBG（2026-12-31，纸笔；原副题"但 (C) 自指"已撤，见 NOTES 6.21）
 
 **做了什么**：把 A39 的"非对角 $\mu$-$\mu$ 相关"整理成**一个变量上的两点 Chowla**：对每个 $n_1\ne n_2$，
 $\sum_{d\sim D}\mu(N-n_1d)\mu(N-n_2d)$（变量 $d$，斜率 $-n_1,-n_2$，截距同 $N$）。把它作为假设 (C)（一致两点 Chowla），
