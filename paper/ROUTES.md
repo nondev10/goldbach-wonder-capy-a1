@@ -113,7 +113,7 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 
 - **已证**：(Q$_\Theta$) 引理（quasi-RH ⇒ 一切模数的特征和幂节省）；Abel 引理；无条件的 $|F(N)|\ll N(\ln N)^2$。
 - **条件定理**：quasi-RH + LWW §4 在 $h=-N$ 时闭合 ⇒ CBG。唯一缺口 = LWW §4 的 Type II 复算。
-- **形式否证**：绝对型假设 $\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|=o(N)$（(D$_\mu$)）—— 因 $S_d(N)-S_d(N-d)=\mu(N)$ 给 $T_w\ge0.85N$。**其扣掉边界项的精化版仍留在最末分支**（见下）。
+- **形式否证**：绝对型假设 $\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|=o(N)$（(D$_\mu$)）—— 因 $S_d(N)-S_d(N-d)=\mu(N)$ 给 $T_w\ge0.423N$（2026-12-31 修正常数）。**其扣掉边界项的精化版仍留在最末分支**（见下）。
 - 数值：`scripts/deh_check.py`、`deh_check2.py`、`vaughan_split.py`（Vaughan 分段的 S1/S2 在 $h=2$ 与 $h=-N$ 同阶）。
 
 ### 2026-12-31 20:14：单假设 (B)

@@ -1083,3 +1083,23 @@ $$\sum_{n\le x}\mu(n)\mu(n+1)\ll_\varepsilon\frac{x}{(\log x)^{1-\varepsilon}},\
   ⇒ 命题 6.10 的门**不变**（仍需要 $h$ 一致的 Chowla）。
 - 但对"$h$ 固定"的问题（例如 $h=2$ 的 $\mu$ 相关），我们的"窗口/平均"路线可以引更强输入了。
 - 与 A38 的关系：A38 死在三重相关 $(d,k,N-dk)$ 且要**一致**的特征扭曲；Lichtman 的结果仍是固定位移。
+
+### 6.21 对称化恒等式：$F(N)$ 就是"位移为 $N$ 的两点 Chowla 和"乘 $\ln N$（2026-12-31 纸笔）
+
+**命题 6.21（PROVED，一行）** $\displaystyle F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$，且
+$$2F(N)=\sum_{n<N}\mu(n)\mu(N-n)\ln\big(n(N-n)\big).$$
+
+*证* 由 Dirichlet 级数 $\frac{1}{\zeta}\cdot\big(-\frac{\zeta'}{\zeta}\big)=-\frac{\zeta'}{\zeta^{2}}$ 得 $(\mu*\Lambda)(n)=\mu(n)\ln n$。故
+$\sum_{n<N}(\mu*\Lambda)(n)\mu(N-n)=\sum_{d<N}\mu(d)\sum_{k<N/d}\Lambda(k)\mu(N-dk)=F(N)$。第二式是 $n\leftrightarrow N-n$ 对称化（两式相加）。$\square$
+
+**推论（CBG 的重述）** 记 $\displaystyle C(N):=\sum_{n<N}\mu(n)\mu(N-n)$。则
+$$F(N)=\ln(N/2)\,C(N)+O\big(N^{1/2}\ln N\big).$$
+
+*证* $\ln\big(n(N-n)\big)=\ln(N^{2}/4)+\ln\big(1-(2n/N-1)^{2}\big)$。中段 $N^{1/2}\le n\le N-N^{1/2}$ 上 $\big|\ln\big(1-(2n/N-1)^{2}\big)\big|\le 8N^{-1/2}$（因 $n(N-n)\ge N^{3/2}(1-o(1))$），这一段贡献 $\le 8N^{1/2}$；两端各 $\le N^{1/2}$ 项而 $|\ln|\le\ln N$，贡献 $\le 2N^{1/2}\ln N$。$\square$
+
+于是
+$$\mathrm{CBG}\iff F(N)=o(N)\iff C(N)=o(N/\ln N).$$
+
+**读法**：$\ln$ 权在 $F$ 里几乎是常数（只差两端 $O(N^{1/2})$ 个点），所以"$\Lambda$ 对 $\mu$"这条相关与"$\mu$ 对 $\mu$、位移 $N$"的经典 Chowla 情形**只差一个 $\ln N$**。我们攻的并不是新对象：目标就是 $\sum_{n<N}\mu(n)\mu(N-n)$ 这个**位移与量级同阶**的两点 Chowla 和。
+
+**与已知的对照**：$h$ 固定时（Lichtman 2026-11）$\sum_{n\le x}\mu(n)\mu(n+h)\ll x(\ln x)^{-1+\varepsilon}$；而 $h=N$ 时按上式须 $\ll N/\ln N$ 才有 CBG。差别只在"$h$ 与 $x$ 同阶"——MRT 型的平均定理（$\sum_{|h|\le H}\big|\sum_{n\le x}\mu(n)\mu(n+h)\big|=o(Hx)$）只给 $h$ 平均后的结论，给不出这一个 $h=N$。

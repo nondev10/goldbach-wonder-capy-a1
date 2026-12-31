@@ -1103,3 +1103,47 @@ $$|B|\le\Big(\sum_{q\sim Q}|c_q|^2\Big)^{1/2}\Big(\sum_{q\sim Q}|S_q|^2\Big)^{1/
 **死点**：要 $|B|\ll N(\ln N)^{-A}$ 需 $Q\sqrt N\ll N$，即 $Q\ll N^{1/2}$ —— **与 BV 同一条 level $1/2$ 边界**。
 $Q>N^{1/2}$ 时 BDH 的界（$Q\sqrt N>N$）比平凡界还差。
 ⇒ 二阶矩类工具（BV、BDH、大筛）都精确停在 $1/2$；这不是"工具不够细"，是这类工具的信息上限。
+
+---
+
+## A42. 用 quasi-RH 的 (Q$_\Theta$) 换 AP 和：点态界 $N^\Theta$ 打不过平凡界，被 BV 完压（2026-12-31，纸笔）
+
+**做法**：对 $S_q=\sum_{m\le N/q}\mu(N-qm)$（$q=dk$）用特征正交性（设 $(N,q)=1$；有公因子的类另行处理，只多 $\tau(q)$ 个因子）：
+$$S_q=\frac{1}{\varphi(q)}\sum_{\chi\bmod q}\bar\chi(N)\,M_\chi(N),\qquad M_\chi(N)=\sum_{n\le N}\mu(n)\chi(n).$$
+引理 (Q$_\Theta$)（quasi-RH ⟹，见 `CONDITIONAL.md` §2.1）给 $\max_\chi|M_\chi(N)|\ll N^{\Theta+\eta}(\ln N)^2$。三角不等式 ⇒
+$$|S_q|\ll N^{\Theta+\eta}(\ln N)^2\qquad(\text{对一切 }q).$$
+
+**代进 (B)**：$B\ll N^{\Theta+\eta}(\ln N)^2\sum_{d\sim D}\sum_{k\sim K}\Lambda(k)\asymp N^{\Theta+\eta}(\ln N)^2\cdot DK$。
+要 $B\ll N(\ln N)^{-A}$ 需 $DK\ll N^{1-\Theta-\eta}$。
+
+**死点（定量）**：$\Theta\ge\frac12$ ⇒ $1-\Theta-\eta\le\frac12$，而 BV 已无条件覆盖 $DK\le N^{1/2}(\ln N)^{-B}$（`CONDITIONAL.md` §9）。
+⇒ 这条"特征正交 + 点态"路**在整段上被 BV 严格压住**（$\Theta>\frac12$ 时覆盖更小）。
+直白说：quasi-RH 的点态 AP 界 $|S_q|\ll N^\Theta$ 在 $q\le N^{1-\Theta}$ 时比平凡界 $N/q$ 还大
+⇒ **对 $q\le N^{1/2}$ 的 AP 和毫无信息**（$\Theta=\frac12$ 时恰好打平）。
+
+**结论**：quasi-RH 不能经"特征正交 + 三角"变成 level $>1/2$；要有用必须用上 $\sum_\chi$ 的**相消**，
+而 $\sum_\chi|M_\chi|^2\le(q+N)N$（大筛）又退化为 A41 的 $Q\sqrt N$ 二阶矩界。
+⇒ (B) 的大模数区不能由 quasi-RH 的点态界得到；(Q$_\Theta$) 只在"单个线性型的特征和"上强，不足以做 AP 平均。
+
+---
+
+## A43. CS over $d$ 归约的收尾：一致两点 Chowla (C) ⟹ CBG，但 (C) 自指（2026-12-31，纸笔）
+
+**做了什么**：把 A39 的"非对角 $\mu$-$\mu$ 相关"整理成**一个变量上的两点 Chowla**：对每个 $n_1\ne n_2$，
+$\sum_{d\sim D}\mu(N-n_1d)\mu(N-n_2d)$（变量 $d$，斜率 $-n_1,-n_2$，截距同 $N$）。把它作为假设 (C)（一致两点 Chowla），
+定理 3（`CONDITIONAL.md` §11）证了 (C) ⟹ (B) ⟹ CBG，包括：
+- $D\le N^{1-\delta}$：$|B|\ll(DN)^{1/2}L^3+NL^{1-A'/2}=o(N)$；
+- $D>N^{1-\delta}$（⇒ $K\le N^\delta$）：换元 $n=eu$ 后也是 (C)，得 $|B|\ll N^{2\delta+1}L^{-A'}$。
+
+**死点/自指**：(C) 并**不弱**于目标 —— 取 $(c_1,b_1)=(1,0)$、$(c_2,b_2)=(-1,N)$、$X=N$，(C) 就是
+$C(N)=\sum_{u<N}\mu(u)\mu(N-u)$，按 NOTES 6.21 这已**等价于 CBG**。
+⇒ 定理 3 是**重新表述**而非弱化。
+
+**证明里实际只用到的短程片段**：(C) 在 $c_i X\le N$、$X\le N^{1-\delta}$ 的内段。
+这是否严格弱于 CBG，**不知道**（没有反向归约）。已知的两点 Chowla（Lichtman 2026-11、Hughes 2026-12）
+都是**固定**仿射型的（常数依赖 $b_1,b_2$）；这里 $N$ 与斜率都随求和跑 ⇒ 不能直接套。
+
+**下一步可能的入口（留给后续）**：
+1. 短程片段 $c_iX\le N^{1-\delta}$ 是否能从"$h$ 平均"的 MRT 型结论（$\sum_{|h|\le H}$）里挑出这**一个** $h$？
+ （平均到单点的代价目前无工具。）
+2. 或者反过来：把 (B) 的块直接用"(C)+CS"的**反向**写法，看看是否 (B) 隐含着某个 (C) 片段（等价性）。 

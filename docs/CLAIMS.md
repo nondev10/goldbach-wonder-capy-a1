@@ -204,3 +204,18 @@ Bernoulli 卷积，且在 `p = 3` 处以概率 1/3 乘 2——这就是彗星图
 | Cor. Quasi-RH ⟹ CBG | 取 $x=N$、$h_1=-N$：$\sum_{n\le N}\Lambda(n)\mu(n-N)=F(N)=o(N)$ ⇒ CBG | **PROVED**（条件：Quasi-RH + Remark 3） |
 | Prop LWW-6.1 | $\sum_{p\le x}\mu^2(p+h)\log p=A_h x+O_B(x\log^{-B})$，$A_h=\prod_{p\nmid h}(1-\frac1{p(p-1)})$ | **CITED**；与我们的 $c(N)$ 同一常数 |
 | 命题 6.17 (NOTES) | 上述对照与条件链的解读；`paper/LWW_AUDIT.md` 骨架核对 | **PROVED**（解读）/ **CITED** |
+
+---
+
+## 11. 2026-12-31（第十四轮补 / 纸笔轮）—— 对称化恒等式、加权 BV 的证明、一致两点 Chowla 归约
+
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| 命题 6.21 (NOTES) | $F(N)=\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$；$2F(N)=\sum_{n<N}\mu(n)\mu(N-n)\ln(n(N-n))$ | **PROVED**（$(\mu*\Lambda)(n)=\mu(n)\ln n$，一行） |
+| 推论 6.21′ (NOTES) | $F(N)=\ln(N/2)C(N)+O(N^{1/2}\ln N)$，$C(N)=\sum_{n<N}\mu(n)\mu(N-n)$；⇒ **CBG ⟺ $C(N)=o(N/\ln N)$** | **PROVED** |
+| `CONDITIONAL.md` §9 加权 BV | $\sum_{q\le Q}\tau(q)\max_y|S_q(y)|\ll_A NL^{-A}$，$Q=N^{1/2}L^{-B}$ | **PROVED**（经典 BV for $\mu$ + $\tau(q)\ll_\epsilon q^\epsilon$ 吸收；原 CITED-STANDARD） |
+| `CONDITIONAL.md` §2.1 引理 2 证明 | Perron 分母修正为 $\frac{H^s}{s}$；补留数项讨论 | **PROVED**（原稿分母有误，2026-12-31 修正） |
+| `CONDITIONAL.md` §3 常数 | $T_w(N)\ge\frac N4(\ln2+1)\approx0.423N$（旧稿写 0.85N，因子 2 错） | **PROVED**（已修） |
+| `CONDITIONAL.md` §11 定理 3 | 一致两点 Chowla (C) ⟹ (B) ⟹ CBG（CS over $d$ + 换元） | **PROVED**（条件性）；并注明 (C) 在 $X=N$、斜率 1 处含 CBG 本身（自指） |
+| A42 (ATTACKS) | 用 (Q$_\Theta$) 经特征正交换 AP 和：点态界 $N^\Theta$ 被 BV 完压 | 死点记录 |
+| A43 (ATTACKS) | (C) 归约的收尾与自指 | 死点记录 |

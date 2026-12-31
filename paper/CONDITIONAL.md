@@ -51,11 +51,16 @@ $\sum_{d\le X}\max_y|S_d(y)|/X\approx1.09\!-\!1.13$，加权版 $\sum_{d\le X/2}
 **引理 2**　设 quasi-RH(Θ)。则对任意 $\eta>0$、$q\le X$、原特征 $\chi\bmod q$、$H\ge3$、$|t|\le X^{C}$：
 $$\Big|\sum_{n\le H}\mu(n)\chi(n)\,n^{it}\Big|\ \ll_{\Theta,\eta,C}\ H^{\Theta+\eta}\log^{2}\big(q(H+|t|)+3\big).$$
 
-*证明*　$G(s):=\sum_{n\ge1}\mu(n)\chi(n)n^{-(s-it)}=1/L(s-it,\chi)$（$\Re s>1$）。取 $c=1+1/\ln H$，Perron：
-$$\sum_{n\le H}\mu(n)\chi(n)n^{it}=\frac1{2\pi i}\int_{(c)}\frac{H^{s}}{s-it}\,G(s)\,ds.$$
-在 $\Re s\ge\Theta+\eta$ 上 $L(s-it,\chi)$ 无零点（quasi-RH），故 $G$ 解析，且由零点自由区
-$|G(s)|\ll \log(q(|\Im s- t|+1)+3)$。把线移到 $\Re s=\Theta+\eta$：无留数穿过（$s=it$ 处 $G$ 有限，可从其左或右走小半圆），
-余项 $\ll H^{\Theta+\eta}\int_{\mathbb R}\frac{\log(q(|\tau|+3))}{|\Theta+\eta+i\tau|}\,d\tau\ll H^{\Theta+\eta}\log^{2}$。$\square$
+*证明*（2026-12-31 修正了 Perron 分母：旧稿写 $\frac{H^s}{s-it}$，应为 $\frac{H^s}{s}$。验证：$\frac1{2\pi i}\int_{(c)}\frac{H^s}{s}\sum_n\mu(n)\chi(n)n^{it}n^{-s}ds=\sum_{n\le H}\mu(n)\chi(n)n^{it}$。）
+
+$G(s):=\sum_{n\ge1}\mu(n)\chi(n)n^{-(s-it)}=1/L(s-it,\chi)$（$\Re s>1$）。取 $c=1+1/\ln H$，Perron：
+$$\sum_{n\le H}\mu(n)\chi(n)n^{it}=\frac1{2\pi i}\int_{(c)}\frac{H^{s}}{s}\,\frac{ds}{L(s-it,\chi)}.$$
+把线左移到 $\Re s=\Theta+\eta$。由 quasi-RH，$L(s,\chi)$ 在 $\Re s\ge\Theta+\eta$ 无零点，故被积函数在 $\Theta+\eta\le\Re s\le c$ 内除 $s=0$ 外解析。
+- 留数项：$s=0$ 处留数为 $1/L(-it,\chi)$（$t=0$ 且 $\chi$ 偶时 $L(0,\chi)=0$，是二阶极点，给 $O(\log H)$）；二者都 $\ll\log H\cdot\log(q(|t|+3)+3)$，被主项 $H^{\Theta+\eta}$ 吸收。
+- 新线上的积分：由零点自由区（quasi-RH）$|1/L(\sigma+i\tau,\chi)|\ll\log(q(|\tau-t|+1)+3)$（$\sigma\ge\Theta+\eta$）与 $|s|\ge\Theta+\eta$，
+$$\ll H^{\Theta+\eta}\int_{\mathbb R}\frac{\log(q(|\tau-t|+1)+3)}{|\Theta+\eta+i\tau|}\,d\tau\ \ll\ H^{\Theta+\eta}\log^{2}\big(q(|t|+H)+3\big).\ \square$$
+
+*注*　这是 quasi-RH 下"短特征和"的标准界（GRH 端 $\Theta=1/2$ 的版本是熟知的）。量纲上 $H^{\Theta+\eta}$ 对任何 $\eta>0$。
 
 ### 2.2 这条引理能替换 LWW 的什么
 
@@ -83,17 +88,17 @@ $$T_3=\sum_{m>U,\ n>V,\ mn<N}\mu(m)c_V(n)\,\mu(N-mn)\,\mathcal W(N-mn).$$
 
 ## 3. (D$_\mu$) 的"绝对型"表述：已形式否证；其精化版降级到路线图**最末**（用户 2026-12-31 指示）
 
-**候选 (D$_\mu$)**：$T_w(N):=\sum_{d<N/2}\lnrac Nd\max_{y\le N}|S_d(y)|=o(N)$。若成立，引理 1 直接给 $CBG$。
+**候选 (D$_\mu$)**：$T_w(N):=\sum_{d<N/2}\ln\frac{N}{d}\,\max_{y\le N}|S_d(y)|=o(N)$。若成立，引理 1 直接给 $CBG$。
 
 **形式否证（两行，PROVED）**　对任意 $N$ 与 $d<N$：$S_d(N)-S_d(N-d)=\mu(N)$
-（差只有 $m=N$ 这一项），故 $\mu(N)
-e0$ 时 $\max_{y\le N}|S_d(y)|\gerac12$。于是
-$$T_w(N)\ \ge\ rac12\sum_{d<N/2}\lnrac Nd\ =\ rac N2\Bigl(\ln 2+1+O(	frac{\ln N}{N})\Bigr)\ symp\ 0.85\,N .$$
+（差只有 $m=N$ 这一项），故 $\mu(N)\ne0$ 时 $\max_{y\le N}|S_d(y)|\ge\frac12$。于是
+$$T_w(N)\ \ge\ \frac12\sum_{d<N/2}\ln\frac{N}{d}\ =\ \frac{N}{4}\Bigl(\ln 2+1+o(1)\Bigr)\ \approx\ 0.423\,N ,$$
+（用 $\sum_{d<N/2}\ln(N/d)=\frac N2(\ln2+1)+O(\ln N)$；2026-12-31 修正：旧稿此处把常数写成 $0.85N$，差因子 2）。
 ⇒ $T_w(N)=o(N)$ **不成立**（对一切无平方因子的 $N$）。
 
 **为什么这条"看起来死"的路仍然要留在最末**（不是"作废"）：否证的是**绝对化**（把 $\max_y|S_d(y)|$ 的边界差丢了）；
 真正需要的是把 $y=N$ 与 $y=N-d$ 的差（$=\mu(N)$）扣掉后的量，或保留 $\mu(d)$ 的符号的版本。
-这类"精化"（例如对 $T_w$ 减去边界项 $rac12\sum_d\lnrac Nd$ 之后的版本）**没有**被上述两行否证，仍可作为路线图最末的一条。
+这类"精化"（例如对 $T_w$ 减去边界项 $\frac12\sum_d\ln\frac Nd$ 之后的版本）**没有**被上述两行否证，仍可作为路线图最末的一条。
 
 ## 4. LWW 的每一步在我们这里怎么换（条件证明的装配表）
 
@@ -176,7 +181,11 @@ $S(D,K)=\big|\sum_{D<d\le2D}\mu(d)\sum_{K<k\le2K}\Lambda(k)\sum_{m<N/(dk)}\mu(N-
 ## 9. (B) 的已知部分：小模数区（$DK\le N^{1/2}L^{-B}$）无条件成立
 
 **命题（加权 BV）**　对任意 $A$，$\sum_{q\le Q}\tau(q)\max_{y\le N}\big|S_q(y)\big|\ll_A N(\ln N)^{-A}$，其中 $Q=N^{1/2}(\ln N)^{-B}$。
-（Bombieri–Vinogradov for $\mu$ 的 $\tau$-加权版本；标准做法（BV + Cauchy–Schwarz）。**本文未逐步写出** ⇒ 标 CITED-STANDARD，要在正式写作时补。）
+
+*证（2026-12-31 补写：把原 CITED-STANDARD 降为"经典 BV + 一行"）*
+**输入**（经典）：对任意 $A'>0$，$\sum_{q\le Q}\max_{y\le N}|S_q(y)|\ll_{A'}N(\ln N)^{-A'}$（BV for $\mu$；由 $\mu\ln=\mu*\Lambda$ 从 BV for $\Lambda$ 转移，Davenport）。**权的吸收**：$\tau(q)\ll_\epsilon q^{\epsilon}$，取 $\epsilon=(A'-A)\frac{\ln\ln N}{\ln N}$ 得 $\max_{q\le Q}\tau(q)\ll(\ln N)^{A'-A}$。于是
+$$\sum_{q\le Q}\tau(q)\max_{y}|S_q(y)|\le \Big(\max_{q\le Q}\tau(q)\Big)\sum_{q\le Q}\max_y|S_q(y)|\ll(\ln N)^{A'-A}\cdot N(\ln N)^{-A'}=N(\ln N)^{-A}.\ \square$$
+（结论：$\tau$ 权是"免费"的——目标误差是 $(\ln N)$ 的任意幂，任何 $q^{o(1)}$ 权都能被吸收。）
 
 **推论**　(B) 的块在 $DK\le N^{1/2}L^{-B}$ 时无条件成立：把内层按 $q=dk$ 归并，
 $\big|\sum_{d\sim D,k\sim K}\mu(d)\Lambda(k)\sum_m\mu(N-dkm)\big|\le \sum_{q\le 2DK}\tau(q)\max_y|S_q(y)|$。（用 $|\Lambda(k)|\le \ln N$。）
@@ -191,3 +200,53 @@ $\big|\sum_{d\sim D,k\sim K}\mu(d)\Lambda(k)\sum_m\mu(N-dkm)\big|\le \sum_{q\le 
 - (B) 的变量是 Vaughhan 分解后的 $(d,k,m)$（**没有** AP 条件对 $m$）；$EH_\mu$ 的变量是 $(\Lambda\cdot\mu)$ 的类分布。
 - 二者**未被证明等价**；但都不超过 level $1/2$ 的已知工具（§9、A39–A41 是在 (B) 侧的定量死点）。
 - 顺带：证明 CBG 的两条条件路（$EH+EH_\mu$ 与 quasi-RH+(B)）**互不包含**。
+
+---
+
+## 11. 一致两点 Chowla (C) ⟹ (B)：CS over $d$ 的完整归约（2026-12-31 纸笔）
+
+**假设 (C)（一致两点 Chowla）**：对每个 $A>0$，任意 $X\le N$ 与任意整系数仿射型
+$\ell_i(u)=c_iu+b_i$（$(c_1,b_1)\ne(c_2,b_2)$，无恒公因子素因子），
+$$\Big|\sum_{u\le X}\mu(\ell_1(u))\,\mu(\ell_2(u))\Big|\ \ll_A\ X(\ln X)^{-A}\cdot\mathfrak S(\ell_1,\ell_2),$$
+其中 $\mathfrak S$ 是通常的奇异级数（$\mathfrak S\le N^{o(1)}$）。为简写，下面把 $\mathfrak S$ 吸收进 $(\ln N)$ 的幂。
+
+**定理 3**　(C) ⟹ (B)（$o(N)$ 形式）⟹ CBG。
+
+*证明*（对 $d$ 的 Cauchy–Schwarz；2026-12-31 稿）
+
+记 $T(d)=\sum_{k\sim K}\Lambda(k)\sum_{m\le N/(dk)}\mu(N-dkm)$，于是 $B=\sum_{d\sim D}\mu(d)T(d)$ 且
+$$|B|^2\le D\sum_{d\sim D}|T(d)|^2 .$$
+
+**把 $T(d)$ 写成"$\mu$ 乘一个系数序列"**：令 $\tilde\Lambda_K(n)=\sum_{k\mid n,\,k\sim K}\Lambda(k)$，则
+$$T(d)=\sum_{n\le N/d}\tilde\Lambda_K(n)\,\mu(N-dn).$$
+（$n=km$，$k\sim K$。）注意 $\sum_{n\le X}\tilde\Lambda_K(n)=\sum_{k\sim K}\Lambda(k)\lfloor X/k\rfloor\ll XL$。
+
+**展开 $|T(d)|^2$**：
+$$|T(d)|^2=\underbrace{\sum_{n\le N/d}\tilde\Lambda_K(n)^2\mu^2(N-dn)}_{D_1(d)}
++\underbrace{\sum_{\substack{n_1\ne n_2\le N/d}}\tilde\Lambda_K(n_1)\tilde\Lambda_K(n_2)\,\mu(N-n_1d)\mu(N-n_2d)}_{D_2(d)}.$$
+
+- 对角：$\sum_{n\le X}\tilde\Lambda_K(n)^2\ll XL^{5}$（$\tilde\Lambda_K(n)\le\tau(n)\ln n$，$\sum_{n\le X}\tau^2(n)\ll XL^{3}$），
+ 故 $D_1(d)\ll (N/d)L^5$。
+- 非对角：对每对 $(n_1,n_2)$，内层 $\sum_{d\sim D}\mu(N-n_1d)\mu(N-n_2d)$ 是 (C) 中 $u=d$ 型、斜率为 $-n_1,-n_2$、截距同为 $N$ 的两点 Chowla 和
+  ⇒ $\ll D L^{-A'}$（$\mathfrak S$ 已吸收）。于是
+ $$D_2(d)\ll D L^{-A'}\Big(\sum_{n\le N/d}\tilde\Lambda_K(n)\Big)^2\ll D L^{-A'}\Big(\frac Nd\Big)^2L^2 .$$
+
+**求和**：$\sum_{d\sim D}\frac1d\asymp1$，$\sum_{d\sim D}\frac1{d^2}\asymp\frac1D$，所以
+$$\sum_{d\sim D}|T(d)|^2\ll NL^5+\frac{N^2L^{2-A'}}{D},\qquad
+|B|^2\le D\sum_{d\sim D}|T(d)|^2\ll DNL^5+N^2L^{2-A'}.$$
+取 $A'$ 大，得
+$$|B|\ \ll\ (DN)^{1/2}L^{3}\;+\;N L^{1-A'/2}.$$
+⇒ 对 $D\le N^{1-\delta}$ 的块：$|B|\ll N^{1-\delta/2}L^{3}+NL^{1-A'/2}=o(N)$。
+
+**剩下的块**（$D>N^{1-\delta}$，于是 $K\le N/D\le N^{\delta}$，$M=N/(DK)$）：令 $n=dm$，
+$$B=\sum_{k\sim K}\Lambda(k)\sum_{n\le N/k}\Big(\sum_{\substack{d\mid n\ d\sim D}}\mu(d)\Big)\mu(N-kn).$$
+$D>N^{1-\delta}$ 时 $\sum_{d\mid n,d\sim D}\mu(d)=\sum_{e\le N^{\delta}}\mu(n/e)\mathbf 1_{n/e\sim D}$（写 $e=n/d$）。令 $u=n/e$：
+$$B=\sum_{k\sim K}\Lambda(k)\sum_{e\le N^{\delta}}\ \sum_{u\sim D,\ eu\le N/k}\mu(u)\,\mu(N-keu),$$
+对每个 $(k,e)$ 内层还是 (C)（变量 $u$，型 $u$ 与 $-ke\,u+N$）⇒ $\ll D L^{-A'}$。于是
+$|B|\ll (\sum_{k\sim K}\Lambda(k))\cdot N^{\delta}\cdot DL^{-A'}\ll K N^{\delta}N L^{-A'}\ll N^{2\delta+1}L^{-A'}$，
+取 $A'$ 大 ⇒ $o(N)$。$\square$
+
+**评注**（诚实）
+1. (C) 并不弱于目标：取 $(c_1,b_1)=(1,0)$、$(c_2,b_2)=(-1,N)$、$X=N$，(C) 就是 $C(N)=\sum_{u<N}\mu(u)\mu(N-u)$ 的界 —— 由 NOTES 6.21，这已经等价于 CBG。所以定理 3 是"重新表述"，不是弱化。
+2. 证明里实际只用了 (C) 在 $c_iX\le N$ 且 $X\le N^{1-\delta}$（或 $c_i$ 小）的**短程**片段；这个短程片段是否是严格更弱的东西，未知（没有反过来的归约）。
+3. 新内容只有两点：非对角项被精确写成"同一变量 $d$ 上的两点 Chowla"（此前 A39 只写到"两线性型上的 $\mu$-$\mu$ 相关"）；以及"小 $K$ / 大 $D$ 块"也被 (C) 吃到（$e\le N^{\delta}$ 的换元）。
