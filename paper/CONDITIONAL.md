@@ -159,5 +159,5 @@ $$\Big|\sum_{D<d\le 2D}\ \sum_{K<k\le 2K}\ a_d b_k \sum_{m<N/(dk)}\mu(N-dkm)\Big
 
 $N=10^5$：把 $T_3$ 按二进块 $(D,2D]\times(K,2K]$ 分解（$D,K\ge N^{1/5}$），逐块计
 $S(D,K)=\big|\sum_{D<d\le2D}\mu(d)\sum_{K<k\le2K}\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm)\big|$：
-所有块的 $\max|S|/N\approx5.6\cdot10^{-3}$ —— 与 (B) 相容（(B) 要的是 $\ll N(\ln N)^{-A}$ 对任意 $A$，
+所有块的 $\max|S|/N\approx5.6\cdot10^{-3}$（$N=3\cdot10^5$ 时 $4.7\cdot10^{-3}$） —— 与 (B) 相容（(B) 要的是 $\ll N(\ln N)^{-A}$ 对任意 $A$，
 数值上 $N=10^5$ 时 $N/(\ln N)^2\approx7.5\cdot10^{-1}N$，远大于观测的 $5.6\cdot10^{-3}N$）。
