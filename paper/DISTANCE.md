@@ -23,7 +23,7 @@ $$\mathrm{CBG}\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le
 | 路线 | 已知最强 | 目标 | 缺口（定量） | 状态 |
 |---|---|---|---|---|
 | **A. 常数 $c(N)$ 改进** | $0.7479116$ | $0$ | 需要一个 $>$"$\mu^2$ 密度"的符号输入（parity 本身） | 无入口 |
-| **B. 双线性 (B)**（`CONDITIONAL.md` §7） | 数值 $\max|S|/N$：$5.6\mathrm{e}{-3}\,(10^5)\to1.1\mathrm{e}{-3}\,(5\cdot10^6)\to7.8\mathrm{e}{-4}\,(10^7)\to7.5\mathrm{e}{-4}\,(2\cdot10^7)$ | $\ll(\ln N)^{-A}$ | CS 试证死在非对角两线性型 $\mu$-$\mu$ 相关（A39） | **主线** |
+| **B. 双线性 (B)**（`CONDITIONAL.md` §7） | 数值 $\max|S|/N$：$5.6\mathrm{e}{-3}\,(10^5)\to1.1\mathrm{e}{-3}\,(5\cdot10^6)\to7.8\mathrm{e}{-4}\,(10^7)\to7.5\mathrm{e}{-4}\,(2\cdot10^7)\to4.7\mathrm{e}{-4}\,(4\cdot10^7)$ | $\ll(\ln N)^{-A}$ | CS 试证死在非对角两线性型 $\mu$-$\mu$ 相关（A39） | **主线** |
 | **C. $EH_\mu$（Huang–Li）** | BV 给 level $1/2$ | $\theta'>1/2$ 且再省 $N^{-1/4}$（随机模型 $N^{(1+\theta')/2}\sqrt{\ln N}$） | 差 $N^{1/4}$（结构相消） | 缺口 |
 | **D. quasi-RH ⟹ CBG** | (Q$_\Theta$) 引理已证；LWW §2,3,5 可换 | 补 LWW §4（$h=-N$） | 一步未做（唯一缺口） | 条件链 |
 | **E. 例外集 $E(X)$** | 无条件 $X^{7/12+\varepsilon}$；GRH $X^{1/2+\varepsilon}$；quasi-RH $X^{1/2}(\log X)^{100}$ | $0$ | 从"个数"到"每个" | 无入口 |
