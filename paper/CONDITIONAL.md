@@ -170,3 +170,16 @@ $S(D,K)=\big|\sum_{D<d\le2D}\mu(d)\sum_{K<k\le2K}\Lambda(k)\sum_{m<N/(dk)}\mu(N-
 
 **观测趋势**：$\max|S|/N$ 随 $N$ 缓降：$5.6\cdot10^{-3}\ (10^5)$、$4.7\cdot10^{-3}\ (3\cdot10^5)$、$2.7\cdot10^{-3}\ (10^6)$、$2.3\cdot10^{-3}\ (3\cdot10^6)$。
 指数拟合 $\approx N^{-0.26}$：与 (B) 要求的 $(\ln N)^{-A}$ 相比，这就是"有限范围看不出"的部分 —— 无结论。
+
+---
+
+## 9. (B) 的已知部分：小模数区（$DK\le N^{1/2}L^{-B}$）无条件成立
+
+**命题（加权 BV）**　对任意 $A$，$\sum_{q\le Q}\tau(q)\max_{y\le N}\big|S_q(y)\big|\ll_A N(\ln N)^{-A}$，其中 $Q=N^{1/2}(\ln N)^{-B}$。
+（Bombieri–Vinogradov for $\mu$ 的 $\tau$-加权版本；由标准 BV + Cauchy–Schwarz/分部求和。）
+
+**推论**　(B) 的块在 $DK\le N^{1/2}L^{-B}$ 时无条件成立：把内层按 $q=dk$ 归并，
+$\big|\sum_{d\sim D,k\sim K}\mu(d)\Lambda(k)\sum_m\mu(N-dkm)\big|\le \sum_{q\le 2DK}\tau(q)\max_y|S_q(y)|$。（用 $|\Lambda(k)|\le \ln N$。）
+
+⇒ (B) 的**开区域**是 $DK>N^{1/2}L^{-B}$（"大模数"），即 level of distribution 超过 $1/2$ 的那一段。
+这与 Huang–Li 的 $EH_\mu$（要求 $\theta'>1/2$）是**同一段**。
