@@ -1155,7 +1155,7 @@ $$F(N)=-\sum_{2\le d<N}\ln d\;\mu(d)\;S_d(N).$$
 *证*　对 $n>1$ 有 $\Lambda(n)=-\sum_{d\mid n}\mu(d)\ln d$（由 $\Lambda=\mu*\ln$ 得：$\sum_{d|n}\mu(d)\ln(n/d)=\Lambda(n)$，而 $\ln(n/d)=\ln n-\ln d$、$\sum_{d|n}\mu(d)=0$）。代入
 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=-\sum_{d<N}\ln d\,\mu(d)\sum_{k<N/d}\mu(N-dk)$。$\square$
 
-*数值核对*（$N=300$）：$-\sum_{2\le d<N}\ln d\,\mu(d)S_d(N)=-145.072580704684$，$F(300)=-145.072580704684$（差 $<10^{-13}$）。
+*数值核对*：$N=300$ 时两边 $-145.072580704684$（差 $<10^{-13}$）；批量：$\max_{N\le8000}|F(N)+\sum_d\ln d\,\mu(d)S_d(N)|=2.3\cdot10^{-13}$。
 
 **读法**：$F$ 就是"$\mu$（带 $\ln d$ 权）乘 $\mu$ 的 AP 和"的双线性型，且 $d=1$ 项是 $0$（因为 $\ln 1=0$）。
 与 Abel 恒等式 $F=\sum_d\mu(d)I_d(N)$、$|I_d|\le2\ln(N/d)\max_y|S_d(y)|$ 是同一件事的两种写法；
