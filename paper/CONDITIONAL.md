@@ -183,3 +183,11 @@ $\big|\sum_{d\sim D,k\sim K}\mu(d)\Lambda(k)\sum_m\mu(N-dkm)\big|\le \sum_{q\le 
 
 ⇒ (B) 的**开区域**是 $DK>N^{1/2}L^{-B}$（"大模数"），即 level of distribution 超过 $1/2$ 的那一段。
 这与 Huang–Li 的 $EH_\mu$（要求 $\theta'>1/2$）是**同一段**。
+
+## 10. (B) 与 Huang–Li 的 $EH_\mu$ 的关系
+
+- 两者都要求"level of distribution $>1/2$"：$EH_\mu$ 说 $\sum_{k\le N^{\theta'}}\max_a\big|\sum_{n\le y,n\equiv a(k)}\Lambda(n)\mu(N-n)-\dots\big|\ll NL^{-A}$；
+  (B) 说双线性和 $\sum_{d\sim D,k\sim K}\mu(d)\Lambda(k)\sum_m\mu(N-dkm)\ll NL^{-A}$。
+- (B) 的变量是 Vaughhan 分解后的 $(d,k,m)$（**没有** AP 条件对 $m$）；$EH_\mu$ 的变量是 $(\Lambda\cdot\mu)$ 的类分布。
+- 二者**未被证明等价**；但都不超过 level $1/2$ 的已知工具（§9、A39–A41 是在 (B) 侧的定量死点）。
+- 顺带：证明 CBG 的两条条件路（$EH+EH_\mu$ 与 quasi-RH+(B)）**互不包含**。
