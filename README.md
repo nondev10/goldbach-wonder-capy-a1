@@ -31,6 +31,8 @@
 | `paper/CONDITIONAL.md` | 条件证明（2026-12-31）：(Q$_\Theta$) 引理、Abel 引理、单假设 (B) ⟹ CBG、§9 加权 BV、§11 (C) ⟹ CBG |
 | `paper/DISTANCE.md`, `paper/STATUS_2026-12-31.md` | 离哥猜的距离（定量表） |
 | `paper/ROUND15_REPORT.md` | 第十五轮（纸笔）报告：含 6.21 撤回与 §7 两处更正 |
+| `paper/MANUSCRIPT.md` | **综合手稿**（2027-01-01）：更正后的自足版 §1–§6 |
+| `paper/LWW_S4_PLAN.md` | LWW §4 在 $h=-N$ 的复算清单（唯一缺口的形状） |
 | `paper/STATE.md` | 蕴含图：CBG 的等价、已证命题表、条件定理表、定量距离、路线表 |
 | `paper/HL_AUDIT.md` | Huang–Li（arXiv:2005.03811）Thm 1.1 的证明骨架核对 |
 | `paper/LWW_AUDIT.md` | Lü–Wang–Wu（arXiv:2610.20242）骨架核对；**Quasi-RH ⟹ CBG** 的条件链 |
