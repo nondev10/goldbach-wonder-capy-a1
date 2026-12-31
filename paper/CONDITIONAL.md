@@ -136,25 +136,30 @@ $$\max_{h\le H}\Big|\sum_{n\le h}\mu(n)\chi(n)\Big|/\sqrt H\ \le\ 0.52\quad(H\le
 
 ## 7. 条件定理的单假设形式：(B) ⟹ CBG（本节完全自足）
 
-**Vaughan 恒等式**（$1\le U\le V$，$n>1$）：
-$$\Lambda(n)=\sum_{\substack{d\mid n\ d\le U}}\mu(d)\ln\frac nd\;-\;\sum_{\substack{d\mid n\ d\le U}}\sum_{\substack{k\mid n/d\ k\le V}}\mu(d)\Lambda(k)\;+\;\sum_{\substack{k\mid n\ k\le V}}\Lambda(k)\sum_{\substack{d\mid n/k\ d>U}}\mu(d).$$
+**Vaughan 恒等式**（$1\le U\le V$，$n>V$；**2026-12-31 更正**：第三项的和对 $k>V$（旧稿误写 $k\le V$）；$n\le V$ 时多一个边界项，其贡献 $\ll V\ln N$）：
+$$\Lambda(n)=\sum_{\substack{d\mid n\ d\le U}}\mu(d)\ln\frac nd\;-\;\sum_{\substack{d\mid n\ d\le U}}\sum_{\substack{k\mid n/d\ k\le V}}\mu(d)\Lambda(k)\;+\;\sum_{\substack{k\mid n\ k>V}}\Lambda(k)\sum_{\substack{d\mid n/k\ d>U}}\mu(d).$$
 
-于是 $F(N)=T_1-T_2+T_3$，其中
+*推导与数值核对*：记 $S_1,S_2$ 为前两项，则（用 $\sum_{d\mid m}\mu(d)=\mathbf 1_{m=1}$）
+$S_1-S_2=\sum_{k>V}\Lambda(k)\sum_{d\le U,d\mid n/k}\mu(d)=-\sum_{k>V}\Lambda(k)\sum_{d>U,d\mid n/k}\mu(d)+\Lambda(n)\mathbf 1_{n>V}$。
+数值：$U=5,V=7,N=300$，恒等式对全部 $n>7$ 逐位成立（差 $<10^{-9}$），只有 $n\le V$ 的 5 个值不成立。
+
+于是 $F(N)=T_1-T_2+T_3+O(V\ln N)$，其中
 $$T_1=\sum_{d\le U}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk),\qquad
 T_2=\sum_{d\le U}\mu(d)\sum_{k\le V}\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm),$$
-$$T_3=\sum_{k\le V}\Lambda(k)\sum_{U<d<N/k}\mu(d)\sum_{m<N/(dk)}\mu(N-dkm).$$
+$$T_3=\sum_{k>V}\Lambda(k)\sum_{\substack{d>U\ d<N/k}}\mu(d)\sum_{m<N/(dk)}\mu(N-dkm).$$
 
-**假设 (B)**（双线性/三线性和的相消）：
-对每个 $A>0$、每个 $\delta>0$、任意 $D,K\ge N^{\delta}$ 与任意 $|a_d|\le1$、$|b_k|\le\Lambda(k)$ 或 $|b_k|\le1$：
-$$\Big|\sum_{D<d\le 2D}\ \sum_{K<k\le 2K}\ a_d b_k \sum_{m<N/(dk)}\mu(N-dkm)\Big|\ \ll_{A,\delta}\ N(\ln N)^{-A}.$$
+**假设 (B)**（双线性/三线性和的相消；**2026-12-31 放宽**为所有 $D,K\ge1$——原稿写 $D,K\ge N^{\delta}$，但 $T_2$ 含小 $D$ / 小 $K$ 的块）：
+对每个 $A>0$、任意 $D,K\ge1$ 与任意 $|a_d|\le1$、$|b_k|\le\Lambda(k)$ 或 $|b_k|\le1$：
+$$\Big|\sum_{D<d\le 2D}\ \sum_{K<k\le 2K}\ a_d b_k \sum_{m<N/(dk)}\mu(N-dkm)\Big|\ \ll_{A}\ N(\ln N)^{-A}.$$
 
 **定理 2**　设 (B) 成立。则 $F(N)=o(N)$，从而（Huang–Li）CBG 成立。
 
-*证明*　取 $U=N^{1/3}$、$V=N^{1/3}$。
+*证明*　取 $U=V=N^{1/3}$。
 - $T_1$：用引理 1（Abel 界）与 Bombieri–Vinogradov：
- $\big|\sum_{d\le U}\mu(d)I'_d\big|\le \sum_{d\le U}\ln(N/d)\cdot 2\max_y|S_d(y)|\ll_A N(\ln N)^{-A+1}$（任意 $A$，因 $U\le N^{1/2}(\ln N)^{-B}$）。
-- $T_2$：$d\le U$，$k\le V$：按二进分块，$a_d=\mu(d)$，$b_k=\Lambda(k)$，直接由 (B) 得 $\ll_A N(\ln N)^{-A}$。
-- $T_3$：$k\le V$，$d\in(U,\,N/k)$：按二进分块，$a_d=\mu(d)$，$b_k=\Lambda(k)$，由 (B) 得 $\ll_A N(\ln N)^{-A}$（首块 $D\asymp U=N^{1/3}=N^{\delta}$ 取 $\delta=1/6$）。
+ $\big|\sum_{d\le U}\mu(d)I_d\big|\le \sum_{d\le U}\ln(N/d)\cdot 2\max_y|S_d(y)|\ll_A N(\ln N)^{-A+1}$（任意 $A$，因 $U\le N^{1/2}(\ln N)^{-B}$）。
+- $T_2$：$d\le U$，$k\le V$：按二进块 $(D,2D]\times(K,2K]$ 分（$D<K$ 各从 1 起），每块用 (B)（$a_d=\mu(d)$，$b_k=\Lambda(k)$）得 $\ll N(\ln N)^{-A'}$；块数 $O(\ln^2N)$，取 $A'$ 大吸收。
+- $T_3$：$k>V$，$d>U$：二进块都满足 $D,K\ge N^{1/3}$，由 (B) 同得 $\ll_A N(\ln N)^{-A}$。
+- 边界项 $O(V\ln N)=O(N^{1/3}\ln N)$ 可略。
 ⇒ $F(N)\ll_A N(\ln N)^{-A}$ 对任意 $A$，故 $F(N)=o(N)$。$\square$
 
 **注 1**　证明中只用到 $a_d=\mu(d)$、$b_k=\Lambda(k)$（二进截断后）；故 (B) 可以只对这组系数陈述（弱化版）。
