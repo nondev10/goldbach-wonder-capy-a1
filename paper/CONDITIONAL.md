@@ -114,3 +114,11 @@ $$T_3=\sum_{m>U,\ n>V,\ mn<N}\mu(m)c_V(n)\,\mu(N-mn)\,\mathcal W(N-mn).$$
 `scripts/qtheta_check.py`（$N\le10^6$）：对 $\chi_3,\chi_4,\chi_5$ 的 $\mu$–特征和最坏前缀值
 $$\max_{h\le H}\Big|\sum_{n\le h}\mu(n)\chi(n)\Big|/\sqrt H\ \le\ 0.52\quad(H\le10^6),$$
 与引理 2（Griffiths 端的 $\Theta=1/2$）相容。
+
+---
+
+## 6. 数值核对（引理 1 与恒等式）
+
+`scripts/abel_check.py`（$N=2\cdot10^5$）：
+- 恒等式 $F(N)=\sum_d\mu(d)I_d(N)$ 逐位一致（差 $8\cdot10^{-12}$）；
+- 引理 1 的不等式对**所有** $d<N/2$ 成立（0 次违规）。
