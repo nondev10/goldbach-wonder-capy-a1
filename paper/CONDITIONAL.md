@@ -148,7 +148,9 @@ $$\Big|\sum_{D<d\le 2D}\ \sum_{K<k\le 2K}\ a_d b_k \sum_{m<N/(dk)}\mu(N-dkm)\Big
 - $T_3$：$k\le V$，$d\in(U,\,N/k)$：按二进分块，$a_d=\mu(d)$，$b_k=\Lambda(k)$，由 (B) 得 $\ll_A N(\ln N)^{-A}$（首块 $D\asymp U=N^{1/3}=N^{\delta}$ 取 $\delta=1/6$）。
 ⇒ $F(N)\ll_A N(\ln N)^{-A}$ 对任意 $A$，故 $F(N)=o(N)$。$\square$
 
-**注**　(B) 与 LWW 的 §4 是同一件事的"无筛权"版本（他们是为了处理 $\mathcal W$ 才要算子机器的）；
+**注 1**　证明中只用到 $a_d=\mu(d)$、$b_k=\Lambda(k)$（二进截断后）；故 (B) 可以只对这组系数陈述（弱化版）。
+
+**注 2**　(B) 与 LWW 的 §4 是同一件事的"无筛权"版本（他们是为了处理 $\mathcal W$ 才要算子机器的）；
 上表 §4 的缺口 = (B) 的验证。
 
 **已知的部分**：对 $D,K\le N^{1/6}$ 的块，(B) 可部分用 BV；对 $D$ 或 $K$ 大的块没有无条件结果。
