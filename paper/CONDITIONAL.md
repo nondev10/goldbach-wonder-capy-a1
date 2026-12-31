@@ -176,7 +176,7 @@ $S(D,K)=\big|\sum_{D<d\le2D}\mu(d)\sum_{K<k\le2K}\Lambda(k)\sum_{m<N/(dk)}\mu(N-
 ## 9. (B) 的已知部分：小模数区（$DK\le N^{1/2}L^{-B}$）无条件成立
 
 **命题（加权 BV）**　对任意 $A$，$\sum_{q\le Q}\tau(q)\max_{y\le N}\big|S_q(y)\big|\ll_A N(\ln N)^{-A}$，其中 $Q=N^{1/2}(\ln N)^{-B}$。
-（Bombieri–Vinogradov for $\mu$ 的 $\tau$-加权版本；由标准 BV + Cauchy–Schwarz/分部求和。）
+（Bombieri–Vinogradov for $\mu$ 的 $\tau$-加权版本；标准做法（BV + Cauchy–Schwarz）。**本文未逐步写出** ⇒ 标 CITED-STANDARD，要在正式写作时补。）
 
 **推论**　(B) 的块在 $DK\le N^{1/2}L^{-B}$ 时无条件成立：把内层按 $q=dk$ 归并，
 $\big|\sum_{d\sim D,k\sim K}\mu(d)\Lambda(k)\sum_m\mu(N-dkm)\big|\le \sum_{q\le 2DK}\tau(q)\max_y|S_q(y)|$。（用 $|\Lambda(k)|\le \ln N$。）
