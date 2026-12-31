@@ -122,3 +122,33 @@ $$\max_{h\le H}\Big|\sum_{n\le h}\mu(n)\chi(n)\Big|/\sqrt H\ \le\ 0.52\quad(H\le
 `scripts/abel_check.py`（$N=2\cdot10^5$）：
 - 恒等式 $F(N)=\sum_d\mu(d)I_d(N)$ 逐位一致（差 $8\cdot10^{-12}$）；
 - 引理 1 的不等式对**所有** $d<N/2$ 成立（0 次违规）。
+
+---
+
+## 7. 条件定理的单假设形式：(B) ⟹ CBG（本节完全自足）
+
+**Vaughan 恒等式**（$1\le U\le V$，$n>1$）：
+$$\Lambda(n)=\sum_{\substack{d\mid n\ d\le U}}\mu(d)\ln\frac nd\;-\;\sum_{\substack{d\mid n\ d\le U}}\sum_{\substack{k\mid n/d\ k\le V}}\mu(d)\Lambda(k)\;+\;\sum_{\substack{k\mid n\ k\le V}}\Lambda(k)\sum_{\substack{d\mid n/k\ d>U}}\mu(d).$$
+
+于是 $F(N)=T_1-T_2+T_3$，其中
+$$T_1=\sum_{d\le U}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk),\qquad
+T_2=\sum_{d\le U}\mu(d)\sum_{k\le V}\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm),$$
+$$T_3=\sum_{k\le V}\Lambda(k)\sum_{U<d<N/k}\mu(d)\sum_{m<N/(dk)}\mu(N-dkm).$$
+
+**假设 (B)**（双线性/三线性和的相消）：
+对每个 $A>0$、每个 $\delta>0$、任意 $D,K\ge N^{\delta}$ 与任意 $|a_d|\le1$、$|b_k|\le\Lambda(k)$ 或 $|b_k|\le1$：
+$$\Big|\sum_{D<d\le 2D}\ \sum_{K<k\le 2K}\ a_d b_k \sum_{m<N/(dk)}\mu(N-dkm)\Big|\ \ll_{A,\delta}\ N(\ln N)^{-A}.$$
+
+**定理 2**　设 (B) 成立。则 $F(N)=o(N)$，从而（Huang–Li）CBG 成立。
+
+*证明*　取 $U=N^{1/3}$、$V=N^{1/3}$。
+- $T_1$：用引理 1（Abel 界）与 Bombieri–Vinogradov：
+ $\big|\sum_{d\le U}\mu(d)I'_d\big|\le \sum_{d\le U}\ln(N/d)\cdot 2\max_y|S_d(y)|\ll_A N(\ln N)^{-A+1}$（任意 $A$，因 $U\le N^{1/2}(\ln N)^{-B}$）。
+- $T_2$：$d\le U$，$k\le V$：按二进分块，$a_d=\mu(d)$，$b_k=\Lambda(k)$，直接由 (B) 得 $\ll_A N(\ln N)^{-A}$。
+- $T_3$：$k\le V$，$d\in(U,\,N/k)$：按二进分块，$a_d=\mu(d)$，$b_k=\Lambda(k)$，由 (B) 得 $\ll_A N(\ln N)^{-A}$（首块 $D\asymp U=N^{1/3}=N^{\delta}$ 取 $\delta=1/6$）。
+⇒ $F(N)\ll_A N(\ln N)^{-A}$ 对任意 $A$，故 $F(N)=o(N)$。$\square$
+
+**注**　(B) 与 LWW 的 §4 是同一件事的"无筛权"版本（他们是为了处理 $\mathcal W$ 才要算子机器的）；
+上表 §4 的缺口 = (B) 的验证。
+
+**已知的部分**：对 $D,K\le N^{1/6}$ 的块，(B) 可部分用 BV；对 $D$ 或 $K$ 大的块没有无条件结果。
