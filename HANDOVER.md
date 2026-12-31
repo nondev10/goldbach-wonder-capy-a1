@@ -332,3 +332,9 @@ oalign`；写表格后 `cat -A` 复核。
 - **否证**：绝对型 (D$_\mu$)：$\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|=o(N)$ —— 数值 $T_w(X)/X\approx2.1$ 不降 ⇒ 作废（`deh_check2.py`）。
 - 数值/脚本：`deh_check.py`、`deh_check2.py`、`vaughan_split.py`（Vaughan 分段：$h=2$ 与 $h=-N$ 的 S1/S2 同阶）、`qtheta_check.py`|($\max_{h\le 10^6}|M(h;\chi)|/\sqrt h\le 0.52$）。
 - 下一步：§4 的复算（最难）；或者从 Lichtman 的 graph-expansion 方法另开一路。
+
+### 同轮追加（19:42–20:13）：(B) 的单假设形式 + 手工推导尝试 A39
+
+- `CONDITIONAL.md` §7（定理 2）：把条件定理写成单一双线性假设 (B)（Vaughan 展开，完全自足），并说明只需对 $a_d=\mu(d),b_k=\Lambda(k)$。
+- §8 数值：$T_3$ 的二进块 $\max|S|/N$：$5.6\cdot10^{-3}(10^5)\to2.3\cdot10^{-3}(3\cdot10^6)$，缓慢下降（~$N^{-0.26}$）。
+- `ATTACKS.md` A39：用 Cauchy–Schwarz + (Q$_\Theta$) 试证 (B)；对角段 $\ll N\ln^2$（可以），死点在**非对角的两线性型 $\mu$-$\mu$ 相关**（固定仿射型的两点 Chowla 2026 结果不覆盖）。
