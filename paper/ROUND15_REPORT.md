@@ -49,7 +49,7 @@ $\sum\mu(n)\mu(200-n)\ln(200n-... )=-541.62\ne2F$。已撤回并改掉 8 处引�
 
 ## 7. 提交
 
-`git log 122d440..HEAD`：14 次提交（本轮）。主要文件：`CONDITIONAL.md`（§2.1/§3/§7/§9/§11）、`NOTES.md`（6.21 撤回、6.22、6.23）、
+`git log 122d440..HEAD`：20 次提交（本轮）。主要文件：`CONDITIONAL.md`（§2.1/§3/§7/§9/§11）、`NOTES.md`（6.21 撤回、6.22、6.23）、
 `ATTACKS.md`（A42–A44）、`DISTANCE.md`（§5 撤回）、`LWW_AUDIT.md`（10.2）、`docs/CLAIMS.md` §11、`HANDOVER.md`、`AGENTS.md`、`../BOARD.md`。
 
 ## 8. 下一轮可做（按性价比）
