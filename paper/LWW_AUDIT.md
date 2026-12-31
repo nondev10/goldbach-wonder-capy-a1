@@ -148,3 +148,21 @@ $$V_i(N):=\sum_{p\in\mathcal P_i}\begin{cases}1/p,& p\nmid N\ (2p-1)/p^2,& p\mid
 **可写下的引理形状（下一步要证的）**：对所有 $|h_1|\asymp x$（不假设 $h_1$ 固定），
 $\big|Q_Y-Q_Y^{\rm maj}\big|\ll_{A,K,\rho}XYL^{-A}$，其中局部因子是 $V_i(h_1)$。
 若这一条证出来，Remark 3（quasi-RH ⟹ $h_1\asymp x$）就补齐，从而 Quasi-RH ⟹ CBG。
+
+## 11. §4.4 的变换 $T$ 的确切形式（2026-12-31 / 2027-01-01 读后）
+
+LWW 取
+$$T=\begin{pmatrix}1&0\ \tfrac12&-\tfrac12\end{pmatrix},\qquad \det T=-\tfrac12,\qquad T^{-1}=\begin{pmatrix}1&0\1&-2\end{pmatrix}.$$
+于是 $TP=(P_1,\frac{P_1-P_2}{2})$，且 $\det(TP,TQ)/D=-t/2$（$t=\det(P,Q)/D$），
+故 $t=2(a-b)\iff\det(TP,TQ)/D=b-a$（$=-t/2$）。
+**要点**：这一步把"差 $2(a-b)$"化到标准形"$b-a$"（$\mathcal T_1$ 的核），而 $T^{-1}$ 必须**整**（$T$ 的分子 $\frac12$ 靠 $\mathcal C$ 的
+同余条件与 $P_1-P_2$ 的整除性来消化）。
+
+**$h=-N$**：同样的计算要
+$$T_h=\begin{pmatrix}1&0\ \tfrac1h&-\tfrac1h\end{pmatrix},\qquad \det T_h=-\frac1h,$$
+即需要 $h\mid(P_1-P_2)$ 对所有相关 $P$ 成立 —— 对 $h=2$ 成立（$P$ 的坐标同奇偶性由 $\mathcal C$ 保证），
+对 $h=-N$（$N$ 含各种素因子）**不成立**：$T_h$ 不是整矩阵，$\mathcal C$ 的同余条件也不保证 $N\mid(P_1-P_2)$。
+⇒ "把 §4.4 的 $T$ 换成 $T_N$"这条最直接的推广**不成立**；要按 $(p,N)$ 分情形重做整个 §4.4–4.8
+（等价地：需要 $h\asymp x$ 的"行列式方程 + 退化变换"的新算子机器）。这就是缺口的具体形状。
+
+*附*：$\mathcal C$ 的同余条件（4.36）只涉及 $\mathcal P_i$ 里的素数（$Z$-sifted，$Z=\exp(L^{0.24})$），与 $N$ 的素因子无关。
