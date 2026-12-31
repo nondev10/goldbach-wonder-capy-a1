@@ -347,3 +347,20 @@ oalign`；写表格后 `cat -A` 复核。
 - `ATTACKS` A40（对 $k$ 的 CS：更差，对角只给 $\sqrt{NK}$）、A41（BDH 二阶矩：$Q\sqrt N\ln^3$，同一 $1/2$ 边界）。
 - 数值：$T_3$ 二进块 $\max|S|/N$ 到 $N=4\cdot10^7$：$4.7\cdot10^{-4}$（从 $10^5$ 的 $5.6\cdot10^{-3}$；拟合 $N^{-0.41}$）。
 - (Dμ) 精化版数值 `dmu_ref_check.py`：$T_w^{rm ref}/X=1.65$–$1.82$；按用户指示留在**路线图最末分支**（不写"作废"）。
+
+## 2026-12-31 22:37– — 第十五轮（纸笔轮，用户要求"少算、多在纸上做"）
+
+用户批评"数值验证太多"，要求以纸笔推导为主、不许 sleep。本轮全部为纸上推导：
+
+- **NOTES 6.21**（PROVED）：$(\mu*\Lambda)(n)=\mu(n)\ln n$ ⇒ $F(N)=\sum_{n<N}\mu(n)\ln n\,\mu(N-n)$，
+  $2F(N)=\sum_{n<N}\mu(n)\mu(N-n)\ln(n(N-n))$，从而 $F(N)=\ln(N/2)C(N)+O(N^{1/2}\ln N)$，
+  **CBG ⟺ $C(N)=\sum_{n<N}\mu(n)\mu(N-n)=o(N/\ln N)$**（目标被重述成"位移=量级的两点 Chowla 和"）。
+- **CONDITIONAL §9 加权 BV**：从 CITED-STANDARD 变成 **PROVED**（经典 BV for $\mu$ + $\tau(q)\le q^{o(1)}$ 吸收，一行）。
+- **CONDITIONAL §2.1 引理 2**：Perron 分母写错（$\frac{H^s}{s-it}$ 应为 $\frac{H^s}{s}$），已修正并补留数项讨论。
+- **CONDITIONAL §3**：修掉一段被 `\f`/`\n` 吃掉的乱码，并把常数 $0.85N$ 修成 $0.423N=\frac N4(\ln2+1)$。
+- **CONDITIONAL §11 定理 3**：(C)（一致两点 Chowla）⟹ (B) ⟹ CBG：CS over $d$ 的对照计算与
+  小 $K$/大 $D$ 块的换元 $n=eu$；并注明 (C) 在 $X=N$、斜率 1 处**自指**（等价于 CBG），不是弱化。
+- **ATTACKS A42**：用 (Q$_\Theta$) 经特征正交换 AP 和 ⇒ 点态 $|S_q|\le N^\Theta$，被 BV 彻底压住（死点定量）。
+- **ATTACKS A43**：(C) 归约的收尾与自指；下一步可问"短程片段（$c_iX\le N$, $X\le N^{1-\delta}$）是否真弱"。
+- 读 LWW §4.2：Type II 用的是 HRP 型算子/行列式机器（$\mathbf 1_{bmn-ars=-2(b-a)}$ 的算子构造），
+  换 $h=-N$ 要重做整节，不是纯局部因子问题 ⇒ 缺口仍在，下一轮要么复算 §4，要么从 graph-expansion 另开一路。
