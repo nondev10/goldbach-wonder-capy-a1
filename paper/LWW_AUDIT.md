@@ -132,3 +132,19 @@ LWW §4 的主对象是 $T(M,N)=\sum_{M<m\le2M,\,N<n\le2N}\alpha_m\beta_n\mu(mn+
 $$V_i(N):=\sum_{p\in\mathcal P_i}\begin{cases}1/p,& p\nmid N\ (2p-1)/p^2,& p\mid N\end{cases}$$
 （差是 $O(\sum_{p\mid N}1/p)$ 级，与 $\mathcal A(N)=c(N)$ 的局部因子同源）。
 **这就是"$p\mid N$ 修正"的具体形状**：下一轮要把 LWW §4 的 $\mathcal W$ 平均按 $V_i(N)$ 重算。
+
+### 10.2 §4 的"2"在机器里到哪儿去了（2026-12-31 读 4.4 后的判断）
+
+- §4.4 的 key 是**线性变换** $T$：$\frac{\det(P,Q)}{D}=2(a-b)\iff\frac{\det(TP,TQ)}{D}=b-a$（即 $\det T=2$），
+  把常数 $2$ 的方程化到"斜率差 $1$"的标准形（$\mathcal T_1$ 的核 $\mathbf 1_{t=b-a}$）；之后 4.5–4.7 的
+  积分公式 / 辅助算子 / 矩估计都**只依赖这个标准形**，与 $h$ 无关。
+- 换 $h=-N$ 时要做的是：找 $\det T=N$ 的 $T$ 把 $\det(P,Q)/D=N(a-b)$ 化到 $t=b-a$。
+  **但 $\det T=N$ 在 $p\mid N$ 处不可逆**（$\mathbb P^1(\mathbb F_p)$ 上的变换退化）⇒ 不能直接套用 4.5–4.7；
+  退化处的修补恰好给出 §10.1 的局部密度 $V_i(N)$（$p\mid N$: $(2p-1)/p^2$）。
+- 另一处是 Lemma A.1（原始向量计数，A 节）：它对 $a,b$ 的互素条件敏感 —— 也是 $N$ 的局部因子入口。
+- ⇒ 复算 §4 的工作量 = 把 4.4 的 $T$ 换成"$N$-twisted"版本，并在 $p\mid N$ 处补退化项；
+  **不是**只改局部密度的一行。
+
+**可写下的引理形状（下一步要证的）**：对所有 $|h_1|\asymp x$（不假设 $h_1$ 固定），
+$\big|Q_Y-Q_Y^{\rm maj}\big|\ll_{A,K,\rho}XYL^{-A}$，其中局部因子是 $V_i(h_1)$。
+若这一条证出来，Remark 3（quasi-RH ⟹ $h_1\asymp x$）就补齐，从而 Quasi-RH ⟹ CBG。
