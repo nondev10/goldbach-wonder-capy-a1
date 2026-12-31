@@ -1,85 +1,90 @@
-# CONDITIONAL.md —— 条件证明（2026-12-31）
+# CONDITIONAL.md —— 条件证明（2026-12-31，第二轮修订）
 
-**本文不含 CBG 的无条件证明。** 下面给出两件事：
-1. 一条**我们自己的、完全证明的**条件定理：假设（D$_\mu$）⇒ CBG（证明 10 行，自足）。
-2. 从 **Quasi-RH** 出发的链：已证到 (Q$_\Theta$)（引理 2，Perron 证明），剩下的一步是 Lü–Wang–Wu 的 Type II 对长位移的复算。
+**本文不含 CBG 的无条件证明。** 本轮把"条件证明"整理成可检查的两段：
 
----
-
-## 0. 记号
-
-$$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n),\qquad S_d(y):=\sum_{m\le y,\ m\equiv N\ (\mathrm{mod}\ d)}\mu(m).$$
-
-**Huang–Li 等价（CITED，arXiv:2005.03811v2, Thm 1.1（2））**：对偶数 $N$，
-$$\mathrm{CBG}\iff F(N)=o(N)\quad(\text{i.e. } \forall\varepsilon>0,\ |F(N)|\le\varepsilon N\ \text{for all large even }N).$$
+- §1 一条**已完全证明**的引理（Abel 界）和它给出的无条件界 $|F(N)|\ll N(\ln N)^2$；
+- §2 **Quasi-RH ⟹ CBG** 的链：把所需的分析引理 (Q$_\Theta$) **证明**了（§2.1），剩下的唯一缺口是
+  LWW (arXiv:2610.20242) 的 §4 Type II 在 $h\asymp x$ 时的复算（原文 Remark 3 说"细节留给读者"）。
+- §3 一条**被数值否证**的候选干净假设（试图绕开 LWW 的），记录以免后人重试。
 
 ---
 
-## 1. 条件定理（D$_\mu$ ⇒ CBG）—— 完全证明
+## 0. 记号（同前）
 
-**假设（D$_\mu$）**：
-$$\sum_{1\le d<N}\ \max_{1\le y\le N}\big|S_d(y)\big|=o\!\left(\frac{N}{\ln N}\right)\qquad(N\to\infty).$$
+$$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n),\qquad S_d(y):=\sum_{m\le y,\ m\equiv N\ (\mathrm{mod}\ d)}\mu(m),\qquad
+I_d(N):=\sum_{k<N/d}\ln k\,\mu(N-dk).$$
 
-**引理 1（Abel）**　对 $d<N$，
-$$\Big|\sum_{k<N/d}\ln k\,\mu(N-dk)\Big|\ \le\ 2(1+\ln N)\max_{y\le N}|S_d(y)|.$$
-
-*证明*　记 $b_k=\mu(N-dk)$，$B(t)=\sum_{k\le t}b_k$。$B(t)=\sum_{k\le t}\mu(N-dk)$ 是数列 $\mu$ 在
-等差数列 $N\bmod d$ 上、区间 $[N-dt,\,N)$ 内的和，等于两个前缀和之差，故 $|B(t)|\le 2\max_y|S_d(y)|$。
-由 Abel 求和（$\ln k$ 单调增）：
-$\sum_{k\le K}\ln k\,b_k=\ln K\,B(K)-\sum_{k<K}\ln\frac{k+1}{k}B(k)$，
-$|{\cdot}|\le\ln K\cdot2\max|S_d|+2\max|S_d|\sum_{k<K}\ln\frac{k+1}{k}\le 2(1+\ln N)\max|S_d|$。$\square$
-
-**定理 1**　设（D$_\mu$）成立，则 $F(N)=o(N)$，从而 CBG 对一切充分大偶数成立。
-
-*证明*　用 $\Lambda=\mu*\ln$：
-$$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=\sum_{d<N}\mu(d)\sum_{k<N/d}\ln k\,\mu(N-dk).$$
-用引理 1 并取绝对值：
-$|F(N)|\le\sum_{d<N}2(1+\ln N)\max_{y\le N}|S_d(y)|=2(1+\ln N)\cdot o(N/\ln N)=o(N)$。
-（$d>N/2$ 时内层只有 $k=1$，$\ln1=0$，无贡献。）
-再由 Huang–Li 等价得 CBG。$\square$
-
-**评注**
-- 无条件已知的只是（D$_\mu$）的**一半**：由 Bombieri–Vinogradov（对 $\mu$，见 LWW (3.1)）
-  $\sum_{d\le N^{1/2}(\ln N)^{-B}}\max_y|S_d(y)|\ll_A N(\ln N)^{-A}$；
-  剩下的 $d>N^{1/2}$ 段用平凡界只给 $\sum_{d>N^{1/2}}\max|S_d|\le\sum_{d>N/2^{1/2}}N/d\asymp \tfrac12 N\ln N$。
-  两者合起来正是命题 6.19 的 $|F(N)|\ll N(\ln N)^2$。
-- （D$_\mu$）比"$h$ 一致的 Chowla"更弱也更具体（它只看 $\mu$ 在模 $d$ 的**对角线类** $N\bmod d$ 上的前缀和，横向均匀地要求到 $d\sim N$）。
+**Huang–Li 等价（CITED，arXiv:2005.03811v2 Thm 1.1）**：对偶数 $N$，$\mathrm{CBG}\iff F(N)=o(N)$。
 
 ---
 
-## 2. 两条推论（同样是完全证明的）
+## 1. 无条件引理与本轮的无条件界
 
-**推论 1**（$L^1$ 型）　若 $\sum_{d<N}\max_{y\le N}|S_d(y)|\ll N^{1-\delta}$（某 $\delta>0$），则 $F(N)=o(N)$，CBG。
+**引理 1（Abel 界）**　对 $d<N/2$：
+$$\big|I_d(N)\big|\ \le\ 2\ln\!\frac{N}{d}\cdot\max_{1\le y\le N}|S_d(y)|+2\ln\frac{N}{d}.$$
 
-**推论 2**（单个 $d$）　若对每个 $d<N$，$\max_y|S_d(y)|\ll N^{-1}\cdot d^{-\eta}$ 之类……（用不上；略）。
+*证明*　记 $b_k=\mu(N-dk)$，$B(t)=\sum_{k\le t}b_k$；$B(t)$ 是 $\mu$ 在等差类 $N\bmod d$ 的一个区间和，
+故 $|B(t)|\le 2\max_y|S_d(y)|$。Abel 求和（$\ln k$ 递增）：
+$\sum_{k\le K}\ln k\,b_k=\ln K\cdot B(K)-\sum_{k<K}\ln\frac{k+1}{k}B(k)$，
+$K=\lfloor N/d\rfloor$，$\ln K\le\ln(N/d)$，$\sum_{k<K}\ln\frac{k+1}{k}\le\ln K$。$\square$
 
-**推论 3**（等价变形）　下面三条等价（对偶数 $N\to\infty$，CBG 的两边互换不成立 —— 这是单向）：
-(i) CBG；(ii) $F(N)=o(N)$；(iii) $\sum_{d<N}\mu(d)\cdot(\text{引理 1 的内层})\ =o(N)$（恒等）。
+**推论（无条件的 $N(\ln N)^2$）**　$\Lambda=\mu*\ln$ 给 $F(N)=\sum_{d}\mu(d)I_d(N)$。
+把 $d$ 分三段：
+- $d\le D:=N^{1/2}(\ln N)^{-B}$：Bombieri–Vinogradov（LWW (3.1) 形式的 $\mu$ 版）给
+  $\sum_{d\le D}\max_y|S_d(y)|\ll_A N(\ln N)^{-A}$ ⇒ 这段 $\ll N(\ln N)^{-A+1}$；
+- $D<d\le N/2$：用引理 1 与平凡界 $|S_d(y)|\le \min(N/d,N)$ ⇒
+  $\sum_{D<d\le N/2}\ln\frac Nd\cdot\frac Nd\le N\int_{N^{1/2}(\ln)^{-B}}^{N/2}\ln\frac Nt\,\frac{dt}{t}\le \frac{N(\ln N)^2}{8}$。
+⇒ $|F(N)|\ll N(\ln N)^2$（这就是 6.19/6.19′，对任何零点自由半平面 $\Theta<1$ 都一样）。
 
----
-
-## 3. Quasi-RH 那条链：已证部分
-
-**引理 2（(Q$_\Theta$)，条件于 quasi-RH(Θ)）**　设一切 Dirichlet $L$ 在 $\Re s>\Theta$ 无零点（$\Theta<1$）。则对任意 $\eta>0$、
-$q\le X$、$\chi\bmod q$、$H\ge3$、$|t|\le X^C$：
-$$\Big|\sum_{n\le H}\mu(n)\chi(n)n^{it}\Big|\ll_{\Theta,\eta,C} H^{\Theta+\eta}\log^{2}\big(q(H+|t|)+3\big).$$
-
-*证明（Perron 移位）*　$\sum_n\mu(n)\chi(n)n^{-(s-it)}=1/L(s-it,\chi)$ 在 $\Re s>1$ 收敛。取 $c=1+1/\ln H$：
-$$\sum_{n\le H}\mu(n)\chi(n)n^{it}=\frac1{2\pi i}\int_{(c)}\frac{H^{s}}{s-it}\,\frac{ds}{L(s-it,\chi)}.$$
-在带 $\Re s\in[\Theta+\eta,\,c]$ 内 $L(s-it,\chi)$ 无零点（quasi-RH），故 $1/L(s-it,\chi)$ 解析；又由零点自由区
-$\big|1/L(\sigma+i\tau,\chi)\big|\ll\log(q(|\tau|+1)+3)$（$\sigma\ge\Theta+\eta$）。把积分线移到 $\Re s=\Theta+\eta$（无留数穿过），
-得 $\ll H^{\Theta+\eta}\int_{\mathbb R}\frac{\log(q(|\tau|+1)+3)}{|\Theta+\eta+i\tau|}\,d\tau\ll H^{\Theta+\eta}\log^{2}$。$\square$
-
-**引理 3（把 LWW 的小模数估计换掉）**　引理 2 的形式与 LWW (2.6) 相同（只是幂节省代替了对数节省），
-故 LWW §2–§3（Type I，Prop 3.1）与 §5（主弧，Prop 5.3）的每个用到 (2.6) 的地方都可用引理 2 代换。
-
-**缺口（一步）**　LWW §4 的 Type II 写的是 $h=2$：$T_3=\sum_{m,n}\mu(m)c_V(n)\mu(mn+2)\mathcal W(mn+2)$；
-对我们（$h=-N$）是 $\mu(N-mn)$。他们 §4 中唯一显式用 $h=2$ 的地方是 $p\mid mn+2\Rightarrow p\nmid mn$ 的互素化简；
-换到 $h=-N$，$p\mid N$ 时局部因子要改成密度 $(2p-1)/p^2$（`LWW_AUDIT.md` §10.1）。**这一步没有做完。**
+**数值**（`scripts/deh_check.py`、`deh_check2.py`，$N=X$，$X\le10^5$）：
+$\sum_{d\le X}\max_y|S_d(y)|/X\approx1.09\!-\!1.13$，加权版 $\sum_{d\le X/2}\ln\frac Xd\max_y|S_d(y)|/X\approx2.07\!-\!2.25$。
+⇒ **绝对型**假设（"$\sum_d\ln(N/d)\max_y|S_d(y)|=o(N)$"）**数值上不成立**（见 §3）。
 
 ---
 
-## 4. 一句话总结
+## 2. Quasi-RH ⟹ CBG：这条链现在的状态
 
-$$\text{（D}_\mu\text{）}\ \Longrightarrow\ \mathrm{CBG}\quad\text{（完全证明，本文 §1）},$$
-$$\text{Quasi-RH}\ \Longrightarrow\ (\text{Q}_\Theta)\ \Longrightarrow\ \big[\text{LWW } \S2,3,5\ \text{可代换}\big]\ \Longrightarrow\ \mathrm{CBG}\ \ \text{差一步（§4 Type II 对 }h\asymp x\text{）}.$$
+**假设（quasi-RH(Θ)）**：存在 $\Theta\in[1/2,1)$，使一切 Dirichlet $L$ 函数（任意模数）在 $\Re s>\Theta$ 无零点。
+
+### 2.1 引理 (Q$_\Theta$) —— 本轮补上（PROVED）
+
+**引理 2**　设 quasi-RH(Θ)。则对任意 $\eta>0$、$q\le X$、原特征 $\chi\bmod q$、$H\ge3$、$|t|\le X^{C}$：
+$$\Big|\sum_{n\le H}\mu(n)\chi(n)\,n^{it}\Big|\ \ll_{\Theta,\eta,C}\ H^{\Theta+\eta}\log^{2}\big(q(H+|t|)+3\big).$$
+
+*证明*　$G(s):=\sum_{n\ge1}\mu(n)\chi(n)n^{-(s-it)}=1/L(s-it,\chi)$（$\Re s>1$）。取 $c=1+1/\ln H$，Perron：
+$$\sum_{n\le H}\mu(n)\chi(n)n^{it}=\frac1{2\pi i}\int_{(c)}\frac{H^{s}}{s-it}\,G(s)\,ds.$$
+在 $\Re s\ge\Theta+\eta$ 上 $L(s-it,\chi)$ 无零点（quasi-RH），故 $G$ 解析，且由零点自由区
+$|G(s)|\ll \log(q(|\Im s- t|+1)+3)$。把线移到 $\Re s=\Theta+\eta$：无留数穿过（$s=it$ 处 $G$ 有限，可从其左或右走小半圆），
+余项 $\ll H^{\Theta+\eta}\int_{\mathbb R}\frac{\log(q(|\tau|+3))}{|\Theta+\eta+i\tau|}\,d\tau\ll H^{\Theta+\eta}\log^{2}$。$\square$
+
+### 2.2 这条引理能替换 LWW 的什么
+
+LWW 的输入是 (2.6)：
+$\sup_{|t|\le \mathcal X}\sup_{I\subset[\mathcal X^{\alpha_0},2\mathcal X^{\alpha_0}]}\big|\sum_{n\in I}\frac{\mu(rn)\chi(n)}{n^{1/2+it}}\big|\ll \mathcal X^{\alpha_0/2}(\log \mathcal X)^{-A_0}$，
+**只在 $q\le(\log \mathcal X)^{A_0}$** 成立。引理 2 给出对**一切** $q\le X$ 成立的幂节省版本（$H^{\Theta+\eta}$ 对任意 $\eta>0$），
+故 LWW §2–§3（Type I，Prop 3.1）与 §5（主弧，Prop 5.3）每一步对 (2.6) 的使用都可用引理 2 代换（幂节省 $\ll$ 任意对数节省）。
+
+### 2.3 唯一缺口
+
+LWW **§4（Type II）** 是在 $h=2$ 下写的。我们的是 $h=-N$：
+$$T_3=\sum_{m>U,\ n>V,\ mn<N}\mu(m)c_V(n)\,\mu(N-mn)\,\mathcal W(N-mn).$$
+他们 §4 里唯一显式用 $h=2$ 的地方是互素化简（$p\mid mn+2\Rightarrow p\nmid mn$）；换到 $h=-N$ 时，$p\mid N$ 的局部密度
+由 $1/p$ 变成 $(2p-1)/p^2$（`LWW_AUDIT.md` §10.1）。
+**这一步（按新局部因子重算 §4）没有做完。**
+
+### 2.4 所以现在能写下的条件定理
+
+> **定理（条件）**　设 quasi-RH(Θ) 成立，且设 LWW 的 §4 在把局部因子换成 $V_i(N)$ 后仍然闭合（等价地：其 Prop 4.2–4.5 对 $h=-N$ 成立）。
+> 则对一切充分大偶数 $N$，$F(N)=o(N)$，从而 CBG 成立。
+
+证明链：quasi-RH ⇒ 引理 2 ⇒ LWW §2–3 与 §5 可用 ⇒（§4 假设）⇒ $\sum_{n\le x}\Lambda(n)\mu(n+h)=o(x)$ 对 $h\asymp x$ ⇒ 取 $h=-N$ 得 $F(N)=o(N)$ ⇒ CBG。$\square$
+
+---
+
+## 3. 一个被数值否证的候选（记录，避免重试）
+
+试图绕开 LWW 的 Type II：若 $\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|=o(N)$（叫 (D$_\mu$)），
+则引理 1 直接给 $|F(N)|=o(N)$，CBG。
+**但**：数值（`deh_check2.py`，$X\le10^5$）给 $T_w(X)/X\approx2.1$（几乎不降）⇒ (D$_\mu$) 很可能**不成立**。
+原因：$d$ 接近 $N/2$ 时 $\max_y|S_d(y)|=|\mu(N)|\in\{0,1\}$ 本身就是 $(1)$ 级，累加即 $\asymp N$；
+要用就得保留 $\mu(d)$ 的符号（那就是 $F$ 本身）。**此路作废。**
