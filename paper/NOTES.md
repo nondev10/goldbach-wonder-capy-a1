@@ -1129,3 +1129,20 @@ $\sum_{n<200}\mu(n)\mu(200-n)\ln(n(200-n))=-541.6217\ne 2F=-14.8231$。**⇒ 两
  "对起点 $y$ 平均"（我们是固定的 $y$）与 $h$ 的允许范围（$h\le e^{L^\eta}=x^{o(1)}$ 对 $q\asymp N^{1/2}$ 太窄）。
 3. **可记下的一条路线**：把 $F(N)$ 对 $N$ 做局部平均（例如对 $N\in[Y,2Y]$ 的 $L^2$ 或 $L^1$ 平均）后，用 Thm 1.5 型的 APF；
  但"平均 $\Rightarrow$ 逐点"正是我们已知的墙（NOTES 5.7）。
+
+### 6.23 一个真命题（放在 6.21 撤回后的位置）：$I_1(N)=o(N)$ 无条件，"首项可以扔掉"（2026-12-31）
+
+记号：$F(N)=\sum_{d<N}\mu(d)I_d(N)$，$I_d(N)=\sum_{k<N/d}\ln k\,\mu(N-dk)$（Abel 恒等式，来于 $\Lambda=\mu*\ln$）。
+
+**命题**　$I_1(N)=\sum_{k<N}\ln k\,\mu(N-k)=o(N)$，无条件（只要 PNT：$A(y):=\sum_{m\le y}\mu(m)\ll y e^{-c\sqrt{\ln y}}$）。
+
+*证*　代 $m=N-k$：$I_1(N)=\sum_{m<N}\mu(m)\ln(N-m)$。$\ln(N-(N-1))=\ln 1=0$，Abel 求和：
+$$I_1(N)=\sum_{m<N-1}A(m)\Big(\ln\frac{N-m-1}{N-m}\Big),\qquad \Big|\ln\frac{N-m-1}{N-m}\Big|\le\frac1{N-m-1},$$
+故 $|I_1(N)|\le\sum_{m<N-1}|A(m)|\frac{1}{N-m-1}\ll Ne^{-c\sqrt{\ln N}}\ln N=o(N)$。$\square$
+
+（数值：$N=20000$：$I_1(N)=216.5$，$I_1(N)/N=1.08\cdot10^{-2}$。）
+
+**推论（CBG 的一个真等价）**　$\mathrm{CBG}\iff\sum_{2\le d<N}\mu(d)I_d(N)=o(N)$（把无条件的 $d=1$ 项扔掉）。
+
+**注**　$I_d$ 对固定 $d$ 同样 $o(N)$（AP 里的 PNT）；6.11′ 的无条件界 $0.7479N$ 来自把 $d\le N^{1/2}$ 的 $\sum_d\mu(d)I_d$ 用 BV 平均、
+把 $d>N^{1/2}$ 的部分用 Abel 引理。**这条命题不构成新进展**，只是诚实记录本轮唯一站得住的恒等式类结论。
