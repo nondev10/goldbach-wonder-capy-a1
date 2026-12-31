@@ -119,7 +119,7 @@ $$\max_{h\le H}\Big|\sum_{n\le h}\mu(n)\chi(n)\Big|/\sqrt H\ \le\ 0.52\quad(H\le
 
 ## 6. 数值核对（引理 1 与恒等式）
 
-`scripts/abel_check.py`（$N=2\cdot10^5$）：
+`scripts/abel_check.py`（$N=2\cdot10^5,\ 4\cdot10^5,\ 10^6$ 均通过）：
 - 恒等式 $F(N)=\sum_d\mu(d)I_d(N)$ 逐位一致（差 $8\cdot10^{-12}$）；
 - 引理 1 的不等式对**所有** $d<N/2$ 成立（0 次违规）。
 
