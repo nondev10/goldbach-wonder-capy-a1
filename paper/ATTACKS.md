@@ -1088,3 +1088,18 @@ $$|B|^2\le \Big(\sum_{k\sim K}\Lambda(k)\Big)\sum_{k\sim K}\Lambda(k)\Big|\sum_{
 - *非对角*：$\sum_{k}\Lambda(k)\sum_{u\ne v}\cdots\mu(N-ku)\mu(N-kv)$：又是两线性型的 $\mu$-$\mu$ 相关（与 A39 同一堵墙），且 $u,v$ 的系数在变。
 
 **结论**：对 $k$ 的 CS 比 A39 更差：连对角段都只给 $|B|\ll\sqrt{NK}\ll N$（$K\ll N$）。⇒ CS 这条线在两个方向上都死；(B) 的非对角相关是真瓶颈，不是"选错 CS 方向"。
+
+---
+
+## A41. BDH 二阶矩路线：仍停在 level $1/2$（2026-12-31）
+
+**出发点**：$B=\sum_{q} c_q S_q$，其中 $c_q=\sum_{\substack{dk=q\ d\sim D,\,k\sim K}}\mu(d)\Lambda(k)$（$|c_q|\le\tau(q)\ln N$），
+$S_q=\sum_{m\le N,\,m\equiv N(q)}\mu(m)$。
+
+**CS + BDH**：
+$$|B|\le\Big(\sum_{q\sim Q}|c_q|^2\Big)^{1/2}\Big(\sum_{q\sim Q}|S_q|^2\Big)^{1/2}\ \le\ (Q\ln^5N)^{1/2}\,(NQ\ln N)^{1/2}=Q\sqrt N\,\ln^{3}N .$$
+（第二个用 Barban–Davenport–Halberstam 的二阶矩，对 $Q\le N(\ln N)^{-A}$ 是无条件的。）
+
+**死点**：要 $|B|\ll N(\ln N)^{-A}$ 需 $Q\sqrt N\ll N$，即 $Q\ll N^{1/2}$ —— **与 BV 同一条 level $1/2$ 边界**。
+$Q>N^{1/2}$ 时 BDH 的界（$Q\sqrt N>N$）比平凡界还差。
+⇒ 二阶矩类工具（BV、BDH、大筛）都精确停在 $1/2$；这不是"工具不够细"，是这类工具的信息上限。
