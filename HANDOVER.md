@@ -323,3 +323,12 @@ oalign`；写表格后 `cat -A` 复核。
 - 下载：`refs/lww.html`（部分 1.8MB/2.9MB）、`refs/lww.txt`。
 - 下一步（给接手者）：细读 LWW Prop 2.2（小模数 $q\le(\log x)^B$ 限制）与 Prop 4.x，看 Quasi-RH 如何替换；
   或者反过来把 $h\asymp x$ 的 Type II 三重相关难点击穿（A38）。
+
+## 2026-12-31 — 第十三轮（"条件证明级"）：`paper/CONDITIONAL.md`
+
+- **已证（新）**：引理 2 (Q$_\Theta$)：quasi-RH(Θ) ⇒ 对一切 $q\le X$、$|t|\le X^C$：$\big|\sum_{n\le H}\mu(n)\chi(n)n^{it}\big|\ll H^{\Theta+\eta}\log^2$（Perron 移位 + 零点自由区）。
+- **已证**：Abel 引理 $|I_d(N)|\le 2\ln(N/d)\max_y|S_d(y)|$ ⇒ $|F(N)|\ll\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|$ ⇒ 无条件 $N(\ln N)^2$。
+- **条件定理装配表**（LWW 每一步换什么）——唯一缺口 = §4 Type II 在 $h=-N$ 的复算。
+- **否证**：绝对型 (D$_\mu$)：$\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|=o(N)$ —— 数值 $T_w(X)/X\approx2.1$ 不降 ⇒ 作废（`deh_check2.py`）。
+- 数值/脚本：`deh_check.py`、`deh_check2.py`、`vaughan_split.py`（Vaughan 分段：$h=2$ 与 $h=-N$ 的 S1/S2 同阶）、`qtheta_check.py`|($\max_{h\le 10^6}|M(h;\chi)|/\sqrt h\le 0.52$）。
+- 下一步：§4 的复算（最难）；或者从 Lichtman 的 graph-expansion 方法另开一路。
