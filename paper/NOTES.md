@@ -1146,3 +1146,17 @@ $$I_1(N)=\sum_{m<N-1}A(m)\Big(\ln\frac{N-m-1}{N-m}\Big),\qquad \Big|\ln\frac{N-m
 
 **注**　$I_d$ 对固定 $d$ 同样 $o(N)$（AP 里的 PNT）；6.11′ 的无条件界 $0.7479N$ 来自把 $d\le N^{1/2}$ 的 $\sum_d\mu(d)I_d$ 用 BV 平均、
 把 $d>N^{1/2}$ 的部分用 Abel 引理。**这条命题不构成新进展**，只是诚实记录本轮唯一站得住的恒等式类结论。
+
+### 6.24 一条正确且干净的恒等式（替代 6.21 的位置）：$F(N)=-\sum_{2\le d<N}\ln d\,\mu(d)S_d(N)$（2026-12-31）
+
+**命题 6.24（PROVED）** 记 $S_d(N):=\sum_{k<N/d}\mu(N-dk)$（类 $N\bmod d$ 的 $\mu$-AP 和）。则
+$$F(N)=-\sum_{2\le d<N}\ln d\;\mu(d)\;S_d(N).$$
+
+*证*　对 $n>1$ 有 $\Lambda(n)=-\sum_{d\mid n}\mu(d)\ln d$（由 $\Lambda=\mu*\ln$ 得：$\sum_{d|n}\mu(d)\ln(n/d)=\Lambda(n)$，而 $\ln(n/d)=\ln n-\ln d$、$\sum_{d|n}\mu(d)=0$）。代入
+$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=-\sum_{d<N}\ln d\,\mu(d)\sum_{k<N/d}\mu(N-dk)$。$\square$
+
+*数值核对*（$N=300$）：$-\sum_{2\le d<N}\ln d\,\mu(d)S_d(N)=-145.072580704684$，$F(300)=-145.072580704684$（差 $<10^{-13}$）。
+
+**读法**：$F$ 就是"$\mu$（带 $\ln d$ 权）乘 $\mu$ 的 AP 和"的双线性型，且 $d=1$ 项是 $0$（因为 $\ln 1=0$）。
+与 Abel 恒等式 $F=\sum_d\mu(d)I_d(N)$、$|I_d|\le2\ln(N/d)\max_y|S_d(y)|$ 是同一件事的两种写法；
+**目标仍是 $F(N)=o(N)$**，没有新的化简。
