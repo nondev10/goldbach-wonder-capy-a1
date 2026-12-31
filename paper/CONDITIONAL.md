@@ -88,3 +88,21 @@ $$T_3=\sum_{m>U,\ n>V,\ mn<N}\mu(m)c_V(n)\,\mu(N-mn)\,\mathcal W(N-mn).$$
 **但**：数值（`deh_check2.py`，$X\le10^5$）给 $T_w(X)/X\approx2.1$（几乎不降）⇒ (D$_\mu$) 很可能**不成立**。
 原因：$d$ 接近 $N/2$ 时 $\max_y|S_d(y)|=|\mu(N)|\in\{0,1\}$ 本身就是 $(1)$ 级，累加即 $\asymp N$；
 要用就得保留 $\mu(d)$ 的符号（那就是 $F$ 本身）。**此路作废。**
+
+---
+
+## 4. LWW 的每一步在我们这里怎么换（条件证明的装配表）
+
+| LWW 步骤 | 在 $h=-N$ 时 | 状态 |
+|---|---|---|
+| Prop 2.1（Vaughan 恒等式） | 原样（$F(n)=\mu(N-n)\mathcal W(N-n)$） | 无需改动 |
+| Prop 2.2（特征–Mellin，$q\le(\log x)^B$） | **引理 2（(Q$_\Theta$)）**，对**一切** $q\le X$ | **PROVED**（§2.1） |
+| §2.3 $\mathcal W$ 的局部密度 $m_{\mathcal W}$ | $V_i\to V_i(N)$（$p\mid N$ 时密度 $(2p-1)/p^2$） | 公式已写（LWW_AUDIT §10.1），待重算 |
+| Prop 3.1（Type I，BV for $\mu$） | 原样（BV 与 $h$ 无关） | 可直接用 |
+| **Props 4.2–4.5（Type II）** | $\mu(mn+2)\to\mu(N-mn)$ | **缺口** |
+| Prop 5.3（主弧） | 用引理 2 换掉 Prop 2.2 | 可直接用 |
+| §5.3 收尾 | 原样 | — |
+
+⇒ 条件证明的"缺口"是一块**有名字、有位置**的东西：LWW §4 在 $h=-N$ 的复算（$=\mu(mn+2)$ 换成 $\mu(N-mn)$）。
+
+（同期的 Hexagon 2611.00959 也把"reflected form of Lü–Wang–Wu's bilinear estimates"当作假设用——说明这是当下自然的条件化点。）
