@@ -1069,3 +1069,22 @@ $N-dk_1m_1$ 与 $N-dk_2m_2$ 的 $\mu$-$\mu$ 相关（且系数 $dk_i m_i$ 随变
 2026 年的两点 Chowla 结果（Lichtman arXiv:2611.28392、Hughes arXiv:2612.15815）只处理**固定**仿射型；
 这里 $k_i,m_i$ 都在变 ⇒ 不能套用。
 ⇒ CS 路线的死点在"非对角 $\mu$-$\mu$ 相关"；要把 (B) 证出来必须先有这一项的控制。
+
+---
+
+## A40. 换 CS 方向（对 $k$ 而不是对 $d$）再试 (B)（2026-12-31）
+
+**目标同 A39**：$B=\sum_{d\sim D}\mu(d)\sum_{k\sim K}\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm)=o(N)$。
+
+**对 $k$ 的 CS**：
+$$|B|^2\le \Big(\sum_{k\sim K}\Lambda(k)\Big)\sum_{k\sim K}\Lambda(k)\Big|\sum_{d\sim D}\mu(d)\sum_{m<N/(dk)}\mu(N-dkm)\Big|^2
+=\Big(\sum_{k\sim K}\Lambda(k)\Big)\cdot\Sigma .$$
+
+**$\Sigma$ 的结构**：$\Sigma=\sum_{k}\Lambda(k)\sum_{d_1,d_2\sim D}\mu(d_1)\mu(d_2)\sum_{m_1,m_2}\mu(N-kd_1m_1)\mu(N-kd_2m_2)$。
+
+- *对角* $d_1m_1=d_2m_2=:u$：$\sum_{k}\Lambda(k)\sum_{u\le N/k}\mu^2(N-ku)\big(\sum_{d\sim D,m:dm=u}\mu(d)\big)^2$。
+ $\sum_{dm=u}\mu(d)\le\tau(u)$ ⇒ 这段 $\ll \sum_k\Lambda(k)\cdot (N/k)\cdot\max_u$ 的 $\tau(u)$ 因子 ⇒ $\ll N\ln^{2}N$。乘上 $\sum_{k\sim K}\Lambda(k)\asymp K$ 得
+ $|B|^2\ll N K\ln^{2}N$ ⇒ $|B|\ll \sqrt{NK}\ln N$。当 $K\le N^{1/3}$ 时 $\sqrt{NK}\le N^{2/3}$ ⇒ **不给出 $o(N)$**（即使只算对角）。
+- *非对角*：$\sum_{k}\Lambda(k)\sum_{u\ne v}\cdots\mu(N-ku)\mu(N-kv)$：又是两线性型的 $\mu$-$\mu$ 相关（与 A39 同一堵墙），且 $u,v$ 的系数在变。
+
+**结论**：对 $k$ 的 CS 比 A39 更差：连对角段都只给 $|B|\ll\sqrt{NK}\ll N$（$K\ll N$）。⇒ CS 这条线在两个方向上都死；(B) 的非对角相关是真瓶颈，不是"选错 CS 方向"。
