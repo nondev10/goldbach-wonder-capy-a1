@@ -31,6 +31,7 @@
 | `paper/STATE.md` | 蕴含图：CBG 的等价、已证命题表、条件定理表、定量距离、路线表 |
 | `paper/HL_AUDIT.md` | Huang–Li（arXiv:2005.03811）Thm 1.1 的证明骨架核对 |
 | `paper/LWW_AUDIT.md` | Lü–Wang–Wu（arXiv:2610.20242）骨架核对；**Quasi-RH ⟹ CBG** 的条件链 |
+| `paper/CONDITIONAL.md` | 条件证明（2026-12-31）：Abel 引理、(Q$_\Theta$) 引理（已证）、Quasi-RH ⟹ CBG 的链与其唯一缺口 |
 
 ## 设计原则（为什么这样做）
 

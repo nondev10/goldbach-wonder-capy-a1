@@ -108,3 +108,10 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
   ⇒ $V_i(N)$ 的修正公式（`LWW_AUDIT.md` §10.1）。这与 $c(N)$ 的局部因子同源。
 - 把 (Q$_\Theta$) 写成引理并给了 Perron 证明梗概（`LWW_AUDIT.md` §9）。
 - **下一步（唯一要紧的）**：按 $V_i(N)$ 重算 LWW §4 的 $\mathcal W$-平均与 Type II（4.2–4.5）是否闭合；闭合则 Quasi-RH ⟹ CBG 补完。
+
+## 2026-12-31（第二轮"条件证明"）：`CONDITIONAL.md`
+
+- **已证**：(Q$_\Theta$) 引理（quasi-RH ⇒ 一切模数的特征和幂节省）；Abel 引理；无条件的 $|F(N)|\ll N(\ln N)^2$。
+- **条件定理**：quasi-RH + LWW §4 在 $h=-N$ 时闭合 ⇒ CBG。唯一缺口 = LWW §4 的 Type II 复算。
+- **被否证**：绝对型假设 $\sum_{d<N/2}\ln\frac Nd\max_y|S_d(y)|=o(N)$（(D$_\mu$)）—— 数值 $T_w(X)/X\approx2.1$ 不降 ⇒ 作废。
+- 数值：`scripts/deh_check.py`、`deh_check2.py`、`vaughan_split.py`（Vaughan 分段的 S1/S2 在 $h=2$ 与 $h=-N$ 同阶）。
