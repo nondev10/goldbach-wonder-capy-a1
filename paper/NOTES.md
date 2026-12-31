@@ -1160,3 +1160,9 @@ $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=-\sum_{d<N}\ln d\,\mu(d)\sum_{k<N/d}\mu(N-dk)
 **读法**：$F$ 就是"$\mu$（带 $\ln d$ 权）乘 $\mu$ 的 AP 和"的双线性型，且 $d=1$ 项是 $0$（因为 $\ln 1=0$）。
 与 Abel 恒等式 $F=\sum_d\mu(d)I_d(N)$、$|I_d|\le2\ln(N/d)\max_y|S_d(y)|$ 是同一件事的两种写法；
 **目标仍是 $F(N)=o(N)$**，没有新的化简。
+
+**6.24 备注（把 $d>N^{1/2}$ 的尾段换元）**：
+$$-\sum_{N^{1/2}<d<N}\ln d\,\mu(d)S_d(N)=-\sum_{k<N^{1/2}}\ \sum_{N^{1/2}<d<N/k}\ln d\,\mu(d)\,\mu(N-dk)$$
+（写 $m=N-dk$，$S_d(N)=\sum_{k}\mu(N-dk)$，交换求和）。内层是"$\mu(d)$ 与 $\mu$ 在类 $N\bmod k$ 上"的相关：
+$a_k(N):=\sum_d\ln d\,\mu(d)\mu(N-dk)$。用特征正交又变成 $\frac1{\varphi(k)}\sum_\chi\sum_d\ln d\,\mu(d)\mu(N-dk)\chi(N-dk)$ —— 即**带特征的两点相关**（$k$ 到 $N^{1/2}$），
+无已知工具；这条备注把"大模数 AP 和"与"带特征的 $\mu$-$\mu$ 相关"正式等同了一次（与 A39–A43 同一堵墙）。
