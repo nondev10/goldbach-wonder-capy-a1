@@ -49,5 +49,13 @@ $\sum\mu(n)\mu(200-n)\ln(200n-... )=-541.62\ne2F$。已撤回并改掉 8 处引�
 
 ## 7. 提交
 
-`git log 122d440..HEAD`：13 次提交（本轮）。主要文件：`CONDITIONAL.md`（§2.1/§3/§7/§9/§11）、`NOTES.md`（6.21 撤回、6.22、6.23）、
+`git log 122d440..HEAD`：14 次提交（本轮）。主要文件：`CONDITIONAL.md`（§2.1/§3/§7/§9/§11）、`NOTES.md`（6.21 撤回、6.22、6.23）、
 `ATTACKS.md`（A42–A44）、`DISTANCE.md`（§5 撤回）、`LWW_AUDIT.md`（10.2）、`docs/CLAIMS.md` §11、`HANDOVER.md`、`AGENTS.md`、`../BOARD.md`。
+
+## 8. 下一轮可做（按性价比）
+
+1. **LWW §4 在 $h=-N$ 的复算**：需要 §4.4 的 $\det T=2$ 变换换成 $\det T=N$ 的退化版（$p\mid N$ 处退化 = 局部因子 $V_i(N)$）。
+   门槛高，但它是"条件链"唯一缺口。
+2. **(C) 的可证片段**：试证 $c_iX\le N^{1-\delta}$ 的短程一致两点 Chowla 是否有素筛/大筛入口。
+3. **Guo 的 APF 定理（Thm 1.5）**：看是否有"固定起点"版本（或能否把 $y$-平均搬到"对 $N$ 局部平均"）。
+4. **对 (B) 用 dispersion / 二次矩的别的写法**（A41 已证 level-$1/2$ 边界，但 dispersion 未必等价于 BDH）。
