@@ -59,3 +59,12 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 
 **文件**：`STAGE1.md`（阶段论文）、`NOTES.md`（手稿）、`ATTACKS.md`（A1–A38）、`ROUTES.md`（路线表）、
 `../docs/CLAIMS.md`（台账）、`STATE.md`、`CORE.md`、`HL_AUDIT.md`、`LWW_AUDIT.md`。
+
+## 2026-12-31（第十五轮，纸笔）新增
+
+- **重述（NOTES 6.21，PROVED）**：$F(N)=\ln(N/2)\,C(N)+O(N^{1/2}\ln N)$，$C(N):=\sum_{n<N}\mu(n)\mu(N-n)$ ⇒
+ **CBG ⟺ $C(N)=o(N/\ln N)$**；无条件推论 $|C(N)|\le(0.748+o(1))N/\ln N$。
+- **已证**：`CONDITIONAL.md` §9 加权 BV（τ 权免费）；§2.1 Perron 分母修正；§3 常数 $0.423N$。
+- **条件**：§11 定理 3（一致两点 Chowla (C) ⟹ (B) ⟹ CBG），但 (C) 自指。
+- **新的死点**：A42（(Q$_\Theta$) 经特征正交被 BV 压住）、A43（(C) 归约）。
+- **新文献**：Guo arXiv:2608.23500v5（$h\le x$ 的对数加权两点相关 + 沿等差数列的 Fourier 均匀性）—— 对 CBG 目前无直接用（是 correlation 不是 reflection）。
