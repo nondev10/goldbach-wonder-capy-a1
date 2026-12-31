@@ -338,3 +338,12 @@ oalign`；写表格后 `cat -A` 复核。
 - `CONDITIONAL.md` §7（定理 2）：把条件定理写成单一双线性假设 (B)（Vaughan 展开，完全自足），并说明只需对 $a_d=\mu(d),b_k=\Lambda(k)$。
 - §8 数值：$T_3$ 的二进块 $\max|S|/N$：$5.6\cdot10^{-3}(10^5)\to2.3\cdot10^{-3}(3\cdot10^6)$，缓慢下降（~$N^{-0.26}$）。
 - `ATTACKS.md` A39：用 Cauchy–Schwarz + (Q$_\Theta$) 试证 (B)；对角段 $\ll N\ln^2$（可以），死点在**非对角的两线性型 $\mu$-$\mu$ 相关**（固定仿射型的两点 Chowla 2026 结果不覆盖）。
+
+## 2026-12-31 21:04–22:03 — 第十四轮：`DISTANCE.md` + (B) 的小模数区已证 + A40/A41
+
+- `paper/DISTANCE.md`（+ `STATUS_2026-12-31.md`）：逐条路线的"已知最强/目标/差多少"量化总表；
+  cabling: $c\le0.7479116$；实测 $|F|/\sqrt{c(N)N}\approx2.4$；EHμ 差 $N^{1/4}$；短区间差 $(\ln x)^2$。
+- `CONDITIONAL.md` §9（PROVED）：$\tau$-加权 BV ⇒ (B) 在 $DK\le N^{1/2}L^{-B}$ 成立；开区域 = level $>1/2$（与 EHμ 的 $\theta'>1/2$ 同一段）。
+- `ATTACKS` A40（对 $k$ 的 CS：更差，对角只给 $\sqrt{NK}$）、A41（BDH 二阶矩：$Q\sqrt N\ln^3$，同一 $1/2$ 边界）。
+- 数值：$T_3$ 二进块 $\max|S|/N$ 到 $N=4\cdot10^7$：$4.7\cdot10^{-4}$（从 $10^5$ 的 $5.6\cdot10^{-3}$；拟合 $N^{-0.41}$）。
+- (Dμ) 精化版数值 `dmu_ref_check.py`：$T_w^{rm ref}/X=1.65$–$1.82$；按用户指示留在**路线图最末分支**（不写"作废"）。
