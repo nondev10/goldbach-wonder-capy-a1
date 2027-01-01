@@ -348,6 +348,6 @@ Hexagon 2612.00985 的引言把现状列了：
  误差来自 $\int_2^N\pi(t)dt/t$。
 3. 故 $F(N)=\ln N\,\Sigma(N)+O(N/\ln N)+O(\sqrt N)$；代入 Lin 的 $|\Sigma(N)|\ll_\epsilon\pi(N)L^{-1/2+\epsilon}$
  ⇒ $F(N)=o(N)$ ⇒ (HL) ⇒ CBG。
-4. 认账：(L) 只由 Hexagon 2612.00985 的**转述**得知（未读 Lin 原文）；(HL) 已核（`HL_AUDIT.md`）。
+4. 认账：(L) 起初只由 Hexagon 2612.00985 的**转述**得知；**13:59 已读原文**：K. Lin, Zenodo doi:10.5281/zenodo.24635814，Theorem 1.2，$\|P_\mu(N,1)\|\ll_arepsilon\pi(N)L^{-1/2+arepsilon}$（Dirichlet GRH，所有 $N\ge3$）——逐字一致。(HL) 已核（`HL_AUDIT.md`）。
  ⇒ 「GRH ⟹ CBG」是**别人**的条件定理 + 传统部分求和，**不是本仓库的产出**；
  本仓库的 (B)/(U)/(C) 链与此不重叠（不含任何零点信息）。

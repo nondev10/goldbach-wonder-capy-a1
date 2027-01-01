@@ -10,8 +10,16 @@ $$\Sigma(N):=\sum_{p<N}\mu(N-p)\ \ll_\epsilon\ \pi(N)(\ln N)^{-1/2+\epsilon},\qq
 
 - **(HL)** Huang–Li，arXiv:2005.03811v2，Thm 1.1（本工作已逐条核对，见 `HL_AUDIT.md`）：
  $\mathrm{CBG}\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$。
-- **(L)** Lin 的界（**转述**，见上）：仅由 Hexagon 2612.00985 的描述得知；
- 本工作**未读原文**。见 §4 的注意。
+- **(L)** Lin 的界（**已读原文**，2027-01-01 13:59 补）：
+ K. Lin, "Quantitative Reflected Binary Chowla, Prime--Möbius Correlations, and Rough Parity",
+ Zenodo doi:10.5281/zenodo.24635814（2026-11-29，v1）。
+ 原文 §1 定义 $P_\mu(N,y)=\sum_{p<N}\mu(N-p)R_y(N-p)$，$R_y(v)=\mathbf 1_{P^-(v)>y}$，$R_1\equiv1$；
+ **Theorem 1.2**（假设 Dirichlet GRH，即全体本原 Dirichlet $L$函数含 $\zeta$；对所有 $N\ge3$）：
+ $$\|P_\mu(N,1)\|\ll_\varepsilon\pi(N)L^{-1/2+\varepsilon},\qquad
+ \|S_\mu(N,1;w)\|\ll_\varepsilon\|w\|_{BV}\,N\,L^{-1/2+\varepsilon},$$
+ 其中 $S_\mu(N,y;w)=\sum_{a<N}\Lambda(a)\mu(N-a)R_y(N-a)w(a/N)$。即
+ $$\Sigma(N)=\sum_{p<N}\mu(N-p)=O_\varepsilon\big(\pi(N)(\ln N)^{-1/2+\varepsilon}\big).$$
+ 此条与 Hexagon 2612.00985v2 的转述一致。
 
 ---
 
@@ -53,8 +61,9 @@ $$F(N)=o(N)\ \Longrightarrow\ (\mathrm{HL})\ \Longrightarrow\ \mathrm{CBG}.\qqua
 
 ## 4. 注意（诚实清单）
 
-1. **(L) 不是我读到的**。只有 Hexagon 2612.00985 的转述；Lin 的原文、假设（是否也要 $\chi$ 的零点 = GRH 全部？是否要求 $N$ 偶？）未核。
-   在读到原文前，本工作只能写「**据 Hexagon 转述**」。
+1. **(L) 已由原文核对**（2027-01-01 13:59）：Zenodo 24635814 的 PDF 文本里 Theorem 1.2 与上式逐字一致；
+   假设是「Dirichlet GRH（全体本原 Dirichlet $L$ 函数，含 $\zeta$）」，结论对所有 $N\ge3$（含奇数 $N$）成立。
+   $P_\mu(N,1)=\sum_{p<N}\mu(N-p)$ 与我们的 $\Sigma(N)$ 是同一个对象（$R_1\equiv1$）。
 2. 即使 (L) 属实，那也只是「别人的条件定理 + 传统部分求和」，**不是我们的成果**。
 3. 若 OpenAI 的 ERH / Alpöge 的 GRH 宣布成立，则 CBG 被推出 —— 但那是**未经同行评议**的宣布，本仓库不把它当成无条件 CBG。
 4. **我们的路线与此不重叠**：(B)/(U)/(C) 的链（`CONDITIONAL.md` §7、§11、§12.1）不含任何零点信息，
