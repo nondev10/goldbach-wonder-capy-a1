@@ -416,3 +416,14 @@ $E(Q):=\sum_{q\le Q}\max_{a}|\Delta_q(a)|$（$a$ 跑遍所有类，含非单位�
 
 $E$ 随 $N$ 的增长指数 $\approx0.85$–$0.97$（比随机模型 $N^{3/4}$ 快）。所以不但没有 $NL^{-A}$ 的迹象，
 甚至比 $\sqrt{QN}$ 还差。$EH_\mu$ 所需的相消离已知差得远。
+
+### O16. 2026-12 的两篇 level-of-distribution 新文献（2027-01-01 16:08）
+
+- **arXiv:2611.29075v2**（Runbo Li）"Primes in arithmetic progressions to large moduli with multilinear weights"：
+  $q=q_1\cdots q_n$ 多重线性权，绝对权到 $x^{10/19}$、双线性权 $x^{8/15}$（unbalanced）/$x^{13/24}$（balanced），
+  trilinear 到 $73/127$，… 趋 $4/7$。
+- **Hexagon 2612.10116v1**（Xiangjun Dai, Huixi Li）"Primes in arithmetic progressions with well-factorable weights and large residues"：
+  把 BFI 的 $4/7$ 抬到 $39/67$（well-factorable 权）；triply well-factorable 权上把 Lichtman 的 $153/256$ 抬到 $5/8$。
+
+**与我们的关系**：这些仍是 **well-factorable / multilinear 权**的结果；我们的 $c_q=(\mu\mathbf1_{[D,2D]})\star(\Lambda\mathbf1_{[K,2K]})$
+不满足任一这样的权条件（A54）。**不适用**，但说明"$1/2$ 之上"的战场仍在推进。
