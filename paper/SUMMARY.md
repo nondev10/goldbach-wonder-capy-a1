@@ -68,3 +68,13 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 - **条件**：§11 定理 3（一致两点 Chowla (C) ⟹ (B) ⟹ CBG），但 (C) 自指。
 - **新的死点**：A42（(Q$_\Theta$) 经特征正交被 BV 压住）、A43（(C) 归约）。
 - **新文献**：Guo arXiv:2608.23500v5（$h\le x$ 的对数加权两点相关 + 沿等差数列的 Fourier 均匀性）—— 对 CBG 目前无直接用（是 correlation 不是 reflection）。
+
+## 2027-01-01（第 19–22 轮）新增
+
+- **假设 (H1)/(H2)**（观察驱动）：(H1) $|S_q|\ll N^\epsilon\sqrt{N/q}$；(H2) $\sum_{q\le Q}|S_q|^2\ll N\ln^{O(1)}Q$。
+  **逐二进 (H2) ⟹ (B) ⟹ CBG**（手稿 §3.5）。数值：$T(N)=0.316N\ln N$（14 点），二进块 $\approx0.28N$ 平；随机模型 0.60；对角 0.428。
+- **强度审计**（DISTANCE §6）：(H2) 强于 GRH；CBG 不含单 $S_q$ 控制 ⇒ 不是条件性证明。
+- **文献**：Hooley 1975 BDH for μ（全类，$\frac6{\pi^2}NQ$）；GT 2022（μ level 3/5，triply w.f.，$a$ 固定）；Lichtman 2023（$\Lambda$ level 66/107，残类均匀 153/256）；
+  Pascadi（5/8；上限 2/3）；LWW 2026 Remark 3（quasi-RH 下 $h\asymp x$ = CBG）。
+- **死点**：A47–A51。**路线**：攻 (B)（最弱），或 quasi-RH + LWW §4 的 $h=-N$ 复算（SL2 整性缺 $h\mid u-v$，密度 $1/N$）。
+- 文件：`STATUS_2027-01-01.md`（一页状态）、`ROUND21/22_REPORT.md`、`OBSERVATIONS.md` O1b–O9。
