@@ -284,3 +284,9 @@ $$\Big|\sum_{d\le N^{3/5-\varepsilon}}\lambda_d\Big(\sum_{n\le N,\,n\equiv a(d)}
 | O7 ($\lambda$: 0.91$N\ln N$, 块 0.68N) | 对照（μ 的稀疏性） | 常数差 |
 | O5 (固定 $(k,l)$ 和 $\pm\sqrt Q$) | 诊断 A49 | 逐项小、求和个数大 |
 | O8/O9 (literature) | 定 level | 已知上限与障碍 |
+
+**为什么 Hooley 的证明搬不到单类（10:11 读后）**：他的证明靠两件事——
+(1) 小 $q\le Q_0=xL^{-A}$ 用算术大筛（界 $x^2L^{-A}$）；
+(2) $q>Q_0$ 时把和重排成"差 $h=n-m=qr$，$r\le x/Q_0=L^A$"，于是内层是**模数 $\le L^A$ 的 AP 和**，可用 Siegel–Walfisz。
+单类（$a\equiv N$）时同样重排给的是 $\sum_{q>Q_0}\mu(N-qk)\mu(N-ql)$（$k,l$ 小）——**两条线性型相关**，
+没有"模数小"的特征可用 ⇒ 又回到 A49 的墙。**结论：BDH 的"证明机制"本身不能给单类版。**
