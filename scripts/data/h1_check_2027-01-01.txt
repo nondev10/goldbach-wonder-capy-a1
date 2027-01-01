@@ -7,3 +7,4 @@ N=500000: max |S_q|/sqrt(N/q) = 3.526 (q=10793), mean = 0.481
 N=1000000: max |S_q|/sqrt(N/q) = 3.333 (q=22959), mean = 0.481
 N=2000000: max |S_q|/sqrt(N/q) = 3.354 (q=62313), mean = 0.481
 N=4000000: max |S_q|/sqrt(N/q) = 3.193 (q=2879), mean = 0.481
+2027-01-01T01:08:43Z h1_check.py 3000000 -> max|S_q|/sqrt(N/q)=3.333 (q=68877), mean=0.471
