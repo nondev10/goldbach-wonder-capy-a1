@@ -35,3 +35,20 @@ $\mathcal C$ 只涉及 $\mathcal P_i$（$Z$-sifted，$Z=\exp(L^{0.24})$）的素
 - 走 `CONDITIONAL.md` §7 的 (B)：只要一个"无筛权"的三线性相消，跳过 $\mathcal W$ 的一切。
   目前的死点（A39–A44）都在此处：CS 后是非对角两线性型 $\mu$-$\mu$ 相关；BDH 给 $Q\sqrt N$；特征正交被 BV 压住。
 - 走 `CONDITIONAL.md` §11 的 (C)：一致两点 Chowla，太强（含 $C(N)$ 的界）。
+
+---
+
+## 4. 第 1 步做了多少（2027-01-01，读 (4.36)–(4.38) 之后）
+
+LWW 的设定（(4.36)–(4.38)）：
+$$P=\binom{Dbm}{s},\quad Q=\binom{Dar}{n},\quad t=\frac{\det(P,Q)}{D}=bmn-ars,\qquad \text{条件 }t=2(a-b);$$
+$\mathcal C=\{(u,v):\gcd(u,v)=1,\ u\equiv v\equiv1\pmod 2\}$；$(\mathcal T^{\mathcal C}_{-2}f)$ 用核 $\psi_{-2}(t/Y)$。
+
+**$h$ 一般（取 $h=-N$）的第 1 步**：
+1. 把条件改 $\mathbf 1_{t=h(a-b)}$；核 $\psi_h$ 作对应（就是把 $\psi_{-2}(t/Y)$ 换成 $\psi_h(t/Y)$，$h$ 只出现在 $(a,b)$ 的组合里）。
+2. $\mathcal C$ 的奇偶条件来自 $\alpha_m\bar\alpha_r\beta_n\bar\beta_s\ne0$（$D,a,b$ 奇）：$h$ 奇偶不影响 $\mathcal C$。
+3. **局部密度**（`LWW_AUDIT` §10.1）：$p\nmid h$ 同 $h=2$（密度 $1/p$）；$p\mid h$ 时密度 $(2p-1)/p^2$。
+   （若 $N$ 偶，$p=2$ 已经不在 $\mathcal P$ 里（$Z$-sifted 的素数 $\ge 3$）—— 只对 $p\mid N/2$ 有修正。）
+4. 剩下（**核心**）：4.4 的 $T$ 与 4.5–4.7 的矩估计。$T$ 在 $h=-N$ 不整（`LWW_AUDIT` §11）⇒ 这一块是要重做的。
+
+⇒ 第 1 步是**簿记**（可做）；第 2–3 步里 4.4 是关键障碍；4.5–4.7 在标准形上，标准形拿不到就没法搬。
