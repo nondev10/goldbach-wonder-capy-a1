@@ -119,3 +119,8 @@ $\sqrt{N/q}$ 这个尺度（而**不是** $\sqrt N$）是对的。
 分布是半正态样（中位/平均≈0.79）。
 **对照随机模型**：$\mathrm{sd}=\sqrt{\frac{6}{\pi^2}\sum\Lambda^2}\approx\sqrt{\frac{6}{\pi^2}N\ln N}$ ⇒ 在 $N=10^5$：$\sqrt{0.608\cdot11.5}=2.65$，
 观测 rms 3.03 —— 同量级（差 14%，$\ln$ 项 $\Lambda^2$ 的具体常数没算细）。
+
+**随机模型的定量对照**：$\mathrm{sd}^2\approx\frac{6}{\pi^2}\sum_{n<N}\Lambda^2(n)\approx\frac{6}{\pi^2}N\ln N$。
+$N=10^5$：预测 $\sqrt{0.608\cdot11.51}=2.65$，观测 rms $=3.03$（比值 1.14 —— 不是完美吻合但同阶；
+差异可能来自 $\sum\Lambda^2$ 的次项与 $\mu$ 的非 $\frac{6}{\pi^2}$ 分布）。
+留待 $N=10^6$ 看比值是否减小。
