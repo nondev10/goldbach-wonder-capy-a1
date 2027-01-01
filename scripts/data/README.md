@@ -4,6 +4,7 @@
 
 | 文件 | 产生者 | 支撑 |
 |---|---|---|
+| `h1_check_2027-01-01.txt` | `h1_check.py <N>` | (H1) 检验：$\max_q|S_q|/\sqrt{N/q}$、均值（`paper/OBSERVATIONS.md` O1d） |
 | `bilinear_rerun_2026-12-31_2027-01-01.txt` | `bilinear_check.py <N>`（$N=10^6$ 到 $4\cdot10^7$） | (B) 二进块 $\max|S|/N$ 的重跑值（`CONDITIONAL.md` §8、`MANUSCRIPT.md` §4、`ROUND16_REPORT.md`） |
 | `parity_fft_1e6/4e6/8e6/16e6.txt` | `parity_fft.py` | $\sum_{N\le X}F(N)^2$ 与对角 $D(N)$ 的比较（命题 6.10 的数值表） |
 | `parity_cum_1e7.csv` | `parity_fft.py` / 累计版 | $|S(X)|/X^2$ 等归一化（6.10 附近） |
