@@ -92,3 +92,19 @@ $F(N)$ 是个卷积的单个 Fourier 系数：$\in\ \frac1{2\pi}\int\widehat{L}(
 
 ⇒ A 方向可继续：看 Pouly 的"arbitrary classes"技术是否能换成"单变量同余"; 或者接受"固定 $a$"版本能用于 **$a=N$ 只是 $O(1)$ 个**?
 （我们的 $N$ 是变量，不是。）
+
+## 浅探结果（16:25 UTC）：C–K 逐条
+
+- **C. 函数域**：**Bender**（arXiv:0809.4381, 2008；版 2013; Mathematika）证：$\mathbb F_q[t]$ 的 monic 次数 $n$ 元素 = 两个不可约（次数 $n$ 与 $n-1$）之和，
+ **只要 $q$ 大于只依赖 $n$ 的界**（或在足够大的扩张 $\mathbb F_{q^s}$ 里）。机制：函数域圆法 +"同时素性"判据。
+ 翻回 $\mathbb Z$：缺 $q\to\infty$ 这个参数；$\mathbb Z$ 圆法的 major/minor 正是我们缺的。
+- **D. 熵 / 信息**：没有能给"每个 N"的定量形式的写法（熵只对"集合大小"说话，正撞 parity）。**暂搁**。
+- **E. 自守谱大筛**：Blomer–Man 那种谱大筛是"全体类"形式；我们的"单类"没有谱表述（要把它变成谱量需先有 Kloosterman 型调和分析——那又是 A 的活）。
+- **F. 图扩张（Lichtman）**：其 good-state tests 的输入是 GRH 下的二阶估计（det），无条件不成立（A56）。
+- **G. Green–Tao transference**：给"几乎每个 $N$"（例外集 $O(N^{1-\delta})$），清不掉（和 Montgomery–Vaughan 同级）。
+- **H. 三元 Goldbach（Vinogradov/Helfgott，已知）**：给"$N$ 是四个素数之和"（$N=2+p+q+r$），降到 2 个就是 parity。
+- **I. 零点密度**：把 $|F(N)|$ 的下压属"全类平均"的工法，抵不过 parity。
+- **J. sum–product / 结构**：$\{N_0-p\}$ 是"全合数"，属乘法结构，但 sum–product 式结论不处理其与素数的对应。
+- **K. 单个 $N$ 的 minor-arc 估计**：就是这个问题的经典圆法（major/minor 分配）——不新。
+
+**保留判断**：A（单类 $\mu$ 的 level $>1/2$）是唯一"有真进展、且不直接违反 parity 原理"的方向；其余多为已知墙。
