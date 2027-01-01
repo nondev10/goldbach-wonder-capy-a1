@@ -12,8 +12,9 @@ $$F(N):=\sum_{n<N}\Lambda(n)\,\mu(N-n),\qquad
 S_d(y):=\sum_{\substack{m\le y\\ m\equiv N\ (\mathrm{mod}\ d)}}\mu(m),\qquad
 I_d(N):=\sum_{k<N/d}\ln k\;\mu(N-dk).$$
 
-**Huang–Li 等价（CITED，arXiv:2005.03811v2，Thm 1.1）** 对偶数 $N$：
+**Huang–Li（CITED，arXiv:2005.03811v2，Thm 1.1）** 对偶数 $N$，**在假设 $EH+EH_\mu$（level 之和 $>1$，见 `CORRIGENDA_2027-01-01.md` 与 `HL_AUDIT.md`）下**：
 $$\mathrm{CBG}\iff F(N)=o(N).$$
+（无条件方向只到「CBG ⟹ $F(N)=o(N)$」这一半；「$F(N)=o(N)$ ⟹ CBG」要 $EH_\mu$ level $>1/2$。）
 
 本文把 CBG 当成"$F(N)=o(N)$"来攻。目前**无条件**能证的只有 $|F(N)|\le 0.7479116\,N+o(N)$。
 

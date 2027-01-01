@@ -5,7 +5,7 @@
 ## 0. 唯一目标量
 
 $$\mathrm{CBG}\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le cN\ \text{最终}\}=0 .$$
-（第一个 ⇔：Huang–Li，CITED；后面是定义。）
+（第一个 ⇔：Huang–Li，CITED，**需 $EH+EH_\mu$，见 CORRIGENDA_2027-01-01.md**；后面是定义。）
 
 ## 1. $F(N)$ 的当前状态
 
