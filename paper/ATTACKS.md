@@ -1397,3 +1397,24 @@ $d_Q(d)=\#\{q\in(Q,2Q]:q\mid d\}$。
 **死点（定量）**：对 $Q\asymp N^{1/2}$，需要从 $N^{3/2}$ 的绝对值掉到 $N$ 以下（$N^{1/2}$ 的 saving），
 而 BV 只控 $q\le N^{1/2}L^{-A}$ 的**全类**均值（不是固定类（此处 $a=N$）），大筛只给 $\sum_a$ 之和。
 ⇒ 与 A55 同墙：**单类**。
+
+---
+
+## A57. 试着用大筛把 $EH_\mu$ 的已知水平往下钉：大筛在 $Q\le N^{1/2}$ 段给 $N Q^{1/2}\sqrt{\log N}$，无用（2027-01-01 16:00）
+
+**目标**：$E(Q)=\sum_{q\le Q}\max_{(a,q)=1}|\Delta_q(a)|\ll NL^{-A}$（HL §3.2 只用 $a=N$，我们这里对全部 $a$ 更松）。
+
+**第一步（$\max$ → $\ell^2$）**：$\max_a|\Delta_q(a)|^2\le\sum_{a\bmod q}|\Delta_q(a)|^2$，故
+$$E(Q)\le Q^{1/2}\Big(\sum_{q\le Q}\sum_{a\bmod q}|\Delta_q(a)|^2\Big)^{1/2}.$$
+
+**第二步（加法大筛）**：$\sum_{q\le Q}\sum_{a}|\sum_{n\equiv a(q)}w(n)-\frac1q\sum w|^2\ll(N+Q^2)\sum_{n<N}|w(n)|^2$。
+$w(n)=\Lambda(n)\mu(N-n)$，$\sum w^2\le\sum_{n<N}\Lambda(n)^2\approx N\log N$。于是
+$$E(Q)\ \ll\ Q^{1/2}(N+Q^2)^{1/2}(N\log N)^{1/2}\ \asymp\ N\,Q^{1/2}\sqrt{\log N}\quad(Q\le N^{1/2}),$$
+在 $Q=N^{\theta}$ 时是 $N^{1+\theta/2}\sqrt{\log N}$ —— **比 $N$ 还大，完全无用**。
+
+**为什么 BV 对素数能过**：BV 的证明不是这样做的：它在圆法里把 $\Lambda$ 拆成 Type I/II，
+用 Sinclair–李的"加权大筛 + Vaughan 恒等式"，而真正的核心是小 $q$ 段的 Siegel–Walfisz。
+我们这里 **$q=1$ 那一项就是 $F(N)$ 本身**（未知），所以连"小 $q$ 段"都没有着手处。
+
+**结论**：这条路对大筛是死路；$EH_\mu$ 连 $\theta'=\varepsilon$ 都拿不到（因为 $\theta'=0$ 相当于 $F(N)=o(N)$）。
+这与 O15 的数值一致：$E(\sqrt N)/N\approx 0.8$–$1.0$，没有 $NL^{-A}$ 相消的影子。
