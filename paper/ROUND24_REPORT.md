@@ -26,3 +26,13 @@
 2. (B) 的已知区域：$DK\le N^{1/2}$ 无条件（BV）；GT Thm 1.3 可能把 $DK\le N^{3/5}$ 的无条件区域扩出来
  （待核 triply well-factorable 权 + $a$ 可变，见 A51）。
 3. 数值：可继续 $T(N)$、$h1$（$N>8\cdot10^7$ 慢，单点 ~10 分钟）。
+
+## 附：核验工程已抽出（14:44 北京）
+
+`../grh2cbg-verification/`（工作区根目录）独立存放：
+`VERIFY_GRH_IMPLIES_CBG.md`、`LIN_READ_2027-01-01.md`、`OVERLAP_2027-01-01.md`、
+`lin_roughparity_extracted.txt`、`README.md`（含链接与待办）。
+原始 PDF 在 `../references/GRH2CBG/`（6 份，用户下载）。
+
+结论：GRH(Lean 已验) + Lin Thm 1.2(纸) + 部分求和 + Huang–Li(纸) ⟹ CBG；
+Lin 内部未见断裂；外部引用（Lichtman 3 篇）未逐条对原文。
