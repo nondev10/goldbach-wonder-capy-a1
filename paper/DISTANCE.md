@@ -89,5 +89,7 @@ $$\mathrm{CBG}\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le
 | $\Lambda$ | well-factorable | $4/7-arepsilon$ | BFI 1986；Maynard 2020 改进 |
 | $\mu$ | triply well-factorable | $3/5-arepsilon$ | **Grimmelt–Teräväinen 2022, Thm 1.3**（$a$ 固定，$d^->P$） |
 | $\mu$ | 无（BBV） | $1/2$ | 经典 |
+| 素数 | triply well-factorable | $66/107pprox0.617$（Pascadi 2023）；$5/8$ 假设 Selberg 特征值 | arXiv:2309.08522 |
+| $\mu$ | triply well-factorable | $3/5$ | GT 2022（上限） |
 
 (B) 的开区域 = 无权的 $\mu$ 的 level；若 GT 的 3/5 能套（见 ATTACKS A51），已知区域到 $N^{3/5-arepsilon}$；剩 $[N^{3/5},N]$。
