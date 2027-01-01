@@ -170,3 +170,14 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$$
 | R10 | 观察驱动：$\max|S|\approx\sqrt N$（O1/O1b） | 随机模型 $\mathrm{sd}\approx\sqrt{N\ln K}$ 与观测吻合 ⇒ 余量 $N^{-1/2+o(1)}$ | 只给"值得信"，不给证明 |
 
 **本轮已做**：R3 第 1 步（`LWW_S4_PLAN` §4、A46）、R7 的重算、观察记录 O1/O1b、`AGENTS.md` 七条纪律。
+
+## 2027-01-01 09:05 北京 —— 观察驱动的两条假设（并入路线表）
+
+- **R11 (H1)**（逐 $q$）：$|S_q(N)|\ll_\epsilon N^\epsilon\sqrt{N/q}$。观察支持（O1d）；**⟹ (B) 的 $DK\le N^{1-\delta}$ 部分**。
+- **R12 (H2)**（平均）：$\sum_{q\le Q}|S_q|^2\ll N(\ln Q)(\ln N)^{O(1)}$。观察 $T(N)\approx0.33N\ln N$（O4）；**
+  比 (H1) 弱**，同样 ⟹ (B) 的 $DK\le N^{1-\delta}$ 部分（CS）。
+- 与 known 的差距：BDH 是 $NQ\ln$（$Q=N$ 时差 $N/\ln N$ 倍）；BV 给平均 $NL^{-A}/Q$。
+- **前提**：这两条都是"$\mu$ 在 AP 上随机"的强形式，超出 GRH（(Q$_\Theta$) 只给 $N^{1/2+o(1)}$ 逐 $q$）。
+
+→ 下一步：(a) 试证 (H2) 的 $Q\le N^{1/2}$ 段（看是否能用二阶矩的 dispersion）；(b) 顶端块（$DK\ge N^{1-\delta}$）仍要 §11 换元；
+(c) 其余同 R1–R10。
