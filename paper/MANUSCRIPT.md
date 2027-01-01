@@ -143,6 +143,11 @@ $h=-N$ 要 $\det T=N$ 的退化版（$p\mid N$ 处不可逆 = 局部因子 $V_i(
 
 *注*：GRH 只给 $|S_q|\ll N^{1/2+o(1)}$（$\Theta=rac12$ 的 (Q$_\Theta$)），对 $q\gg1$ 弱于 (H1)。
 
+**假设 (H2)**（(H1) 的平均版；观察 O4）　$\sum_{q\le Q}|S_q(N)|^2\ll N(\ln Q)(\ln N)^{O(1)}$。
+观察到 $T(N)=0.33\,N\ln N$（$N\le5\cdot10^5$），而 BDH 上界是 $NQ\ln N$（在 $Q=N$ 时差 $N/\ln N$ 倍）。
+
+**推论（PROVED，条件性）**：(H2) ⟹ (B) 在 $DK\le N^{1-\delta}$（CS：$|B|\le\sqrt{DK\ln N}\sqrt{N\ln(DK)(\ln N)^{O(1)}}$）。
+
 ## 4. 数值画像（只作检验）
 
 | 量 | 值 |
