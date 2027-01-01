@@ -1,82 +1,57 @@
-# GoldbachWonder / v1 — 哥德巴赫猜想：零依赖 Lean 4 形式化 + 计算验证阶梯
+# Goldbach Wonder — Capy A1
 
-> **这个仓库不含哥德巴赫猜想的证明。** 该猜想至今（2026-12）仍未解决。
-> 本仓库交付的是：能通过 Lean 内核检验的、关于该猜想**能证明的部分**，
-> 以及一条能复现的数值验证阶梯。详见 `docs/RESEARCH.md`（方法全谱与结构障碍）
-> 与 `docs/FRONTIER.md`（已验证到哪一步）。
+**条件性路线攻哥德巴赫强猜想（CBG, Goldbach's strong conjecture）。**
+本仓库给出若干**完整证明的条件性定理**（假设 ⟹ CBG），并记录一条通向 *quasi-RH ⟹ CBG* 的未完成路线。
+CBG 本身仍然开放；这里没有任何无条件证明。
 
-## 一眼看完
+## 头条
 
-| 内容 | 位置 | 状态 |
-| --- | --- | --- |
-| 命题、归约、"强 ⇒ 弱"、最小反例 | `Goldbach/Basic.lean` | 机器验证 |
-| 素数判定（试除）+ 正确性证明 | `Goldbach/Sieve.lean` | 机器验证 |
-| Goldbach 检查器 + soundness | `Goldbach/Check.lean` | 机器验证 |
-| Bertrand 公设（具名假设）+ 内核验证区间 | `Goldbach/Bertrand.lean` | 机器验证 |
-| **Bertrand ⇒ 每个 n < 2ᵏ 是 ≤ 2k+4 个素数之和** | `Goldbach/Decomp.lean` | 机器验证（条件于 Bertrand） |
-| 内核跑出的具体区间 | `Goldbach/Verify.lean` | 机器验证 |
-| 独立 C 验证器（到 10¹⁰） | `scripts/goldbach_verify.c` | 证据（非证明） |
-| Goldbach 彗星图 / HL 预测对比 | `scripts/plot_comet.py` | 数值实验 |
+- **定理（已证）**：假设 **(B)** ⟹ 哥德巴赫强猜想（每个大偶数是两素数之和）。
+- **定理（已证）**：**(C)** ⟹ (B) ⟹ CBG；(C) 是一致两点 Chowla 型输入。
+- **定理（已证）**：**逐二进 (U)** ⟹ (B) ⟹ CBG；其中 (U): $\sum_{Q<q\le 2Q}\big|\sum_{m<N,\,m\equiv N(q)}\mu(m)\big|^2\ll N$（每个二进 $Q\le N$）。
+- **下一步目标**：**quasi-RH（弱于 GRH）⟹ CBG**。依据 Lü–Wang–Wu (2026) Remark 3；他们把 shift $h=2$ 做完，
+  $h\asymp x$（即我们的 $h=-N$）的细节未写。我们已经把那一缺口的精确形状写下来（见下）。
+- 全部是无条件推导的"条件性"结果：**没有**任何无条件进展；不要把它读成 CBG 的证明。
 
-## 理论主稿（Markdown，2026-12 起）
+## 定义
 
-| 文件 | 内容 |
-| --- | --- |
-| `paper/STAGE1.md` | 阶段论文：奇异级数、拱项展开、六道墙、条件前沿、缺失量 $F$ 的完整画像（含"常数缺口"） |
-| `paper/NOTES.md` | 手稿（随手记，编号 §1–§6） |
-| `paper/ATTACKS.md` | 攻击日志 A1–A38（每条都有定量死点）|
-| `paper/ROUTES.md` | 路线表（还活着的路线 + 已写死清单） |
-| `docs/CLAIMS.md` | 命题台账（PROVED / CITED / NUMERICAL / OPEN） |
-| `paper/CORE.md` | 8 条自足证明的命题（含依赖图） |
-| `paper/CONDITIONAL.md` | 条件证明（2026-12-31）：(Q$_\Theta$) 引理、Abel 引理、单假设 (B) ⟹ CBG、§9 加权 BV、§11 (C) ⟹ CBG |
-| `paper/DISTANCE.md`, `paper/STATUS_2026-12-31.md` | 离哥猜的距离（定量表） |
-| `paper/ROUND15_REPORT.md` | 第十五轮（纸笔）报告：含 6.21 撤回与 §7 两处更正 |
-| `paper/MANUSCRIPT.md` | **综合手稿**（2027-01-01）：更正后的自足版 §1–§6 |
-| `paper/LWW_S4_PLAN.md` | LWW §4 在 $h=-N$ 的复算清单（唯一缺口的形状） |
-| `paper/OBSERVATIONS.md` | **数值观察记录**（O1–O3；(H1) 假设；观察-猜想） |
-| `paper/STATE.md` | 蕴含图：CBG 的等价、已证命题表、条件定理表、定量距离、路线表 |
-| `paper/HL_AUDIT.md` | Huang–Li（arXiv:2005.03811）Thm 1.1 的证明骨架核对 |
-| `paper/LWW_AUDIT.md` | Lü–Wang–Wu（arXiv:2610.20242）骨架核对；**Quasi-RH ⟹ CBG** 的条件链 |
-| `paper/DISTANCE.md` | 离哥猜多远的量化总表（每条路线：已知最强 / 目标 / 差多少） |
-| `paper/CONDITIONAL.md` | 条件证明（2026-12-31）：Abel 引理、(Q$_\Theta$) 引理（已证）、Quasi-RH ⟹ CBG 的链与其唯一缺口 |
+记 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$。Huang–Li 归约给
+$$\mathrm{CBG}\iff F(N)=o(N)$$
+（$F(N)$ 是偶数 $N$ 的 Goldbach 表示与奇异级数主项之差）。
 
-## 设计原则（为什么这样做）
+记 $S_q(N)=\sum_{m<N,\ m\equiv N\ (q)}\mu(m)$（$\mu$ 的等差级数和），$c_q=\sum_{d\mid q,\,d\sim D}\mu(d)\Lambda(q/d)$。
 
-1. **零依赖**：`lakefile.toml` 里没有任何 `require`，不 import Mathlib，也不 import 任何第三方 Goldbach 开发。整库 `lake build` 秒级完成，任何人可以独立复核。
-2. **内核说话**：大范围验证不是靠外部证书，而是把检查器写成 Lean 函数、**证明它相对于数学定义是正确的**，然后让 `decide` 在内核里跑。不使用 `native_decide`、不用 `sorry`、不引入公理。
-3. **假设具名**：凡是没证的东西（如 Bertrand）都写成显式 `Prop` 假设，定理的形式化陈述里能一眼看到。
+**假设 (B)**（Vaughan 逐二进块）：对任意二进块 $(D,K)$，
+$$\Big|\sum_{d\sim D}\sum_{k\sim K}\mu(d)\Lambda(k)\,S_{dk}(N)\Big|\ll_A N(\ln N)^{-A}.$$
+**(B) ⟹ CBG**：Vaughan 恒等（$U=V=N^{1/3}$）把 $F$ 分成 $T_1-T_2+T_3$；$T_1$ 用 Bombieri–Vinogradov，
+$T_2,T_3$ 用 (B)。完整证明：`paper/CONDITIONAL.md` §7。
 
-## 复现
+**假设 (U)**（单类 BDH 型，数值支持）：$\sum_{Q<q\le 2Q}|S_q(N)|^2\ll N$ 对每个二进 $Q\le N$。
+**(U) ⟹ (B) ⟹ CBG**（CS 论证）；证明在 `paper/CONDITIONAL.md` §12.1。
+数值：$T(N)=\sum_{q\le N}|S_q|^2\approx0.316\,N\ln N$（27 点，$10^5\le N\le4\cdot10^7$，sd 0.015）；
+二进块 $\sum_{Q<q\le2Q}|S_q|^2/N\approx0.28$ 平（`paper/OBSERVATIONS.md`）。
 
-```bash
-export ELAN_HOME="D:\\lean\\elan"     # 见 docs/TOOLING.md
-cd v1
-lake build
-```
+## quasi-RH 路线：缺口在哪
 
-数值阶梯：
+- Quasi-RH (Q$_\Theta$)：一切 Dirichlet $L$ 在 $\Re s>\Theta<1$ 无零点（弱于 GRH）。我们证明了
+  (Q$_\Theta$) ⟹ 短特征和幂节省（`paper/CONDITIONAL.md`）。
+- 若补上 LWW §4 在 $h=-N$ 的复算，就得到 **(Q$_\Theta$) ⟹ CBG**——假设比 GRH 弱。
+- 缺口的精确形状：LWW 的变换 $T=\binom{1\ 0}{1/2\ -1/2}$ 靠 $P_1\equiv P_2\pmod 2$ 的整性；
+  $h=-N$ 时需要 $\det T=-1/h$，即 $h\mid u-v$，而 $P\in\mathcal C$ 只保证奇偶 ⇒ 满足的 $P$ 只占 $\asymp1/N$。
+  详见 `paper/LWW_AUDIT.md` §11、`paper/ATTACKS.md` A46、`paper/LWW_S4_PLAN.md`、`paper/PLAN_2027-01-01.md`。
 
-```bash
-cd scripts
-gcc -O3 -march=native -o goldbach_verify.exe goldbach_verify.c -lm
-./goldbach_verify.exe verify 1000000000     # 约 45 s
-./goldbach_verify.exe verify 10000000000    # 约 7 min（需 ~640 MB 内存）
-./goldbach_verify.exe comet 20000 > comet.csv && python plot_comet.py comet.csv goldbach_comet.png
-```
+## 仓库结构
 
-## 与邻居 v2 的分工
+- `paper/` — 手稿与记录：`MANUSCRIPT.md`（自足手稿）、`CONDITIONAL.md`（条件定理证明）、
+  `OBSERVATIONS.md`（数值观察 O1–O9）、`ATTACKS.md`（A1–A51 死点）、`DISTANCE.md`（强度/距离）、
+  `ROUTES.md`（路线）、`LWW_AUDIT.md`（LWW 2026 核对）、`STATUS_2027-01-01.md`、`FINAL_ANALYSIS.md`、`PLAN_2027-01-01.md`。
+- `scripts/` — 数值脚本与数据（`scripts/data/README.md` 索引）；`docs/` — 台账（`CLAIMS.md`）。
+- `refs/` — 文献文本（本地副本）。
+- `Goldbach.lean` 等：早期 Lean 骨架（已冻结）。
+- `AGENTS.md`, `HANDOVER.md`：工作规则与交接。
 
-见 `ROUTE.md`：v1 走"零依赖 + 内核计算 + 初等归约"，v2 若走 Mathlib / Helfgott / Chen / GRH 路线，两者互补而不重叠。
+## 免责声明
 
-## 目录
-
-```
-Goldbach*.lean, Goldbach/     Lean 库
-docs/RESEARCH.md              文献与方法综述（含结构障碍分析）
-docs/FRONTIER.md              已验证阶梯（可复现命令 + 实测数字）
-docs/TOOLING.md               本机工具链安装记录与坑
-ROUTE.md                      与 v2 的路线区分
-AGENTS.md                     在本目录工作的硬性规则
-HANDOVER.md                   交接说明
-scripts/                      独立 C 验证器、下载器、绘图
-```
+- 条件定理的**写法**：条件假设（(B)/(C)/(U)/(Q$_\Theta$)）均未被证明；CBG 未被证明。
+- 数值只是观察（"科学观察"），不是证明。
+- 本仓库是研究记录，非同行评议论文。
