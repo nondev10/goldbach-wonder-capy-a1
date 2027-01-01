@@ -28,3 +28,4 @@ N       T/N      T/(N ln N)
 # class sums C_d = sum_{a mod d} |sum_{m=N mod...}|^2, N=1e6: d=1,2,3,5,10,30 -> C_d/N = 0.045,0.025,0.108,0.135,0.116,0.684
 # Liouville: T_lambda/N=12.59 (N=1e6), 0.911 N ln N; dyadic blocks flat ~0.68N
 # Hooley BDH check N=1e5 Q=1000: all-class sum=5.743e7, main 6/pi^2 N Q=6.079e7 (0.945); single class T=2.035e5
+11000000 5.41 0.334
