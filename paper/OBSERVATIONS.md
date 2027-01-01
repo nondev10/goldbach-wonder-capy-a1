@@ -63,9 +63,10 @@ $$\big|S_q(N)\big|:=\Big|\sum_{k<N/q}\mu(N-qk)\Big|\ \ll_\epsilon\ N^{\epsilon}\
 **为什么提它**：随机模型下 $S_q$ 是 $\approx N/q$ 个独立 $\pm1$ 之和 ⇒ $\mathrm{sd}\approx\sqrt{N/q}$；
 O1b 的块级核算与它一致。
 
-**它的推论**：$|B|\le\sum_{q\le DK}\tau(q)\ln N\cdot N^\epsilon\sqrt{N/q}\ll N^{1/2+\epsilon}(DK)^{1/2}\ln$
-⇒ 只要 $DK\le N^{1-\delta}$ 就有 $B\ll N^{1-\delta/2+\epsilon}=o(N)$；(B) 的其余情形按 §11 换元处理。
-⇒ **(H1) ⟹ (B) ⟹ CBG**。
+**它的推论（只覆盖一部分）**：$|B|\le\sum_{d\sim D,k\sim K}\Lambda(k)N^{\epsilon}\sqrt{N/(dk)}pprox N^{1/2+\epsilon}(DK)^{1/2}$
+⇒ 对 $DK\le N^{1-\delta}$ 的块，$B\ll N^{1-\delta/2+\epsilon}=o(N)$。
+但 $DK\in[N^{1-\delta},N]$ 的块 (H1) 不够（那里 $M=N/(DK)\le N^{\delta}$，用 $|S_q|\le M$ 只给 $N\ln$）。
+⇒ **(H1) ⟹ (B) 在 $DK\le N^{1-\delta}$；顶端块仍要 §11 型的换元（那一步用 (C)）。**
 
 **与已知的关系**：GRH 只给逐 $q$ 的 $|S_q|\ll N^{1/2+o(1)}$（= (Q$_\Theta$) 的 $\Theta=1/2$ 版），
 比 (H1) 在 $q\gg1$ 时**弱得多**（(H1) 要 $\sqrt{N/q}$，随 $q$ 变小）。⇒ (H1) 是比 GRH 强的"AP 上的随机性"，
