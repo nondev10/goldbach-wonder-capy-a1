@@ -1711,3 +1711,25 @@ $\max_a\ge\frac{1}{\varphi(m)}\sum_{(n,m)=1}\mu^2(n)\gtrsim\frac X{\varphi(m)}$�
 所以 CBG 路线（在 (B) 之外全部无条件）**等价于只这一个和**：
 $$T_3=\sum_{\substack{d>N^{1/4},\,k>N^{1/4}\ dk<N}}\mu(d)\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm)\ \ll_A NL^{-A}\quad(\forall A).$$
 这句把 6.30 的"只欠 $DK\in(N^{1/2},N]$"再收紧成"$T_3$ 整段"：$T_2$ 已经用 BV 拨掉（$q\le N^{1/2}$），所以 $T_3$ 的所有 $m$、所有 $h=dk>N^{1/2}$ 都在缺口中。
+
+---
+
+## A72. 把 $T_3(m)$ 用 $\mu*\Lambda=-\mu\log$ 化回"log-加权二元 μ-相关" + 边界（2027-01-02 00:16）
+
+对每个 $m$ 写 $X=N/m$。全和 $\sum_{dk\le X}\mu(d)\Lambda(k)\mu(N-mdk)$ 可用恒等式
+$\sum_{d\mid n}\mu(d)\Lambda(n/d)=-\mu(n)\ln n$ 求值：
+$$\sum_{dk\le X}\mu(d)\Lambda(k)\,\mu(N-mdk)=-\sum_{n\le X}\mu(n)\ln n\,\mu(N-mn)=:S_{\rm all}(m),$$
+再由容斥（$d\le U$ 或 $k\le V$ 是补集）：
+$$T_3(m)=S_{\rm all}(m)-E_1(m)-E_2(m)+E_{12}(m),$$
+$E_1$: $d\le U$ 段（模 $q=md$），$E_2$: $k\le V$ 段（模 $q=md$ 同样），$E_{12}$ 两者都小。
+
+**数值核对**（$N=2000,U=V=5,m=3$，`t3_check.py` 的 sieve）：$S_{\rm all}=-34.163$，$E_1=-194.697$，$E_2=-5.737$，$E_{12}=7.719$，
+$T_3(m)=S_{\rm all}-E_1-E_2+E_{12}=-173.990$，与直接求和差 $8.5\cdot10^{-14}$ ✓。
+
+**两句实情**：
+1. $S_{\rm all}(m)$ 是 **log-加权的二元 μ-相关**（线性型 $n$ 与 $N-mn$，形式 $\asymp N$、长度 $\asymp N/m$）——
+恰恰是 Chowla 二元问题的"不平衡"版，无无条件界；
+2. $E_1$（数值上甚至比 $S_{\rm all}$ 大 5 倍）是"模 $q=md$ 的 $\Lambda$-和"：$q$ 可到 $mN^{1/4}\le N^{3/4}$，
+**BV（$q\lesssim N^{1/2}$）盖不住**；平凡界给 $N\ln^2N$。
+
+**结论**：$T_3$ 的困难不是一个，而是"Chowla 二元（不平衡）+ §大模 $\Lambda$-和"两块；A68–A71 的各个"无条件段"都只是这两块的其它写法。
