@@ -326,3 +326,13 @@ $T/N=4.47$ ⇒ 非对角 $-1.57N$。与 $Q\le2000$ 的 −1.6N 一致。
   **$\sum_{p<N}\mu(N-p)\ll \pi(N)L^{-1/2+\epsilon}$，从而 CBG 成立**。
 - 所以：我们这条"quasi-RH ⟹ CBG"的方向**在文献里已被（条件于 GRH / H2′）做出**；
   条件性工作已到"GRH 即 CBG"。我们的 (B)⟹CBG 等仍是独立自足的一支（不同条件：不依赖 GRH）。
+
+### O11. 环境更新（14:00）：reflected shift 已被多人以 GRH/零点自由半平面为条件攻下
+
+Hexagon 2612.00985 的引言把现状列了：
+- **Lin**：GRH（含 ζ）⟹ $\sum_{p<N}f(N-p)\ll_\epsilon\pi(N)L^{-1/2+\varepsilon}$（$f=\mu,\lambda$，所有 $N\ge3$）[Thm 1.2、1.3]；
+- **Lin**：只假设零点自由半平面 $\Re s>7/8$ ⟹ $\sum_{p<N}f(N-p)\ll_c NL^{-1-c}$（$0<c<1/2$）[Thm 2]；
+- **Karalis–Cleveland / [10] Thm 1.3**：只要存在零点自由半平面 $\Re s>1-\theta_0$（$\theta_0\le1/2$）就得 $\pi(N)L^{-1/2+\varepsilon}$；
+- 无条件版只在 $\mathrm{rad}(N)$ 有界或排除少量整数时给。
+⇒ 若 GRH（现在有宣布的证明）成立：**CBG 已被推出**（$\sum_{p<N}\mu(N-p)\ll\pi(N)L^{-1/2+\varepsilon}$）。
+⇒ 我们的 **(B)⟹CBG** 路线是**独立、且不依赖 GRH**的一支（条件不同）；这在 GRH 被信任的世界里是唯一"备用"。
