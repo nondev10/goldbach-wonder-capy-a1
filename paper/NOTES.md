@@ -1239,3 +1239,13 @@ $$\sum_{\substack{n\le x\ n\equiv N(q)}}\mu(n)\log n=-\sum_{\substack{d k\le x\ 
 
 ⇒ **(B) 的"真正要证的一段"= $DK\in(N^{1/2},N]$**（$DK\le N^{1/2}$ 已无条件）。
 这条把 §7 的依赖写得更干净：**只需补 $DK>N^{1/2}$ 的块**，$DK\le N^{1/2}$ 不用假设。
+
+## 6.31 (2027-01-01 20:45) $T_3$ 的等价形状：$h=dk$ 单和 × 短 AP 的 μ 和（配 A68）
+
+$U=V=N^{1/4}$ 后 $T_3=\sum_{h>N^{1/2}}c_hS(N;h)$，$c_h=\sum_{k\mid h,k>V,h/k>U}\Lambda(k)\mu(h/k)$，$S(N;h)=\sum_{n<N,n\equiv N\ (h)}\mu(n)$。
+
+- $h\le Q=N^{1/2}L^{-B}$：BV ⇒ $\ll_A NL^{-A}$（无条件）；
+- $h\in(Q,N]$：$m\le N/h\le N^{1/2}L^{B}$，两变量都在临界区；平凡界 $\le N(\ln N)^2$（差 $L^{A+2}$）。
+
+**要点**：这是把"唯一缺口"写成一个**两变量型**（$h$–$m$），而不是单个 $h$ 的一维筛 —— 一维筛在 $h>N^{1/2}$ 处失效，$m$ 侧正是 parity 侧。
+数值（`t3_check.py`，$U=V=\lfloor N^{1/4}\rfloor$）：$T_3/N=-0.0201,-0.0201$… 见 `scripts/data/t3_check_2027-01-01.txt`；$T_3\approx-T_1$（近对消而 $F$ 小）。
