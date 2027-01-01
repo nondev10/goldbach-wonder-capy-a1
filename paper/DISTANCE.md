@@ -80,3 +80,14 @@ $$\mathrm{CBG}\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le
 - 最弱：**(B) ⟹ CBG**（已证，自足于 `CONDITIONAL.md` §7）。(B) 是 $F$ 的逐块版，属于"Vaughan 双线性估计"标准形状——虽未证，但它是**同一族假设里最弱**的一条。
 - 最有"方法味"：$\mathbf{(Q_\Theta)+LWW\;§4}$（quasi-RH 就够，且准-RH 是弱于 RH 的、很多人信的假设）；缺的是 $h=-N$ 的有限复算（A46）。
 - 本轮 (H2) 只是"缺口的一种写法"：它给数值检验提供了靶子（逐二进块 ≈0.28N 平），但**不是**条件性定理里最弱的那条。
+
+## 7. 已知的 level of distribution 记分（2027-01-01 09:57）
+
+| 对象 | 权 | level | 出处 |
+|---|---|---|---|
+| $\Lambda$ | 无 | $1/2$ | Bombieri–Vinogradov |
+| $\Lambda$ | well-factorable | $4/7-arepsilon$ | BFI 1986；Maynard 2020 改进 |
+| $\mu$ | triply well-factorable | $3/5-arepsilon$ | **Grimmelt–Teräväinen 2022, Thm 1.3**（$a$ 固定，$d^->P$） |
+| $\mu$ | 无（BBV） | $1/2$ | 经典 |
+
+(B) 的开区域 = 无权的 $\mu$ 的 level；若 GT 的 3/5 能套（见 ATTACKS A51），已知区域到 $N^{3/5-arepsilon}$；剩 $[N^{3/5},N]$。
