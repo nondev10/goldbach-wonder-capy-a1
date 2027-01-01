@@ -61,3 +61,15 @@ $F(N)$ 是个卷积的单个 Fourier 系数：$\in\ \frac1{2\pi}\int\widehat{L}(
 1. 这是**未评议**的（AI 生成）稿件，且 $a$ 要求**固定**（我们的 $a=N$ 随 $N$ 变）。
 2. 如果它站得住，说明"固定类"的 level $>1/2$ 是可攻的——给我们的单类 $a=N$（变的对尐）留下一线希望。
 3. 我们的对象是 $\Lambda(n)\mu(N-n)$ 而非 $\Lambda(n)$；但"固定类"的放大/范数技术可以试。
+
+### 读后评估（16:05）：定理 1.1 的 "fixed $a$" 用在哪
+
+原文 §1（"How the four weights get onto one column"）：
+> "For $M=N=Q=Y$ the number of possible pairs of columns is at most $O(Y^2L^2)$ **for fixed $a$**,
+> whereas the count in the second square has scale $Y^2L^{3+o(1)}$. This difference pays for a third square..."
+
+⇒ **固定性在"列对计数"那一步就用了**。我们的 $a=N\asymp x=Y^2$ **不是固定的**，这一步的计数会变（$\tau(a)$ 等），
+所以不能直接套用。另：它做的是 $\Lambda$ 的分布（$uvn\equiv a$ 的三乘积），不是 $\Lambda(n)\mu(N-n)$ 这种 twisted 序列。
+
+**结论**：2612.08760 是"固定类的 level $>1/2$" 的第一个指路牌，但**我们的单类（$a=N$ 变）+ $\mu$ 扭**两道都没过。
+这一方向只能先记着（它可以作为 A 方向"做到哪一步"的参照）。**不改**对 A 的评估：仍是"最有希望"的那一条。
