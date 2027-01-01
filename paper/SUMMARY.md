@@ -78,3 +78,8 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
   Pascadi（5/8；上限 2/3）；LWW 2026 Remark 3（quasi-RH 下 $h\asymp x$ = CBG）。
 - **死点**：A47–A51。**路线**：攻 (B)（最弱），或 quasi-RH + LWW §4 的 $h=-N$ 复算（SL2 整性缺 $h\mid u-v$，密度 $1/N$）。
 - 文件：`STATUS_2027-01-01.md`（一页状态）、`ROUND21/22_REPORT.md`、`OBSERVATIONS.md` O1b–O9。
+
+---
+
+**2027-01-01 15:36 补记**：Huang–Li 等价是**条件等价**（要 $EH$ 与 $EH_\mu$，level 之和 $>1$）；本仓库的 (B)/(U) 链先把 $F(N)$ 推成 $o(N)$，
+再由 $EH_\mu(	heta'>1/2)$ 得 CBG。数值：O14（二进块 = 对角 ≈0.28N + 微小非对角）；$h1$ 到 $N=10^8$（max 3.892）。见 `CORRIGENDA_2027-01-01.md`、`ATTACKS.md` A52–A56。
