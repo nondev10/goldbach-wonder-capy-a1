@@ -215,6 +215,9 @@ $\sum_{1\le q\le N/\max(k,l)}\mu(N-kq)\,\mu(N-lq)$：
   ⇒ 平坦 ~0.68（$\mu$ 是 0.28 ⇒ 比值 0.41；随机模型给 $rac6{\pi^2}=0.608$ 的密度比，量级对）。
 - ⇒ 逐二进 (H2)-型估计对 $\lambda$ 也成立（$O(N)$）；差别只在常数。
 
+**对照（09:54 检索）**：对素数（即 $\Lambda$）的"well-factorable 权"版本，Bombieri–Friedlander–Iwaniec 达到模数 $\le x^{4/7-\epsilon}$，Maynard 2020 (arXiv:2006.07088) 进一步改进。
+我们的 $c_q=\sum_{d|q,d\sim D}\mu(d)\Lambda(q/d)$ 正是 well-factorable 形状——**但对象是 $\mu$ 的 AP 和 (B)，不是素的 AP 计数**；把 BFI 的结果换到 $\mu$ 上无已知办法（正文 §10 已说二者变量不同）。
+
 **对照 BDH 上界** $\sum_{q\le Q}|S_q|^2\ll NQ\ln$：在 $Q=N$ 时 $10^{11}$ vs 观测 $4\cdot10^5$ —— 上界差 $2.7\cdot10^5$ 倍。
 ⇒ **二阶梯形离"随机预测"的量级还差一个 $Q$ 的因子（BDH 的 $NQ$ vs 随机的 $N\ln Q$）**；这就是为什么 CS+BDH 只能给 $Q\sqrt N$（A41）。
 **可提的假设 (H2)**：$\sum_{q\le Q}|S_q|^2\ll N(\ln Q)(\ln N)^{O(1)}$（比 (H1) 弱，仍是未知）。
