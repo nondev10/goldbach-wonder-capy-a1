@@ -388,7 +388,7 @@ $N=10^6$（$N=2^6 5^6$），$|S_q|^2$ 的二进块总和 vs 对角 $\sum_{q}\#\{
 ⇒ 二进块的 $\approx0.28N$ **几乎全是对角**（对角 $\approx\frac6{\pi^2}N\log 2$ 乘局部因子，因为只有 $(q,N)=1$ 的 $q$ 才有效）。
 **非对角**从 $0.068N$ 迅速掉到 $\sim0$：所以 (U) 的实质是「**非对角和** $\sum_q\sum_{j_1\ne j_2}\mu(N-j_1q)\mu(N-j_2q)=o(N)$」。
 
-### O15. $EH_\mu$ 缺口量的数值画像（2027-01-01 15:40，$N=10^5$）
+### O15. $EH_\mu$ 缺口量的数值画像（2027-01-01 15:40，$N=10^5$；已有脚本 `scripts/eh_mu_check.py`、数据 `scripts/data/eh_mu_65536.txt`）
 
 $w(n)=\Lambda(n)\mu(N-n)$，$\Delta_q(a)=\sum_{n\equiv a(q)}w(n)-\frac1{\varphi(q)}\sum w$；
 $E(Q):=\sum_{q\le Q}\max_{a}|\Delta_q(a)|$（$a$ 跑遍所有类，含非单位——比 $EH_\mu$ 的 $(a,q)=1$ 更强）。
