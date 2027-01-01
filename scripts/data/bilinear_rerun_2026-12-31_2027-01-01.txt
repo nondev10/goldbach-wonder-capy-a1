@@ -1,0 +1,14 @@
+# bilinear_check.py reruns (round 15-16, 2026-12-31 UTC 15:00 - 2027-01-01 18:33)
+# command: cd v1/scripts && python -X utf8 bilinear_check.py <N>
+# purpose: re-verify the (B) dyadic-block maxima recorded in paper/CONDITIONAL.md §8
+#
+N=1000000   max |S|/N = 0.00265      (doc 2.7e-3)
+N=3000000   max |S|/N = 0.00232      (doc 2.3e-3)   last block: D=155648 K=19 S=8.833
+N=5000000   max |S|/N = 0.00112      (doc 1.1e-3)   last block: D=172032 K=21 S=-393.027
+N=10000000  max |S|/N = 0.000781     (doc 7.8e-4)   last block: D=204800 K=25 S=242.556
+N=20000000  max |S|/N = 0.000748     (doc 7.5e-4)   last block: D=458752 K=28 S=2104.172
+N=40000000  max |S|/N = 0.000468     (doc 4.7e-4)   last block: D=1081344 K=33 S=0.000
+#
+# all six match the values in paper/CONDITIONAL.md §8 (and paper/MANUSCRIPT.md §4).
+# also verified 2026-12-31: abel_check.py N=200000 -> diff 8.24e-12, 0 violations;
+#                           qtheta_check.py: max_h<=1e6 |M(h;chi)|/sqrt(h) <= 0.53.
