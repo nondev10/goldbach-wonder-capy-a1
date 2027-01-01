@@ -25,3 +25,4 @@ N=4000000: max |S_q|/sqrt(N/q) = 3.193 (q=2879), mean = 0.481
 2027-01-01T06:01:47Z h1_check.py 80000000 -> max|S_q|/sqrt(N/q)=4.106 (q=1403199), mean=0.481
 2027-01-01T06:02:35Z C_N=sum mu(a)mu(N-a) FFT: N=1e4..2e5 -> -82,-150,-344,-32,0; |C_N|/(N/lnN)<=0.076
 2027-01-01T06:03:32Z Sigma(N)=(mu*1_P)(N) FFT 1e4..1e6 step 1e4: max |Sigma|/(pi/sqrt L)=0.161 at N=1e4
+2027-01-01T06:16:52Z h1_check.py 100000000 -> max|S_q|/sqrt(N/q)=3.892 (q=819159), mean=0.481
