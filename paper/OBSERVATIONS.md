@@ -216,3 +216,15 @@ $|B|\le(\sum_{q}|c_q|^2)^{1/2}(\sum_q|S_q|^2)^{1/2}\le\sqrt{DK\ln N}\cdot\sqrt{N
 ** (H2) 的无条件区域（备忘）**：注意 $S_q=\sum_{m<N,\,m\equiv N\ (q)}\mu(m)$ 就是 $\mu$ 的 AP 和。
 - $Q\le(\ln N)^A$：Siegel–Walfisz 给 $|S_q|\ll N e^{-c\sqrt{\ln N}}$ ⇒ $T(Q)\ll Q N^2e^{-2c\sqrt{\ln N}}$，**成立**（远小于 $N\ln Q$）。
 - $Q$ 到 $N^{1/2}$：无。BV 只能给 $\sum_{q\le Q}|S_q|\ll (N)L^{-A}$（加权），$T(Q)\lesssim N^2L^{-2A}$，离 $N\ln Q$ 差 $N$ 倍。
+
+## O6. 文献定位：BDH for $\mu$ vs 我们的 (H2)（2027-01-01 09:45）
+
+检索到："Davenport–Halberstam theorem for the Möbius function"（exposition，stvfan）陈述
+$$\sum_{q\le Q}\sum_{a\bmod q}|M(x;q,a)|^2=\frac6{\pi^2}xQ+O\big(x^2(\log x)^{-A}\big),\qquad x(\log x)^{-A}\le Q\le x,$$
+其中 $M(x;q,a)=\sum_{n\le x,n\equiv a(q)}\mu(n)$。**这是"对全部类求和"的版本**（无条件定理）。
+
+我们的 (H2) 是**同一量的"单类"版**：
+$$\sum_{q\le Q}|M(N;q,N)|^2\approx0.32\,N\ln Q\;\;(=0.46\,N\ln Q\ \text{的斜坡}),\quad$$
+（$N\ln Q\ll NQ$，$Q$ 大时比 BDH 的 $Q$ 倍小得多 ⇒ **比 BDH 强很多**）。
+通项对比：若每类的 $|M|^2$ 都 ≈ 通项，则 BDH 的 $\sum_{q\le Q}\sum_a|M|^2\approx\sum_q q\cdot 0.46\,x/q=0.46\,xQ$，与 $\frac6{\pi^2}=0.608$ 差 ~25%（有限大小 or 类 $a=N$ 偏小，待查）。
+⇒ 定位：**(H2) = "单类 BDH for $\mu$，且到对角量级"**；BDH（平均类）是定理，单类版没有。
