@@ -1181,3 +1181,19 @@ $$\sup_\alpha\sum_{Z<y\le 2Z}\Big|\sum_{t\le M}\lambda(y+ht)e(\alpha t)\Big|\ll 
 3. Li–Liu 的 (1+1.9) 通过加强筛型 Type II 得到；它管的是"$N=p+P_{0.9}$"，与"$=$ 两个素数"之间仍是 parity 墙。
 
 **结论**：这条线目前给不出任何 $o(N)$ 级的输入；记为已知文献的边界，不投入更多时间。
+
+---
+
+## A46. LWW §4 的 $h=-N$ 复算：第 1 步（簿记）与第 2 步（$T$ 的整性）的精确障碍（2027-01-01）
+
+**第 1 步（可做，已写进 `LWW_S4_PLAN.md`）**：把 (4.38) 的条件 $t=2(a-b)$ 换成 $t=h(a-b)$（$h=-N$），
+核 $\psi_{-2}\to\psi_h$；$\mathcal C$ 的奇偶条件不动（$D,a,b$ 奇）。局部密度按 $p\mid h$ 修正为 $(2p-1)/p^2$。
+⇒ 这一步只是簿记。
+
+**第 2 步（障碍，定量）**：4.4 的 $T=\begin{pmatrix}1&0\ \frac12&-\frac12\end{pmatrix}$（$\det=-\frac12$）把 $t=2(a-b)$ 化到
+标准形 $t=b-a$；对 $h$ 一般要 $\det=-1/h$ 的整矩阵 $\Rightarrow$ 需 $h\mid(P_1-P_2)$ 对所有 $P\in\mathcal C$ 成立。
+$\mathcal C=\{(u,v):u\equiv v\equiv1\ (2)\}$ 只保证 $2\mid(P_1-P_2)$ —— **对 $h=-N$ 只到 $p=2$ 这一位**。
+若改成"限制到 $h\mid(P_1-P_2)$ 的子集"，密度损失 $1/h=1/N$：无法吸收。
+⇒ 4.5–4.7 的标准形（$\mathcal A_1^{\Omega',\mathrm{odd}}$）拿不到；要直接对 $\mathcal A_h$ 做矩估计 —— 目前无入口。
+
+**附**：这也解释为什么 LWW 的 Remark 3 把"细节留给读者"：它不是局部因子的一行修补，而是 §4.4 的整性障碍。
