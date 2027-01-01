@@ -473,3 +473,15 @@ e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回
 - 头条 README 重写（旧版存 `README_LEGACY.md`）：条件定理 (B)⟹CBG、(C)⟹(B)、(U)⟹(B)⟹CBG；
   明确标出 quasi-RH 路线的缺口（LWW §4 的 h=-N）；声明 CBG 仍开放、无数值伪装证明。
 - remote `origin` 已设，`git push -u origin main` 完成。
+
+## 2027-01-02 00:16 北京（16:16 UTC）A68–A72 一轮：$T_3$ 的净形状
+
+- **净结论（$U=V=N^{1/4}$，A71）**：$T_1,T_2$ 均无条件（BV，$q=dk\le N^{1/2}$），$T_3$ **整段**是缺口；
+  $T_3=\sum_{d>N^{1/4},k>N^{1/4},dk<N}\mu(d)\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm)$。
+  （A68 曾称 $h\le N^{1/2}L^{-B}$ 段无条件——是空段，因 $c_h$ 起于 $h>N^{1/2}$；A69 曾称 $m\le N^{1/3}$ 无条件——加权 BV 不成立，$w=\mu$ 反例。两条都已撤回。）
+- **A69**：按 $m$-层拆，唯一"平衡带" $m\in(N^{1/3},N^{1/2}]$；三变量 $m\sim N^{1/3},d\sim N^{1/4},k\sim N^{5/12}$ 同阶 ⇒ 三元 Type III。
+- **A70**：$n$ 向 CS 对角 $=\frac{N\ln N}{6\pi^2}$ 只给 $N^{5/6}$；非对角 = 不平衡线性型 μ-相关（形式 $\asymp N$、长度 $\asymp N^{2/3}$，MRT 覆盖不了）。
+- **A72**：$T_3(m)=S_{\rm all}(m)-E_1-E_2+E_{12}$，$S_{\rm all}=-\sum_{n\le N/m}\mu(n)\ln n\,\mu(N-mn)$（log-加权二元 Chowla，不平衡），$E_1$ 的模 $q=md$ 可达 $N^{3/4}$（BV 盖不住）。数值核对至 $10^{-13}$（$N=2000,m=3$）。
+- **O24**（块级数值）：$DK>N/2$ 的块反而最小（$2\cdot10^6$: 6.8e-4 vs 全局 1.96e-3；$1.6\cdot10^7$: 1.66e-4 vs 6.63e-4）；最烫在 $DK/N\approx0.2$–0.4。见 `scripts/data/bil_2e6_blocks.txt`、`bil_1.6e7_blocks.txt`。
+- 新脚本：`scripts/t3_check.py`（$T_1,T_2,T_3$ 分离，$U=V=N^{1/4}$；数据 `scripts/data/t3_check_2027-01-01.txt`）。
+- 待办：T-A69a（加权 BV / BDH-with-weights 的正式化）。
