@@ -260,3 +260,19 @@ $|B|\ll (\sum_{k\sim K}\Lambda(k))\cdot N^{\delta}\cdot DL^{-A'}\ll K N^{\delta}
 1. (C) 的最强特例：取 $(c_1,b_1)=(1,0)$、$(c_2,b_2)=(-1,N)$、$X=N$，(C) 就含 $C(N)=\sum_{u<N}\mu(u)\mu(N-u)$ 的界。**（原稿此处引 NOTES 6.21 说"等价于 CBG"——那条恒等式 2026-12-31 已撤回（符号错），现在只知 (C) 比它强。）**
 2. 证明里实际只用了 (C) 在 $c_iX\le N$ 且 $X\le N^{1-\delta}$（或 $c_i$ 小）的**短程**片段；这个短程片段是否是严格更弱的东西，未知（没有反过来的归约）。
 3. 新内容只有两点：非对角项被精确写成"同一变量 $d$ 上的两点 Chowla"（此前 A39 只写到"两线性型上的 $\mu$-$\mu$ 相关"）；以及"小 $K$ / 大 $D$ 块"也被 (C) 吃到（$e\le N^{\delta}$ 的换元）。
+
+---
+
+## 12. 三条假设的统一陈述（2027-01-01 10:15）
+
+记 $M(N;q,a)=\sum_{m<N,m\equiv a(q)}\mu(m)$，$S_q=M(N;q,N)$。
+
+- **(U) 单类 BDH**：$\sum_{Q<q\le 2Q}|S_q|^2\ll N$ 对每个二进 $Q\le N$。（= (H2) 的逐二进版；观察 O4。）
+- **(H1)**：$|S_q|\ll_\epsilon N^\epsilon\sqrt{N/q}$。
+- **(B)**（Vaughan 块）：$|\sum_{d\sim D}\sum_{k\sim K}\mu(d)\Lambda(k)S_{dk}|\ll_A NL^{-A}$。
+
+**已证链**：(U) ⟹ (B) ⟹ CBG（§3.5 + §7）；(H1) ⟹ (B) 的 $DK\le N^{1-\delta}$；
+(C) 一致两点 Chowla ⟹ (B)（Thm 3.3）。
+
+**强度**：(U) 强于 GRH（GRH ⇒ $T(Q)\ll QN$；$Q=N^{1/2}$ 差 $N^{1/2}$），更远强于 CBG（CBG 只含单个线性泛函）。
+(U) 的无条件区域只有 $Q\le(\ln N)^A$（Siegel–Walfisz）。BDH（全类，Hooley 1975）是定理，但只给类平均。
