@@ -69,3 +69,23 @@ $\mathcal C=\{(u,v):\gcd(u,v)=1,\ u\equiv v\equiv1\pmod 2\}$；$(\mathcal T^{\ma
 
 **下一步（真正的活）**：检验"$t'\in(1/h)\mathbb Z$"是否真的必要——4.5–4.7 的计数/积分用的是 $t'=\det(z,z')/D$ 的**整数**性。
 若必须整，则要么改用量 $z''=(h,-Dt)$ 之类带因子 $h$ 的向量（于是 $z''$ 的集合稀 $1/h$，要大改）；要么完全换一种表示。**未做**。
+
+---
+
+## 5. §4 的 $h$-依赖清单（2027-01-01 13:20 读后）
+
+| 位置 | $h=2$ 的形式 | $h$ 一般 | 性质 |
+|---|---|---|---|
+| 4.1 (4.1)–(4.3) | $\mu(mn+2)\mathcal W(mn+2)$ | $\mu(mn+h)\mathcal W(mn+h)$ | 簿记（$W$、$R_Z$ 不变）|
+| 4.2 (4.12) | $bmn-ars=2(a-b)$ | $bmn-ars=h(a-b)$ | 簿记 |
+| 4.2 | $p\mid mn+2\Rightarrow p\nmid mn$（$(a,b)=1$ 化简）| $p\mid mn+h\Rightarrow p\nmid mn$ 需 $p\nmid h$；$p\mid h$ 另算局部密度 $(2p-1)/p^2$（`LWW_AUDIT` §10.1）| 簿记+局部因子 |
+| 4.3 (4.38) | $\mathbf 1_{t=2(a-b)}-\int_{\mathfrak M_{-2}}e(\theta(t-2(a-b)))$ | $\mathbf 1_{t=h(a-b)}-\int_{\mathfrak M_h}e(\theta(t-h(a-b)))$ | 簿记 |
+| 4.3 (4.54) 矩条件 | $\langle u_P,(\mathcal A^{\mathcal C}_{-2}(\mathcal A^{\mathcal C}_{-2})^*)^R u_P\rangle$ | 需定义 $\mathcal A^{\mathcal C}_h$ | 待建 |
+| **4.4** (4.67) | $T=\binom{1\ 0}{1/2\ -1/2}$, $\det=-1/2$, 整性靠 $P_1\equiv P_2\ (2)$ | 需 $\det T=-1/h$；整性需 $h\mid u-v$（密度 $1/N$）| **硬：不通** |
+| 4.5 (4.80) | $g'=TgE\in SL_2(\mathbb Z)$ | 同上，需 $h\mid u-v$ | **硬：不通** |
+| 4.6–4.7 | 在标准形 $t'=b-a$ 上做矩估计 | 需在 $t=h(a-b)$ 上重做 | **未做** |
+
+**结论**：$h$ 只以"簿记+局部因子"的方式进入前 4 步；**唯一的结构性障碍是 4.4–4.5 的 $\mathrm{SL}_2$ 整性**。
+两条可能的出路（都未做）：
+(a) 不换 $T$：直接在方程 $bmn-ars=h(a-b)$ 上重建 4.5–4.7（把 $T$-变换视为"把方程化为标准形"的方便，而不是必须）；
+(b) 换成另一种保持整性的线性化（例如允许 $2\times2$ 不整矩阵，只要 $TP$ 落在某个更大的格子里，并相应改 $\mathcal C$）。
