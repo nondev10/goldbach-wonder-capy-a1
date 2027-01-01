@@ -316,3 +316,13 @@ $T/N=4.47$ ⇒ 非对角 $-1.57N$。与 $Q\le2000$ 的 −1.6N 一致。
 3. 结论：我们计划里的「quasi-RH ⟹ CBG」**已经（在 H2′ 下）被别人写出来**。
    我们的 (B) ⟹ CBG 等的价值不变（自足、不同路线），但"quasi-RH 路"不再是空白。
    下一步需读 Guo 的 "reflected shift"（class-lattice dictionary）与 H2′ 的精确表述。
+
+### O10 续（13:57）
+
+- **J. Guo, "The Möbius function at $N-p$"** v2 (2026-10-23, 65 pp.)：专门做我们这个 reflected shift。
+- Hexagon 2612.00985 还说：**"Under GRH for Dirichlet L-functions, including ζ, Lin obtains
+  $\sum_{p<N}f(N-p)\ll_\epsilon\pi(N)L^{-1/2+\epsilon}$ (f=μ,λ, all N≥3; Theorems 1.2 & 1.3)"**
+  ⇒ 只要 GRH 是定理（Alpöge 2026-11-20 宣布 + Lean；OpenAI 2026-12-11 的 ERH 预印本），
+  **$\sum_{p<N}\mu(N-p)\ll \pi(N)L^{-1/2+\epsilon}$，从而 CBG 成立**。
+- 所以：我们这条"quasi-RH ⟹ CBG"的方向**在文献里已被（条件于 GRH / H2′）做出**；
+  条件性工作已到"GRH 即 CBG"。我们的 (B)⟹CBG 等仍是独立自足的一支（不同条件：不依赖 GRH）。
