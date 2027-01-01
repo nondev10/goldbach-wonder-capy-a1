@@ -1162,3 +1162,22 @@ $$\sup_\alpha\sum_{Z<y\le 2Z}\Big|\sum_{t\le M}\lambda(y+ht)e(\alpha t)\Big|\ll 
 2. 起点平均：定理给的是对 $y\in(Z,2Z]$ 的和；我们的 $y$ 由 $N,q$ 唯一确定，没有对 $y$ 的自由度
  （把 $N$ 也平均掉就变成我们已知的"平均侧已解决"）。
 ⇒ 用不上；记在此以备将来出现"$h$ 到 $x^{1/2}$"或"固定起点"的版本。
+
+---
+
+## A45. 试把"符号型 / Pierce 展开"一脉（Mangerel；Shusterman 问题；Li–Liu 1+1.9）用于 $F$：只能给非极值性（2027-01-01）
+
+**线索**（文献读后）：
+- Mangerel (IMRN 2024，arXiv:2404.12117v2)：$\big|\sum_{n<N}\lambda(n)\lambda(N-n)\big|<N-1$（$N\ge11$）—— 初等，只证"非极值"。
+- Shusterman 问题（arXiv:2412.17199）在 GRH 下有 $\big|\mathcal L_\lambda(N)\big|\le N-Ne^{-C(\log\log N)^6}$（$N$ 素数）——**省下来的只有 $Ne^{-C(\log\log N)^6}$**。
+- Li–Liu（2606.05224v2）的 (1+1.9) 是筛法侧的改进，与我们的 Type II 不同路。
+
+**试法**：把 Mangerel 的"符号变化 + 递推"或 Pierce 展开技术用于 $F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$ 或 $C(N)=\sum\mu(n)\mu(N-n)$。
+
+**为什么不成（定量）**：
+1. Mangerel 的结论只是"和 ≠ 极值"，对 $\mu$ 的情形连这个都无从说起（$\mu$ 有零值，平凡界 $\sum\mu^2\mu^2\approx0.4N$ 远低于 $N$）。
+2. Shusterman 型的定量节省是 $Ne^{-C(\log\log N)^6}$：即 $|\mathcal L_\lambda(N)|\le N\,(1-o(1))$，
+ 与我们要的 $o(N)$ 差**整个 $N$ 的因子**（不是对数因子）。要用它得把 Pierces 展开推进到"和本身小"，目前无入口。
+3. Li–Liu 的 (1+1.9) 通过加强筛型 Type II 得到；它管的是"$N=p+P_{0.9}$"，与"$=$ 两个素数"之间仍是 parity 墙。
+
+**结论**：这条线目前给不出任何 $o(N)$ 级的输入；记为已知文献的边界，不投入更多时间。
