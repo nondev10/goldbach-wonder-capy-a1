@@ -4,6 +4,12 @@
 本仓库给出若干**完整证明的条件性定理**（假设 ⟹ CBG），并记录一条通向 *quasi-RH ⟹ CBG* 的未完成路线。
 CBG 本身仍然开放；这里没有任何无条件证明。
 
+> **现状（2027-01-01）**：2026-11-20 Alpöge 发布 Lean 4 的 RH + Dirichlet GRH（Lean FRO 内核核过），2026-12-11 OpenAI 再发 ERH 预印本；
+> 而 **K. Lin（Zenodo 24635814, Thm 1.2）在 Dirichlet GRH 下证明 $\sum_{p<N}\mu(N-p)\ll_arepsilon\pi(N)(\ln N)^{-1/2+arepsilon}$**，
+> 配合初等部分求和与 Huang–Li 等价即得 CBG。本仓库已把这条链独立复核（`paper/VERIFY_GRH_IMPLIES_CBG.md`）。
+> 因此：**若上述 GRH 宣布成立，CBG 已被别人条件于 GRH 推出**；本仓库的价值转为
+> (i) 不依赖 GRH 的独立条件链 (B)/(U)/(C)，(ii) 对 Lü–Wang–Wu 路线的审计，(iii) 数值画像。详见 `paper/OVERLAP_2027-01-01.md`。
+
 ## 头条
 
 - **定理（已证）**：假设 **(B)** ⟹ 哥德巴赫强猜想（每个大偶数是两素数之和）。
