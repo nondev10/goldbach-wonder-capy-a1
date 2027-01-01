@@ -1562,3 +1562,14 @@ $$\#\{N\in[X,2X]:\ \sum_{q\sim Q}|S_q(N)|^2>KN\}\ \le\ \frac XK.$$
 
 **检查**：能用 "BAD 集合上有结构" 补吗？没有。 (Montgomery–Vaughan 的那 $O(X^{1-δ})$ 例外也从未被清掉。)
 ⇒ 平均版 (U) **只重证了已知的几乎-all 结果**；逐 $N$ 的 (U) 才是要的东西。**此路不通。**
+
+---
+
+## A66. (B) 在 $DK\in[N^{1/2},N]$ 段的平凡界 = 0.48N：离 $NL^{-A}$ 差 $L^A$（2027-01-01 19:08）
+
+$q=dk\in[N^{1/2},N]$ 时 $|S_q|\le N/q$（项数），故
+$$|B(D,K)|\le\sum_{d\sim D}\sum_{k\sim K}\Lambda(k)\frac{N}{dk}
+=N\Big(\sum_{d\sim D}\frac1d\Big)\Big(\sum_{k\sim K}\frac{\Lambda(k)}{k}\Big)\approx N(\ln2)(\ln2)\approx0.48N.$$
+**读数**：在 $q$ 段 $[N^{1/2},N]$，平凡界就给 $0.48N$ —— 与"目标 $NL^{-A}$"差 $L^A$。
+**注**：这和 $|F(N)|\le0.748N$ 的常数缺口是同一层的东西（都是"局部密度常数"）。
+**要过关必须靠相消**（$\asymp N$ 的项有 $\asymp N$ 个；抵消到 $NL^{-A}$ 需要近乎"全相消"）。
