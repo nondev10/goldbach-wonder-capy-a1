@@ -222,3 +222,15 @@ Bernoulli 卷积，且在 `p = 3` 处以概率 1/3 乘 2——这就是彗星图
 | `CONDITIONAL.md` §7 假设 (B) 的范围 | $D,K\ge1$（旧稿 $D,K\ge N^{\delta}$ 与 $T_2$ 小块不符） | **已放宽**（条件性；定理 2 结论不变） |
 | A42 (ATTACKS) | 用 (Q$_\Theta$) 经特征正交换 AP 和：点态界 $N^\Theta$ 被 BV 完压 | 死点记录 |
 | A43 (ATTACKS) | (C) 归约的收尾与自指 | 死点记录 |
+
+---
+
+## 12. 2027-01-01（第十六/十七轮）—— 手稿、§4 的 $T$、数据持久化
+
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| `paper/MANUSCRIPT.md` | 自足手稿（§1 恒等式、§2 无条件界、§3 条件链、§4 数值、§5 死点、§6 文献） | 汇总（无新定理） |
+| `LWW_AUDIT` §11 | §4.4 的 $T=\begin{pmatrix}1&0\\frac12&-\frac12\end{pmatrix}$, $\det T=-\frac12$；$h=-N$ 需 $\det=-1/N$（非整） | **PROVED**（读后记录） |
+| `LWW_S4_PLAN.md` | §4 复算清单（依赖表 + 步骤 + 退路） | 计划 |
+| 数据持久化 | `scripts/data/bilinear_rerun_2026-12-31_2027-01-01.txt`：$N=10^6,3\cdot10^6,5\cdot10^6,10^7,2\cdot10^7,4\cdot10^7$ 的 $\max|S|/N$ 重跑值（全部与 §8 一致） | **NUMERICAL**（已落盘） |
+| A45 | 符号型/Pierce 展开线只给非极值性（$Ne^{-C(\log\log N)^6}$） | 死点记录 |
