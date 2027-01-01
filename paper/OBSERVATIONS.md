@@ -166,3 +166,8 @@ $X=10^6$：$\sum F^2/\sum D=0.924$，$\sum F^2/	ext{模型}=1.097$（在向 1 �
 **对照 BDH 上界** $\sum_{q\le Q}|S_q|^2\ll NQ\ln$：在 $Q=N$ 时 $10^{11}$ vs 观测 $4\cdot10^5$ —— 上界差 $2.7\cdot10^5$ 倍。
 ⇒ **二阶梯形离"随机预测"的量级还差一个 $Q$ 的因子（BDH 的 $NQ$ vs 随机的 $N\ln Q$）**；这就是为什么 CS+BDH 只能给 $Q\sqrt N$（A41）。
 **可提的假设 (H2)**：$\sum_{q\le Q}|S_q|^2\ll N(\ln Q)(\ln N)^{O(1)}$（比 (H1) 弱，仍是未知）。
+
+**推论 (H2) ⟹ (B) 在 $DK\le N^{1-\delta}$**（用 CS，不需要逐 $q$ 的 (H1)）：
+$|B|\le(\sum_{q}|c_q|^2)^{1/2}(\sum_q|S_q|^2)^{1/2}\le\sqrt{DK\ln N}\cdot\sqrt{N\ln(DK)(\ln N)^{O(1)}}\ll N^{1-\delta/2+o(1)}$。
+（$Q=DK$ 的块只落在 $q\in[DK,4DK]$，且 $\sum_q|c_q|\le DK$。）
+⇒ **(H2)（比 (H1) 弱）已足以给 (B) 的整个 $DK\le N^{1-\delta}$ 区域**；顶端块仍需 §11 换元。
