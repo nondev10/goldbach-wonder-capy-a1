@@ -292,3 +292,6 @@ $$\Big|\sum_{d\le N^{3/5-\varepsilon}}\lambda_d\Big(\sum_{n\le N,\,n\equiv a(d)}
 (2) $q>Q_0$ 时把和重排成"差 $h=n-m=qr$，$r\le x/Q_0=L^A$"，于是内层是**模数 $\le L^A$ 的 AP 和**，可用 Siegel–Walfisz。
 单类（$a\equiv N$）时同样重排给的是 $\sum_{q>Q_0}\mu(N-qk)\mu(N-ql)$（$k,l$ 小）——**两条线性型相关**，
 没有"模数小"的特征可用 ⇒ 又回到 A49 的墙。**结论：BDH 的"证明机制"本身不能给单类版。**
+
+**全范围对角（$Q=N$，10:18）**：$D(N)=\sum_{m<N}\mu^2(m)\tau(N-m)$；$N=10^6$：$D/N=6.04$（$0.428\ln N=5.91$ ✓；$\frac6{\pi^2}\ln N=8.4$ 不对）；
+$T/N=4.47$ ⇒ 非对角 $-1.57N$。与 $Q\le2000$ 的 −1.6N 一致。
