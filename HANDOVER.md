@@ -444,3 +444,10 @@ e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回
 - 「(U) ⟹ CBG」补全为 `CONDITIONAL.md` §12.1（含顶端平凡性的注）。
 - （11:04 北京）h1_check 扩到 $N=5\cdot10^7$（max 3.58，$q=1024569$；mean 0.481）；范围 $10^4$–$5\cdot10^7$ 的 max 一直 2.4–4.0。
 - 收束：`FINAL_ANALYSIS.md`（三条路各缺什么、接手三件事）；一天数据全在 `scripts/data/{TN,h1_check}_2027-01-01.txt`。
+
+## 2027-01-01 13:15 北京：GitHub 上架
+
+- 新仓库：https://github.com/nondev10/goldbach-wonder-capy-a1 （public，main）。
+- 头条 README 重写（旧版存 `README_LEGACY.md`）：条件定理 (B)⟹CBG、(C)⟹(B)、(U)⟹(B)⟹CBG；
+  明确标出 quasi-RH 路线的缺口（LWW §4 的 h=-N）；声明 CBG 仍开放、无数值伪装证明。
+- remote `origin` 已设，`git push -u origin main` 完成。
