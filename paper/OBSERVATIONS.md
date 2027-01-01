@@ -337,3 +337,17 @@ Hexagon 2612.00985 的引言把现状列了：
 - 无条件版只在 $\mathrm{rad}(N)$ 有界或排除少量整数时给。
 ⇒ 若 GRH（现在有宣布的证明）成立：**CBG 已被推出**（$\sum_{p<N}\mu(N-p)\ll\pi(N)L^{-1/2+\varepsilon}$）。
 ⇒ 我们的 **(B)⟹CBG** 路线是**独立、且不依赖 GRH**的一支（条件不同）；这在 GRH 被信任的世界里是唯一"备用"。
+
+### O12. 复核「GRH ⟹ CBG」（2027-01-01 13:56）：链完整，但输入 (L) 是转述
+
+本轮**独立复核**了 O10 续 / O11 里写的推论，写到 `VERIFY_GRH_IMPLIES_CBG.md`：
+
+1. 恒等式（\(N\) 偶）$F(N)=\sum_{p<N}\ln p\,\mu(N-p)+\sum_{k\ge2}\sum_{p^k<N}\ln p\,\mu(N-p^k)$，
+ 数值核对四次（\(N=10^4,3\cdot10^4,10^5,3\cdot10^5\)），两侧差 $\le3\cdot10^{-12}$。
+2. 部分求和（无条件）：$\sum_{p<N}\ln p\,\mu(N-p)=\ln N\cdot\Sigma(N)+O(N/\ln N)$，
+ 误差来自 $\int_2^N\pi(t)dt/t$。
+3. 故 $F(N)=\ln N\,\Sigma(N)+O(N/\ln N)+O(\sqrt N)$；代入 Lin 的 $|\Sigma(N)|\ll_\epsilon\pi(N)L^{-1/2+\epsilon}$
+ ⇒ $F(N)=o(N)$ ⇒ (HL) ⇒ CBG。
+4. 认账：(L) 只由 Hexagon 2612.00985 的**转述**得知（未读 Lin 原文）；(HL) 已核（`HL_AUDIT.md`）。
+ ⇒ 「GRH ⟹ CBG」是**别人**的条件定理 + 传统部分求和，**不是本仓库的产出**；
+ 本仓库的 (B)/(U)/(C) 链与此不重叠（不含任何零点信息）。
