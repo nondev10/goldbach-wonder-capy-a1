@@ -482,3 +482,17 @@ level $x^{1/2+1/66-\varepsilon}$ 的（弱）分布。应用：$d_k$ 的分布�
 **对照我们的 (B)**：$(B)$ 的块 $q=dk$；"不平衡卷积"要求一个因子极小 $\exp((\log x)^\varepsilon)$，
 我们的困难区是 $D\asymp K\asymp N^{1/2}$（**平衡**）——不受它覆盖。
 ⇒ 这条（FR 1811.08672）对 (B) 的 hard 区无用；对 $D$ 或 $K$ 很小的区段也只是已知 BV 的弱化。
+
+### O20. 又两条很贴的 2026-12 预印本（2027-01-01 16:55）
+
+- **Zenodo 24866936**（= 24891561 同名 pdf）"One residue class for almost all moduli up to $x^{1-\varepsilon}$, and the prime factors of $N-p$"（2026-12-05）：
+  **无假设**：对固定 $a\ne0$、所有 $D\le x^{1-\varepsilon}$，$(D,2D]$ 中除 $O(DL^{-A})$ 个以外 $q$ 都满足
+  $\pi(x;q,a)=\frac{\pi(x)}{\varphi(q)}(1+O(L^{-1/2+\varepsilon}))$。工具：某"bilinear estimate at a fixed shift"。
+  **在目标 $N$ 上、假设 Dirichlet $L$ 在半平面 $\Re s>\beta_0$（$\beta_0<1$）无零点**，
+  同一 bilinear estimate 给「$N$ 模 $d$ 的类里素数个数 $=(1+O(L^{-1/2+\varepsilon}))\pi(N)/\varphi(d)$，对几乎所有 $d\le N^{1-\varepsilon}$」，
+  从而得出 $N-p$ 的素因子服从 Poisson–Dirichlet。
+- **Zenodo 24832945 / 24891316** "A bilinear estimate at a Goldbach target: two primes and a small multiplier"。
+- 同族：Zenodo 25509926 "Products of primes and the prime count in a fixed residue class"（2026-12-05 前后）。
+
+**对照我们的 (B)**：这些是 $\Lambda$（素数）的、"固定 $a$ 或目标 $N$ 的几乎全体模"；我们的是 $\mu$ 的单个 $S_q$（全部模、要 $o(N)$）。
+**仍差**：$\mu$ 版本没有；"almost all moduli" 也不等于每个 $dk$ 块。
