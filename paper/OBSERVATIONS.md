@@ -285,6 +285,8 @@ $$\Big|\sum_{d\le N^{3/5-\varepsilon}}\lambda_d\Big(\sum_{n\le N,\,n\equiv a(d)}
 | O5 (固定 $(k,l)$ 和 $\pm\sqrt Q$) | 诊断 A49 | 逐项小、求和个数大 |
 | O8/O9 (literature) | 定 level | 已知上限与障碍 |
 
+**注**：全类 BDH 的"对角" $\sum_{q\le Q}\sum_{a}\sum_{m\equiv a(q)}\mu^2(m)=Q\sum_{m\le x}\mu^2(m)\simrac6{\pi^2}xQ$ **恰好等于主项** ⇒ 全类 BDH 是说"非对角可忽略"。单类时非对角不忽略（O4：$-1.6N$ 与对角同阶）。
+
 **为什么 Hooley 的证明搬不到单类（10:11 读后）**：他的证明靠两件事——
 (1) 小 $q\le Q_0=xL^{-A}$ 用算术大筛（界 $x^2L^{-A}$）；
 (2) $q>Q_0$ 时把和重排成"差 $h=n-m=qr$，$r\le x/Q_0=L^A$"，于是内层是**模数 $\le L^A$ 的 AP 和**，可用 Siegel–Walfisz。
