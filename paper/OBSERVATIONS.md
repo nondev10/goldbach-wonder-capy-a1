@@ -186,3 +186,7 @@ $X=10^6$：$\sum F^2/\sum D=0.924$，$\sum F^2/	ext{模型}=1.097$（在向 1 �
 $|B|\le(\sum_{q}|c_q|^2)^{1/2}(\sum_q|S_q|^2)^{1/2}\le\sqrt{DK\ln N}\cdot\sqrt{N\ln(DK)(\ln N)^{O(1)}}\ll N^{1-\delta/2+o(1)}$。
 （$Q=DK$ 的块只落在 $q\in[DK,4DK]$，且 $\sum_q|c_q|\le DK$。）
 ⇒ **(H2)（比 (H1) 弱）已足以给 (B) 的整个 $DK\le N^{1-\delta}$ 区域**；顶端块仍需 §11 换元。
+
+** (H2) 的无条件区域（备忘）**：注意 $S_q=\sum_{m<N,\,m\equiv N\ (q)}\mu(m)$ 就是 $\mu$ 的 AP 和。
+- $Q\le(\ln N)^A$：Siegel–Walfisz 给 $|S_q|\ll N e^{-c\sqrt{\ln N}}$ ⇒ $T(Q)\ll Q N^2e^{-2c\sqrt{\ln N}}$，**成立**（远小于 $N\ln Q$）。
+- $Q$ 到 $N^{1/2}$：无。BV 只能给 $\sum_{q\le Q}|S_q|\ll (N)L^{-A}$（加权），$T(Q)\lesssim N^2L^{-2A}$，离 $N\ln Q$ 差 $N$ 倍。
