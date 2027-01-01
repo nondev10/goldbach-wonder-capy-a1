@@ -358,3 +358,9 @@ Hexagon 2612.00985 的引言把现状列了：
 
 FFT 卷积：$10^4\le N\le10^6$（步长 $10^4$）上 $\max|\Sigma(N)|/(\pi(N)/\sqrt{\ln N})=0.161$（$N=10^4$），
 之后降到 $\sim0.01$。与 Lin Thm 1.2 的 $\ll_arepsilon\pi(N)L^{-1/2+arepsilon}$ 相容。
+
+### O13. 更正（2027-01-01 15:20）：Lin 的 Thm 1.2 有洞——还需要额外的 ETH 型假设
+
+另一 Agent 复核查出：**Lin（Zenodo 24635814）的证明有错**，他实际上还需要一个**额外的 Elliott–Halberstam 型假设（ETH）**。
+⇒ **"GRH ⟹ CBG"不成立**（至少这条链断了）：O10–O12 与 `grh2cbg-verification/` 里的结论作废。
+本仓库据此更正：CBG 仍然是开放的（除 GRH 外还需额外假设才行）。
