@@ -1188,3 +1188,12 @@ $a_k(N):=\sum_d\ln d\,\mu(d)\mu(N-dk)$。用特征正交又变成 $\frac1{\varph
 - **顶端块** $DK\asymp N$：$S_q=\mu(N-q)$ 只剩一项，$c_q=-\mu(q)\ln q$ ⇒ 该块就是原题的一段（无新信息）。
 - 详见 `OBSERVATIONS.md` O4、`ATTACKS.md` A47/A48、`ROUND20_REPORT.md`。
 **（09:12 收尾）** 把 (H2) 二进化后得到最干净的条件链：**$\sum_{Q<q\le2Q}|S_q|^2\ll N$（∀ 二进 $Q\le N$）⟹ (B) ⟹ CBG**；(H1) 不再需要。
+
+### 6.27 2027-01-01：level of distribution 记分表与 (U) 的位置
+
+- $T(N)=\sum_{q\le N}|S_q|^2\approx0.316N\ln N$；二进块 $\approx0.28N$ 平（$10^6$–$10^7$）。
+- 单类对角 $D(Q)/N\approx0.46\ln Q$；理论（局部因子）$0.428$；非对角 $-1.6N$。
+- 全类 BDH（Hooley 1975）是定理且**对角=主项**（⇒ 它说非对角可忽略）；单类非对角同阶 ⇒ (U) 远强于 BDH。
+- $\mu$ 的 level：无权 $1/2$（BV）；triply well-factorable $3/5$（GT 2022，$a$ 固定）；
+  $\Lambda$: $4/7$（BFI）、$66/107$（Lichtman）、残类均匀 $153/256$；方法上限 $2/3$。
+- (U) = "单类 BDH 到对角量级"，强于 GRH；无任何工具。
