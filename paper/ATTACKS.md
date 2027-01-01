@@ -1439,3 +1439,24 @@ $$E(Q)\ \ll\ Q^{1/2}(N+Q^2)^{1/2}(N\log N)^{1/2}\ \asymp\ N\,Q^{1/2}\sqrt{\log N
 （Fernando–Ross 的风格）。
 
 **副产品**：这条路确认了一件正确的事——**CBG 不是"局部可证"的**，必须用"单点分布"级别的输入。
+
+---
+
+## A59. 试把 Pouly 的"任意类"技术（2612.08650 / Zenodo 25668079）接到 $S_q$ 上：形状不对（2027-01-01 16:30）
+
+**Pouly 的定理**：$M=X^{1/2-1/299}$、$N=X^{1/2+1/299}$、$MN=X$，对每个 $q\in(Q,2Q]$ 任取单位 $a_q$：
+$$\sum_{q\le X^{1/2+1/900}}\max_{\text{单位类}}\Big|\sum_{\substack{p\sim M,\ \ell\sim N\ p\ell\equiv a\ (q)}}\dots-\text{主项}\Big|\ll_B X L^{-B},$$
+短的变量可带 divisor-bounded 权。**对象是两变量乘积同余 $p\ell\equiv a$。**
+
+**我们的 $S_q$**：$S_q=\sum_{\substack{m<N\ m\equiv N(q)}}\mu(m)$——**一变量**同余，模 $q=dk$，类 $a=N$（随 $N$ 变）。
+
+**形状比对**：
+- 把 $N-m$ 写成 $dkt$ 就把 (B) 写成三变量 $(d,k,t)$ 但**不是** Pouly 的"两变量乘积"；
+- 反过来把 $dk$ 当"短变量 $m$"、$t$ 当"长变量"：条件 $m\cdot t = (N-\text{某})$… 不对，$dkt = N-m$ 不是 $m$ 的函数。
+
+**可试**：把 $S_q$ 用 Vaughan 拆一次再套 Pouly：
+$S_q=\sum_{m\equiv N(q)}μ(m)$，用 $μ = μ_{<U}*...$（二分）把 $S_q$ 写成 $Σ_{ab\equiv\cdot}$ 的**乘积型**（$μ$ 的 sieve decomposition）。
+那会出现 $ab\equiv N$（模 $q$）**两变量乘积同余**——形状正对 Pouly 的！
+但 (i) 权重 $μ(a)$ 不是 divisor-bounded；(ii) 中点平衡条件 $M,N$ 的尺度要 $M\cdot N=X$ 而我们的是 $a\le$ 各种范围；
+(iii) Pouly 的结果是 $\Lambda$ 的（素数的），我们的是 $\mu$。**三个障碍**。
+**记录**：这算 A 方向当下最具体的一步——"把 $S_q$ 化成两变量乘积同余以借用 25668079"。**未做**。
