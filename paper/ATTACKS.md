@@ -1306,3 +1306,25 @@ $$\Big|\sum_{\substack{d\le N^{3/5-\varepsilon}\ d^->P}}\lambda_d\Big(\sum_{n\le
 正是 A39/A40 的墙；Hong 的方法只控制线性相位下的 μ 指数和，不控制 $\mu(N-ab)$ 的乘积型相消。
 
 **记账上的意义**：又一篇 2026-12 的"三元/乘积型 μ"工作，进一步说明这个区域有人在做；但 (B) 的 $N^{1/2}$ 以上缺口仍未被动。
+
+---
+
+## A53. 回到 (B)：把 $B(D,K)$ 写成 $\sum_m\mu(m)T(m)$ 后 Cauchy–Schwarz 的第二矩（2027-01-01 14:55）
+
+**重写**：令 $\Lambda_K(c)=\sum_{k\mid c,\,k\sim K}\Lambda(k)$，$T(m)=(\mu_D*\Lambda_K)(N-m)=\sum_{d\mid N-m,\,d\sim D}\mu(d)\Lambda_K\!\big((N-m)/d\big)$，则
+$$B(D,K)=\sum_{d\sim D}\sum_{k\sim K}\mu(d)\Lambda(k)S_{dk}=\sum_{m<N}\mu(m)\,T(m).$$
+
+**做一个 Cauchy–Schwarz（对 $m$）**：$|B|\le N^{1/2}\big(\sum_{m<N}T(m)^2\big)^{1/2}$。要 $|B|\ll NL^{-A}$ 需
+$\sum_{m<N}T(m)^2\ll NL^{-2A}$。
+
+**算这个第二矩**（把 $T$ 展开）：
+$$\sum_{m<N}T(m)^2=\sum_{d_1,d_2\sim D}\ \sum_{k_1,k_2\sim K}\mu(d_1)\mu(d_2)\Lambda(k_1)\Lambda(k_2)\Big(\frac{N}{t}+O(1)\Big),\quad t=\mathrm{lcm}(d_1k_1,d_2k_2).$$
+
+**对角（$d_1=d_2$，$k_1=k_2$）**：
+$$\sum_{d\sim D}\sum_{k\sim K}\frac{\Lambda(k)^2}{dk}\cdot N\ \asymp\ N\cdot(\log 2)\cdot\Big(\sum_{k\sim K}\frac{\Lambda(k)^2}{k}\Big)\ \gg\ NL\ \text{（到 } NL^2\text{）}.$$
+（用 $\sum_{k\sim K}\Lambda(k)^2/k\approx\frac12\log^2 K\cdot$ 常数；$\sum_{d\sim D}1/d\asymp\log 2$。）
+
+**结论（死点）**：这个 CS 只给 $|B|\le N^{1/2}(NL^{2+\epsilon})^{1/2}\approx NL^{1+\epsilon}$，**比平凡界 $|B|\le N\cdot L^2\cdot 1$（因为 $\sum_{k\sim K}\Lambda(k)\ll K$, $\sum_{d\sim D}|\mu(d)S_{dk}|\le N/d$）还差**。
+要真获益，需要**四元** $(\mu(d_1)\mu(d_2)\Lambda(k_1)\Lambda(k_2))$ 在 $\mathrm{lcm}$ 上的非对角相消 —— 也就是 $c_q\,S_q$ 的**二阶矩**。这正是 (H2) 型（单类 BDH 强度）的墙，A47/A49/A50 已写死。
+
+**教训**：对 $m$ 的 CS 会把 (B) 压到“$T$ 的二阶矩”，而对角占优使其毫无用处；对 $q$ 的 CS 则回到 (H2)/BDH。两条 CS 都不通 —— (B) 的困难是**真正的多变量相消**，不是把某步换成 CS 就能过的。
