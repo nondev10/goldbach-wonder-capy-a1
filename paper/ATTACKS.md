@@ -1353,3 +1353,29 @@ $N$ 侧 $d^->P$ 与 $P\le N^\varepsilon$，可接受。
 
 **结论**：**GT Thm 1.3 不能直接用于 (B)**，因为权不满足 well-factorable 假设；A51 里"若(1)成立则抬到 $N^{3/5}$"
 的(1) **被否**。⇒ (B) 的已知区域仍停在 $DK\le N^{1/2}$（BV）。
+
+---
+
+## A55. $EH_\mu$ 的「单类二次矩」路线：CS 给的是幂节省，差在「单类」无法由大筛反推（2027-01-01 15:28）
+
+**目标**（HL §3.2 所需）：$EH_\mu(Q)$，$Q=N^{\theta'}$，
+$$\sum_{q\le Q}\max_{y<N}\max_{(a,q)=1}\Big|\Delta_q(a,y)\Big|\ll N L^{-A},\quad
+\Delta_q(a,y):=\sum_{\substack{n\le y\ n\equiv a(q)}}\Lambda(n)\mu(N-n)-\frac1{\varphi(q)}\sum_{n\le y}\Lambda(n)\mu(N-n).$$
+
+**先注意一个弱化**：HL 的证明里所需的其实是「误差 $o(\mathfrak S(N)N)$」，故 **$N^{1-\delta}$ 幂节省的 $EH_\mu$（$\theta'>1/2$）就够** 得 CBG（大偶数）。这把目标从「任意 $L^{-A}$」降到「某个幂」。
+
+**CS over $q$**：$E(Q):=\sum_{q\le Q}|\Delta_q|\le Q^{1/2}\big(\sum_{q\le Q}|\Delta_q|^2\big)^{1/2}$。
+随机符号模型下 $|\Delta_q|\asymp\sqrt{N/q}\log N$，于是
+$$\sum_{q\le Q}|\Delta_q|^2\asymp N\log^2N\log Q,\qquad E(Q)\lesssim N^{(1+\theta')/2}\log^{3/2}N .$$
+$\theta'<1$ ⇒ 这**已经是 $N^{1-\delta}$ 的幂节省**（$\delta=(1-\theta')/2$）。
+
+**死点（定量）**：要用 CS，需**单类**二阶矩 $\sum_{q\le Q}|\Delta_q|^2\ll NL^2\log Q$。
+无条件只有大筛：$\sum_{q\le Q}\sum_{a\bmod q}|\Delta_q(a)|^2\ll (N+Q^2)\cdot N\log N$（BV 型）。
+大筛管的是**全体残余类之和**；我们要的是**每 $q$ 挑一个最坏类**的和 $\sum_q\max_a|\Delta_q(a)|^2$。
+由 $\sum_a$ 的界**推不出**单项的界（$\max_a|\Delta_q|^2\le\sum_a|\Delta_q|^2$ 方向不对）。
+对 $Q\le N^{1/2-\epsilon}$ 有 BV（$\sum_q\max_a|\cdot|\ll NL^{-A}$）；要 $\theta'>1/2$ 就是没这工具。
+⇒ 与 A11/A33 是同一堵墙：**单类**的（而非全类的）分布。数值上 $|\Delta_q(a)|\sim\sqrt{N/q}L$ 也支持「随机」——所以这是「唯一差的是均匀性证明」。
+
+**下一步可试**：不是二次矩，而是用**大筛 + 权重**把 $\max_a$ 换成「大筛里已省的因子」：
+$\max_a|\Delta_q|\le \sum_a|\Delta_q(a)|\varphi(q)^{-1/2}$（CS 在 $a$ 上）。这一步把「单类」换回了「全类」，
+代价是 $\varphi(q)^{1/2}$：对 $q\sim Q$ 即 $Q^{1/2}$，$E(Q)\le Q^{1/2}\cdot (Q^{1/2}\cdot Q^{1/2}\cdot ...)$——**又回到 $N$**，无增益。
