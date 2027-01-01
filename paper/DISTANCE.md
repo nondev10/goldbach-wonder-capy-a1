@@ -100,3 +100,36 @@ $$\mathrm{CBG}\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le
 - 差的一半来自对角：全类对角是 $Q\sum\mu^2=\frac6{\pi^2}NQ$，但单类对角因 $\mu^2$ 的 AP 局部因子
   均值 $\prod_p(1-\frac1{p(p+1)})=0.7044$ ⇒ $0.428\,N\ln Q$（观测 $0.46$）。
 - 再剩 $0.316/0.46=0.69$ 是**非对角负贡献**（观测 $-1.6N$ 同阶）。
+
+## 9. 更正后的总距离（2027-01-01 16:00，HL 需 $EH_\mu$）
+
+**正确的对象与链条**（`CORRIGENDA_2027-01-01.md`）：
+$$(U)\ \text{或}\ (B)\ \Longrightarrow\ F(N)=o(N);\qquad F(N)=o(N)+EH_\mu(\theta'>1/2)\ \Longrightarrow\ \mathrm{CBG}.$$
+（$F(N)=o(N)\Longrightarrow$ CBG **不是**无条件；HL Thm 1.1 要 $EH+EH_\mu$。）
+
+### 9.1 距离表
+
+| 量 | 无条件已知 | 目标 | 差 |
+|---|---|---|---|
+| $F(N)$ | $|F(N)|\le0.7479N+o(N)$（HL 的 $\mathcal A(N)$） | $o(N)$ | 从常数 $0.75$ 到 $0$ |
+| (B) 全块 | $DK\le N^{1/2}$（BV） | $DK\le N$ | level $1/2\to1$ |
+| (U)（二进二阶矩） | $Q\le(\ln N)^A$（Siegel–Walfisz 级） | 所有 $Q\le N$ | 上面差得多 |
+| $EH_\mu(\theta')$ | 无（$\theta'=0$ 就是 $F(N)=o(N)$；大筛给 $N^{1+\theta/2}\sqrt{\log N}$，A57） | $\theta'>1/2$ | 从 $0$ 到 $1/2$ |
+
+### 9.2 三层"墙"的高度（同一堵墙的三个面）
+
+1. **撑起 $F=o(N)$**：要 (B)/(U)（level $>1/2$ 的 μ 分布，现阶段无）。
+2. **从 $F=o(N)$ 到 CBG**：要 $EH_\mu(\theta'>1/2)$（连 $\theta'=\varepsilon$ 都不知道）。
+3. **数值**：$T(N)\approx0.316N\ln N$，二进块 = 对角 $\approx0.28N$（O14），$E(\sqrt N)\approx0.8$–$1.0N$（O15）。
+ ⇒ 两条假设的数值迹象都**看不出来**（因为差距是 $L^{-A}$ 与 $1$ 的差别，不是常数因子）。
+
+### 9.3 与 GRH 的关系
+
+- GRH（Lean 已证）能推出 $F(N)=o(N)$（经 Lin 型的 GRH 反射估计，若成立），但 **给不出 $EH_\mu$**。
+- (U)/(H2) **强于** GRH（§6.2）；(B) 在 level 的同一段但不是它的推论。
+ ⇒ **GRH 并不治 CBG**；本仓库的 (B) 路线是在 GRH 之外的一条独立条件路。
+
+### 9.4 一句话
+
+**离 CBG 的距离 = 从 $0.748N$ 到 $0$（无条件），要两层 new 的分布估计**：
+底层是 (B)/(U)（level 一半到一），上层是 $EH_\mu$（未知水平到 $1/2$）。两层目前都无工具。
