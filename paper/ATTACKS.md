@@ -1653,3 +1653,28 @@ $m\le N^{1/3}$ 用加权 BV 直接拨掉。
 
 两个 $N$ 上一致：**$DK>N/2$ 的"最硬"块反而数值最小**（那里 $m\le1$，块退化成二元相关 $\sum\mu(d)\Lambda(k)\mu(N-dk)$，项数少）。
 ⇒ 数值上的风险区在 $DK/N\approx0.2$–$0.4$（$m$-层长度 $3$–$30$），与 A69 的"平衡带 $m\in(N^{1/3},N^{1/2}]$"吻合。
+
+---
+
+## A70. 平衡带做 Cauchy–Schwarz（在 $n$ 方向）：对角好，非对角 = 二元线性型 μ-相关（2027-01-01 21:55）
+
+记 $M=(N^{1/3},N^{1/2}]$，$T=\sum_{n\le N^{2/3}}c_n\sum_{m\in M,\,mn\le N}\mu(N-mn)$（A69 的平衡带）。CS：
+$$T^2\le \Big(\sum_n|c_n|^2 w_n\Big)\Big(\sum_n\frac{1}{w_n}\Big|\sum_m\mu(N-mn)\Big|^2\Big).$$
+取 $w_n$ 使右侧两因子同阶。内层展开：
+$$\sum_n\Big(\sum_{m\in M}\mu(N-mn)\Big)^2=\underbrace{\sum_{m\in M}\sum_{n\le N/m}\mu^2(N-mn)}_{\text{对角 }D_1}+\underbrace{\sum_{\substack{m_1\ne m_2\in M}}\sum_{n\le N/\max}\mu(N-m_1n)\mu(N-m_2n)}_{\text{非对角 }D_2}.$$
+
+**对角**：$\sum_{m\in M}\frac{N}{m}\cdot\frac{6}{\pi^2}=\frac{6}{\pi^2}N\ln\frac{N^{1/2}}{N^{1/3}}=\frac{N\ln N}{6\pi^2}$。
+若 $\sum_n|c_n|^2w_n\approx N^{?}$… 取 $w_n\equiv1$：$\sum_n|c_n|^2\le N^{2/3}N^{o(1)}$（$c=\mu_{>U}*\Lambda_{>V}$，$\sum_{n\le X}|c_n|^2\ll X L^{O(1)}$），
+则 $T^2\ll N^{2/3}\cdot (D_1+D_2)$。**单靠 $D_1$ 得 $T\ll N^{5/6}$** —— 平凡级，远不够（要 $NL^{-A}$）。
+
+**非对角**：$D_2=\sum_{m_1\ne m_2}\sum_n\mu(N-m_1n)\mu(N-m_2n)$ 是两个**线性型** $N-m_1n$、$N-m_2n$ 上的 μ-相关。
+- 形式值 $\asymp N$，而求和长度 $\asymp N/m\asymp N^{2/3}$：
+  **形式比长度大 $N^{1/3}$ 倍**——这正是 Matomäki–Radziwiłł–Tao 的 averaged Chowla（对 $an+b$ 的二元型）**覆盖不了**的情形（他们要求形式与长度同阶）；
+- 也无别无条件界（除平凡 $|D_2|\le \#\text{terms}\approx N\ln N$）。
+
+**死点（定量）**：CS + 对角只给 $T\ll N^{5/6}$；要 $T\ll NL^{-A}$ 必须有
+$D_2\ll N^{4/3}L^{-2A}$ 级别的**非平凡**估（即"线性型二元 μ-相关"在 $长度\ll 形式$ 范围内的节省），
+这在现有文献以外（MRT 的定理取 $n\sim x$、形式 $\asymp x$；此处 $x=N^{2/3}$、形式 $\asymp N$）。
+⇒ **$n$ 方向 CS 不能把平衡带变回 Type I/II**；缺的正是"短区间/不平衡"的 μ-二元相关。
+
+（备选：$m$ 方向 CS 会把 $D_2$ 换成 $\sum_n(\cdot)^2$ 之类，也同样落在"两线性型 μ-相关"上；此路两方向同堵。）
