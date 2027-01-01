@@ -139,8 +139,9 @@ $N=10^6$（FFT）：rms $=3.026$，模型 $\sqrt{0.608\ln N}=2.90$（比值 1.04
 **由此立一个"观察-猜想"**：
 $$\mathrm{rms}\big(F(N)\big)\ \approx\ \Big(\frac{6}{\pi^2}\sum_{n<N}\Lambda^2(n)\Big)^{1/2}\sim\sqrt{\frac{6}{\pi^2}N\ln N}\qquad(N\to\infty),$$
 比值 $1.14\,(10^5)\to1.04\,(10^6)\to1.03\,(2\cdot10^6)\to1.018\,(4\cdot10^6)$。
-若成立，则 $\sum_{N\le X}F(N)^2\sim\frac{3}{\pi^2}X^2\ln X$ —— 与命题 6.10 的对角量
-$\sum D(N)\sim\frac{6}{\pi^2}X^2\ln X$ 的比值 $=1/2$（之前测的 $0.815$ 是不同归一，见 6.10 表）。
-**这条只作观察记录，未证。**
+若成立，则 $\sum_{N\le X}F(N)^2\simrac{3}{\pi^2}X^2\ln X$。
+**核对（$X=10^5$，偶 $N$）**：$\sum F^2=2.255\cdot10^{10}$，$\sum D=2.024\cdot10^{10}$（$D(N)=\sum\Lambda^2(n)\mu^2(N-n)$），
+比值 $1.114$；模型给 $rac{3}{\pi^2}\cdotrac{X^2\ln X}{2}=1.75\cdot10^{10}$ ⇒ 观测比模型大 29%（$X$ 小、有低阶项）。
+**只作观察记录，未证。**
 
 （数值来源：FFT 卷积 `np.fft`；$N\le4\cdot10^6$。可复现：见本文件各条的说明。）
