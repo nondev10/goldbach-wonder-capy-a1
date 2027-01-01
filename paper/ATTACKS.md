@@ -1573,3 +1573,17 @@ $$|B(D,K)|\le\sum_{d\sim D}\sum_{k\sim K}\Lambda(k)\frac{N}{dk}
 **读数**：在 $q$ 段 $[N^{1/2},N]$，平凡界就给 $0.48N$ —— 与"目标 $NL^{-A}$"差 $L^A$。
 **注**：这和 $|F(N)|\le0.748N$ 的常数缺口是同一层的东西（都是"局部密度常数"）。
 **要过关必须靠相消**（$\asymp N$ 的项有 $\asymp N$ 个；抵消到 $NL^{-A}$ 需要近乎"全相消"）。
+
+---
+
+## A67. 在 (B) 的块里把 Λ 再 Vaughan 一次（2027-01-01 19:20）
+
+$k=ab$、$\Lambda(k)=\sum_{ab=k}μ(a)\log b$ ⇒
+$$B(D,K)=\sum_{d\sim D}\ \sum_{ab\sim K}\mu(d)\mu(a)\log b\ S_{dab}.$$
+换到 $q'=dab$：$\gamma_{q'}=\sum_{q'\sim Q'}\big(\mu\,1_{\sim D}*\mu\,1_{\text{?}}*\log\,1_{\sim K}\big)$（三重卷积）。
+**形状**：$\gamma=\mu_D*\mu\cdot*\log_{[K,2K]}$ —— 与 A54 说过的"三重卷积但 $\log$ 无支撑限制"一样。
+**用它**：若我们有的定理吃"三/双 well-factorable 权 + 固定 $a$"（GT Thm 1.3, level 3/5），
+则要 $\gamma$ 对它 well-factorable：$\log$ 因子破坏 support 条件（A54）⇒ 仍不合。
+**除了**：把 $\log$ 换成硬截断 $1_{[K,2K]}(b)$（仅差 $\log$ 与截断的距离）→ 那也要拆 $b$ 的 range。
+
+**结论**：迭代 Vaughan 不改变"权不合"的本质（A54）。**死点是权（不是分解次数）。**
