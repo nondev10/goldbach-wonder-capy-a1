@@ -242,3 +242,15 @@ $$\sum_{q\le Q}|M(N;q,N)|^2\approx0.32\,N\ln Q\;\;(=0.46\,N\ln Q\ \text{的斜�
 （$N\ln Q\ll NQ$，$Q$ 大时比 BDH 的 $Q$ 倍小得多 ⇒ **比 BDH 强很多**）。
 通项对比：若每类的 $|M|^2$ 都 ≈ 通项，则 BDH 的 $\sum_{q\le Q}\sum_a|M|^2\approx\sum_q q\cdot 0.46\,x/q=0.46\,xQ$，与 $\frac6{\pi^2}=0.608$ 差 ~25%（有限大小 or 类 $a=N$ 偏小，待查）。
 ⇒ 定位：**(H2) = "单类 BDH for $\mu$，且到对角量级"**；BDH（平均类）是定理，单类版没有。
+
+## O8. 重大线索：μ 的 level of distribution **3/5**（well-factorable 权）是定理（2027-01-01 09:55 检索）
+
+arXiv:2207.08805（"The Exceptional Set in Goldbach's Problem with Almost Twin Primes", 2022）Theorem 1.3：
+对固定 $a\ne0$、$A,\varepsilon$、任意 **triply well-factorable** 的 $|\lambda_d|\le\tau_k(d)$：
+$$\Big|\sum_{d\le N^{3/5-\varepsilon}}\lambda_d\Big(\sum_{n\le N,\,n\equiv a(d)}\mu(n)-\frac{M(N)}{\varphi(d)}\Big)\Big|\le C_{\varepsilon}\min\{C_A N L^{-A},\,NP^{-1/200}\}.$$
+（"这里 $3/5$ 与 triply well-factorable 同 Maynard [21, Thm 1.1] 相关；把 $\Lambda$ 换成 $\mu$"。）
+
+**与 (B) 的关系**：$B(D,K)=\sum_{q}c_q S_q$，$c_q=\sum_{d\mid q,\ d\sim D}\mu(d)\Lambda(q/d)$（**卷积形状**，像 well-factorable）。
+若 (i) 我们的 $c_q$ 算 triply well-factorable，(ii) 残类 $a=N$（随 $N$ 变）可用（原文 $a$ 是固定的）——
+则 (B) 的已知区域从 $DK\le N^{1/2}$ 抬到 $DK\le N^{3/5-\varepsilon}$！**这是下一轮第一件要查的事**。
+（注意主项 $\sum\lambda_d M(N)/\varphi(d)$ 用 PNT 的 $M(N)=o(N)$ 吸收：$M(N)L^{k}\le Ne^{-c\sqrt{\ln N}}$，在 $NP^{-1/200}$ 之内。）
