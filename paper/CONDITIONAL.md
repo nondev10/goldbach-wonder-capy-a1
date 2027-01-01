@@ -155,7 +155,7 @@ $$T_3=\sum_{k>V}\Lambda(k)\sum_{\substack{d>U\ d<N/k}}\mu(d)\sum_{m<N/(dk)}\mu(N
 对每个 $A>0$、任意 $D,K\ge1$ 与任意 $|a_d|\le1$、$|b_k|\le\Lambda(k)$ 或 $|b_k|\le1$：
 $$\Big|\sum_{D<d\le 2D}\ \sum_{K<k\le 2K}\ a_d b_k \sum_{m<N/(dk)}\mu(N-dkm)\Big|\ \ll_{A}\ N(\ln N)^{-A}.$$
 
-**定理 2**　设 (B) 成立。则 $F(N)=o(N)$，从而（Huang–Li）CBG 成立。
+**定理 2**　设 (B) 成立。则 $F(N)=o(N)$；**再加 Huang–Li 的 $EH_\mu(N^{	heta'})$（$	heta'>1/2$）**（见 `CORRIGENDA_2027-01-01.md`）则 CBG 成立。
 
 *证明*　取 $U=V=N^{1/3}$。
 - $T_1$：用引理 1（Abel 界）与 Bombieri–Vinogradov：
@@ -295,6 +295,7 @@ $\sum_{q\sim Q}|c_q|^2\le Q(\log 4Q)^2$；$\sum_{q\sim Q}|S_q|^2\ll N$（用 (U)
 
 **第四步**：$F=\sum_{D,K}B(D,K)+O(N^{1/3}\log N)$（边界项）⇒ $F(N)=o(N)$ ⇒ CBG（Huang–Li）。∎
 
-*注*：顶端（$Q\ge N^{1-\delta}$，$\delta=\ln^{-3}N$）其实**平凡**：$N^{\delta}	o1$ ⇒ $|S_q|\le N/q\le N^{\delta}$ ⇒ $\sum_{m top}|S_q|^2\le N^{1+2\delta}=N(1+o(1))$。所以真正需要的只是 $Q\le N^{1-\delta}$ 的 (U)。
+*注*：顶端（$Q\ge N^{1-\delta}$，$\delta=\ln^{-3}N$）其实**平凡**：$N^{\delta}	o1$ ⇒ $|S_q|\le N/q\le N^{\delta}$ ⇒ $\sum_{
+m top}|S_q|^2\le N^{1+2\delta}=N(1+o(1))$。所以真正需要的只是 $Q\le N^{1-\delta}$ 的 (U)。
 *注*：证明只用到 (U) 的**二进形式**；没有用到 $S_q$ 的逐点界，也没有用 (H1)。
 *注*：(U) 与 $T(N)\approx0.316N\ln N$ 的观测相容（$0.316N\ln N=\sum$ 二进块 $\approx0.28N\cdot\log_2N$）。
