@@ -8,3 +8,6 @@
 - $T(N)$ 补到 $1.3\cdot 10^7$（$T/(N\ln N)$ 16 点均值 0.316，sd 0.016，范围 0.279–0.340，无趋势）。
 - 文档：`STATUS_2027-01-01.md`（一页状态）、`paper/INDEX.md`、`CONDITIONAL.md` §12 统一陈述、
   `DISTANCE.md` §6–§8（强度、level 记分、数值归一）、`OBSERVATIONS.md` 用途总表。
+
+**（11:04 补）** h1_check 扩到 $5\cdot10^7$：max 3.58（$q=1024569$），mean 0.481。范围 $10^4$–$5\cdot10^7$ max 2.4–4.0，不涨。
+$T(N)$ 系列 23 点到 $2\cdot10^7$（mean 0.317，sd 0.015）。
