@@ -5,7 +5,7 @@
 ## 0. 中心等价
 
 $$\mathrm{CBG}\iff \tilde r(N)\sim\mathfrak S(N)N\iff F(N):=\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)\iff \inf\{c:|F(N)|\le cN\}=0 .$$
-（第一、二个 ⇔ 是 Huang–Li（CITED）；第三个是定义。）
+（第一、二个 ⇔ 是 Huang–Li（CITED），**需 $EH+EH_\mu$**（见 `CORRIGENDA_2027-01-01.md`）；第三个是定义。）
 
 **已证**：$c\le 0.74791$（命题 6.11′，BV 版）。**实测**：$c(N)\approx 2.4/\sqrt{c(N)N}\to 0$。
 
