@@ -232,3 +232,21 @@ $h=-N$ 需 $\det T=-1/h$ ⇒ $h\mid P_1-P_2$，拿不到。
 2. 残类均匀性 $|a|\asymp x$：查 Lichtman 2309.08522 的 153/256 是否对 $\mu$ 有对应版本。
 3. LWW §4：试"不换 $T$，直接按 $t=h(a-b)$ 做 4.5–4.7"（或找别的 $\mathrm{SL}_2$ 换元）。
 4. (U)/(H2) 保持为数值靶，不再当路线。
+
+## 2027-01-01 15:35 —— 更正后的路线图（HL 需要 $EH+EH_\mu$）
+
+据 `CORRIGENDA_2027-01-01.md`：**「$F(N)=o(N)$ ⟹ CBG」不是无条件**（Huang–Li Thm 1.1 还要 $EH$ 与 $EH_\mu$）。
+所以整个条件链的终点是：
+
+$$(U)\ \text{或}\ (B)\ \Longrightarrow\ F(N)=o(N)\ ;\qquad F(N)=o(N)\ +\ EH_\mu(\theta'>1/2)\ \Longrightarrow\ CBG.$$
+
+**两条腿**：
+- (B)（= Vaughan 二进块）——本仓库主线，$DK\le N^{1/2}$ 无条件（BV），$>1/2$ 无（GT 3/5 权不合，A54）。
+- $EH_\mu(\theta'>1/2)$——A55：CS 要把「单类二阶矩」证出来，缺的是**单类**（大筛只给全类）。
+- **弱化观察（A55）**：HL 其实只需要「误差 $o(\mathfrak S(N)N)$」，所以 **$N^{1-\delta}$ 幂节省的 $EH_\mu$ 就够**。
+
+**数值（O14）**：二进块 $\sum_{Q<q\le2Q}|S_q|^2\approx$ 对角 $\approx\frac6{\pi^2}N\log 2\cdot$局部因子；非对角趋近 $0$。
+⇒ (U) 的实质是 $O(Q)=\sum_q\sum_{j_1\ne j_2}\mu(N-j_1q)\mu(N-j_2q)=o(N)$（A56），三变量 μ·μ 和，无工具。
+
+**下一轮第一件事**：对 $EH_\mu$ 的「单类二阶矩」$\sum_{q\le Q}\max_a|\Delta_q(a)|^2$ 找一个真能用的上界
+（例如用大筛 + 权重的 hybrid 技巧，见 A55 末段失败方向）。
