@@ -118,5 +118,9 @@ EOF
 9. **明确路线图**：无明确否证但贡献可能极细微的路线/方向 → 记入"暂不使用"一级；有明确否证的也照实记录（`ROUTES.md`）。
 
 **另**：以**推导为主**。文档名：`MANUSCRIPT.md`（综合手稿）、`OBSERVATIONS.md`（观察记录）、
-`ATTACKS.md`（攻击日志 A1–A46）、`CONDITIONAL.md`、`DISTANCE.md`、`ROUTES.md`（路线）、`LWW_AUDIT.md`、`LWW_S4_PLAN.md`、
+`ATTACKS.md`（攻击日志 A1–A51）、`CONDITIONAL.md`、`DISTANCE.md`、`ROUTES.md`（路线）、`LWW_AUDIT.md`、`LWW_S4_PLAN.md`、
 `NOTES.md`、`STATUS_*.md`、`ROUND*_REPORT.md`；数值数据在 `scripts/data/`（索引：`scripts/data/README.md`）。
+
+**2027-01-01 10:08 增补**：报时用**北京时（UTC+8）**（机器 `date -u` 是 UTC）。
+不可用 `wait` 计时器"等时间"（用户 2027-01-01 02:00 明令），只可用 `wait` 等**正在跑的计算/操作**。
+改 `AGENTS.md` 只在 v1 内。
