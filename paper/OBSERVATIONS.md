@@ -41,3 +41,16 @@ $|I_d(N)|\le2\ln\frac Nd\max_y|S_d(y)|+2\ln\frac Nd$：$N\le5\cdot10^6$，0 次�
 实数（不截断）$c(N)$ 的极限：$c(2^a)=0.7479116$，$c(10^k)=0.787276$；
 截断值 $0.74847$ 是**错的**（截断误差），已在 6.11′ 更正。
 **观察**：常数界的瓶颈是 $\mu^2$ 密度本身（parity），不是计算。
+
+## O1b. 对 O1 的"随机模型"核算（2027-01-01）
+
+把 $S(D,K)=\sum_{d\sim D,k\sim K}\mu(d)\Lambda(k)\sum_{m}\mu(N-dkm)$ 里的 $\mu$-值当独立 $\pm1$（随机模型）：
+$$\mathrm{Var}\approx\sum_{d\sim D}\sum_{k\sim K}\Lambda(k)^2\cdot\frac{N}{dk}
+\approx N\cdot\ln2\cdot\sum_{k\sim K}\frac{\Lambda(k)^2}{k}\ \approx\ N\ln2\cdot\ln K .$$
+（$\sum_{k\le K}\Lambda^2(k)\approx K\ln K$，除以 $k$ 得 $\ln K$。）
+⇒ $\mathrm{sd}\approx\sqrt{N\ln K}$，比 $\sqrt N$ 多一个 $\sqrt{\ln K}$。
+
+对照 O1：$N=4\cdot10^7$ 时 $\sqrt N=6325$，观测 $\max|S|=18720\approx 3\sqrt N$（$\sqrt{\ln K}$ 级放大），
+**量级吻合** ⇒ 观察与"$\mu$ 在这些块上完全随机（平方根相消）"一致；这也是 CBG 的随机模型（$|F|\approx2.4\sqrt{cN}$）同一件事。
+
+**该核算的用途**：(B) 若为真，余量是 $\frac{\sqrt{N\ln K}}{N(\ln N)^{-A}}=N^{-1/2+o(1)}$：巨大。⇒ 证明 (B) 不需要"神迹"，只需任何一点真正的一致相消。
