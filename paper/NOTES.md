@@ -1211,3 +1211,20 @@ $$\sum_{\substack{n\le x\ n\equiv N(q)}}\mu(n)\log n=-\sum_{\substack{d k\le x\ 
 在 $\mu\log$ 上用"乘性倒影"时更方便。
 
 *数值核对*（2027-01-01 17:15）：$N=2000$、$q=3$（类 $N\bmod3=2$），两边差 $2.5\cdot10^{-13}$。✓
+
+## 6.29 (2027-01-01 18:50) 自查 `CONDITIONAL.md` §7（(B) ⟹ F=o(N)）的每一步
+
+逐行核（这一步不是新数学，是把引用依赖钉清楚）：
+
+- **Vaughan 恒等（并 $U=V=N^{1/3}$）**：$F=T_1-T_2+T_3+O(V\ln N)$，$O(N^{1/3}\ln N)=o(N)$ ✓。
+- **$T_1=\sum_{d\le U}\mu(d)I_d$，$I_d=\sum_{k<N/d}\ln k\,\mu(N-dk)$**：Abel 求和（按 $k$ 分块）
+  $|I_d|\le 2\ln(N/d)\max_y|S_d(y)|$，其中 $S_d(y)=\sum_{m\le y,m\equiv N(d)}μ(m)$；
+  于是 $|T_1|\le \sum_{d\le U}\ln(N/d)\cdot 2\max_y|S_d(y)|\ll NL^{-A}$ 用的正是
+  **对 μ 的 Bombieri–Vinogradov（BDH）**：$\sum_{d\le U}\max_a|\sum_{m\le y,m\equiv a(d)}μ(m)-\text{主项}|\ll NL^{-A}$，$U\le N^{1/2}L^{-B}$。
+  **假设**：$U=N^{1/3}\le N^{1/2}L^{-B}$ ✓。 （注：BDH for μ 是经典：Barban–Davenport–Halberstam / Bombieri–Vinogradov for μ；不是新假设。）
+- **$T_2$**：$d\le U,\ k\le V$，用 (B) 的块（$a_d=μ(d)$，$b_k=Λ(k)$）：$(B)$ 对所有 $D,K\ge1$ 陈述 ✓（§7 的放宽版）。
+- **$T_3$**：$k>V,\ d>U$，块 $D,K\ge N^{1/3}$ ✓。
+- **$T_3$ 中 $k$ 到 $N/d$**：因 $m\ge1$，$dk\le N$；块取 $D,K\ge N^{1/3}$ 后 $dk$ 可能 $N$ ——(B) 的 条件 $DK\le N$ ✓。
+- **边界项** 已含在 $O(V\ln N)$ ✓。
+
+⇒ §7 的 **唯一外部依赖是 (B) 与 BDH-for-μ**（后者经典）。**没有别的**。✓ （复查通过，没有发现漏洞。）
