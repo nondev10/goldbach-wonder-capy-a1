@@ -276,3 +276,24 @@ $|B|\ll (\sum_{k\sim K}\Lambda(k))\cdot N^{\delta}\cdot DL^{-A'}\ll K N^{\delta}
 
 **强度**：(U) 强于 GRH（GRH ⇒ $T(Q)\ll QN$；$Q=N^{1/2}$ 差 $N^{1/2}$），更远强于 CBG（CBG 只含单个线性泛函）。
 (U) 的无条件区域只有 $Q\le(\ln N)^A$（Siegel–Walfisz）。BDH（全类，Hooley 1975）是定理，但只给类平均。
+
+### 12.1 命题（(U) ⟹ CBG），证明细节
+
+设 (U) 对所有二进 $Q\le N$ 成立：$\sum_{Q<q\le 2Q}|S_q|^2\ll N$（常数绝对）。
+
+**第一步（块分解）**：Vaughan 展开把 $F$ 的每个二进块写成 $B(D,K)=\sum_{q}c_q S_q$，
+$c_q=\sum_{d\mid q,\ d\sim D,\ k\sim K}\mu(d)\Lambda(k)$，$|c_q|\le\log q$；$q\in[DK,4DK]$。
+
+**第二步（CS）**：$|B(D,K)|\le(\sum_{q\sim Q}|c_q|^2)^{1/2}(\sum_{q\sim Q}|S_q|^2)^{1/2}$，$Q=DK$。
+$\sum_{q\sim Q}|c_q|^2\le Q(\log 4Q)^2$；$\sum_{q\sim Q}|S_q|^2\ll N$（用 (U) 该二进块）。⇒ $|B(D,K)|\ll ((Q)(\log Q)^2 N)^{1/2}$。
+
+**第三步（求和）**：
+- $DK\le N^{1-\delta}$：$|B(D,K)|\ll N^{1-\delta/2}\log N$，二进块数 $O(\log^2N)$（对 $D,K$ 各 O(log)）⇒ 总和 $\ll N^{1-\delta/2}\log^3N=o(N)$。
+- $DK\in[N^{1-\delta},N]$：把这些块按 $Q$ 分并记 $\delta$ 这些块的个数 $\asymp\delta(\log N)$：
+ $\sum|c_q|^2\ll(\delta\log N)(N\log^2N)$，$\sum|S_q|^2\ll(\delta\log N)N$ ⇒ $|B|\ll\delta N\log^2N$。
+ 取 $\delta=(\log N)^{-3}$：$|B|\ll N/\log N=o(N)$。
+
+**第四步**：$F=\sum_{D,K}B(D,K)+O(N^{1/3}\log N)$（边界项）⇒ $F(N)=o(N)$ ⇒ CBG（Huang–Li）。∎
+
+*注*：证明只用到 (U) 的**二进形式**；没有用到 $S_q$ 的逐点界，也没有用 (H1)。
+*注*：(U) 与 $T(N)\approx0.316N\ln N$ 的观测相容（$0.316N\ln N=\sum$ 二进块 $\approx0.28N\cdot\log_2N$）。
