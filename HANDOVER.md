@@ -421,3 +421,13 @@ e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回
 - **二进块**：$\sum_{Q<q\le2Q}|S_q|^2/N\approx0.28$（$N=10^6$）对 $Q\ge128$ 是平的；$N=3\cdot10^6$ 复测 0.25–0.27 ⇒ 逐二进 (H2) 直接数值支持。
 - **最干净的条件链（09:12）**：**逐二进 (H2)（$\sum_{Q<q\le2Q}|S_q|^2\ll N$ ∀二进 $Q\le N$）⟹ (B) ⟹ CBG**；(H1) 多余。
 - 手稿 §3.5 曾有 `\big`、`\frac`、`\times` 的转义被吃（control chars）；已修复并扫描全 md 无残留。
+
+## 2027-01-01 09:42–10:50 北京（第二十一/二十二方：强度审计 → 路线选 (B) → 文献定位）
+
+- `DISTANCE.md` §6 强度审计：(H2) 比 GRH 强（$Q=N^{1/2}$ 处差 $N^{1/2}$）；CBG 不含单 $S_q$ 控制 ⇒ (H2) 远强于 CBG。条件链强弱排序：(B)（最弱）→ (C) → (Q$_\Theta$)+LWW §4 → (H1)/(H2)。
+- `OBSERVATIONS.md` O6：**Hooley 1975 的 BDH for μ**（全类求和）是定理：$\sum_{q\le Q}\sum_{a}|M|^2=\frac6{\pi^2}NQ+O(N^2L^{-A})$；
+  数值核对 $N=10^5,Q=1000$：$5.743\cdot10^7$ vs $6.079\cdot10^7$（0.945）；单类 $T(Q)=2.03N$。⇒ (H2) = **单类 BDH**，无已知定理。
+- O5：固定 $(k,l)$ 两点和 $\pm\sqrt Q$（6 组）；O7：$\lambda$ 的 $T_\lambda/N=12.59$（0.91 $N\ln N$），dyadic 平 ~0.68N（μ 0.28）。
+- `ATTACKS.md` A49（固定型 Chowla 逐项可用但 $\sum_{k,l}$ 发散 $N^2/Q$）、A50（均匀性要求；三族现有结果定量不够）。
+- `ROUTES.md` 09:50 路线决定：攻 (B)。`LWW_AUDIT` 补读 4.4：$T$ 需要 $h\mid P_1-P_2$，$h=-N$ 拿不到 ⇒ 换 $T$ 不通。
+- `ROUND21_REPORT.md`。回归：`abel_check.py`（0 违规）、`qtheta_check.py` 通过。
