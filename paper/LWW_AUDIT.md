@@ -171,3 +171,7 @@ $$T_h=\begin{pmatrix}1&0\ \tfrac1h&-\tfrac1h\end{pmatrix},\qquad \det T_h=-\frac
 对 $h=-N$ 需要的 $\det T=-1/h$ 的 $T=\begin{pmatrix}1&0\1/h&-1/h\end{pmatrix}$ 要求 $h\mid P_1-P_2$，
 而 $\mathcal C$ 只保证奇偶（$h=2$ 的素因子只有一个 2）。$N$ 的其它素因子/大小都拿不到 ⇒ **换 $T$ 的路不通**，
 除非把 $\bmod\ N$ 的同余塞进 $\mathcal C$（那会把 $P$ 的集合变稀疏，4.5–4.7 的计数/A.1 全部要改）。
+
+**（10:06 补读 4.5 的起点）**：$g'=TgE=\begin{pmatrix}u&-2c\ (u-v)/2&d-c\end{pmatrix}\in\mathrm{SL}_2(\mathbb Z)$ 用 $(u-v)/2$（由 $u,v$ 奇）。
+对 $h=-N$ 要 $(u-v)/h$；$P\in\mathcal C$ 只保证奇偶 ⇒ $h\mid u-v$ 的 $P$ 只占 $\asymp1/N$ ⇒ **整条 SL2 机制不适用**（定量：密度 $1/N$）。
+⇒ 要过 §4 只能"(a) 换一种不需要整 $T$ 的表示；或 (b) 直接在 $t=h(a-b)$ 上重建 4.5–4.7"。两条都未做。
