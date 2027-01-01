@@ -50,6 +50,15 @@ $T_2,T_3$ 用 (B)。完整证明：`paper/CONDITIONAL.md` §7。
 - `Goldbach.lean` 等：早期 Lean 骨架（已冻结）。
 - `AGENTS.md`, `HANDOVER.md`：工作规则与交接。
 
+## Context (2027-01-01)
+
+As of late 2026 the reflected-shift problem has (conditional) literature: Lin proves under GRH that
+$\sum_{p<N}\mu(N-p)\ll_arepsilon\pi(N)(\log N)^{-1/2+arepsilon}$ (and with only a zero-free half-plane $\Re s>7/8$,
+$\ll NL^{-1-c}$); Karalis–Cleveland and others get the same from a fixed zero-free half-plane.
+So **if GRH holds, Goldbach's strong conjecture follows**. The conditional theorems in this repository
+((B) ⟹ CBG, (C) ⟹ (B), (U) ⟹ (B) ⟹ CBG) are an **independent, GRH-free** branch: their hypotheses are
+different in kind (a bilinear estimate on $\mu$ in arithmetic progressions).
+
 ## 免责声明
 
 - 条件定理的**写法**：条件假设（(B)/(C)/(U)/(Q$_\Theta$)）均未被证明；CBG 未被证明。
