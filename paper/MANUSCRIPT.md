@@ -135,11 +135,11 @@ $h=-N$ 要 $\det T=N$ 的退化版（$p\mid N$ 处不可逆 = 局部因子 $V_i(
 
 **假设 (H1)**　对每个 $\epsilon>0$：$|S_q(N)|\ll_\epsilon N^{\epsilon}\sqrt{N/q}$（$1\le q\le N$）。
 
-*观察依据*（`OBSERVATIONS.md` O1d）：$\max_q|S_q|/\sqrt{N/q}\in[2.4,3.5]$（$N\le4\cdot10^6$），均值 $0.481$，分位数像半正态 $\times\sqrt{6/\pi^2}$。
+*观察依据*（`OBSERVATIONS.md` O1d）：$\max_q|S_q|/\sqrt{N/q}\in[2.4,3.5]$（$N\le10^7$），均值 $0.47$–$0.48$，分位数像半正态 $\times\sqrt{6/\pi^2}$。
 
 **推论（PROVED，条件性）**：(H1) ⟹ (B) 对所有 $DK\le N^{1-\delta}$ 的块成立
 （$|B|\le\sum_{d,k}\Lambda(k)N^{\epsilon}\sqrt{N/(dk)}\approx N^{1/2+\epsilon}(DK)^{1/2}\ll N^{1-\delta/2+\epsilon}$）。
-顶端块 $DK\in[N^{1-\delta},N]$ 仍需 §11 的换元（那里用 (C)）。
+顶端块 $DK\in[N^{1-\delta},N]$ 在只假设 (H1) 时仍要 §11 的换元（那里用 (C)）；加了下面的逐二进 (H2) 后不再需要。
 
 *注*：GRH 只给 $|S_q|\ll N^{1/2+o(1)}$（$\Theta=\frac12$ 的 (Q$_\Theta$)），对 $q\gg1$ 弱于 (H1)。
 
