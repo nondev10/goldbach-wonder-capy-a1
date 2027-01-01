@@ -18,3 +18,4 @@ N=3000000   max |S|/N = 0.00232      (same as above; 81.6 s)
 2027-01-01T01:11:14Z bilinear_check.py 1000000 -> max|S|/N=0.00265 (matches record)
 2027-01-01T01:19:59Z bilinear_check.py 2000000 -> max|S|/N=0.00196
 2027-01-01T07:39:41Z bilinear_check.py 8000000 -> max|S|/N=0.00116
+2027-01-01T12:32:25Z bilinear_check.py 16000000 -> max|S|/N=0.000663
