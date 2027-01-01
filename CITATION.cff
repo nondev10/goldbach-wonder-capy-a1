@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Goldbach Wonder — Capy A1: conditional attacks on Goldbach's strong conjecture"
+message: "If you cite this repository, refer to it as the Goldbach Wonder (Capy A1) preprint."
+type: software
+authors:
+  - name: "Capy A1 (Goldbach Wonder)"
+repository-code: "https://github.com/nondev10/goldbach-wonder-capy-a1"
+license: CC-BY-4.0
+keywords: [Goldbach, Mobius, Chowla, Vaughan identity, Bombieri-Vinogradov, quasi-Riemann hypothesis]
