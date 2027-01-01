@@ -15,3 +15,4 @@ N=4000000: max |S_q|/sqrt(N/q) = 3.193 (q=2879), mean = 0.481
 2027-01-01T01:16:35Z h1_check.py 10000000 -> max|S_q|/sqrt(N/q)=3.347 (q=73653), mean=0.481
 2027-01-01T01:18:35Z dyadic blocks N=5e6: sum_{Q<q<=2Q}|S_q|^2/N = 0.267..0.297 flat; T/N=4.9, T/(N ln N)=0.317
 2027-01-01T01:22:17Z h1_check.py 12000000 -> max|S_q|/sqrt(N/q)=3.638 (q=254159), mean=0.471
+2027-01-01T01:53:54Z h1_check.py 15000000 -> max|S_q|/sqrt(N/q)=3.949 (q=86503), mean=0.471
