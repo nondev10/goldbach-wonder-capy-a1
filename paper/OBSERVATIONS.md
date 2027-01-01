@@ -427,3 +427,25 @@ $E$ 随 $N$ 的增长指数 $\approx0.85$–$0.97$（比随机模型 $N^{3/4}$ �
 
 **与我们的关系**：这些仍是 **well-factorable / multilinear 权**的结果；我们的 $c_q=(\mu\mathbf1_{[D,2D]})\star(\Lambda\mathbf1_{[K,2K]})$
 不满足任一这样的权条件（A54）。**不适用**，但说明"$1/2$ 之上"的战场仍在推进。
+
+### O17. 2026-12 的"固定类 / 任意类 level > 1/2"生态（2027-01-01 16:10 检索）
+
+这几条都是最近（12 月）的、正对着我们的"单类 level $>1/2$"方向：
+
+- **Hexagon 2612.08760v1/v3**（Brice Pouly）：**固定 $a$** 的 $\sum_{q\le x^{1/2+\eta}}\max_y|\pi(y;q,a)-$主项$|\ll xL^{-A}$。
+- **Hexagon 2612.09014**："Bombieri–Vinogradov up to $1/2+2^{-2^{319}}$ with fixed residue classes"。
+- **Hexagon 2612.05578v1**："Bombieri–Vinogradov up to $0.50025$ with fixed residue classes"。
+- **Hexagon 2612.09735**："Divisor functions in arithmetic progressions up to $1/2+10^{-8}$ with fixed residue classes"。
+- **Hexagon 2612.09480v1**："Third-order uniformity and primes in a fixed residue class"；
+  **2612.05709v1** "Prime counts just beyond the square root and a cubic bound for the mean absolute error"；
+  **2612.06027v1** "Prime counts in a fixed residue class and the factorization of the quotient"。
+- **Zenodo 25668079**（Pouly, 2026-12-26）："**Bilinear sums in arbitrary residue classes** beyond the square-root level"：
+  对 $M=X^{1/2-1/299}$、$N=X^{1/2+1/299}$ 的素数乘积证明 level $1/2+1/900$，最大绝对误差over reduced classes
+  $O_B(X L^{-B})$，短的变量可带**任意的 divisor-bounded 权**（对每个模与类分别选）。
+- **Zenodo 24093999**（Aoki, R11 2026-11-05）："A single fixed-endpoint Möbius input for the Goldbach reduction"：
+  对 $\Lambda(n)\mu(N-n)$ 在**一个固定端点**、模到 $\sqrt N L^{12}$ 的 BV 型估计（无权的 $L^{-3}$ saving）
+  ⟹ $\gg N/L^3$ 个 Goldbach 对；并说明该输入在 $\sqrt N$ 以上任意固定幂截断下可由"divisor cancellation"给任意 $L^{-A}$。
+
+**对我们的意义**：这些是"单类 level $>1/2$"的**真在动的战场**。
+我们的 $a=N$ **随 $N$ 变**，这些结果（"固定 $a$"或"任意单位 $a_q$"）里 Pouly 25668079 的 **arbitrary residue classes** + 任意权
+是最接近的——值得下一轮把 25668079 的定理陈述逐字对照我们的 (B)。
