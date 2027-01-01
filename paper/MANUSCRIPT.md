@@ -135,7 +135,7 @@ $h=-N$ 要 $\det T=N$ 的退化版（$p\mid N$ 处不可逆 = 局部因子 $V_i(
 
 **假设 (H1)**　对每个 $\epsilon>0$：$|S_q(N)|\ll_\epsilon N^{\epsilon}\sqrt{N/q}$（$1\le q\le N$）。
 
-*观察依据*（`OBSERVATIONS.md` O1d）：$\max_q|S_q|/\sqrt{N/q}\in[2.4,3.5]$（$N\le10^7$），均值 $0.47$–$0.48$，分位数像半正态 $\times\sqrt{6/\pi^2}$。
+*观察依据*（`OBSERVATIONS.md` O1d）：$\max_q|S_q|/\sqrt{N/q}\in[2.4,3.8]$（$N\le10^7$），均值 $0.47$–$0.48$，分位数像半正态 $\times\sqrt{6/\pi^2}$。
 
 **推论（PROVED，条件性）**：(H1) ⟹ (B) 对所有 $DK\le N^{1-\delta}$ 的块成立
 （$|B|\le\sum_{d,k}\Lambda(k)N^{\epsilon}\sqrt{N/(dk)}\approx N^{1/2+\epsilon}(DK)^{1/2}\ll N^{1-\delta/2+\epsilon}$）。
