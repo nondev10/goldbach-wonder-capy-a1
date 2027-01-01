@@ -405,3 +405,5 @@ e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回
   O2（$F/\sqrt N$ 分布：rms 3.03、平均 2.24、中位 1.76 ⇒ 2.4 是"平均量级"）、合成段。
 - **假设 (H1)**：$|S_q(N)|\ll_\epsilon N^\epsilon\sqrt{N/q}$。观察支持；给出 (B) 在 $DK\le N^{1-\delta}$。
 - 新脚本：`scripts/h1_check.py`；数据：`scripts/data/h1_check_2027-01-01.txt`。
+- （续）O2 的数：$X=10^5$：rms 3.03、mean 2.24、median 1.76；$X=10^6$：$\sum F^2/\sum D=0.92$；
+  随机模型 $\mathrm{sd}=\sqrt{\frac6{\pi^2}N\ln N}$ 的比值 $1.14\to1.04\to1.03\to1.018$。
