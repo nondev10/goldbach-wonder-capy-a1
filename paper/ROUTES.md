@@ -210,3 +210,7 @@ $DK\le N^{1-\delta}$ 用 (H1)，顶端块 $DK\in[N^{1-\delta},N]$ 用 CS：$|B_{
 $\sum_{k,l}\sum_{q\le Q}$ 四参数平均的两点型（或"$\mu$ 的 level of distribution $>1/2$"的等价形式），
 然后找现有最接近的定理（Guo 的对数平均、MRT 的位移平均、Lichtman 固定型）各自差多少。
 **放弃的**：把 (H2) 当终极靶子（太定制）；(H2) 只保留作 O4 的数值靶。
+
+**（09:55）新线索（O8）**：arXiv:2207.08805 Thm 1.3 = **μ 的 level of distribution $3/5$（triply well-factorable 权）**。
+若我们的 $c_q$ 能用（三/双 well-factorable；残类 $a=N$；$d^->P$ 条件），(B) 的已知区域 $N^{1/2}\to N^{3/5-\varepsilon}$。
+**下一轮第一件事：核 Definition 3.5 与残类 $a$ 是否允许随 $N$ 变。**
