@@ -1209,3 +1209,5 @@ $$\sum_{\substack{n\le x\ n\equiv N(q)}}\mu(n)\log n=-\sum_{\substack{d k\le x\ 
 
 留记：这条恒等式与 Vaughan 恒等式（`CONDITIONAL.md` §7）是两条不同的换形；
 在 $\mu\log$ 上用"乘性倒影"时更方便。
+
+*数值核对*（2027-01-01 17:15）：$N=2000$、$q=3$（类 $N\bmod3=2$），两边差 $2.5\cdot10^{-13}$。✓
