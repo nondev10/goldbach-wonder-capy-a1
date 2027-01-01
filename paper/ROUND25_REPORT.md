@@ -14,7 +14,8 @@
 5. **A60**：top block（$q>N/2$）的 (B) = $\sum_{dk\in(N/2,N]}\mu(d)\Lambda(k)\mu(N-dk)$；O21 数值（$N=10^5,4\cdot10^5$）。
 6. **NOTES 6.28**：$\sum_{n\equiv N(q)}\mu(n)\log n=-\sum_d\Lambda(d)M_q(Nd^{-1};x/d)$ —— (B) 的另一种换形。
 7. `REPORT_2027-01-01.md`（当天总结）。
-8. 数值：h1 @1.4e8 在跑（到 24 min 还没完，1.2e8 也用了 24 min）。
+8. 数值：h1 @1.4e8 = max 3.634 (q=1215243), mean 0.480；bilinear $8	imes10^6$ = 1.16e-3；$\mu\log$ 恒等式数值核（2.5e-13）。
+9. O22：2612.05578 撤稿；2612.09014 修正 Pouly 论证。
 
 ## 状态（一句）
 
