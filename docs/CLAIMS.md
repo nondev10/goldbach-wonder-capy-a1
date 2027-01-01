@@ -247,3 +247,17 @@ Bernoulli 卷积，且在 `p = 3` 处以概率 1/3 乘 2——这就是彗星图
 | A47 | (H2) 对角/非对角：对角 $D(Q)$、非对角 $\approx-1.6N$（负，同阶）⇒ 对角不主导 | 死点记录（已更正） |
 | A48 | MRT 型两点相关在 AP 模 $q\le N^{o(1)}$；需要 $N^{1/2}$：缺口 $N^{1/2-o(1)}$ | 死点记录 |
 | O4 | $T(N)=\sum_{q\le N}|S_q|^2\approx0.324\,N\ln N$；$T/N$ = 3.95, 4.01, 4.16, 4.47（$N=10^5$–$10^6$） | **NUMERICAL**（持久化） |
+
+---
+
+## 14. 2027-01-01（第二十一/二十二轮，一小时的 (B) 攻击）
+
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| O6 / DISTANCE §6 | (H2) 强于 GRH；CBG 不含单 $S_q$ 控制；条件链强弱排序（B 最弱） | 登记 |
+| O6 | Hooley 1975: $\sum_{q\le Q}\sum_a|M(x;q,a)|^2=\frac6{\pi^2}xQ+O(x^2L^{-A})$；数值核对 $0.945$ | **CITED + NUMERICAL** |
+| O8 | Grimmelt–Teräväinen 2022 Thm 1.3：$\mu$ 的 level $3/5$ 对 triply well-factorable 权（$a$ 固定） | **CITED** |
+| O9 | 残类 $|a|\asymp x$ 均匀性：BFI 只固定 $a$；$\Lambda$ 版最好 $153/256$（Lichtman）；障碍 $2/3$ | **CITED** |
+| A49/A50 | (H2) 非对角 = 四参数平均两点型；固定型 Chowla 逐项可用但 $\sum_{k,l}=N^2/Q$ 发散 | 死点记录 |
+| A51 | GT 3/5 套 (B) 的条件：$c_q$ triply well-factorable（$\Lambda=\mu\ln$ 或可）、$a=N$、$d^->P$ —— 待核，不当作已得 | 待核 |
+| 数据 | $T(N)$ 到 $7\cdot10^6$；h1 到 $1.5\cdot10^7$；$\lambda$ 对照 | **NUMERICAL** |
