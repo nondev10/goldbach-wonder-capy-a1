@@ -1328,3 +1328,28 @@ $$\sum_{d\sim D}\sum_{k\sim K}\frac{\Lambda(k)^2}{dk}\cdot N\ \asymp\ N\cdot(\lo
 要真获益，需要**四元** $(\mu(d_1)\mu(d_2)\Lambda(k_1)\Lambda(k_2))$ 在 $\mathrm{lcm}$ 上的非对角相消 —— 也就是 $c_q\,S_q$ 的**二阶矩**。这正是 (H2) 型（单类 BDH 强度）的墙，A47/A49/A50 已写死。
 
 **教训**：对 $m$ 的 CS 会把 (B) 压到“$T$ 的二阶矩”，而对角占优使其毫无用处；对 $q$ 的 CS 则回到 (H2)/BDH。两条 CS 都不通 —— (B) 的困难是**真正的多变量相消**，不是把某步换成 CS 就能过的。
+
+---
+
+## A54. A51 的待核落定：GT Thm 1.3 的权条件 — $c_q$ 不是 triply well-factorable（2027-01-01 14:58）
+
+读了 GT 原文（arXiv:2207.08805，91 页；本地 `references/GRH2CBG/gt_2207.08805.{pdf,txt}`）。
+
+**GT Thm 1.3（原文）**：$k\ge1$、$a\in\mathbb Z\setminus\{0\}$、$A\ge1$、$\varepsilon>0$ 固定；$P\le N^\varepsilon$；$|\lambda_d|\le\tau_k(d)$
+为**triply well-factorable** 序列；则
+$$\Big|\sum_{\substack{d\le N^{3/5-\varepsilon}\ d^->P\ (d,a)=1}}\lambda_d\Big(\sum_{\substack{n\le N\ n\equiv a(d)}}\mu(n)-\frac1{\varphi(d)}\sum_{n\le N}\mu(n)\Big)\Big|\le C_\varepsilon\min\{C_AN(\log N)^{-A},\,NP^{-1/200}\}.$$
+
+**Def 3.5**（triply well-factorable）：$|\lambda_d|\le\tau_k(d)$，且**对任意** $R,S,T\ge1$ 满足 $RST=D$，
+存在 $|\alpha|,|\beta|,|\gamma|\le\tau_k$ 分别支撑在 $[1,R],[1,S],[1,T]$，使 $\lambda=\alpha\star\beta\star\gamma$。
+
+**我们的 $c_q$**：$c_q=\sum_{d\mid q,\ d\sim D}\mu(d)\Lambda(q/d)\mathbf 1_{q/d\sim K}=\big(\mu\,\mathbf 1_{[D,2D]}\big)\star\big(\Lambda\,\mathbf 1_{[K,2K]}\big)$。
+它的**唯一**自然分解是二分（$D$ 侧与 $K$ 侧），$c_q$ 的支撑被限制在 $q\in[DK,4DK]$。
+Def 3.5 要求对**任意三分** $RST=Q$ 都能重分解成三段；把 $\mu_D$、$\Lambda_K$ 强行切成三段（例如
+$\Lambda=\mu*\log$ 再插一段）会引入 $\log$ 这个**无支撑限制**的因子，而且切出来的支集不与任意 $R,S,T$ 对齐。
+$\Rightarrow$ $c_q$ **不是** triply well-factorable（甚至不是 Def 3.4 的 well-factorable：对 $R<D$ 的切分无法实现）。
+
+**另外两条前提**：GT 要 $(d,a)=1$（$a=N$ 时就是 $(q,N)=1$，可接受，因为 $p\mid q,N$ 的项几乎全为 0）；
+$N$ 侧 $d^->P$ 与 $P\le N^\varepsilon$，可接受。
+
+**结论**：**GT Thm 1.3 不能直接用于 (B)**，因为权不满足 well-factorable 假设；A51 里"若(1)成立则抬到 $N^{3/5}$"
+的(1) **被否**。⇒ (B) 的已知区域仍停在 $DK\le N^{1/2}$（BV）。
