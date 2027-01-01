@@ -43,3 +43,14 @@ $$\sum_{q\le Q}\sum_{a\bmod q}\big|\sum_{n\equiv a(q)}w(n)-\tfrac1q\sum w\big|^2
 ## 引用格式（建议）
 
 > (U)、(B)、$(EH_\mu)$：见 `paper/CONDITIONAL.md` §7/§12.1、`paper/DISTANCE.md` §6/§9、`paper/OBSERVATIONS.md` O14/O15。
+
+## 附：若 (B) 被证，它意味着什么（规模判断）
+
+(B) 证的是：对 μ 的"weighted dyadic blocks"有 $NL^{-A}$ 相消（$DK$ 到 N）。
+把它与 2026-12 的战场比较（O17）：
+- Pouly 2612.08760 把**固定 $a$ 的 Λ-BV** 推到 $1/2+2^{-2^{52}}$；
+- Pouly 2612.08650 把**任意类的两素数乘积**推到 $1/2+1/900$；
+- GT 2022 Thm 1.3：**μ** 在 triply well-factorable 权下到 $3/5$（固定 $a$）。
+我们的 (B) 是：**μ、单类 $a=N$（随 N 变）、权 $c_q=\mu_D*\Lambda_K$（不是 well-factorable）、level 到 1**。
+⇒ 它比上述任一条都更"非标准"。若被证，它**不是**"微小的改进"，而是该领域的头条级（且它会立刻界给出 CBG 一侧
+——当然仍另需 $EH_\mu$）。
