@@ -166,3 +166,8 @@ $$T_h=\begin{pmatrix}1&0\ \tfrac1h&-\tfrac1h\end{pmatrix},\qquad \det T_h=-\frac
 （等价地：需要 $h\asymp x$ 的"行列式方程 + 退化变换"的新算子机器）。这就是缺口的具体形状。
 
 *附*：$\mathcal C$ 的同余条件（4.36）只涉及 $\mathcal P_i$ 里的素数（$Z$-sifted，$Z=\exp(L^{0.24})$），与 $N$ 的素因子无关。
+
+**（2027-01-01 09:50 补读 4.4）**：$T=\begin{pmatrix}1&0\1/2&-1/2\end{pmatrix}$ 之所以能工作，是因为 $P\in\mathcal C$ ⇒ $P_1\equiv P_2\pmod 2$ ⇒ $TP$ 整。
+对 $h=-N$ 需要的 $\det T=-1/h$ 的 $T=\begin{pmatrix}1&0\1/h&-1/h\end{pmatrix}$ 要求 $h\mid P_1-P_2$，
+而 $\mathcal C$ 只保证奇偶（$h=2$ 的素因子只有一个 2）。$N$ 的其它素因子/大小都拿不到 ⇒ **换 $T$ 的路不通**，
+除非把 $\bmod\ N$ 的同余塞进 $\mathcal C$（那会把 $P$ 的集合变稀疏，4.5–4.7 的计数/A.1 全部要改）。
