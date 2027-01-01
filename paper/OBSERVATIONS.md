@@ -219,7 +219,7 @@ $|B|\le(\sum_{q}|c_q|^2)^{1/2}(\sum_q|S_q|^2)^{1/2}\le\sqrt{DK\ln N}\cdot\sqrt{N
 
 ## O6. 文献定位：BDH for $\mu$ vs 我们的 (H2)（2027-01-01 09:45）
 
-检索到："Davenport–Halberstam theorem for the Möbius function"（exposition，stvfan）陈述
+检索到："Davenport–Halberstam theorem for the Möbius function"（exposition，Steve Fan；原始为 Hooley 1975，$V(X,Q)$ 记号见 Sutherland–? 的 AT 论文 (1-3)、(1-4)）陈述
 $$\sum_{q\le Q}\sum_{a\bmod q}|M(x;q,a)|^2=\frac6{\pi^2}xQ+O\big(x^2(\log x)^{-A}\big),\qquad x(\log x)^{-A}\le Q\le x,$$
 其中 $M(x;q,a)=\sum_{n\le x,n\equiv a(q)}\mu(n)$。**这是"对全部类求和"的版本**（无条件定理）。
 
