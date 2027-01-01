@@ -54,3 +54,19 @@ $$\mathrm{Var}\approx\sum_{d\sim D}\sum_{k\sim K}\Lambda(k)^2\cdot\frac{N}{dk}
 **量级吻合** ⇒ 观察与"$\mu$ 在这些块上完全随机（平方根相消）"一致；这也是 CBG 的随机模型（$|F|\approx2.4\sqrt{cN}$）同一件事。
 
 **该核算的用途**：(B) 若为真，余量是 $\frac{\sqrt{N\ln K}}{N(\ln N)^{-A}}=N^{-1/2+o(1)}$：巨大。⇒ 证明 (B) 不需要"神迹"，只需任何一点真正的一致相消。
+
+## O1c. 由 O1/O1b 提出的逐 $q$ 假设 (H1)（2027-01-01）
+
+**假设 (H1)**：对每个 $\epsilon>0$，
+$$\big|S_q(N)\big|:=\Big|\sum_{k<N/q}\mu(N-qk)\Big|\ \ll_\epsilon\ N^{\epsilon}\sqrt{N/q}\qquad(q\le N).$$
+
+**为什么提它**：随机模型下 $S_q$ 是 $\approx N/q$ 个独立 $\pm1$ 之和 ⇒ $\mathrm{sd}\approx\sqrt{N/q}$；
+O1b 的块级核算与它一致。
+
+**它的推论**：$|B|\le\sum_{q\le DK}\tau(q)\ln N\cdot N^\epsilon\sqrt{N/q}\ll N^{1/2+\epsilon}(DK)^{1/2}\ln$
+⇒ 只要 $DK\le N^{1-\delta}$ 就有 $B\ll N^{1-\delta/2+\epsilon}=o(N)$；(B) 的其余情形按 §11 换元处理。
+⇒ **(H1) ⟹ (B) ⟹ CBG**。
+
+**与已知的关系**：GRH 只给逐 $q$ 的 $|S_q|\ll N^{1/2+o(1)}$（= (Q$_\Theta$) 的 $\Theta=1/2$ 版），
+比 (H1) 在 $q\gg1$ 时**弱得多**（(H1) 要 $\sqrt{N/q}$，随 $q$ 变小）。⇒ (H1) 是比 GRH 强的"AP 上的随机性"，
+与 (B) 同级（不构成新入口），但它是观察直接给的、更干净的一句话。
