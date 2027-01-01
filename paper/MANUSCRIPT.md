@@ -131,22 +131,24 @@ $h=-N$ 要 $\det T=N$ 的退化版（$p\mid N$ 处不可逆 = 局部因子 $V_i(
 
 ---
 
-### 3.5 观察驱动的假设 (H1)（2027-01-01）
+### 3.5 观察驱动的假设 (H1)、(H2)（2027-01-01）
 
-**假设 (H1)**　对每个 $\epsilon>0$：$ig|S_q(N)ig|\ll_\epsilon N^{\epsilon}\sqrt{N/q}$（$1\le q\le N$）。
+**假设 (H1)**　对每个 $\epsilon>0$：$|S_q(N)|\ll_\epsilon N^{\epsilon}\sqrt{N/q}$（$1\le q\le N$）。
 
-*观察依据*（`OBSERVATIONS.md` O1d）：$\max_q|S_q|/\sqrt{N/q}\in[2.4,3.5]$（$N\le4\cdot10^6$），均值 $0.481$，分位数像半正态 $	imes\sqrt{6/\pi^2}$。
+*观察依据*（`OBSERVATIONS.md` O1d）：$\max_q|S_q|/\sqrt{N/q}\in[2.4,3.5]$（$N\le4\cdot10^6$），均值 $0.481$，分位数像半正态 $\times\sqrt{6/\pi^2}$。
 
 **推论（PROVED，条件性）**：(H1) ⟹ (B) 对所有 $DK\le N^{1-\delta}$ 的块成立
-（$|B|\le\sum_{d,k}\Lambda(k)N^{\epsilon}\sqrt{N/(dk)}pprox N^{1/2+\epsilon}(DK)^{1/2}\ll N^{1-\delta/2+\epsilon}$）。
+（$|B|\le\sum_{d,k}\Lambda(k)N^{\epsilon}\sqrt{N/(dk)}\approx N^{1/2+\epsilon}(DK)^{1/2}\ll N^{1-\delta/2+\epsilon}$）。
 顶端块 $DK\in[N^{1-\delta},N]$ 仍需 §11 的换元（那里用 (C)）。
 
-*注*：GRH 只给 $|S_q|\ll N^{1/2+o(1)}$（$\Theta=rac12$ 的 (Q$_\Theta$)），对 $q\gg1$ 弱于 (H1)。
+*注*：GRH 只给 $|S_q|\ll N^{1/2+o(1)}$（$\Theta=\frac12$ 的 (Q$_\Theta$)），对 $q\gg1$ 弱于 (H1)。
 
 **假设 (H2)**（(H1) 的平均版；观察 O4）　$\sum_{q\le Q}|S_q(N)|^2\ll N(\ln Q)(\ln N)^{O(1)}$。
-观察到 $T(N)=0.33\,N\ln N$（$N\le5\cdot10^5$），而 BDH 上界是 $NQ\ln N$（在 $Q=N$ 时差 $N/\ln N$ 倍）。
+观察到 $T(N)=0.324\,N\ln N$（$N\le10^6$），而 BDH 上界是 $NQ\ln N$（在 $Q=N$ 时差 $N/\ln N$ 倍）。
 
 **推论（PROVED，条件性）**：(H2) ⟹ (B) 在 $DK\le N^{1-\delta}$（CS：$|B|\le\sqrt{DK\ln N}\sqrt{N\ln(DK)(\ln N)^{O(1)}}$）。
+
+*观察*：非对角项为负且与对角同阶（O4），所以 (H2) 不是"对角主导"的平凡估计。
 
 ## 4. 数值画像（只作检验）
 
