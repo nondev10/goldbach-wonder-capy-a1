@@ -17,7 +17,7 @@
 $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n),\qquad S_d(y):=\sum_{m\le y,\ m\equiv N\ (\mathrm{mod}\ d)}\mu(m),\qquad
 I_d(N):=\sum_{k<N/d}\ln k\,\mu(N-dk).$$
 
-**Huang–Li 等价（CITED，arXiv:2005.03811v2 Thm 1.1）**：对偶数 $N$，$\mathrm{CBG}\iff F(N)=o(N)$。
+**Huang–Li 等价（CITED，arXiv:2005.03811v2 Thm 1.1，需 $EH+EH_\mu$）**：对偶数 $N$，$\mathrm{CBG}\iff F(N)=o(N)$（见 `CORRIGENDA_2027-01-01.md`）。
 
 ---
 
