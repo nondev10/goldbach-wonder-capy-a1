@@ -293,7 +293,7 @@ $\sum_{q\sim Q}|c_q|^2\le Q(\log 4Q)^2$；$\sum_{q\sim Q}|S_q|^2\ll N$（用 (U)
  $\sum|c_q|^2\ll(\delta\log N)(N\log^2N)$，$\sum|S_q|^2\ll(\delta\log N)N$ ⇒ $|B|\ll\delta N\log^2N$。
  取 $\delta=(\log N)^{-3}$：$|B|\ll N/\log N=o(N)$。
 
-**第四步**：$F=\sum_{D,K}B(D,K)+O(N^{1/3}\log N)$（边界项）⇒ $F(N)=o(N)$ ⇒ CBG（Huang–Li）。∎
+**第四步**：$F=\sum_{D,K}B(D,K)+O(N^{1/3}\log N)$（边界项）⇒ $F(N)=o(N)$；再加 Huang–Li 的 $EH_\mu$（level $>1/2$）⇒ CBG。∎（见 `CORRIGENDA_2027-01-01.md`）
 
 *注*：顶端（$Q\ge N^{1-\delta}$，$\delta=\ln^{-3}N$）其实**平凡**：$N^{\delta}	o1$ ⇒ $|S_q|\le N/q\le N^{\delta}$ ⇒ $\sum_{
 m top}|S_q|^2\le N^{1+2\delta}=N(1+o(1))$。所以真正需要的只是 $Q\le N^{1-\delta}$ 的 (U)。
