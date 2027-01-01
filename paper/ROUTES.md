@@ -214,3 +214,8 @@ $\sum_{k,l}\sum_{q\le Q}$ 四参数平均的两点型（或"$\mu$ 的 level of d
 **（09:55）新线索（O8）**：arXiv:2207.08805 Thm 1.3 = **μ 的 level of distribution $3/5$（triply well-factorable 权）**。
 若我们的 $c_q$ 能用（三/双 well-factorable；残类 $a=N$；$d^->P$ 条件），(B) 的已知区域 $N^{1/2}\to N^{3/5-\varepsilon}$。
 **下一轮第一件事：核 Definition 3.5 与残类 $a$ 是否允许随 $N$ 变。**
+
+**（10:02）GT 3/5 的核查结果**：Gl. 定义已读（GT Def 3.5：任意三分拆 RST=D 的三重卷积，因子 ≤τ_k），
+我们的 $c_q$ 是**固定两重**卷积 ⇒ 不合；且 GT 的 $a$ 固定（O9）。
+⇒ 把 (B) 的已知区域推过 $1/2$ 的**这条路目前关闭**（除非先解决"残类 $|a|\asymp x$ 均匀"与"权可拆"两个独立难题）。
+记分：$DK\le N^{1/2}$（BV）仍是已知；$>1/2$ 无。
