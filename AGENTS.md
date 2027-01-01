@@ -105,16 +105,18 @@ EOF
   §2.1 Perron 修正、§3 乱码与常数修正、§11 定理 3（(C)⟹CBG）、ATTACKS A42/A43。
 - 提醒后来者：`CONDITIONAL.md` 里凡写 CITED-STANDARD 的，先检查能否用 $\tau$ 权吸收的办法一行证掉。
 
-## 7. 用户给的七条工作纪律（2027-01-01 08:45 北京，逐条照办）
+## 7. 用户的九条工作纪律（2027-01-01 09:03 北京，"更准确的版本"，逐条照办）
 
-1. **开工看一眼时间（或起计时），收工再看一眼**；推测工作时长不满 20 分钟（或用户当次指定值）就继续工作。
-2. **最后时段（"以为没事干"时）列出接下来可能要走的所有路线**（to prove GC），**并逐条真的去试**。
-3. 不用 `sleep` 凑时间。
-4. 每轮读、并更新 `AGENTS.md`。
-5. 数值验证数据"能复用的 / 规模较大的"要**持久化**以便复用（`scripts/data/`，索引在 `scripts/data/README.md`）。
-6. 明确数值验证的用途（= 观察，用来提假设），**慎用大规模验证**（不要动辄跑一亿级、半小时）。
-7. 运行数值验证程序时**不得停止工作**；否则那段时间不计入工作时长。
+1. **开工记录时间（或起计时进程），收工再记一次**；推测工作时长不满 20 分钟（以用户当次指定为准）就继续工作。
+2. **一轮工作的最后时间（"应当结束"时）列出后续计划并继续逐步实行**。
+3. **始终以哥德巴赫猜想为主要目标**，其他工作只能作为辅佐。
+4. 禁止用 `sleep` 滥竽充数；禁止用大规模数值验证逃避工作。
+5. 每轮读、更新 `AGENTS.md`。
+6. 数值验证数据能复用的/规模较大的要**持久化**以便复用（`scripts/data/`，索引 `scripts/data/README.md`）。
+7. 明确数值验证的用途，**慎用大规模验证**。
+8. **运行数值验证程序时不得停止工作**，否则那段时间不计入工作时长。
+9. **明确路线图**：无明确否证但贡献可能极细微的路线/方向 → 记入"暂不使用"一级；有明确否证的也照实记录（`ROUTES.md`）。
 
-**另**：以**推导为主**；文档命名用清楚的（`MANUSCRIPT.md` / `OBSERVATIONS.md` / `ROUND16_REPORT.md` / `ATTACKS.md` /
-`CONDITIONAL.md` / `DISTANCE.md` / `ROUTES.md` / `LWW_AUDIT.md` / `LWW_S4_PLAN.md` / `NOTES.md` / `STATUS_*.md`），
-`scripts/data/README.md` 是数据文件的索引。
+**另**：以**推导为主**。文档名：`MANUSCRIPT.md`（综合手稿）、`OBSERVATIONS.md`（观察记录）、
+`ATTACKS.md`（攻击日志 A1–A46）、`CONDITIONAL.md`、`DISTANCE.md`、`ROUTES.md`（路线）、`LWW_AUDIT.md`、`LWW_S4_PLAN.md`、
+`NOTES.md`、`STATUS_*.md`、`ROUND*_REPORT.md`；数值数据在 `scripts/data/`（索引：`scripts/data/README.md`）。
