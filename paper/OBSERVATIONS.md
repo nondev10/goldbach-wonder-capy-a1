@@ -359,8 +359,15 @@ Hexagon 2612.00985 的引言把现状列了：
 FFT 卷积：$10^4\le N\le10^6$（步长 $10^4$）上 $\max|\Sigma(N)|/(\pi(N)/\sqrt{\ln N})=0.161$（$N=10^4$），
 之后降到 $\sim0.01$。与 Lin Thm 1.2 的 $\ll_arepsilon\pi(N)L^{-1/2+arepsilon}$ 相容。
 
-### O13. 更正（2027-01-01 15:20）：Lin 的 Thm 1.2 有洞——还需要额外的 ETH 型假设
+### O13. 更正（2027-01-01 15:20，据 `grh2cbg-verification/VERDICT_2027-01-01.md`）
 
-另一 Agent 复核查出：**Lin（Zenodo 24635814）的证明有错**，他实际上还需要一个**额外的 Elliott–Halberstam 型假设（ETH）**。
-⇒ **"GRH ⟹ CBG"不成立**（至少这条链断了）：O10–O12 与 `grh2cbg-verification/` 里的结论作废。
-本仓库据此更正：CBG 仍然是开放的（除 GRH 外还需额外假设才行）。
+**断点不在 Lin，而在 Huang–Li**：HL Thm 1.1 不是无条件的「CBG ⟺ $F(N)=o(N)$」，它要两条假设
+$EH(N^{	heta}(\log N)^{2A+8})$ 与 $EH_\mu(N^{1-	heta})$（$0<	heta<1$）。（原文 §3.1、§3.2 的标题就写明"using $EH$"、"using $EH_\mu$"。）
+所以：
+- **「Dirichlet GRH ⟹ CBG」不成立**（只能写到 $F(N)=o(N)$，补不上 $EH_\mu$ level $>1/2$）；
+- 本仓库所有引用「(HL) CBG ⟺ $F(N)=o(N)$」的地方（`CONDITIONAL.md` §7、`MANUSCRIPT.md` §2 等）都要读作
+ **在 $EH+EH_\mu$ 下**；因此我们的条件链实际是
+ $$(B)+(EH_\mu	ext{ level}>1/2)\Longrightarrow 	ext{CBG},$$
+ 而不是 $(B)\Rightarrow$ CBG。
+- Lin 的 Zenodo 论文与 Lean 仓库 `longinuslkr-collab/farey-goldbach-grh` 不是同一命题（仓库是另一篇更弱论文，
+ 不足为 Thm 1.2 的 Lean 证书）。
