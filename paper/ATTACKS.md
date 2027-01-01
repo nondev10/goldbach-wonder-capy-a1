@@ -1475,3 +1475,26 @@ $k\mapsto N-dk$ 线性、$Λ$ 与 $μ$ 的乘积在 $dk$ 上的相消；对固�
 **死点**：$\sum_{d\sim D}\sum_{k\sim K}|\cdot|$ 的平凡界 $N$ 与 $NL^{-A}$ 差 $L^A$；消去需对 $μ(N-dk)$ 的"双线性"相消——
 一类我们没有的输入（(B) 的困难一样）。
 **但**：顶端块是 (B) 里最"薄"的一片；若能把"顶端块"先解决，也只好看了 $q$ 稍小的小片（$q>N/3$ 时 2 项，…）。
+
+---
+
+## A61. 试着从"平凡界 + BV"推 (U) 的部分范围（2027-01-01 18:15）
+
+**目标**：(U) $\sum_{Q<q\le2Q}|S_q|^2\ll N$，$S_q=\sum_{m<N,\ m\equiv N(q)}μ(m)$。
+
+**平凡界**：每个 $q\in(Q,2Q]$ 有 $k_q:=\lfloor N/q\rfloor\le N/Q$ 项，$|S_q|\le k_q$，故
+$$\sum_{Q<q\le2Q}|S_q|^2\le Q\,(N/Q)^2=\frac{N^2}{Q}.$$
+（≥ $Q\ge N$ 时 $\le N$ ✓；$Q=N/2$ 时 $\le2N$ ✓；——顶端二进块从平凡界就过关！常数只要 $\ge 2$。）
+**问题区**：$Q\le N^{1/2}$ 时 $N^2/Q\ge N^{3/2}$。
+
+**BV**：$\sum_{q\le Q_0}\max_a\big|\sum_{m\le N,m\equiv a(q)}μ(m)\big|\ll NL^{-A}$（$Q_0\le N^{1/2}L^{-B}$，对 μ 的 Barban–Davenport–Halberstam，classical）。
+若用它，$\sum_{q\le Q_0}|S_q|^2\le\max_q|S_q|\cdot\sum|S_q|\le (N/Q_0)\cdot NL^{-A}=\frac{N^2L^{-A}}{Q_0}$。
+取 $Q_0=N^{1/2}L^{-B}$：$\sim N^{3/2}L^{B-A}$——**仍超 $N$** 半个幂。
+
+**死点（定量）**：从 $\sum|S_q|$ 到 $\sum|S_q|^2$ 的"max"损失是 $N/Q$；
+要 $\sum|S_q|^2\le N$ 需要 $\sum|S_q|\le Q$（因为 max · 和 = (N/Q)(Q)=N）。
+但 BV 只给 $\sum|S_q|\ll NL^{-A}$，它只在 $Q\ge NL^{-A}$ 才够——**即 Q 必须接近 N**。
+于是 (U) 的"BV 段" $Q\le N^{1/2}L^{-B}$ 完全没被证到。
+
+**结论**：对 (U)，目前能给的上界只到 $N^2/Q$（平凡）与 $N^2L^{-A}/Q$（BV），
+在 $Q\le N^{1/2}$ 段都 $\gg N$。**(U) 的 $Q\le N^{1/2}$ 段未破。**
