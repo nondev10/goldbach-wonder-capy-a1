@@ -295,5 +295,6 @@ $\sum_{q\sim Q}|c_q|^2\le Q(\log 4Q)^2$；$\sum_{q\sim Q}|S_q|^2\ll N$（用 (U)
 
 **第四步**：$F=\sum_{D,K}B(D,K)+O(N^{1/3}\log N)$（边界项）⇒ $F(N)=o(N)$ ⇒ CBG（Huang–Li）。∎
 
+*注*：顶端（$Q\ge N^{1-\delta}$，$\delta=\ln^{-3}N$）其实**平凡**：$N^{\delta}	o1$ ⇒ $|S_q|\le N/q\le N^{\delta}$ ⇒ $\sum_{m top}|S_q|^2\le N^{1+2\delta}=N(1+o(1))$。所以真正需要的只是 $Q\le N^{1-\delta}$ 的 (U)。
 *注*：证明只用到 (U) 的**二进形式**；没有用到 $S_q$ 的逐点界，也没有用 (H1)。
 *注*：(U) 与 $T(N)\approx0.316N\ln N$ 的观测相容（$0.316N\ln N=\sum$ 二进块 $\approx0.28N\cdot\log_2N$）。
