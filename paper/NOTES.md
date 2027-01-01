@@ -1248,4 +1248,4 @@ $U=V=N^{1/4}$ 后 $T_3=\sum_{h>N^{1/2}}c_hS(N;h)$，$c_h=\sum_{k\mid h,k>V,h/k>U
 - $h\in(Q,N]$：$m\le N/h\le N^{1/2}L^{B}$，两变量都在临界区；平凡界 $\le N(\ln N)^2$（差 $L^{A+2}$）。
 
 **要点**：这是把"唯一缺口"写成一个**两变量型**（$h$–$m$），而不是单个 $h$ 的一维筛 —— 一维筛在 $h>N^{1/2}$ 处失效，$m$ 侧正是 parity 侧。
-数值（`t3_check.py`，$U=V=\lfloor N^{1/4}\rfloor$）：$T_3/N=-0.0201,-0.0201$… 见 `scripts/data/t3_check_2027-01-01.txt`；$T_3\approx-T_1$（近对消而 $F$ 小）。
+数值（`t3_check.py`，$U=V=\lfloor N^{1/4}\rfloor$）：$T_3/N=-0.0201\,(10^5),\ +0.0145\,(3\cdot10^5),\ -0.0086\,(10^6),\ -0.0012\,(2\cdot10^6)$，见 `scripts/data/t3_check_2027-01-01.txt`；$T_3\approx-T_1$（近对消而 $F$ 小）。
