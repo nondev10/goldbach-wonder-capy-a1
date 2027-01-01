@@ -449,3 +449,14 @@ $E$ 随 $N$ 的增长指数 $\approx0.85$–$0.97$（比随机模型 $N^{3/4}$ �
 **对我们的意义**：这些是"单类 level $>1/2$"的**真在动的战场**。
 我们的 $a=N$ **随 $N$ 变**，这些结果（"固定 $a$"或"任意单位 $a_q$"）里 Pouly 25668079 的 **arbitrary residue classes** + 任意权
 是最接近的——值得下一轮把 25668079 的定理陈述逐字对照我们的 (B)。
+
+#### O17 续（16:15）：再补几篇同一战场
+
+- **Hexagon 2612.01296v1**："Möbius cancellation in Bombieri's asymptotic sieve: global cancellation does not force primes, cancellation at level $x^\alpha$"。
+- **Zenodo 25432384**："Central Möbius Divisor Sums and the Square-Root Transition in Goldbach's Problem"。
+- **Zenodo 25480148**："Primes in every reduced class for a majority of moduli beyond the square root"。
+- **Hexagon 2612.08650v1**（= 上面的 Zenodo 25668079 的 Hexagon 版）"Bilinear sums in arbitrary residue classes beyond the square-root level"。
+- **Hexagon 2611.01251**："The least cap for removing primes below the square-root twisted level"。
+
+**判断**：这一片是 2026-12 的"热战场"（多为 AI 参与、未评议）。**没有一条是 μ 的单类 level $>1/2$**（要么是 Λ，要么是固定 $a$）；
+我们的 (B)（μ 的 AP 和、$a=N$ 变动）仍需自己打。
