@@ -1268,3 +1268,18 @@ $$\mathcal U(Q):=\sum_{k\ne l}\ \sum_{q\le Q}\mu(N-kq)\mu(N-lq)\ \overset{?}{=}\
 **结论**：$\mathcal U(Q)$ 要求的是"**四参数**（$k,l,q$，$m$ 也变）的平均两点型"，不是上面任何一条的推论。
 **它的强度 = 单类 BDH（Hooley 的 $V(X,Q)$ 把 $\sum_a$ 换成单项 $a=N$），远强于 GRH**（DISTANCE §6）。
 ⇒ 与 A39/A47/A49 同一堵墙；记录在此，避免再重复"逐项代入"的尝试。
+
+---
+
+## A51. 用 Grimmelt–Teräväinen Thm 1.3（μ 的 level 3/5，triply well-factorable）提升 (B) 的已知区域（2027-01-01 09:57）
+
+**定理（GT 2022，arXiv:2207.08805，Thm 1.3）**：$a\ne0$ 固定、$P\le N^\varepsilon$，$\lambda_d$ 是 triply well-factorable、$|\lambda_d|\le\tau_k(d)$：
+$$\Big|\sum_{\substack{d\le N^{3/5-\varepsilon}\ d^->P}}\lambda_d\Big(\sum_{n\le N,\,n\equiv a(d)}\mu(n)-\frac{M(N)}{\varphi(d)}\Big)\Big|\le C_\varepsilon\min\{C_A NL^{-A},\,NP^{-1/200}\}.$$
+
+**套用**：(B) 的块 $B(D,K)=\sum_{d\sim D}\sum_{k\sim K}\mu(d)\Lambda(k)S_{dk}=\sum_{q\sim Q}c_qS_q$，$c_q=\sum_{d\mid q,d\sim D}\mu(d)\Lambda(q/d)$，$Q=DK$。
+取 $a=N$、$\lambda_q=c_q$、$P=N^{\varepsilon/2}$：**若** (1) $c_q$ 算 triply well-factorable（GT Def 3.5 未核）；
+(2) $a=N$（随 $N$ 变）可用（GT 写 $a$ 固定）；(3) 小素因子 $d^-\le P$ 的 $q$ 与主项 $\sum\lambda_qM(N)/\varphi(q)$ 可吸收（后者 $\le M(N)L^{O(1)}$，PNT 的 $Ne^{-c\sqrt{\ln}}$ 在 $NP^{-1/200}$ 内）
+则 **$DK\le N^{3/5-\varepsilon}$ 的 (B) 无条件成立**（从 $N^{1/2}$ 抬到 $3/5$）。
+
+**没解决的**：$DK\in[N^{3/5},N]$ 仍是空的；即使整个 (B) 都证了也只是条件定理。
+⇒ 下一轮：核 GT Def 3.5 与 $a$ 的假设；若 (2) 挡路，查"$a$ 可变"版本（$|a|\le N$）是否在 GT 的证明里真的用到固定性。
