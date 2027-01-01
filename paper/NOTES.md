@@ -1187,3 +1187,4 @@ $a_k(N):=\sum_d\ln d\,\mu(d)\mu(N-dk)$。用特征正交又变成 $\frac1{\varph
 - **假设 (H2)** $\sum_{q\le Q}|S_q|^2\ll N(\ln Q)(\ln N)^{O(1)}$ ⟹ (B) 对 $DK\le N^{1-\delta}$（CS）。无条件区域只有 $Q\le(\ln N)^A$（Siegel–Walfisz）。
 - **顶端块** $DK\asymp N$：$S_q=\mu(N-q)$ 只剩一项，$c_q=-\mu(q)\ln q$ ⇒ 该块就是原题的一段（无新信息）。
 - 详见 `OBSERVATIONS.md` O4、`ATTACKS.md` A47/A48、`ROUND20_REPORT.md`。
+**（09:12 收尾）** 把 (H2) 二进化后得到最干净的条件链：**$\sum_{Q<q\le2Q}|S_q|^2\ll N$（∀ 二进 $Q\le N$）⟹ (B) ⟹ CBG**；(H1) 不再需要。
