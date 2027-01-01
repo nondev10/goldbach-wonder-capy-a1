@@ -1197,3 +1197,15 @@ $a_k(N):=\sum_d\ln d\,\mu(d)\mu(N-dk)$。用特征正交又变成 $\frac1{\varph
 - $\mu$ 的 level：无权 $1/2$（BV）；triply well-factorable $3/5$（GT 2022，$a$ 固定）；
   $\Lambda$: $4/7$（BFI）、$66/107$（Lichtman）、残类均匀 $153/256$；方法上限 $2/3$。
 - (U) = "单类 BDH 到对角量级"，强于 GRH；无任何工具。
+
+## 6.28 (2027-01-01 17:05) 一条可换形的恒等式（(B) 的另一种写法）
+
+记 $M_q(\alpha;x)=\sum_{\substack{n\le x\ n\equiv\alpha(q)}}\mu(n)$。由 $\mu(n)\log n=-\sum_{d\mid n}\Lambda(d)\mu(n/d)$：
+$$\sum_{\substack{n\le x\ n\equiv N(q)}}\mu(n)\log n=-\sum_{\substack{d k\le x\ dk\equiv N(q)}}\Lambda(d)\mu(k)
+\ =\ -\sum_{d\le x,\ (d,q)=1}\Lambda(d)\,M_q\!\left(N d^{-1};\ \frac xd\right).$$
+⇒ **(B) 的 $S_q$ 加权版 = 对 $d$ 的 $\Lambda(d)$ 求和乘"平移后的 $S_q$"。**
+一个"部分求和/换类"的写法：若我们对**每个** $d$ 的 $M_q(Nd^{-1};x/d)$ 有一致估计，即可得。
+（与 (B) 的 $d,k$ 对称；这是把 $\log$ 拿掉的一步，形式与 (B) 同难度。）
+
+留记：这条恒等式与 Vaughan 恒等式（`CONDITIONAL.md` §7）是两条不同的换形；
+在 $\mu\log$ 上用"乘性倒影"时更方便。
