@@ -1531,3 +1531,21 @@ $\frac1{\log\omega_m}\sum g_0(n+ah_0)\cdots/n$。我们的 $T_{II}$ 里 $\mu(d)\
 任何仅用 $\ell^2$ 的界都会给 $\max$ 项 $\asymp N/q_0$ —— 与"全体类和"的量级同阶，没有相消。
 ⇒ **单类大筛必须用 $w$ 的乘法结构**（我们的 $w=μ$），即"取模 $q$ 的均衡"本身是算术事实（= 我们想要的），
 不是"一般不等式"。⇒ **造不出来；这是循环。**
+
+---
+
+## A64. (B) 用特征展开 + 大筛能到哪（2027-01-01 18:55）
+
+$B(D,K)=\sum_{q\sim Q}c_qS_q$，$Q=DK$，$S_q=\frac1{\varphi(q)}\sum_{\chi\bmod q}\bar\chi(N)\hat\mu(\chi)$，$\hat\mu(\chi)=\sum_{m<N}\chi(m)\mu(m)$。
+
+**CS 两次**：
+$$|B|\le\Big(\sum_{q\sim Q}\frac{|c_q|^2}{\varphi(q)}\Big)^{1/2}\Big(\sum_{q\sim Q}\sum_{\chi\bmod q}|\hat\mu(\chi)|^2\Big)^{1/2}.$$
+- $\sum_{q\sim Q}|c_q|^{2}/\varphi(q)\le Q\log^2Q/Q=\log^2Q$（$|c_q|\le\log q$，$\varphi(q)\ge Q/2$ 视区间）。
+- **大筛（对特征）**：$\sum_{q\le Q}q/\varphi(q)\sum_\chi|\hat\mu(\chi)|^2\ll (N+Q^2)N$ ；
+  因 $q/\varphi(q)\ge1$，$\sum\le(N+Q^2)N$。
+⇒ $|B|\ll\log Q\cdot Q^{?}$：给 $\le\log Q\,(N+Q^2)^{1/2}N^{1/2}$ = $\log Q\cdot N^{3/2}$（$Q\le N^{1/2}$）或 $\log Q\cdot NQ$（$Q\ge N^{1/2}$）。
+**都 $\gg NL^{-A}$**（差 $N^{1/2}$ 或 $Q$）。
+
+**注**：这就是 §12.1 里 (U) 的 CS 的"特征版"；它没有更好——(U) 需要的是单类而非全体类求和。
+**死点**：$(N+Q^2)^{1/2}$ 中的 $+Q^2$ 与 $N^{1/2}$ 都来自大筛的"全体类"本性与 $\hat μ$ 的 $\ell^2$；
+要再省 $N^{1/2}$ 就回到了 (U) 本身。
