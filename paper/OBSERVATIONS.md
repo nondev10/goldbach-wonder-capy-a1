@@ -352,3 +352,8 @@ Hexagon 2612.00985 的引言把现状列了：
 4. 认账：(L) 起初只由 Hexagon 2612.00985 的**转述**得知；**13:59 已读原文**：K. Lin, Zenodo doi:10.5281/zenodo.24635814，Theorem 1.2，$\|P_\mu(N,1)\|\ll_arepsilon\pi(N)L^{-1/2+arepsilon}$（Dirichlet GRH，所有 $N\ge3$）——逐字一致。(HL) 已核（`HL_AUDIT.md`）。
  ⇒ 「GRH ⟹ CBG」是**别人**的条件定理 + 传统部分求和，**不是本仓库的产出**；
  本仓库的 (B)/(U)/(C) 链与此不重叠（不含任何零点信息）。
+
+### O12 附：$\Sigma(N)$ 的数值 sanity（14:07）
+
+FFT 卷积：$10^4\le N\le10^6$（步长 $10^4$）上 $\max|\Sigma(N)|/(\pi(N)/\sqrt{\ln N})=0.161$（$N=10^4$），
+之后降到 $\sim0.01$。与 Lin Thm 1.2 的 $\ll_arepsilon\pi(N)L^{-1/2+arepsilon}$ 相容。

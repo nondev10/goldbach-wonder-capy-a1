@@ -91,3 +91,9 @@ $C_N=\sum_{a<N}\mu(a)\mu(N-a)$（FFT 卷积，$N\le2\cdot10^5$）：
 | $|C_N|/(N/\ln N)$ | 0.076 | 0.074 | 0.074 | 0.004 | 0.000 |
 
 都 $\le0.08\,N/\ln N$，与 Lin Thm 1.1 的 $\ll_arepsilon N L^{-1+arepsilon}$ 相容。
+
+## 7. $\Sigma(N)$ 对 Theorem 1.2 的尺度核对（2027-01-01 14:07 UTC）
+
+FFT 卷积 $\Sigma(N)=(\mu*\mathbf 1_{\mathcal P})(N)$，$10^4\le N\le10^6$（步长 $10^4$，偶数）：
+$\max |\Sigma(N)|ig/ig(\pi(N)L^{-1/2}ig)=0.161$（在 $N=10^4$），此后单调降到 $\sim0.01$。
+即数值上 $\Sigma(N)$ 远小于 $\pi(N)L^{-1/2}$ 的"常数 1"，与 Theorem 1.2 相容（不构成证据，只是 sanity）。
