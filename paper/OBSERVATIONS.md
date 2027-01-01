@@ -460,3 +460,16 @@ $E$ 随 $N$ 的增长指数 $\approx0.85$–$0.97$（比随机模型 $N^{3/4}$ �
 
 **判断**：这一片是 2026-12 的"热战场"（多为 AI 参与、未评议）。**没有一条是 μ 的单类 level $>1/2$**（要么是 Λ，要么是固定 $a$）；
 我们的 (B)（μ 的 AP 和、$a=N$ 变动）仍需自己打。
+
+### O18. Pouly 2612.08650 的 Thm 1.2 / Cor 1.3 与允许 $|a|\le X$ 的 dispersion 结果（2027-01-01 16:40）
+
+- **Thm 1.2**（核心均方）：$J=N/Q$，$H=Q/M$，$s\in\{2,3\}$，$C_2=224,\gamma_2=1/3$；$C_3=1472,\gamma_3=1/7$；
+  $$\frac1{QM}\sum_{q\sim Q}^*\max_{a\bmod q}\sum_{m\sim M}\sup_I\Big|\frac1J\sum_{n\in I}A(n)\Delta_{q,J}(mn;a)\Big|^2\ll_\varepsilon N^\varepsilon\Big(\frac H{J^s}\Big)^{\gamma_s}.$$
+  $\Delta_{q,J}$ 把 conductor $\le J$ 的字符留在主项里（"arbitrary coefficient" 版本）。
+  其中 $A$ 可带 divisor 界，短序列 $m$ 可带 divisor 界权（Cor 1.3）。
+- **比较段（§2）** 说：Fouvry–Radziwiłł [4, Thm 1] 的 dispersion 定理给任意 $L^{-A}$ 节省、两个 divisor-bounded 序列，
+  **且允许 $1\le|a|\le X$、$a$ 对各模相同**（Wright [16] 同）。
+  ——**这正是我们需要的"$a$ 可以随 $X$ 大"的版本**（我们 $a=N$）；可惜对象仍是对**素数**/divisor-bounded 序列的双线性，
+  不是我们的 $\mu$。
+- **对我们**：我们的 (B) 有"$a=N$ 随 $N$ 变"的问题，而 Fouvry–Radziwiłł 型的 dispersion 允许 $|a|\le X$；
+  若它（或 Pouly 的）能被推广到 $\mu$ 的加权，则 (B) 有戏。**这是"最近的一条可试之路"**。
