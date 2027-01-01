@@ -16,3 +16,4 @@ N=40000000  max |S|/N = 0.000468     (doc 4.7e-4)   last block: D=1081344 K=33 S
 # 2027-01-01 00:31:57 UTC  rerun (rule: rerun every time, never reuse a cached value):
 N=3000000   max |S|/N = 0.00232      (same as above; 81.6 s)
 2027-01-01T01:11:14Z bilinear_check.py 1000000 -> max|S|/N=0.00265 (matches record)
+2027-01-01T01:19:59Z bilinear_check.py 2000000 -> max|S|/N=0.00196
