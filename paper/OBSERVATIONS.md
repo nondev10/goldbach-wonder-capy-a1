@@ -503,3 +503,11 @@ level $x^{1/2+1/66-\varepsilon}$ 的（弱）分布。应用：$d_k$ 的分布�
 $T_{\rm top}(N)=\sum_{dk\in(N/2,N]}\mu(d)Λ(k)\mu(N-dk)$：
 $N=10^5$: $177.7$（$/N=0.0018$）；$N=4\cdot10^5$: $5280.4$（$/N=0.0132$）。
 （项数 $\sim NL$，故这是 $N^{-1}$ 级之后还有 $\sim N^{-0.5}$ 的相消；4 倍 N 之间涨了 30 倍——不稳，样本太小，仅记。）
+
+### O22. 同一战场的"撤回"（2027-01-01 17:30）
+
+- **Hexagon 2612.05578v1**（Runbo Li）"Bombieri–Vinogradov up to 0.50025 with fixed residue classes" — **已撤稿**
+ （理由："Pouly's result cannot be applied here"）。
+- **Hexagon 2612.09014**（Runbo Li, 12-27）：重做 Pouly 的论证（修正 amplification 里的计数）、
+ 给出 $1/2+2^{-2^{319}}$ 的显式指数；其指数由 Pei 的七阶 Gowers 平均双线性估计控制。
+**读法**：这一片（AI 生成、未评议）**还没有稳定**——撤稿已出现。引用要非常小心（O17–O20 的条目同样如此）。
