@@ -5,3 +5,4 @@ N=100000: max |S_q|/sqrt(N/q) = 2.769 (q=1331), mean = 0.482
 N=200000: max |S_q|/sqrt(N/q) = 2.907 (q=4683), mean = 0.481
 N=500000: max |S_q|/sqrt(N/q) = 3.526 (q=10793), mean = 0.481
 N=1000000: max |S_q|/sqrt(N/q) = 3.333 (q=22959), mean = 0.481
+N=2000000: max |S_q|/sqrt(N/q) = 3.354 (q=62313), mean = 0.481
