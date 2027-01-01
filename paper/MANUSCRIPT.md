@@ -189,3 +189,12 @@ $h=-N$ 要 $\det T=N$ 的退化版（$p\mid N$ 处不可逆 = 局部因子 $V_i(
 - **Guo 2026**（2608.23500v5）：$h\le x$ 的对数加权两点相关（$\ll L(\log h)^{-c}$，例外集稀疏）；沿 AP 的 Fourier 均匀性（对起点平均）。
 - **Li–Liu 2026**（2610.26756）：quasi-RH 下 $E_+(N)\ll N^{1/2}(\log N)^{100}$。
 - 本稿的贡献：把"CBG 的障碍"写成 (B)（或 (C)）这种单一、有名字的陈述；给出 (Q$_\Theta$) 的证明；给出 level $1/2$ 壁垒的定量死点。
+
+### 6.x 文献补记（2027-01-01 10:05）
+
+- **Hooley 1975**（BDH for μ，全类求和）：$\sum_{q\le Q}\sum_{a\bmod q}|M(x;q,a)|^2=\frac6{\pi^2}xQ+O(x^2L^{-A})$（$xL^{-A}\le Q\le x$）。**单类**版（我们的 (H2)）没有。
+- **Grimmelt–Teräväinen 2022**（arXiv:2207.08805, Thm 1.3）：μ 的 level $3/5$，限 **triply well-factorable** 权、$a$ 固定、$d^->P$。
+- **Lichtman 2023**（arXiv:2309.08522）: $\Lambda$ 的 level $66/107$（triply w.f.），残类均匀到 $|a|\asymp x$ 只到 $153/256$（据 MathOverflow 513733）。
+- **Pascadi 2025/2026**: $\Lambda$ 的 $5/8$（$|a|\ll x^\varepsilon$）；这类方法的**上限 $2/3$**。
+- **LWW 2026 Remark 3**：$h_1\asymp x$ 在 quasi-RH 下可做（细节留给读者）——这正是我们的 $h_1=-N$ 情形（= CBG）。
+- **Lichtman 2026**（arXiv:2611.28392）: $\sum_{p\le X}\mu(p+2)\ll\pi(X)(\log X)^{-1/2+\varepsilon}$（LWW 的定量化）。
