@@ -303,3 +303,16 @@ $$\Big|\sum_{d\le N^{3/5-\varepsilon}}\lambda_d\Big(\sum_{n\le N,\,n\equiv a(d)}
 
 **全范围对角（$Q=N$，10:18）**：$D(N)=\sum_{m<N}\mu^2(m)\tau(N-m)$；$N=10^6$：$D/N=6.04$（$0.428\ln N=5.91$ ✓；$\frac6{\pi^2}\ln N=8.4$ 不对）；
 $T/N=4.47$ ⇒ 非对角 $-1.57N$。与 $Q\le2000$ 的 −1.6N 一致。
+
+## O10. 环境更新（2027-01-01 13:55）：QRH 已经被宣布为定理；"reflected shift" 也有人做了
+
+1. **OpenAI "The extended Riemann hypothesis for Dedekind zeta functions"**（GitHub openai/math，2026-12-11，附 Lean 形式化）：
+   声称证明了 Dedekind ζ 的 ERH（= GRH 型结论）。此前还有 OpenAI 的 "The quasi-Riemann hypothesis: zero-free half-plane Re s>7/8"。
+   ⇒ 我们 CONDITIONAL 里的 (Q$_\Theta$)（θ=7/8）**不再是假设**（若这些证明成立）。
+2. **Hexagon Math 2612.00985**（2026-12）：「Möbius and Liouville on prime complements in arithmetic progressions」里说：
+   *"for the reflected shift Guo … deduce $\sum_{p<N}\mu(N-p)=o(\pi(N))$ … under H2′ and H1⋆, the latter supplied by QRH(7/8)"*，
+   其中 H2′ 是「LWW v1 §4.2–4.7 与 Appendix A (A.2)–(A.4) 证明正确」这一假设。
+   ⇒ 即 **QRH(7/8) + H2′ ⟹ $\sum_{p<N}\mu(N-p)=o(\pi(N))$ ⟹ CBG**（经 Abel 求和）。
+3. 结论：我们计划里的「quasi-RH ⟹ CBG」**已经（在 H2′ 下）被别人写出来**。
+   我们的 (B) ⟹ CBG 等的价值不变（自足、不同路线），但"quasi-RH 路"不再是空白。
+   下一步需读 Guo 的 "reflected shift"（class-lattice dictionary）与 H2′ 的精确表述。
