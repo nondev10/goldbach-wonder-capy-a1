@@ -398,3 +398,10 @@ e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回
   $\mathrm{sd}\approx\sqrt{N\ln K}$ 与观测 $\max|S|\approx\sqrt N$ 吻合 ⇒ (B) 余量 $N^{-1/2+o(1)}$。
 - `ROUTES.md`：2027-01-01 路线表 R1–R10 + 本轮试了什么。
 - 重跑：`bilinear_check.py 3000000` → 0.00232（与记录一致，第二次重跑）；`qtheta_check.py` 复核 ≤0.53。
+
+## 2027-01-01 09:00 北京（第十九方：观察记录 + (H1)）
+
+- `paper/OBSERVATIONS.md` 扩到 O1d（逐 $q$ 检验 (H1)：$\max|S_q|/\sqrt{N/q}\in[2.4,3.5]$，均值 0.481，$N$ 到 $4\cdot10^6$）、
+  O2（$F/\sqrt N$ 分布：rms 3.03、平均 2.24、中位 1.76 ⇒ 2.4 是"平均量级"）、合成段。
+- **假设 (H1)**：$|S_q(N)|\ll_\epsilon N^\epsilon\sqrt{N/q}$。观察支持；给出 (B) 在 $DK\le N^{1-\delta}$。
+- 新脚本：`scripts/h1_check.py`；数据：`scripts/data/h1_check_2027-01-01.txt`。
