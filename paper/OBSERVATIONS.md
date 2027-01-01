@@ -254,3 +254,13 @@ $$\Big|\sum_{d\le N^{3/5-\varepsilon}}\lambda_d\Big(\sum_{n\le N,\,n\equiv a(d)}
 若 (i) 我们的 $c_q$ 算 triply well-factorable，(ii) 残类 $a=N$（随 $N$ 变）可用（原文 $a$ 是固定的）——
 则 (B) 的已知区域从 $DK\le N^{1/2}$ 抬到 $DK\le N^{3/5-\varepsilon}$！**这是下一轮第一件要查的事**。
 （注意主项 $\sum\lambda_d M(N)/\varphi(d)$ 用 PNT 的 $M(N)=o(N)$ 吸收：$M(N)L^{k}\le Ne^{-c\sqrt{\ln N}}$，在 $NP^{-1/200}$ 之内。）
+
+## O9. 残类均匀性（|a|≍x）是独立的难点（MathOverflow 513733，2026-07）
+
+查 MathOverflow "Moving residue classes in BFI-type theorems"（正是我们的情形：$a\equiv N\pmod q$，$|a|\asymp x$）：
+- BFI I (1986) Thm 10 是**固定 $a$**；2019 修正里换位相出现与 $a$ 有关的相位，**不能**当黑箱用到 $|a|\asymp x$。
+- 残类**均匀**的已知最好（对 $\Lambda$、triply well-factorable）：Lichtman arXiv:2309.08522 的 $153/256-\varepsilon$（答者 John­ston 语）；
+  Pascadi 为 5/8 但只对 $|a|\ll x^{\varepsilon}$。
+- 这些方法的 **绝对障碍是 level $2/3$**（Pascadi；Wright）。$\mu$ 版本（GT 3/5）同理固定 $a$。
+⇒ 就算把 GT 3/5 的权条件修好，**$a=N$（随 $N$ 变）这一条仍挡着**；level 2/3 是本方法的上限。
+⇒ "(B) 的已知区域" 目前仍应认为只有 $DK\le N^{1/2}$（BV）；$>1/2$ 的每一步都要过残类均匀性这一关。
