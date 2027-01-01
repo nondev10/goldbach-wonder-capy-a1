@@ -12,3 +12,6 @@ N=40000000  max |S|/N = 0.000468     (doc 4.7e-4)   last block: D=1081344 K=33 S
 # all six match the values in paper/CONDITIONAL.md §8 (and paper/MANUSCRIPT.md §4).
 # also verified 2026-12-31: abel_check.py N=200000 -> diff 8.24e-12, 0 violations;
 #                           qtheta_check.py: max_h<=1e6 |M(h;chi)|/sqrt(h) <= 0.53.
+#
+# 2027-01-01 00:31:57 UTC  rerun (rule: rerun every time, never reuse a cached value):
+N=3000000   max |S|/N = 0.00232      (same as above; 81.6 s)
