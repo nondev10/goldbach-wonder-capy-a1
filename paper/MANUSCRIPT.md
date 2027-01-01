@@ -150,6 +150,10 @@ $h=-N$ 要 $\det T=N$ 的退化版（$p\mid N$ 处不可逆 = 局部因子 $V_i(
 
 *观察*：非对角项为负且与对角同阶（O4），所以 (H2) 不是"对角主导"的平凡估计。
 
+**逐二进 (H2)**：$\sum_{Q<q\le 2Q}|S_q(N)|^2\ll N$。**推论（PROVED，条件性）**：(H1) + 逐二进 (H2) ⟹ **(B) 对全部 $d,k$**：
+$DK\le N^{1-\delta}$ 用 (H1)；$DK\in[N^{1-\delta},N]$ 时 $\sum_{q\in[N^{1-\delta},2N]}|c_q|^2\le 2N\ln^2N$，$\sum_{q\in[N^{1-\delta},2N]}|S_q|^2\ll \delta\ln N\cdot N$，CS 给 $|B_{top}|\ll N\ln^{3/2}N\sqrt{\delta}$；取 $\delta=\ln^{-4}N$ 得 $|B_{top}|\ll N\ln^{-1/2}N=o(N)$ ✓。
+
+
 ## 4. 数值画像（只作检验）
 
 | 量 | 值 |
