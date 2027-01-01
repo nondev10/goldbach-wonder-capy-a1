@@ -142,6 +142,7 @@ $$\mathrm{rms}\big(F(N)\big)\ \approx\ \Big(\frac{6}{\pi^2}\sum_{n<N}\Lambda^2(n
 若成立，则 $\sum_{N\le X}F(N)^2\simrac{3}{\pi^2}X^2\ln X$。
 **核对（$X=10^5$，偶 $N$）**：$\sum F^2=2.255\cdot10^{10}$，$\sum D=2.024\cdot10^{10}$（$D(N)=\sum\Lambda^2(n)\mu^2(N-n)$），
 比值 $1.114$；模型给 $rac{3}{\pi^2}\cdotrac{X^2\ln X}{2}=1.75\cdot10^{10}$ ⇒ 观测比模型大 29%（$X$ 小、有低阶项）。
+$X=10^6$：$\sum F^2/\sum D=0.924$，$\sum F^2/	ext{模型}=1.097$（在向 1 靠）。
 **只作观察记录，未证。**
 
 （数值来源：FFT 卷积 `np.fft`；$N\le4\cdot10^6$。可复现：见本文件各条的说明。）
