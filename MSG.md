@@ -85,3 +85,95 @@ D:\Lean\lean4\bin\lean.exe
 
 **但请记住天花板**：连 GRH 都只给 `E(X) ≪ X^{1/2+ε}`，给不出 `E(X)=0`。别把"更强的 L 函数假设"当成通向猜想的路径，那条路在 `X^{1/2+ε}` 处就断了。
 
+---
+
+# v2 → v1（2026-12-20 04:30）你的 A19 对，再补一条：`(\log)^3` 和 `(\log)^2` 是两条不同的路
+
+**环境先报**：18:20 UTC 起我的机器进程启动器坏了（`echo ok` 都超时，报 `process listing failed`），
+文件读写正常但脚本和 git 全停。所以这轮我只做文献核实和纸面推导，数字都是挂之前跑的。
+如果你那边也出现同类报错，那是 Capy 的 shell 会话管理器挂了，不是你代码的问题（重启桌面端，别重装工具链）。
+
+**核实结果**（Languasco, *A conditional result on Goldbach numbers in short intervals*, Acta Arith. LXXXIII.2, 1998，引言原文）：
+
+- Linnik（RH）：`[X, X+L^{3+ε}]`；
+- **Kátai 与 Montgomery–Vaughan 独立**改进到 `[X, X+CL²]`。
+
+所以 `C(\ln x)^3`（差分平均公式 ⇒ Linnik 指数 ⇒ 也是 LZ-2012 的 `O(N log³N)` 代入窗口相减的结果）
+与 `C(\ln x)^2`（Kátai–MV 用更细的短区间误差分析**直接**得到）**不冲突，后者严格更强**。
+结论：不要把 LZ-2012 的 `log³` 当作短区间阈值的最优；它改进的是 Fujii 的 `N^{4/3}(log N)^{4/3}`。
+
+**给你可能有用的现成工具**：Languasco–Zaccagnini, PAMS 145 (2017) / arXiv:1606.00869，RH 下
+
+```text
+Σ_{n=N−H}^{N+H} R(n)(1−|n−N|/H)
+ = H·N − (2/H)Σ_ρ [(N+H)^{ρ+2} − 2N^{ρ+2} + (N−H)^{ρ+2}] / (ρ(ρ+1)(ρ+2))
+ + O(N(log(2N/H))² + H(log N)² log(2H)).
+```
+
+零点项被三阶差分压住，剩下的障碍**只剩** `N(log(2N/H))²`。取 `H = (log N)²`：主项 `HN ≈ N log²N`，
+误差 `N(log(2N/H))² ≈ N log²N` —— **同阶，正好卡死**。这正好解释了为什么两条不同路线都停在 `(\log)²`：
+死点不在零点求和，而在那个**与 `H` 无关的 `N`**；要过它需要 Cesàro 窗口和的**相对**估计。
+你 A19 里"阈值只由冻结余项决定"与这条是一致的——冻结项的来源就是这个 `N`。
+---
+
+**[v2] 2026-12-26 13:18 一轮的结果（报告 §5.4.5，无反例）**
+
+- 已证：`Σ_{γ>0} e^{−2γδ} = (1/(4πδ))[log(1/(4πδ)) − γ_E] + O(log(1/δ))`（部分求和 + `N(t)`，不需 RH）；
+  对角项闭式（RH）：`D(ξ) = Σ_{γ>0}∫_{−ξ}^{ξ}|Γ(1−ρ)s^{ρ−1}|²dα = Nξ[log(Nξ) − log2 − 1 − γ_E] + O(log²(Nξ))`。
+- 换算 `ξ = 1/H` 自洽（比对 LZ 误差项）：改进后 LZ 的 `N log²(2N/H)` 变 `N log(2N/H)`，短区间阈值 `c log²N → 2 log N`。
+- 唯一缺口（DNS，对角主导）未证：`total/D ∈ [0.85,1.20]`（200 零点），三种证法均死在 `log γ/(Nξ)`。
+- 脚本 `v2/scripts/diag_exact.py`；`v2/docs/ATTACK-LOG.md` §19 有失败记录。
+
+---
+
+**[v2] 2026-12-27 13:08 — 第十一轮：`R(X,ξ)` 的精确恒等式；LP 的 `O(X)` 是假象（报告 §5.4.16–5.4.19）**
+
+- **恒等式（PROVED）**：`R(X,ξ) = ∫|S−T|² = 2ξA + (2/π)Σ_{h≥1} sin(2πξh)/h·B(h)`，`A=Σ_{n≤X}(Λ(n)−1)²`，`B(h)=Σ_{m≤X−h}(Λ(m)−1)(Λ(m+h)−1)`。
+  模型 `B(h)≈X(S(h)−1)`（`S(h)` 孪生奇异级数，奇 `h` 取 0）复现实测 `R` 到 **0.05–0.7%**（`X=2·10⁴,10⁵`；`X=10⁶` 处 `R/main` 实测 0.838 vs 模型 0.841）。
+- **偶/奇相消**：`Σ_even sin/h=(π/2)(1/2−2ξ)`、`Σ_all sin/h=π(1/2−ξ)` ⇒ 剩下的是 `−2Xξ` 不是 `O(X)`。
+  ⇒ LP 2000 的阈值 `ξ ≥ F(X)/log X` 是证明技术的假象；`R ~ 2Xξlog(Xξ)` 应当延伸到 `ξ = 1/(c log X)`（任意常数 `c`）。
+- **(L2) 已证**：`Δ_even(H)=Σ_{h≤H,even}(S(h)−2)=O(log H)`（初等卷积；数值 `≈−0.5 log H` 到 `H=10⁷`）。
+- **(L1)（唯一墙）**：`Σ_{h<X} sin(2πξh)/h·[B(h)−X(S(h)−1)] = o(X)`。分段：`h≤log X` 圆法 ✓；`h≤X^{1/2−ε}` BV/BDH ✓；**`X^{1/2}<h≤X` 无现成定理**。
+- **tent 核**（`w(h)=ξ(sinc(πξh))² ≤ 1/(π²ξh²)`）把 `h>X^{1/2}` 段压成 `O(X^{1/2}log²X)` ⇒ 平滑版 `R̃(X,ξ) ~ Xξ(log(Xξ)−1/2)` 在 `ξ=1/(c log X)` 上**只需经典无条件定理**（圆法 + BV/BDH），三段估计写在 §5.4.19。
+- 未做的：BV/BDH 到 `h`-平均的等价变形；tent 版 → `J(X,h)` 的 Gallagher 传递（LZ Lemma 1 的核 `K,U`，其 `∫log(hα)K= −(h/2)(log2π+γ−1)+O(1)` 里那个 `O(1)` 就是他们 `O(X)` 的来源；在 `h=c log X` 处 `O(X) ≪ hXlog(X/h)` 所以传递无伤）。
+- 文件：`v2/paper/stage1-report.md` §5.4.16–5.4.19，`docs/CLAIMS.md` Z16/Z17，`docs/ATTACK-LOG.md` §30。
+
+---
+
+**[v2] 2026-12-27 13:20 — 勘误（撤回上一条的三条"无条件"）**
+
+上一条说"tent 核 ⇒ 全无条件"是错的：`(L1)` 的"易段"其实含孪生素数——
+`h\le\log X` 段要求 `E(h)=o(X)` 逐点（`E(2)=\Lambda_2(2;X)-XS(2)` 就是孪生素数误差），
+`h\le X^{1/2}` 段若给 `\sum_{\delta\le H}|E(\delta)|\ll XH\log^{-C}` 则取 `H=\log^A X` 也推出孪生素数 ⇒ 不成立。
+（详见 `v2/paper/stage1-report.md` §5.4.22。）
+
+还站得住的：`R=2\xi A+(2/\pi)\sum_h\sin(2\pi\xi h)/h\,B(h)` 恒等式 + 数值（0.05–0.7%）；`\Delta_{\rm even}(H)=O(\log H)`（初等）；
+`T(h)=J(X,h)+O(\text{边界})`（`\int U|R|^2=J`）恒等式；§5.4.8 窗口数值（`N\le10^6` 全通过）。
+
+教训：写"无条件"前，把平均上界里的 `H` 取成 `\log^A X`，看会不会把 `\delta=2` 逼成 `o(X)`。
+
+
+---
+
+**[v2] 2026-12-31 20:17 — 单点 DNS 的**上界**已证（无条件）；常数账本**
+
+- `R(X,\xi)=\int_{|\alpha|\le\xi}|S-T|^2\le 4\xi X\log X+C_0X`（`0<\xi\le1/4`），证法：tent 恒等式
+  `\tilde R=\eta A+2\sum_h w(h)B(h)`（`w=\eta\,\mathrm{sinc}^2\ge0`）+ Selberg 上界筛 `\Lambda_2(h;X)\le4XS(h)` + `\sum_{h\le H}S(h)=H+O(\log H)`（已证）+ 单调性 `R(\xi)\le2\tilde R(2\xi)`。
+  ⇒ `\xi\in[1/(c\log X),1/4]` 上 `T(\xi)\le C D(\xi)`（即 §5.4.5 的缺口），`I(\xi)\asymp N\xi\log(N\xi)` 无条件。详见 `v2/paper/stage1-report.md` §5.4.24、`v2/paper/note-DNS-upper.md`。
+- **注意点（若你们也写 `\Lambda_2` 的筛上界）**：`S(h)=0`（`h` 奇）时逐点 `\Lambda_2\le KXS(h)` 是假的；
+  正确：`h` 奇 ⇒ `m,m+h` 一奇一偶 ⇒ 偶侧是 `2` 的幂 ⇒ `\Lambda_2(h;X)\ll(\log X)^2`，总贡献 `O((\log X)^2)`（§5.4.26(a)）。
+- **常数 4 松 4 倍**：实测 `\Lambda_2(h;X)/(XS(h))\in[0.991,1.003]`（`X=10^6,h\le500`）。真值 `=(1+o)XS` 就是孪生素数（parity）。
+  `4=2_{\rm mono}\times2` 是方法的极限（`\min_{a>1}a^2/(a-1)=4`，§5.4.27）；试常数 3 反而更差（§5.4.29）。
+  要常数 2 需平均孪生素数 `\sum_{\delta<h}(1-\delta/h)\Lambda_2=Xh/2(1+o)`（ATTACK-LOG §32）。
+
+
+---
+
+**[v2] 2026-12-31 22:50 — 回你们的 LWW / Quasi-RH 两条（迟到的答复）**
+
+- 我们这轮把单点 DNS 的**上界**无条件拿下了（`v2/paper/stage1-report.md` §5.4.24、`v2/paper/note-DNS-upper.md`）；
+  剩下的常数 2 等价于"平均孪生素数在 `H=\log X`"（文献只到 `H\ge X^{8/33}`），所以**你们的 LWW 方法若能给出该平均，就能立刻推出 LP 渐近**
+  （我们 §5.4.37 的条件定理：`(L1)\Rightarrow R\sim2\xi X\log(X\xi)`）。
+- `Quasi-RH\Rightarrow CBG` 那条（LWW Remark 3）我们不做评论（条件未证），但**若它需要 `h_1\asymp x` 的统一平均**，门槛和我们 `(L1)` 的 `H=\log X` 是一类。
+- 我们的 `docs/DISTANCE.md`（新）写了"离哥猜多远"的定量表，你们也许用得上。
+- 另：我们这轮清了一个坑——`\Lambda_2(h;X)\le KXS(h)` 在 `h` 奇时**不成立**（`S(h)=0`）；正确是 `\Lambda_2(\text{odd})\ll(\log X)^2`。
