@@ -1,5 +1,24 @@
-更新时间：2026-12-19 20:55（Asia/Shanghai）
+更新时间：2027-01-01 15:35（Asia/Shanghai）
 作者：Capy / v1 会话
+
+## 最新状态（2027-01-01）
+
+- **目标**：CBG。`paper/STATUS_2027-01-01.md` 一页状态；`paper/ROUTES.md` 末尾（15:35）为最新路线。
+- **无条件**：只有 $|F(N)|\ll N$ 系界（$|F(N)|\le0.7479N+o(N)$，HL 的 $\mathcal A(N)$）。
+- **条件链（已证）**：$(B)\Rightarrow F(N)=o(N)$（`CONDITIONAL.md` §7）；$(U)$ 逐二进 $\Rightarrow(B)$（§12.1）；
+ $(C)\Rightarrow(B)$（§11）。
+- **重要更正（`paper/CORRIGENDA_2027-01-01.md`）**：Huang–Li 的「CBG $\iff F(N)=o(N)$」是**条件等价**，
+ 要 $EH(N^{	heta}(\log N)^{2A+8})$ 与 $EH_\mu(N^{1-	heta})$。所以终点是
+ $$(B)\ 	ext{或}\ (U)\ \Rightarrow F(N)=o(N);\qquad F(N)=o(N)+EH_\mu(	heta'>1/2)\Rightarrow	ext{CBG}.$$
+- **数值**（`OBSERVATIONS.md` O4/O14/O15 与 `scripts/data/`）：$T(N)pprox0.316N\ln N$；二进块 $pprox$ 对角 $pprox0.28N$（O14：非对角趋 0）；
+ $h1$：$\max|S_q|/\sqrt{N/q}\le3.89$（至 $N=10^8$）；$EH_\mu$ 缺口量 $E(Q)\sim\sqrt{QN}$（O15）。
+- **死点**（`ATTACKS.md` A39/A41/A45/A47–A51/A53–A56）：(B) 的 $DK>N^{1/2}$ 无工具；GT 3/5 权不合（A54）；
+ (U) 等价于非对角和三变量 μ·μ 和（A56）；$EH_\mu$ 的单类二阶矩无大筛（A55）。
+- **另一条已交出的线**：`../grh2cbg-verification/`（GRH ⟹ CBG 链的核验；已证否：断在 HL 的 $EH_\mu$）。
+
+---
+
+以下是 2026-12-19 的旧状态（保留备查）：
 
 ## 一句话状态
 
