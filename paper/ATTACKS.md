@@ -1288,3 +1288,21 @@ $$\Big|\sum_{\substack{d\le N^{3/5-\varepsilon}\ d^->P}}\lambda_d\Big(\sum_{n\le
 若能把三个因子的支撑调成任意三分拆 $Q=Q_1Q_2Q_3$ 所要求的大小，则 $c_q$ 或许是 triply well-factorable 的（GT Def 3.5）。
 **但**仍有两道坎：(i) $a=N\asymp x$ 的残类均匀性（O9：$>1/2$ 的已知结果对此都只到 $153/256$ 且限 $\Lambda$）；(ii) $d^->P$ 条件。
 ⇒ 记作"待核"，不当作已得。
+
+---
+
+## A52. 新预印本：Hong 的「三元 μ 和」（arXiv:2612.32741v2），能不能用来打 (B)？（2027-01-01 14:10）
+
+**结果（Ziwei Hong, 2026-12-20 / v2 12-26）**：$S_\mu(H,N)=\sum_{n_1+n_2+n_3=N,\ n_3\le H}\mu(n_1n_2n_3)$；
+**无条件** $S_\mu(H,N)=o(NH)$ 只要 $H/\log\log\log N\to\infty$；**GRH 下** $S_\mu(N,N)\ll_\varepsilon N^{7/4+\varepsilon}$（改进 Banks–Shparlinski 的 $15/8$）。
+
+**与 (B) 的形状差异（为什么不能直接用）**
+- Hong 的方程是**线性**三变量 $n_1+n_2+n_3=N$（权是乘积 $\mu(n_1n_2n_3)$），工具是线性 μ 指数和 + 圆法。
+- 我们的 (B) 是**乘法同余**：$S_{dk}=\sum_{m<N,\,dk\mid N-m}\mu(m)$，即 $dkm\equiv N\pmod{dk}$；
+  $F(N)=\sum_{a,b}\mu(a)\ln b\,\mu(N-ab)$ —— 是「乘积三变量」（$\mu(a)\ln b\,\mu(N-ab)$ 在 $ab<N$ 上），
+  需要的是**双线性** μ 型估计，不是线性指数和。
+- 因此 Hong 的无条件部分（$o(NH)$）不能代入；其 GRH 部分也只是别人条件的。
+**死点**：step 2 处「$ab<N$ 求和 + $\mu(N-ab)$」的相消在 $a,b$ 两者都大（$a\sim b\sim N^{1/2}$）时
+正是 A39/A40 的墙；Hong 的方法只控制线性相位下的 μ 指数和，不控制 $\mu(N-ab)$ 的乘积型相消。
+
+**记账上的意义**：又一篇 2026-12 的"三元/乘积型 μ"工作，进一步说明这个区域有人在做；但 (B) 的 $N^{1/2}$ 以上缺口仍未被动。
