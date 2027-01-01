@@ -1,0 +1,49 @@
+# IDEAS_DIVERGENT_2027-01-01.md —— 发散：跳出教科书三板斧
+
+用户 2027-01-01 17:50 点名："你的方法太平凡了，再认真地发散一下。"
+本文件是自由发散清单（未验证的念头，不等于承诺；每条后面标"可试/评估"）。
+
+## A. 单类大筛（Single-class large sieve）
+要的是 $\sum_{q\le Q}\max_a|\Delta_q(a)|$；大筛只给 $\sum_a$。能不能造"只对固定类 $a=N$ 的大筛"？
+思路：$a=N$ 的选法在几何上对应 $\{(x,y): v\equiv\lambda u \bmod Q\}$ 的格点，行 slope $\lambda$ 可以
+像 Lichtman 的 $\Lambda_\lambda$ 那样做成"格点面"；大筛本质上是 L² 的正交，做一个 constraining lattice 版的。
+**评估**：这是把 Lin/Lichtman 的 determinant 机制抽出来的主要障碍；不借 GRH 的版本没人做成过。
+
+## B. 反证 + 结构（把"没有表示"变成强约束）
+设偶 $N_0$ 可表为零。则全部 $N_0-p$（$p<N_0$）都是合数（已知它们必非素数）。
+能不能从"全都合数"里抽出可算的矛盾？（例如对 $\sum_{p} \log(N_0-p)$ 用 Selberg 筛 ＋ 上下界夹逼）
+**评估**：这正是 "parity problem" 的核心本相；任何"逐点"的上下筛碰到 parity 都会崩。值得一试但大概率只是换一种方式撞墙。
+
+## C. 函数域类比（$\mathbb F_q[t]$）
+在 $\mathbb F_q[t]$（$q$ 固定）里"哥德巴赫"（$A=B+C$ 两个 monic 不可约多项式）已可解（函数域圆法）。
+试着把它的机制（L-函数 + 特殊合成）翻译回 $\mathbb Z$。**评估**：翻译回 $\mathbb Z$ 时缺 Eckmann–Hilton 的 $q$ 参数（$q$ fixed），经典障碍。
+
+## D. 熵 / 信息论
+"每个 $p$ 都让 $N_0-p$ 合数" ⇒ 一个"没有素数"的集合 $\{N_0-p\}$ 的熵约束。
+
+## E. 自守形式 / 谱分解
+用自守 $L$-函数的谱大筛（Blomer–Man 等）去代大筛：题里"单类"是 $a=N$，对应在模 $q$ 的"单位格点"上的分配。
+
+## F. 图扩张法（Lichtman 的 graph expansion）
+他走的路（Chowla 图上的扩张/谱隙）在 GRH 下做 quadratic 谱；能不能把"谱隙"的输入换成无条件的（比如只靠 Ramanujan 猜想？——那也是 GRH 型）。
+
+## G. Green–Tao 的 transference principle
+把素数换成 pseudorandom majorant；给的是"几乎每个 $N$"的结果——与已知的 Montgomery–Vaughan 同阶（还剩 $O(N^{1-\delta})$ 个例外）。
+要"每一个"就必须把例外集清空。
+
+## H. 从三元 Goldbach（已知）反推二元
+三元（Vinogradov）已无条件。把 $N_0-p$（奇数）三元展开 ⇒ $N_0$ 是四素数之和；想降到二，就是 parity。
+
+## I. 零点密度 / 除外集
+即使 GRH 不可达，可否用零点密度估计 + "例外集"手法把 $F(N)$ 压成 $o(N)$？——跟已有的 $0.7479N$ 一个工法，难。
+
+## J. 组合的 sum–product / 结构定理（Kelley–Meka 等）
+若 $\{N_0-p\}$ 全合数 ⇒ 它们有结构（小素因子多）；用 sum–product 不行（这些不是乘法集）。
+
+## K. 换问题：把"每个 N"变"给定的 N"——$F(N)$ 的个体估计
+$F(N)$ 是个卷积的单个 Fourier 系数：$\in\ \frac1{2\pi}\int\widehat{L}(\alpha)\widehat{\mu}(\alpha)e(-N\alpha)d\alpha$。
+能不能对**单个 $N$** 用 minor arc 的最好估计（已知的积/大筛）？——就是 major arc/minor arc 的经典分配。
+
+## 结论性评估（先放在这）
+这些里 **A（单类大筛）** 和 **B（反证 + 结构）** 是最有希望有新意的；C–K 均已有前人踩过的痕迹（见 `ATTACKS.md` 的常数与 ledge 记录）。
+下一轮按 A、B 各写一个实质尝试（推死点）。
