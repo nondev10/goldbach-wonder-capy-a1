@@ -1283,3 +1283,8 @@ $$\Big|\sum_{\substack{d\le N^{3/5-\varepsilon}\ d^->P}}\lambda_d\Big(\sum_{n\le
 
 **没解决的**：$DK\in[N^{3/5},N]$ 仍是空的；即使整个 (B) 都证了也只是条件定理。
 ⇒ 下一轮：核 GT Def 3.5 与 $a$ 的假设；若 (2) 挡路，查"$a$ 可变"版本（$|a|\le N$）是否在 GT 的证明里真的用到固定性。
+
+**（09:59 补）可能的补救**：$\Lambda=\mu*\ln$ 恒等 ⇒ $c_q=(\mu*\Lambda)(q)=((\mu*\mu)*\ln)(q)$ **三重卷积**（Java: $\ln\le\ln N$ 归一后 1-有界）。
+若能把三个因子的支撑调成任意三分拆 $Q=Q_1Q_2Q_3$ 所要求的大小，则 $c_q$ 或许是 triply well-factorable 的（GT Def 3.5）。
+**但**仍有两道坎：(i) $a=N\asymp x$ 的残类均匀性（O9：$>1/2$ 的已知结果对此都只到 $153/256$ 且限 $\Lambda$）；(ii) $d^->P$ 条件。
+⇒ 记作"待核"，不当作已得。
