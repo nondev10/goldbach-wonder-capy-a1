@@ -47,3 +47,17 @@ $F(N)$ 是个卷积的单个 Fourier 系数：$\in\ \frac1{2\pi}\int\widehat{L}(
 ## 结论性评估（先放在这）
 这些里 **A（单类大筛）** 和 **B（反证 + 结构）** 是最有希望有新意的；C–K 均已有前人踩过的痕迹（见 `ATTACKS.md` 的常数与 ledge 记录）。
 下一轮按 A、B 各写一个实质尝试（推死点）。
+
+## 浅探：一条刚出现的、正对着 A 的文献
+
+**Hexagon 2612.08760v1**（Brice Pouly，2026-12-26，provenance: OpenAI Codex/GPT-6）：
+> 固定非零整数 $a$，$\eta=2^{-2^{52}}$，任意 $A>0$：
+> $$\sum_{q\le x^{1/2+\eta},\ (q,a)=1}\max_{2\le y\le x}\Big|\pi(y;q,a)-\frac{\pi(y)}{\varphi(q)}\Big|\ll_{a,A}\frac{x}{(\log x)^A}.$$
+
+**这是"固定类 $a$"的 BV 越过了平方根**（不只是全类平均）——正是我们"单类大筛"的想法在**素数**（Λ）侧的版本。
+机制：$uvn\equiv a \pmod q$ 的 bilinear/trilinear Gowers 范数 + 谱论证 + 放大。
+
+**对我们**：
+1. 这是**未评议**的（AI 生成）稿件，且 $a$ 要求**固定**（我们的 $a=N$ 随 $N$ 变）。
+2. 如果它站得住，说明"固定类"的 level $>1/2$ 是可攻的——给我们的单类 $a=N$（变的对尐）留下一线希望。
+3. 我们的对象是 $\Lambda(n)\mu(N-n)$ 而非 $\Lambda(n)$；但"固定类"的放大/范数技术可以试。
