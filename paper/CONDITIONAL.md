@@ -299,3 +299,12 @@ $\sum_{q\sim Q}|c_q|^2\le Q(\log 4Q)^2$；$\sum_{q\sim Q}|S_q|^2\ll N$（用 (U)
 m top}|S_q|^2\le N^{1+2\delta}=N(1+o(1))$。所以真正需要的只是 $Q\le N^{1-\delta}$ 的 (U)。
 *注*：证明只用到 (U) 的**二进形式**；没有用到 $S_q$ 的逐点界，也没有用 (H1)。
 *注*：(U) 与 $T(N)\approx0.316N\ln N$ 的观测相容（$0.316N\ln N=\sum$ 二进块 $\approx0.28N\cdot\log_2N$）。
+
+---
+
+## 13. 弱化假设 (B′)（2027-01-02）：逐 $m$ 平方根相消 ⟹ $F(N)=O(N^{3/4+o(1)})$ ⟹ CBG（加 $EH_\mu$）
+
+在 $U=V=N^{1/4}$ 分解下（NOTES 6.30/6.32，A71）：$T_1,T_2\ll_A NL^{-A}$ 无条件。若
+$$\Big|S_m\Big|=\Big|\sum_{n\le N/m}c_n\,\mu(N-mn)\Big|\ \ll\ (N/m)^{1/2}(\ln N)^{C}\qquad(m\le N^{1/2},\ c=\mu_{>N^{1/4}}*\Lambda_{>N^{1/4}}),$$
+则 $|T_3|\le\sum_{m<N^{1/2}}(N/m)^{1/2}L^{C}\le 2N^{3/4}L^{C}$，故 $F(N)=O(N^{3/4+o(1)})=o(N)$；再加 $EH_\mu(	heta'>1/2)$ 得 CBG。
+数值支持：O26（$\max_m|S_m|/\sqrt{N/m}=5.8$–$7.0$，$N\le2\cdot10^7$）。
