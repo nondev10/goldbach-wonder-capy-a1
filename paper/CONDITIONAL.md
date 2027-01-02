@@ -308,3 +308,12 @@ m top}|S_q|^2\le N^{1+2\delta}=N(1+o(1))$。所以真正需要的只是 $Q\le N^
 $$\Big|S_m\Big|=\Big|\sum_{n\le N/m}c_n\,\mu(N-mn)\Big|\ \ll\ (N/m)^{1/2}(\ln N)^{C}\qquad(m\le N^{1/2},\ c=\mu_{>N^{1/4}}*\Lambda_{>N^{1/4}}),$$
 则 $|T_3|\le\sum_{m<N^{1/2}}(N/m)^{1/2}L^{C}\le 2N^{3/4}L^{C}$，故 $F(N)=O(N^{3/4+o(1)})=o(N)$；再加 $EH_\mu(	heta'>1/2)$ 得 CBG。
 数值支持：O26（$\max_m|S_m|/\sqrt{N/m}=5.8$–$7.0$，$N\le2\cdot10^7$）。
+
+---
+
+## 14. 更弱的 (B′′)（2027-01-02）：$\sum_{m\le N^{1/2}}|S_m|^2\ll N(\ln N)^C\Longrightarrow F(N)=O(N^{3/4+o(1)})$
+
+$U=V=N^{1/4}$，$S_m=\sum_{n\le N/m}c_n\mu(N-mn)$，$c=\mu_{>N^{1/4}}*\Lambda_{>N^{1/4}}$。若
+$$\sum_{m\le N^{1/2}}|S_m|^2\ll N(\ln N)^C,$$
+则 Cauchy–Schwarz 给 $|T_3|\le N^{1/4}\sqrt{N(\ln N)^C}=N^{3/4}(\ln N)^{C/2}$，故 $F(N)=o(N)$；加 $EH_\mu(	heta'>1/2)$ 得 CBG。
+数值：$\sum_{m\in	ext{band}}S_m^2/N=2.71\ (2\cdot10^6),\ 3.89\ (10^7)$（OBSERVATIONS O30 / NOTES 6.33）。

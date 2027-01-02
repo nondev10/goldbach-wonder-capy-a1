@@ -34,6 +34,7 @@ def main():
         print(f"  max |S_m|/sqrt(X) = {r[0]:.3f} (m={vals[0][1]}), mean = {sum(r)/len(r):.3f}", flush=True)
         print(f"  sum S_m / N = {sum(v[2] for v in vals)/N:+.5f},  sum |S_m| / N = {sum(abs(v[2]) for v in vals)/N:.5f}", flush=True)
         print(f"  sum sqrt(X) / N = {sum(math.sqrt((N-1)//m) for m in range(lo,hi+1))/N:.5f}", flush=True)
+        print(f"  sum S_m^2 / N = {sum(v[2]**2 for v in vals)/N:.4f}", flush=True)
 
 
 if __name__ == "__main__":
