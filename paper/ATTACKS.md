@@ -1883,3 +1883,21 @@ $$T_3=\sum_{m\le N^{1/2}}\sum_{n}c_n\,\mu(N-mn)=\sum_{k<N}C(k)\,\mu(N-k),\qquad 
 （另外顺带确认：BV 对 $\mu$ 的经典版本 $Q=N^{1/2}L^{-B}$、所有类 $\max$ 是已知的，这正是我们 A71 用到的。）
 
 **结论**：文献没有把这轮的概率抬起来；$\eta>1/2$ 的头只能等新定理。
+
+---
+
+## A81. 文献：$\mu$ 的"平均 over shifts"型结果（MRT 2015, Tao 2016, QJM 2022 shifted primes）都盖不住核 $K$ 的"短区间"情形（2027-01-02 17:45 北京）
+
+要证 $K(n_1,n_2)=\sum_{m\le M}\mu(N-mn_1)\mu(N-mn_2)$ 的非平凡界，其中 $M=N/\max(n_1,n_2)\in[N^{1/3},N^{1/2}]$（带内）：
+两个线性型大小 $\asymp N$，**长度只有 $M\ll N$**（$N/M=\max(n_1,n_2)\asymp N^{1/2}$–$N^{2/3}$）。
+
+现有"平均"结果都是**对 shift 平均**（或 log 平均）：
+- MRT 2015（averaged Chowla）：$\sum_{h\le H}\sum_{n\le X}\lambda(n)\lambda(n+h)=o(HX)$，需要 $H\le X$，长度 $X$；
+- Tao 2016：$\sum_{n\le x}\mu(n)\mu(n+h)/n=o(\log x)$（固定 $h$）；
+- QJM 2022（Averages of the Möbius function on shifted primes）：$\sum_{h_1,\dots,h_m\le H}|\sum_{n\le X}\prod\mu(n+h_j)\prod\Lambda(n+a_i)|\ll XH^m/\min\{\psi(X)^m,(\log X)^{m/3-\delta}\}$。
+
+**关键**：这些里"长度 $X$"都是主变量范围的同阶（$n\le X$，形式 $\asymp X$）；而 $K$ 是"形式 $\asymp N$、长度 $M\asymp N^{1/3}$"（**极不平衡**）。
+把 $K$ 写成 $\sum_{m\le M}\mu(a_1m+b_1)\mu(a_2m+b_2)$ 后，套上述任一结果都需 $M$ 与 $N$ 同阶——不满足。
+⇒ 核的界仍是"不平衡的两线性型 μ-相关"，本轮无进展。
+
+**数值补充**（O33）：$K$ 的 $|K|/\sqrt{M}$ 在 $N=2\cdot10^6$、$10^7$ 上均 $\approx0.4$–$0.47$（√-级），并且与 $\gcd(n_1,n_2)$ 无关。
