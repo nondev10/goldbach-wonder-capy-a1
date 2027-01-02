@@ -1815,3 +1815,24 @@ $$\text{Level}(Q):\quad \sum_{h\le Q}\max_a\Big|\sum_{\substack{n<N\ n\equiv a(h
 
 **结论**：即便把"$\mu$ 的 BV-beyond-$1/2$"当黑盒，$T_3$ 也只切掉 $\tfrac{4}{7}$ 这一段；剩下的 $h\in(N^{4/7},N]$（$m\le N^{3/7}$）是刚才 A69/A70 已描述的平衡带。
 **定量**：不限条件时，$T_3$ 的缺口 $\approx$ $[N^{1/2},N]$ 的 $h$ 段；用 level-4/7 黑盒后缩到 $[N^{4/7},N]$。
+
+---
+
+## A77. (U) 的精确形状：对角可算 $(6/\pi^2)N\ln 2$，非对角 = 公因子加权的二元 μ-相关（2027-01-02 11:36 北京）
+
+$(U)$：$\sum_{Q<q\le2Q}|S_q(N)|^2\ll N$，$S_q(N)=\sum_{m<N,m\equiv N(q)}\mu(m)$。展开：
+$$\sum_{q\in(Q,2Q]}|S_q(N)|^2=\underbrace{\sum_{q}\sum_{m\equiv N(q)}\mu^2(m)}_{\text{对角}}
++\underbrace{\sum_{m_1\ne m_2}\mu(m_1)\mu(m_2)\,\#\{q\in(Q,2Q]:q\mid\gcd(N-m_1,N-m_2)\}}_{\text{非对角}}.$$
+**对角**：$\sum_{q\in(Q,2Q]}\frac{N}{q}\cdot\frac{6}{\pi^2}=\frac{6}{\pi^2}N\ln2\approx0.42N$（与 O14 的 $0.28N$ 同阶 ✓）。
+
+**非对角**：$=\sum_{q\in(Q,2Q]}\big(S_q(N)^2-\sum_{m\equiv N(q)}\mu^2\big)$，写成对 $(j_1,j_2)$：
+$\sum_{q\sim Q}\sum_{j_1\ne j_2}\mu(N-qj_1)\mu(N-qj_2)$，$j_i\le N/q$。
+即**同一模 $q$ 上的两点 μ-相关**（两个形式 $N-qj_1,N-qj_2$，差 $q(j_1-j_2)$ 是 $q$ 的倍数）。
+
+**排查过的三条出口**：
+1. 大筛：给的是"全体类之和" $\sum_q\sum_a|S_{q,a}|^2\le(N+Q^2)N$，这里的"一个类 $a=N$"取不出（OPEN_PROBLEMS「SC-大筛」）；
+2. 把 $q$ 换成 $qj$ 当大模：$j_1\ne j_2$ 的项各是"模 $q(j_1-j_2)$ 的 μ-相关"，模可到 $N$（超出 BV）；
+3. 平均 over $N$（A75）：只能用 MRT，得 a.e.，不够逐 $N$。
+
+**结论**：$(U)$、$(B)$、$T_3$ 三者在"两点 μ-相关（不平衡）"上**完全同源**；本轮没找到能绕开它的新出口。
+这一条不是新范畴，但把"三条路都通向同一堵墙"这件事写死（供后来者少走弯路）。
