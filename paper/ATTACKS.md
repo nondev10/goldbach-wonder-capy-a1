@@ -1901,3 +1901,17 @@ $$T_3=\sum_{m\le N^{1/2}}\sum_{n}c_n\,\mu(N-mn)=\sum_{k<N}C(k)\,\mu(N-k),\qquad 
 ⇒ 核的界仍是"不平衡的两线性型 μ-相关"，本轮无进展。
 
 **数值补充**（O33）：$K$ 的 $|K|/\sqrt{M}$ 在 $N=2\cdot10^6$、$10^7$ 上均 $\approx0.4$–$0.47$（√-级），并且与 $\gcd(n_1,n_2)$ 无关。
+
+---
+
+## A82. (B′′) 的初等 Cauchy–Schwarz 只到 $N^{5/3}$：缺口是从 $N^{5/3}$ 到 $N^{1+\delta}$（2027-01-02 17:57 北京）
+
+把 $|S_m|^2$ 用 Cauchy–Schwarz 拆成两半（$X=N/m$）：
+$$|S_m|^2\le\Big(\sum_{n\le X}|c_n|\Big)\Big(\sum_{n\le X}|c_n|\mu^2(N-mn)\Big).$$
+$\sum_{n\le X}|c_n|\le X L^{C}$（$c=\mu_{>U}*\Lambda_{>V}$ 的绝对值和）⇒
+$$\sum_{m\le N^{1/2}}|S_m|^2\le \Big(\max_m\sum_{n\le X}|c_n|\Big)\sum_{m}\sum_{n\le X}|c_n|\mu^2(N-mn)
+\lesssim N^{2/3}L^{C}\cdot N L^{C}\; \approx\;N^{5/3+o(1)}.$$
+（用了 $\sum_m\sum_{n\le N/m}|c_n|\mu^2\approx\sum_n|c_n|\frac{N}{n}\approx NL^{C}$。）
+要 (B′′)（或任何 $\delta<1/2$ 的幂版，6.34）需把 $N^{5/3}$ 收到 $N^{1+\delta}$：**要省 $N^{2/3}$**。
+这与 A70 的 $N^{5/6}$ 型 CS 界一致（同一类 CS 的两种方向）。
+⇒ 所有"只用 $|c|$ 的大小的 CS 代数"都到不了 (B′′)：中间必须用 $c$ 与 $\mu$ 的符号相关。
