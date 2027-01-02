@@ -485,3 +485,14 @@ e F(N)$）。$N=200$ 的数值反例：$F=-7.4115$ vs $-37.46$。已全部撤回
 - **O24**（块级数值）：$DK>N/2$ 的块反而最小（$2\cdot10^6$: 6.8e-4 vs 全局 1.96e-3；$1.6\cdot10^7$: 1.66e-4 vs 6.63e-4）；最烫在 $DK/N\approx0.2$–0.4。见 `scripts/data/bil_2e6_blocks.txt`、`bil_1.6e7_blocks.txt`。
 - 新脚本：`scripts/t3_check.py`（$T_1,T_2,T_3$ 分离，$U=V=N^{1/4}$；数据 `scripts/data/t3_check_2027-01-01.txt`）。
 - 待办：T-A69a（加权 BV / BDH-with-weights 的正式化）。
+
+## 2027-01-02 12:45 北京（04:45 UTC）新一轮：弱化假设 (B′) / (B′′) 与数值跟踪
+
+- **主靶已换成 (B′)**：$U=V=N^{1/4}$，$S_m=\sum_{n\le N/m}c_n\mu(N-mn)$（$c=\mu_{>U}*\Lambda_{>V}$）。
+  (B′)：$|S_m|\ll\sqrt{N/m}(\ln N)^C$ ⇒ $|T_3|\le2N^{3/4}L^C$ ⇒ $F(N)=O(N^{3/4+o(1)})=o(N)$ ⇒ 加 $EH_\mu(\theta'>1/2)$ 即 CBG（`CONDITIONAL.md` §13）。
+- **(B′′)**（$L^2$ 版，更弱）：$\sum_{m\le N^{1/2}}|S_m|^2\ll N(\ln N)^C$ ⇒ 同一结论（CONDITIONAL §14）。
+- **CONDITIONAL §15**：条件定理——若 $\mu$ 有超 $1/2$ 级单类分布 $\mathrm{Dist}_\mu(\eta)$（$\eta=4/7$ 为 FI 型），$T_3$ 的 $h\le N^\eta$ 段无条件（黑盒条件下）。
+- **数值**（`band_check.py`，带 $m\in(N^{1/3},N^{1/2}]$）：$\max|S_m|/\sqrt{N/m}=6.97,5.83,6.85,6.34,7.00$ 于 $N=2\cdot10^6,10^7,2\cdot10^7,4\cdot10^7,8\cdot10^7$（**不涨**）；
+  $\sum S_m^2/N=2.71,3.89,6.02$；非对角（扣掉 $\mu^2$ 真对角 $DT$：$1.182,2.703,4.189$ 倍 $N$，于 $3\cdot10^5,2\cdot10^6,10^7$）≈ 0（O31 更正）。
+- **新记号 O30/O31**（OBSERVATIONS）：(B′′) 数值；非对角 ≈ 0。
+- **等待中**：`bilinear_check 64000000`（块级数据）。
