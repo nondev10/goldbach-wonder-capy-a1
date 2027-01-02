@@ -317,3 +317,13 @@ $U=V=N^{1/4}$，$S_m=\sum_{n\le N/m}c_n\mu(N-mn)$，$c=\mu_{>N^{1/4}}*\Lambda_{>
 $$\sum_{m\le N^{1/2}}|S_m|^2\ll N(\ln N)^C,$$
 则 Cauchy–Schwarz 给 $|T_3|\le N^{1/4}\sqrt{N(\ln N)^C}=N^{3/4}(\ln N)^{C/2}$，故 $F(N)=o(N)$；加 $EH_\mu(	heta'>1/2)$ 得 CBG。
 数值：$\sum_{m\in	ext{band}}S_m^2/N=2.71\ (2\cdot10^6),\ 3.89\ (10^7)$（OBSERVATIONS O30 / NOTES 6.33）。
+
+---
+
+## 15. 条件定理（2027-01-02）：$\mu$ 的"超 $1/2$ 级单类分布"把 $T_3$ 的 $h\le N^{4/7-arepsilon}$ 段拨掉
+
+**假设 $\mathrm{Dist}_\mu(\eta)$**（$\eta\in(1/2,1)$）：对每个 $A$，
+$$\sum_{h\le N^{\eta}}\max_a\Big|\sum_{\substack{n<N\ n\equiv a(h)}}\mu(n)\Big|\ \ll_A\ NL^{-A}.$$
+**命题**：若 $\mathrm{Dist}_\mu(\eta)$ 成立，则 $T_3=\sum_{h>N^{\eta}}c_hS(N;h)+O_A(NL^{-A})$。
+（证：$|c_h|\le N^{o(1)}$，$T_3$ 的 $h\le N^{\eta}$ 段 $\le N^{o(1)}\sum_{h\le N^{\eta}}\max_a|S(N;h)|$。）
+取 $\eta=4/7$（Fouvry–Iwaniec 对 $\Lambda$ 的 level；对 $\mu$ 未知）⇒ 剩 $h\in(N^{4/7},N],\ m\le N^{3/7}$。
