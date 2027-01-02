@@ -605,3 +605,12 @@ $$\mathrm{Var}\Big(\sum_{m\in\rm band}S_m\Big)\approx V N\sum_{m\in\rm band}\fra
 `band_check.py`（已加打印）：$\sum S_m^2/N$ 约随 $\ln N$ 缓增（$0.19$→$0.24$ 每 $\ln N$），常数 $C\approx1$。
 与对角预测 $N^{1/2}\sum_{n\le N^{1/2}}c_n^2\approx NL^{O(1)}$ 同阶 ⇒ **非对角项只贡献常数级**，没有额外 saving。
 比值得到 $\sum_m|S_m|^2 \approx 0.2\,N\ln N$。
+
+## O31 (2027-01-02 12:33) 平衡带的"非对角"是负的且趋于 $-\tfrac12$ 对角：$\sum_m S_m^2\approx\tfrac12 D$
+
+对角 $D=\sum_{m\in\rm band}\sum_{n\le N/m}c_n^2$（executed：`D/N=2.40` at $3\cdot10^5$，`4.80` at $2\cdot10^6$，`7.64` at $10^7$）；
+总和 $\sum S_m^2/N$：$1.66$，$2.71$，$3.89$。差（非对角）：$-0.74$，$-2.09$，$-3.75$；
+$O/D$：$-0.31$，$-0.44$，$-0.49$。**比值趋向 $-1/2$**。
+
+**排除的解释**：小 gap（$n_2-n_1\le3$）的项在 $N=3\cdot10^5$ 只有 $+0.010N$（正、很小），
+所以负号来自"长程"的 $(n_1,n_2)$ 对。**没有**找到机制解释 $-\tfrac12$；记号，**留作线索**（若真是 $-1/2$，则 $\sum S_m^2\sim D/2\sim\tfrac12N^{1/2}\sum c_n^2$ 有结构含义）。
