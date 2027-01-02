@@ -1928,3 +1928,19 @@ $$\sum_m|S_m|^2=\sum_m\sum_{d_1,d_2>U}\mu(d_1)\mu(d_2)\sum_{k_1,k_2}\Lambda(k_1)
 所以还是"平均 over shifts"一类：MRT 2015 的 averaged Chowla 对 $h\le H$ 全区间平均有效，但
 (a) 它是对 $h$ 求和（不是 AP 上的和），(b) 内层长度是 $N/m$（随 $m$ 变）；两条都差着。
 目前**没有**可引用的定理把这一层吃掉。⇒ A82 里那一格 $N^{2/3}$ 的 saving 依然空着。
+
+---
+
+## A84. divisor-switch 试打核 $K$：换元后是"AP 上的线性型 μ-相关"，还是同一个对象（2027-01-02 22:30 北京）
+
+$K(n_1,n_2)=\sum_{m\le M}\mu(N-mn_1)\mu(N-mn_2)$，$M=N/n_2$。令 $u=N-mn_2$（即 $u\equiv N\pmod{n_2}$，$0<u<N$）：
+$$K=\sum_{\substack{u<N\ u\equiv N\ (n_2)}}\mu(u)\,\mu\!\Big(\frac{n_1u+N(n_2-n_1)}{n_2}\Big)$$
+（因 $u=N-mn_2$ 时 $(n_1u+N(n_2-n_1))/n_2=N-mn_1$，整除合法）。
+
+再写 $u=a+n_2j$（$a=N\bmod n_2$）：$K=\sum_{j\le M}\mu(a+n_2j)\,\mu(Aj+B)$，$A=n_1+\frac{n_1a+N(n_2-n_1)}{n_2}$，$B=\ldots$。
+即 **$\mu$ 沿两个线性型（一个带模 $n_2$ 的 AP）的两点相关**——与 A70/A77/A81 是同一个对象：
+换元/divisor-switch 只是把"$m$ 的求和"换成了"$u$ 的求和"，没有产生新的可乘结构。
+**结论**：核的界还要回头等"两个线性型上的 μ-相关"（不平衡）的突破。
+
+附：这个换元有独立趣味——它把 $K$ 写成"$u\equiv N\bmod n_2$ 上的 μ-相关"，
+与 (U)（单类 AP 的二阶矩）的形式更接近（两者都只涉及"模 $q$ 的一个类"）。
