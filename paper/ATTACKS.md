@@ -1866,3 +1866,20 @@ $$T_3=\sum_{m\le N^{1/2}}\sum_{n}c_n\,\mu(N-mn)=\sum_{k<N}C(k)\,\mu(N-k),\qquad 
 **意义**：$T_3$ 是一个"$\mu$ 与最大除子型权的加性相关"（单变量、权只依赖 $k$）。
 这给（B）/（B′′）/（B′）三种形式之外的第四种写法，也是**最适合用圆法/谱方法**写的样子（$C$ 的 Fourier 变换像 divisor 型）。
 **仍然的墙**：$C$ 的每个值来自 $\mu_{>U}*\Lambda_{>V}$（带 $\Lambda$，非 well-factorable），任何"Type II 估计"仍会撞 A54/A67。
+
+---
+
+## A80. 文献核对：Granville–Shao 2019 的"超 $1/2$ 级"只对**固定类** $a$，我们的类 $a\equiv N\pmod h$ 随 $N$ 变——用不上（2027-01-02 16:40 北京）
+
+**Granville–Shao, "Bombieri–Vinogradov for multiplicative functions, and beyond the $x^{1/2}$-barrier"（arXiv:1703.06865v2, Adv. Math. 2019）** 摘要原文要点：
+- 对 $\mathcal C$ 类（含 $\mu$）的 $f$，**对所有类**（$\max_a$）的 BV 型结论只给到 $Q\le x^{1/2-\delta}$ 并且只有**对数级 saving**：
+ $\sum_{q\sim Q}\max_{(a,q)=1}|\Delta_k(f,x;q,a)|\ll x(\log x)^{-1+\varepsilon}$；
+- **"For a fixed residue class $a$ we extend such averages out to moduli $\le x^{20/39-\delta}$"** —— 超 $1/2$ 级是**固定类 $a$** 的。
+
+**对 $T_3$ 的影响**：我们需要的是 $\sum_{h\le Q}\max$ 型里**类 $a\equiv N\pmod h$**（$N$ 变、$h$ 变），不是固定类。
+- 用 $20/39$ 那条要"$a$ 固定"，用不上；
+- 用"所有类"那条只有 $\log^{-1+\varepsilon}$，离我们要的 $L^{-A}$ 差 $A-1$ 个对数幂；而且它本身的证明没到超 $1/2$。
+⇒ **$\mathrm{Dist}_\mu(\eta)$（CONDITIONAL §15）在 $\eta>1/2$ 时仍无出处**；摘要的判断"超出 20/39 的类无关上界是真实的障碍（large primes 的行为）"，也说明 $A$-Siegel–Walfisz 型输入是必需的。
+（另外顺带确认：BV 对 $\mu$ 的经典版本 $Q=N^{1/2}L^{-B}$、所有类 $\max$ 是已知的，这正是我们 A71 用到的。）
+
+**结论**：文献没有把这轮的概率抬起来；$\eta>1/2$ 的头只能等新定理。
