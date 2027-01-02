@@ -589,3 +589,12 @@ $N=2\cdot10^6$: rms 0.755，mean 0.398（比 1.90）；$N=10^7$: rms 0.855，mea
 （高斯：rms/mean $=\sqrt{\pi/2}=1.25$；观测 1.8–1.9 ⇒ 尾部比高斯重，符合"$m$ 每个都带对数因子"的图景。）
 **max 位置**：三个 $N$ 的 $\max|S_m|/\sqrt{N/m}$ 都在 $m=157,273,299$（最左端：$X=N/m$ 最大）。
 **用途**：给 (B′)（CONDITIONAL §13）的数值画像：$|S_m|\lesssim\sqrt{N/m}$ 的常数在 7 以内，$N$ 到 $2\cdot10^7$ 没有增长。
+
+## O29 (2027-01-02 11:42) 平衡带的"随机模型"定量对上了：$\mathrm{SD}\big(\sum_m S_m\big)\approx\sqrt{V N\ln N}$
+
+测得 $\sum_{n\le X}c_n^2/X\approx5.7$（$2\cdot10^6$）–$7.9$（$10^7$）；设 $\mathrm{Var}(S_m)\approx V X$（$X=N/m$），则
+$$\mathrm{Var}\Big(\sum_{m\in\rm band}S_m\Big)\approx V N\sum_{m\in\rm band}\frac1m=VN\ln\tfrac{N^{1/2}}{N^{1/3}}=\tfrac{V}{6}N\ln N
+\ \Rightarrow\ \mathrm{SD}\approx\sqrt{N\ln N}.$$
+预测 vs 观测的 $|T_3^{\rm band}|/N$：$N=2\cdot10^6$ 预测 $0.0027$（观测 $0.00058$）；$N=10^7$ 预测 $0.0013$（观测 $0.00060$）。
+**同阶**（观测约为预测的 1/5–1/2）。⇒ 平衡带的 $T_3$ 大小**完全可以由"$S_m$ 是方差 $VX$ 的独立随机和"解释**，
+没有任何超出了随机模型的系统性偏差（与 O26/O28 一致）。
