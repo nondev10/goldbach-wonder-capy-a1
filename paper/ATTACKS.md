@@ -1756,3 +1756,22 @@ $$\sum_{m\equiv c(d)}\mu(km)=\mu(k)\sum_{e\mid k}\mu(e)\sum_{e\mid m,\ m\equiv c
 这与 $E_1$ 的模长（A72：$q=md$ 到 $N^{3/4}$）是同一件事：**小模变大模**是这个问题的常态，无法靠"一次 BV"回避。
 
 **结论**：T-A69a 关不上（至少这条路）；$d\le N^{1/2}$ 段与 $d>N^{1/2}$ 段都要"大模 $\Lambda$/μ 和"的估计。
+
+---
+
+## A74. 圆法/Parseval 视角：$|F(N)|\le N\sqrt{\ln N}$ 是平凡的，而我们要的只是省下 $\sqrt{\ln N}$（2027-01-02 08:41 北京）
+
+写成圆法（$S_\Lambda(\alpha)=\sum_{n<N}\Lambda(n)e(n\alpha)$，$S_\mu(\alpha)=\sum_{m<N}\mu(m)e(m\alpha)$）：
+$$F(N)=\int_0^1S_\Lambda(\alpha)S_\mu(\alpha)e(-N\alpha)\,d\alpha .$$
+**Parseval 立得**：$\int|S_\mu|^2=N$，$\int|S_\Lambda|^2=\sum_{n<N}\Lambda(n)^2\le N\ln N$，于是
+$$|F(N)|\le\Big(\int|S_\Lambda|^2\Big)^{1/2}\Big(\int|S_\mu|^2\Big)^{1/2}\le N\sqrt{\ln N}.$$
+（这就是"直接 Cauchy–Schwarz $\sum\Lambda(n)\mu(N-n)$"。）
+
+**所以这条路的定量目标非常清楚**：需要把 $N\sqrt{\ln N}$ 再省一个 $\sqrt{\ln N}$ 因子（做到 $N(\ln N)^{-A}$ 需省 $(\ln N)^{A+1/2}$）。
+- 主弧（$\alpha=a/q+\beta$，$q\le Q=N^{1/2}L^{-B}$）：$S_\Lambda\to$ 奇异级数类主项；$S_\mu$ 无主项，BV 给 $\sum_{q\le Q}\max_a|S_\mu(a/q)|\ll NL^{-A}$；
+  这一步与 §7 的 $T_1,T_2$ 是同一件事（都无条件 ✓）。
+- 副弧：$|S_\mu|$ 只有"密度级"的界（Vaughan + 大筛），而 $S_\Lambda$ 的副弧界也是 $L^{-A}$ 型，两者相乘 **不够**：
+  需要的是 $\int_{\text{minor}}|S_\Lambda S_\mu|$ 的**相关**界，而不是分别界 —— 而这就是 parity（$S_\mu$ 在副弧没有比 $N^{1/2}$ 更好的逐点界）。
+
+**死点**：把 $\sqrt{\ln N}$ 的余量看成"$S_\mu$ 在副弧上比 $L^2$ 平均再小一点"的命题 —— 它与 (B)/Chowla 二元是同一件事的 Fourier 对偶。
+**注**（顺带的量化）：$N\sqrt{\ln N}$ 与目标 $N(\ln N)^{-A}$ 之间只差**一个对数幂**，这就是为什么"无条件的 $F(N)=o(N)$ 都做不到"（真到 $o(N)$ 需要 $\sqrt{\ln N}\to0$ 的 saving）。
