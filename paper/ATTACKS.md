@@ -1733,3 +1733,26 @@ $T_3(m)=S_{\rm all}-E_1-E_2+E_{12}=-173.990$，与直接求和差 $8.5\cdot10^{-
 **BV（$q\lesssim N^{1/2}$）盖不住**；平凡界给 $N\ln^2N$。
 
 **结论**：$T_3$ 的困难不是一个，而是"Chowla 二元（不平衡）+ §大模 $\Lambda$-和"两块；A68–A71 的各个"无条件段"都只是这两块的其它写法。
+
+---
+
+## A73. 试证 T-A69a（$d\le N^{1/2}$ 段的加权 BV）：走两步就撞到"模长爆破"（2027-01-02 08:40 北京）
+
+要的：$Q=N^{1/2}L^{-B}$，$\sum_{d\le Q}d$-段的 $T_3$ $\ll NL^{-A}$。写作
+$T_3^{(d\le Q)}=\sum_{d\in(U,Q]}\mu(d)A(d)$，$A(d)=\sum_{n<N,\,n\equiv N(d)}w(n)\mu(n)$，$w(n)=\sum_{k\mid n,\,k>V}\Lambda(k)=\ln n-\sum_{k\mid n,k\le V}\Lambda(k)$。
+（需要 $\sum_{d\le Q}\max_a|A(d)|\ll NL^{-A}$，比 $T_3$ 本身强。）
+
+**第一步（$\ln n$ 项）✓**：$\sum_{n\equiv a(d)}\mu(n)\ln n$ 由**未加权 BV + 部分求和**（$\ln n$ 单调）得 $\ll NL^{-A}$；$d\le Q\le N^{1/2}L^{-B}$ 合法。
+
+**第二步（$\Lambda_{>V}$ 项）✗**：$\sum_{k\le V}\Lambda(k)\sum_{n\equiv a(d),k\mid n}\mu(n)$。写 $n=km$，
+需 $\mu(km)=\mu(k)\mu(m)\mathbf 1_{(k,m)=1}$，而 $\mathbf 1_{(k,m)=1}=\sum_{e\mid (k,m)}\mu(e)$：
+$$\sum_{m\equiv c(d)}\mu(km)=\mu(k)\sum_{e\mid k}\mu(e)\sum_{e\mid m,\ m\equiv c(d)}\mu(m)
+=\mu(k)\sum_{e\mid k}\mu(e)^{?}\sum_{m'\equiv c e^{-1}(d e)}\mu(e m').$$
+**这里模数从 $d$ 变成 $d e$**（$e\mid k\le V=N^{1/4}$）：可达 $Q\cdot N^{1/4}=N^{3/4}$，**$\gg N^{1/2}$，BV 不合法**。
+（更糟：迭代展开每层都乘一个 $e$。）
+
+**定量死点**：把 $k$ 的因子摊开后有 $V=N^{1/4}$ 倍的模长增长；要 BV 就需 $de\le N^{1/2}L^{-B}$，即 $e\le N^{1/2}/d$——
+当 $d\approx N^{1/2}$ 时只允许 $e\le1$，而 $e$ 可到 $N^{1/4}$。**缺口比 $N^{1/4}$ 的模长。**
+这与 $E_1$ 的模长（A72：$q=md$ 到 $N^{3/4}$）是同一件事：**小模变大模**是这个问题的常态，无法靠"一次 BV"回避。
+
+**结论**：T-A69a 关不上（至少这条路）；$d\le N^{1/2}$ 段与 $d>N^{1/2}$ 段都要"大模 $\Lambda$/μ 和"的估计。
