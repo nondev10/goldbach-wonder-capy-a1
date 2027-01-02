@@ -1775,3 +1775,25 @@ $$|F(N)|\le\Big(\int|S_\Lambda|^2\Big)^{1/2}\Big(\int|S_\mu|^2\Big)^{1/2}\le N\s
 
 **死点**：把 $\sqrt{\ln N}$ 的余量看成"$S_\mu$ 在副弧上比 $L^2$ 平均再小一点"的命题 —— 它与 (B)/Chowla 二元是同一件事的 Fourier 对偶。
 **注**（顺带的量化）：$N\sqrt{\ln N}$ 与目标 $N(\ln N)^{-A}$ 之间只差**一个对数幂**，这就是为什么"无条件的 $F(N)=o(N)$ 都做不到"（真到 $o(N)$ 需要 $\sqrt{\ln N}\to0$ 的 saving）。
+
+---
+
+## A75. 平均 over $N$：$F(N)=o(N)$ 对"几乎所有 $N$"可由 MRT 的无条件二点 log-平均 Chowla 直接得到（2027-01-02 11:30 北京）
+
+**命题**（无条件）：$\frac1X\sum_{X<N\le2X}|F(N)|^2\ll_A X^2(\ln X)^{-A}$；因而 $F(N)=o(N)$ 对密度 $1$ 的 $N$ 成立。
+
+**证明**：
+$$\sum_{X<N\le2X}F(N)^2=\sum_{n_1,n_2<2X}\Lambda(n_1)\Lambda(n_2)\sum_{X<N\le2X}\mu(N-n_1)\mu(N-n_2).$$
+令 $h=n_1-n_2$；内和 $\le|G_X(h)|$，$G_X(h)=\sum_{M\le2X}\mu(M)\mu(M+h)$。故
+$$\sum_{X<N\le2X}F(N)^2\le\sum_{|h|\le2X}\Big(\sum_{n\le2X}\Lambda(n)\Lambda(n+h)\Big)|G_X(h)|.$$
+- **Selberg 上界筛**（Goldbach 上界）：$\sum_{n\le2X}\Lambda(n)\Lambda(n+h)\le(C+o(1))\,\mathfrak S(h)\,X$，
+ $\mathfrak S(h)\ll\tau(h)\ln\ln h\ll(\ln X)^{O(1)}$；
+- **MRT（An averaged form of Chowla's conjecture, 2015）**：$\sum_{h\le H}|G_X(h)|\ll_A H X(\ln X)^{-A}$ 对每个 $H\le2X$ 一致（$H$ 取全范围）。
+
+⇒ $\sum_{X<N\le2X}F(N)^2\ll X(\ln X)^{C}\cdot X^2(\ln X)^{-A}\ll X^3(\ln X)^{-A+C}$。
+取 $A$ 大即得命题。∎
+
+**这一步为什么不够**：它只给密度 $1$ 的 $N$（"几乎每个偶数是两素数之和"的经典结论的 $\mu$-加权模拟）。
+CBG 要**逐 $N$**；把平均去掉正是 O23 的单类 BDH 墙。
+**对照**：这条与 (B)/(U) 的关系是：A75 证明的是 (U) 的"平均版"，而 O23 已指出「平均版 ⇒ 逐 $N$」不存在。
+⇒ **路线图上的一条"已通"分支**：平均版已无条件（不再算缺口），逐点版仍是墙。
