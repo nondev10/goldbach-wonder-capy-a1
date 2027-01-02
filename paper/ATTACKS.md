@@ -1797,3 +1797,21 @@ $$\sum_{X<N\le2X}F(N)^2\le\sum_{|h|\le2X}\Big(\sum_{n\le2X}\Lambda(n)\Lambda(n+h
 CBG 要**逐 $N$**；把平均去掉正是 O23 的单类 BDH 墙。
 **对照**：这条与 (B)/(U) 的关系是：A75 证明的是 (U) 的"平均版"，而 O23 已指出「平均版 ⇒ 逐 $N$」不存在。
 ⇒ **路线图上的一条"已通"分支**：平均版已无条件（不再算缺口），逐点版仍是墙。
+
+---
+
+## A76. 用"超 $1/2$ 级分布"能切掉 $T_3$ 的多少：$h\le N^{4/7-\varepsilon}$ 段可条件性拨掉（2027-01-02 11:32 北京）
+
+在 A68 的形式 $T_3=\sum_{h>N^{1/2}}c_hS(N;h)$ 里，$\sup_h|c_h|\le N^{o(1)}$，所以任何
+$$\text{Level}(Q):\quad \sum_{h\le Q}\max_a\Big|\sum_{\substack{n<N\ n\equiv a(h)}}\mu(n)\Big|\ll_A NL^{-A}$$
+都直接给 $T_3$ 的 $h\le Q$ 段 $\ll NL^{-A}$。
+
+- BV 是 $Q=N^{1/2}L^{-B}$：对 $T_3$（支撑 $h>N^{1/2}$）**刚好空**；
+- 若用"超 $1/2$ 级"的分布（Fouvry–Iwaniec 型对 $\Lambda$ 的 $Q=N^{4/7-\varepsilon}$；对 $\mu$ 的同类结果**未知**，这里**条件**）：
+ 则 $h\in(N^{1/2},N^{4/7-\varepsilon}]$ 段被拨掉，**只剩**
+ $$h\in(N^{4/7-\varepsilon},N]\quad\Longrightarrow\quad m\le N/h\le N^{3/7+\varepsilon},\quad d,k>N^{1/4},\ dk>N^{4/7}.$$
+- 剩段平凡界：$\le N\sum_{h>N^{4/7}}|c_h|/h\lesssim N\cdot\big(\ln N-\tfrac47\ln N\big)$ — 即 $N\cdot\tfrac{3}{7}\ln N$；
+ to get $NL^{-A}$：需 $h$–$m$ 二维相消（同 A69/A70）。
+
+**结论**：即便把"$\mu$ 的 BV-beyond-$1/2$"当黑盒，$T_3$ 也只切掉 $\tfrac{4}{7}$ 这一段；剩下的 $h\in(N^{4/7},N]$（$m\le N^{3/7}$）是刚才 A69/A70 已描述的平衡带。
+**定量**：不限条件时，$T_3$ 的缺口 $\approx$ $[N^{1/2},N]$ 的 $h$ 段；用 level-4/7 黑盒后缩到 $[N^{4/7},N]$。
