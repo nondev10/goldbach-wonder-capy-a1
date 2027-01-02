@@ -1278,3 +1278,11 @@ $$|T_3|\le\sqrt{N^{1/2}}\cdot\Big(\sum_{m\le N^{1/2}}|S_m|^2\Big)^{1/2}\ \le\ N^
 $|T_3|\le N^{1/4}\sqrt{\sum_m|S_m|^2}\le N^{3/4+\delta/2}$；只要 $\delta<1/2$ 就有 $F(N)=O(N^{3/4+\delta/2})=o(N)$。
 ⇒ 目标可写成：**任何 $\delta<1/2$ 的幂节省版本的 (B′′)** 都足以推出 CBG（再加 $EH_\mu$）。
 数值：$\sum_m|S_m|^2/N=2.7$–$6.0$（$N=2\cdot10^6\to8\cdot10^7$）即 $\delta\approx \ln(6.0/2.7)/\ln40=0.24$ 的 $\ln$ 增长（即 $\delta\to0$ 型）✓。
+
+## 6.35 (2027-01-02 22:35) (U) 的"大筛直接界"只有 $NQ+N^2/Q$：在 $Q\sim N^{1/2}$ 时 $N^{3/2}$
+
+由 $S_q(N)=\frac1q\sum_{h\bmod q}e(-hN/q)S_\mu(h/q)$ 与 Cauchy–Schwarz：
+$$|S_q(N)|^2\le\frac1q\sum_{h\bmod q}|S_\mu(h/q)|^2;$$
+再对大筛 $\sum_{q\le Q}\sum_{h\bmod q}|S_\mu(h/q)|^2\ll(N+Q^2)N$（$h$ 取 $(0,q]$ 代表元）得
+$$\sum_{q\in(Q,2Q]}|S_q(N)|^2\ll\frac1Q(N+Q^2)N=\frac{N^2}{Q}+NQ .$$
+在 $Q\sim N^{1/2}$ 处为 $N^{3/2}$。**(U) 要求 $N$；差 $N^{1/2}$。** 这与"全类大筛只给全类和"是同一件事的定量版。
