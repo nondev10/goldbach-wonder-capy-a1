@@ -83,3 +83,23 @@ $$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n).$$
 
 **2027-01-01 15:36 补记**：Huang–Li 等价是**条件等价**（要 $EH$ 与 $EH_\mu$，level 之和 $>1$）；本仓库的 (B)/(U) 链先把 $F(N)$ 推成 $o(N)$，
 再由 $EH_\mu(	heta'>1/2)$ 得 CBG。数值：O14（二进块 = 对角 ≈0.28N + 微小非对角）；$h1$ 到 $N=10^8$（max 3.892）。见 `CORRIGENDA_2027-01-01.md`、`ATTACKS.md` A52–A56。
+
+---
+
+## 2027-01-02 更新：缺口压到**一个和** $T_3$（详见 `STATUS_2027-01-02.md`）
+
+取 $U=V=N^{1/4}$ 的 Vaughan 分解，$F(N)=T_1-T_2+T_3+O(N^{1/4}\ln N)$：
+- $T_1,T_2$ 无条件 $\ll_A NL^{-A}$（BV 即可，A71）；
+- **唯一缺口** $T_3=\sum_{d,k>N^{1/4},\,dk<N}\mu(d)\Lambda(k)\sum_{m<N/(dk)}\mu(N-dkm)$，
+ 也可写 $T_3=\sum_{m\le N^{1/2}}S_m$（$S_m=\sum_{n\le N/m}c_n\mu(N-mn)$，$c=\mu_{>N^{1/4}}*\Lambda_{>N^{1/4}}$），
+ 或 $T_3=\sum_{k<N}C(k)\mu(N-k)$（$C=c*1$，最大除子型权，A79）。
+
+**弱化靶**（都蕴含 $F(N)=o(N)$ ⟹ 加 $EH_\mu(\theta'>1/2)$ ⟹ CBG）：
+- (B′) $\lvert S_m\rvert\ll(N/m)^{1/2}(\ln N)^C$（CONDITIONAL §13）；
+- (B′′) $\sum_{m\le N^{1/2}}\lvert S_m\rvert^2\ll N(\ln N)^C$（CONDITIONAL §14）；可再放宽成任何 $\delta<1/2$ 的幂版（6.34）。
+
+**数值**（$N\le1.2\cdot10^8$）：$\max_m\lvert S_m\rvert/\sqrt{N/m}\in[5.8,7.0]$（1.2e8 有一个离群 10.13）；$\sum_m S_m^2\approx(0.2$–$0.3\ln N)N$；
+非对角（扣 $\mu^2$ 真对角）在 0 附近（O31 更正）；核 $K(n_1,n_2)$ 是 √-级（O33）。
+**平均 over $N$ 版本无条件**（A75：MRT + Selberg 筛）。
+
+**已封死**：只靠 $|c|$ 大小的 CS（A82 只给 $N^{5/3}$）；一切全类 BV/BDH/大筛；平均-over-shifts 文献；$U,V$ 重选（A78）；加权 BV（A71/A73）。
