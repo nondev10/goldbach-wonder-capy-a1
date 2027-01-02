@@ -1,0 +1,5 @@
+N=80000000 band m in (431,8944]: 8514 values
+  max |S_m|/sqrt(X) = 6.998 (m=853), mean = 0.500
+  sum S_m / N = -0.00010,  sum |S_m| / N = 0.01087
+  sum sqrt(X) / N = 0.01651
+  sum S_m^2 / N = 6.0178
